@@ -1,0 +1,197 @@
+{
+  "videos": [
+    {
+      "file": "01_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "02_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "03_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "04_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "05_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "06_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "07_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "08_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "09_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "10_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "11_segment.mp4",
+      "frames": 600,
+      "duration": 10.0
+    },
+    {
+      "file": "滚转与翻转_介质与尘埃_110s.mp4",
+      "frames": 6600,
+      "duration": 110.0
+    }
+  ],
+  "labels": [
+    {
+      "segment": 1,
+      "lines": [
+        "相对论滚转介质 · 双门全景",
+        "R=2 m；门边缘滚转速度 0.5 m/s",
+        "初始边长 0.88 m；应力色",
+        "μ/ρ=0.18，μv/ρ=0.10 m²/s²；τM=0.4 s",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 20,
+      "maxWidth": 382.0
+    },
+    {
+      "segment": 2,
+      "lines": [
+        "相对论滚转介质 · 入射 / 出射",
+        "R=2 m；门边缘滚转速度 0.5 m/s",
+        "初始边长 0.88 m；应力色",
+        "μ/ρ=0.18，μv/ρ=0.10 m²/s²；τM=0.4 s",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 20,
+      "maxWidth": 382.0
+    },
+    {
+      "segment": 3,
+      "lines": [
+        "国际单位制软介质 · 滚转 · 入射 / 出射",
+        "R=2 m；门边缘滚转速度 0.5 m/s",
+        "初始边长 0.88 m；应力色",
+        "μ/ρ=0.18，μv/ρ=0.10 m²/s²；τM=0.4 s",
+        "c=299792458 m/s；Y=0 剖面"
+      ],
+      "fontSize": 20,
+      "maxWidth": 382.0
+    },
+    {
+      "segment": 4,
+      "lines": [
+        "国际单位制硬介质 · 滚转 · 入射 / 出射",
+        "R=2 m；门边缘滚转速度 0.5 m/s",
+        "初始边长 0.88 m；应力色",
+        "μ/ρ=4.5e6，μv/ρ=2.5e6 m²/s²；τM=0.4 s",
+        "c=299792458 m/s；Y=0 剖面"
+      ],
+      "fontSize": 19,
+      "maxWidth": 380.0
+    },
+    {
+      "segment": 5,
+      "lines": [
+        "相对论尘埃 · 滚转 · 入射 / 出射",
+        "R=2 m；门边缘滚转速度 0.5 m/s",
+        "初始边长 0.88 m；无内力；应变色",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 22,
+      "maxWidth": 343.0
+    },
+    {
+      "segment": 6,
+      "lines": [
+        "低速尘埃 · 滚转 · 入射 / 出射",
+        "R=2 m；门边缘滚转速度 0.5 m/s",
+        "初始边长 0.88 m；无内力；应变色",
+        "c=299792458 m/s；Y=0 剖面"
+      ],
+      "fontSize": 22,
+      "maxWidth": 343.0
+    },
+    {
+      "segment": 7,
+      "lines": [
+        "相对论翻转介质 · 向外偏移 1 m · 双门全景",
+        "R=2 m；轴距 1R；门心速度 0.4 m/s",
+        "初始边长 0.88 m；应力色",
+        "μ/ρ=0.18，μv/ρ=0.10 m²/s²；τM=0.4 s",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 20,
+      "maxWidth": 382.0
+    },
+    {
+      "segment": 8,
+      "lines": [
+        "相对论翻转介质 · 向外偏移 1 m · 入射 / 出射",
+        "R=2 m；轴距 1R；门心速度 0.4 m/s",
+        "初始边长 0.88 m；应力色",
+        "μ/ρ=0.18，μv/ρ=0.10 m²/s²；τM=0.4 s",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 19,
+      "maxWidth": 380.0
+    },
+    {
+      "segment": 9,
+      "lines": [
+        "相对论尘埃 · 翻转扫过 · 双门全景",
+        "R=2 m；轴距 1.5R；门心速度 0.4 m/s",
+        "初始边长 0.88 m；无内力；应变色",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 21,
+      "maxWidth": 365.0
+    },
+    {
+      "segment": 10,
+      "lines": [
+        "相对论尘埃 · 翻转扫过 · 入射 / 出射",
+        "R=2 m；轴距 1.5R；门心速度 0.4 m/s",
+        "初始边长 0.88 m；无内力；应变色",
+        "c=1 m/s；Y=0 剖面"
+      ],
+      "fontSize": 21,
+      "maxWidth": 365.0
+    },
+    {
+      "segment": 11,
+      "lines": [
+        "国际单位制尘埃 · 翻转扫过 · 入射 / 出射",
+        "R=2 m；轴距 1.5R；门心速度 0.4 m/s",
+        "初始边长 0.88 m；无内力；应变色",
+        "c=299792458 m/s；Y=0 剖面"
+      ],
+      "fontSize": 21,
+      "maxWidth": 370.0
+    }
+  ],
+  "fullDecode": "passed",
+  "optics": "current v3.3 null-geodesic shader, retarded intersections, Doppler and brightness enabled",
+  "physicalColors": "stress/strain bypass relativistic color/intensity",
+  "source": "examples/extended-results"
+}

@@ -1,0 +1,43 @@
+// Exercise the actual host's packing/uniform code without a browser.
+const fs=require('fs'),path=require('path'),zlib=require('zlib'),{c,D}=require('../tests/units-elastic.cjs');
+const folder=path.join(__dirname,'../examples/elastic-results'),out=path.join(__dirname,process.argv.find(x=>x.startsWith('--outdir='))?.slice(9)||'capture');fs.mkdirSync(out,{recursive:true});
+const prefix=process.argv[2]||'soft',which=process.argv.find(x=>x.startsWith('--case='))?.split('=')[1]||'center',name=prefix+'_'+which,cut=process.argv.includes('--cut'),group=JSON.parse(fs.readFileSync(path.join(folder,prefix+'.scenes.json'))),scene=group.scenes[['near','center','far'].indexOf(which)].scene;
+const T=Number(process.argv[3]||2),C=scene.settings.lightSpeed,entry=process.argv.includes('--entry'),reverse=process.argv.includes('--reverse');scene.camera={...scene.camera,state:{chart:0,q:[entry?3:-10,1.5,reverse?-5:5]},coordinateTime:T*C,properTime:T*C,forward:[0,-1.5,reverse?4:-4]};scene.settings.rayMode=0;scene.settings.rayMix=Number(process.argv.find(x=>x.startsWith('--ray-mix='))?.split('=')[1]||0);D.setScene(scene);
+const color=Number(process.argv.find(x=>x.startsWith('--color='))?.split('=')[1]||1),axis=Number(process.argv.find(x=>x.startsWith('--axis='))?.split('=')[1]||1);
+const width=Number(process.argv.find(x=>x.startsWith('--width='))?.split('=')[1]||320),height=Number(process.argv.find(x=>x.startsWith('--height='))?.split('=')[1]||Math.round(width*.75));
+const diagnostic=process.argv.find(x=>x.startsWith('--diagnostic='))?.slice(13);
+const movie=process.argv.find(x=>x.startsWith('--movie='))?.slice(8);
+if(diagnostic){const saved=JSON.parse(fs.readFileSync(diagnostic,'utf8'));D.setScene(saved);if(saved.elasticResult.asset!==name+'.psolid.gz'||Math.abs(saved.camera.coordinateTime/C-T)>1e-10)throw Error('Diagnostic asset/time mismatch');}
+let raw=zlib.gunzipSync(fs.readFileSync(path.join(folder,name+'.psolid.gz'))),n=raw.readUInt32LE(8),meta=JSON.parse(raw.subarray(12,12+n).toString()),arrays={};for(const [key,a]of Object.entries(meta.arrays)){const b=raw.subarray(12+n+a.offset,12+n+a.offset+a.bytes),v=new Uint8Array(b.length);v.set(b);arrays[key]=a.dtype==='int32'?new Int32Array(v.buffer):new Float32Array(v.buffer);}raw=null;const lodraw=zlib.gunzipSync(fs.readFileSync(path.join(folder,name+'.lod.gz'))),ln=lodraw.readUInt32LE(8),lm=JSON.parse(lodraw.subarray(12,12+ln).toString());c.testLOD={patches:lm.patches,grid:new Int32Array(Uint8Array.from(lodraw.subarray(12+ln,12+ln+lm.patchBytes)).buffer),error:new Float32Array(Uint8Array.from(lodraw.subarray(12+ln+lm.patchBytes)).buffer)};
+const microFile=path.join(folder,name+'.bvh.gz');if(fs.existsSync(microFile)&&!process.argv.includes('--no-micro')){const b=zlib.gunzipSync(fs.readFileSync(microFile)),n=b.readUInt32LE(8),m=JSON.parse(b.subarray(12,12+n)),a={};for(const [k,v]of Object.entries(m.arrays)){const x=Uint8Array.from(b.subarray(12+n+v.offset,12+n+v.offset+v.bytes));a[k]=v.dtype==='int32'?new Int32Array(x.buffer):new Float32Array(x.buffer);}c.microMeta=m;c.microArrays=a;c.microData={meta,arrays};c.hostEval('elasticUseMicro(microData,microMeta,microArrays)');}
+let unit=0,texture=0,id=0;const records={},textures=new Map(),textureRecords=new Map();const constants={TEXTURE0:33984,TEXTURE1:33985,TEXTURE2:33986,TEXTURE5:33989,TEXTURE14:33998,TEXTURE15:33999,MAX_TEXTURE_SIZE:3379,RGBA32F:34836,R32F:33326,RGBA32I:36226,RGBA:6408,RED:6403,RGBA_INTEGER:36249,FLOAT:5126,INT:5124,NO_ERROR:0};
+const fake=new Proxy({...constants,getParameter:()=>16384,getError:()=>0,createTexture:()=>++id,activeTexture:x=>unit=x-33984,bindTexture:(t,x)=>texture=x,texImage2D:(...a)=>{const data={width:a[3],height:a[4],components:a[6]===6403?1:4,integer:a[7]===5124,data:a[8]};textures.set(unit,data);textureRecords.set(texture,data);},texSubImage2D:(...a)=>{const t=textureRecords.get(texture);if(!t)throw Error("Unallocated texture "+texture);t.data=a[8];textures.set(unit,t);}},{get:(t,k)=>k in t?t[k]:k.startsWith('uniform')?(loc,...args)=>records[loc]={kind:k,args:args.map(x=>ArrayBuffer.isView(x)?Array.from(x):x)}:()=>{}});
+c.testGL=fake;c.testMeta=meta;c.testArrays=arrays;c.setTimeout=setTimeout;
+c.hostEval("gl=testGL;elasticState.dataset={meta:testMeta,arrays:testArrays,lod:testLOD,baseTriangles:solidRGBA(testArrays.triangles,3),baseNodes:testMeta.nodes};elasticState.textures=[1,2,3,4,5,6,7,8,9];elasticState.color="+color+";elasticState.axis="+axis+";elasticState.cut=0;elasticState.section="+cut+";");
+(async()=>{
+ if(cut){await c.hostEval('elasticBuildCut()');textures.clear();c.hostEval('elasticState.textures.slice(3)').forEach((id,i)=>textures.set(i+8,textureRecords.get(id)));}else{c.hostEval('gl.activeTexture(gl.TEXTURE0+9);elasticState.textures[4]=solidTexture(elasticState.dataset.baseTriangles,4,true);gl.activeTexture(gl.TEXTURE0+11);elasticState.textures[6]=solidTexture(elasticTimeTree(elasticState.dataset,testArrays.bounds,testArrays.fineBounds,testMeta.patches,testMeta.nodes))');}
+ for(const [unit,t]of textures){const file='cut'+unit+'.bin';fs.writeFileSync(path.join(out,file),Buffer.from(t.data.buffer,t.data.byteOffset,t.data.byteLength));t.file=file;}
+const cutTextures=[...textures.entries()].map(([unit,t])=>({unit,...t,data:undefined}));textures.clear();
+ if(movie){
+  c.hostEval("elasticState.asset='"+name+".psolid.gz';elasticState.side=1;elasticState.opacity=.2;elasticTiles=()=>uniform('uSolidTileSize','uniform4iv',[1,1,8,0]);");
+  const initial=D.getState();fs.writeFileSync(path.join(out,'initial.scene.json'),JSON.stringify(initial,null,2));
+  const count=Number(process.argv.find(x=>x.startsWith('--frames='))?.slice(9)||600),frames=[];
+  for(let f=0;f<count;f++){
+   if(f){for(let sub=0;sub<2;sub++)D.camera.update(1/120,{thrust:[0,0,0],roll:0});if(D.camera.frozen)throw Error('Camera transport: '+D.camera.lastError);}
+   textures.clear();c.hostEval("unitsPrepareFrame();drawPass({},new Proxy({},{get:(t,k)=>k}),{size:["+width+","+height+"],origin:[0,0]},()=>{});");
+   for(const [i,key]of ['uTransferX','uTransferK','uTransferMeta'].entries())records[key]={kind:'uniform1i',args:[i+2]};
+   const packed=[];for(const [unit,t]of textures){const file='frame'+f+'-texture'+unit+'.bin';fs.writeFileSync(path.join(out,file),Buffer.from(t.data.buffer,t.data.byteOffset,t.data.byteLength));packed.push({unit,...t,data:undefined,file});}
+   frames.push({uniforms:JSON.parse(JSON.stringify(records)),textures:packed,camera:c.PortalStudioCore.snapshot(D.camera)});
+   if(f%60===0)console.log('Packed frame',f,'event seconds',D.camera.coordinateTime/C,'chart',D.camera.state.chart);
+  }
+  const first=frames[0];fs.writeFileSync(path.join(out,'render.json'),JSON.stringify({asset:name+'.psolid.gz',resolution:[width,height],uniforms:first.uniforms,textures:first.textures,cutTextures,cut}));
+  fs.writeFileSync(path.join(out,'frames.json'),JSON.stringify(frames));
+  console.log('Movie ready',movie,frames.length,out);return;
+ }
+ c.hostEval("unitsPrepareFrame();drawPass({},new Proxy({},{get:(t,k)=>k}),{size:["+width+","+height+"],origin:[0,0]},()=>{});");
+ const cpuTextures=[];for(const [unit,t] of textures){const file='texture'+unit+'.bin';fs.writeFileSync(path.join(out,file),Buffer.from(t.data.buffer,t.data.byteOffset,t.data.byteLength));cpuTextures.push({unit,...t,data:undefined,file});}
+ let raster=c.hostEval('elasticRasterCandidates({size:['+width+','+height+']})');const cpuSamples=[];for(let j=0;j<6;j++){c.hostEval('unitsEpoch+='+.11*C);raster=c.hostEval('elasticRasterCandidates({size:['+width+','+height+']})');cpuSamples.push(raster.cpuMS);}c.hostEval('unitsEpoch='+T*C);raster=c.hostEval('elasticRasterCandidates({size:['+width+','+height+']})');fs.writeFileSync(path.join(out,'instances.bin'),Buffer.from(raster.instances.buffer,raster.instances.byteOffset,raster.instances.byteLength));console.log('Raster candidates',raster.count,'CPU ms',raster.cpuMS,'warm CPU samples',cpuSamples,'tree visits',raster.visits);
+ // Shader array samplers have distinct texture units even with reuse off.
+ for(const [i,key]of ['uTransferX','uTransferK','uTransferMeta'].entries())records[key]={kind:'uniform1i',args:[i+2]};
+ fs.writeFileSync(path.join(out,'render.json'),JSON.stringify({asset:name+'.psolid.gz',resolution:[width,height],uniforms:records,textures:cpuTextures,cutTextures,cut,raster:{count:raster.count,far:raster.far,cpuMS:raster.cpuMS,cpuSamplesMS:cpuSamples}},null,2));console.log('Captured uniforms and textures',cpuTextures.map(x=>[x.unit,x.width,x.height]),cutTextures.map(x=>[x.unit,x.width,x.height]));
+})().catch(e=>{console.error(e);process.exitCode=1;});

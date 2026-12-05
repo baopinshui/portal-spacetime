@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+h5py==3.16.0
+cupy-cuda12x==14.2.0
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cuda-nvrtc-cu12==12.9.86
+pytest==9.2.0

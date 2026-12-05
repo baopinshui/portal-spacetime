@@ -1,0 +1,162 @@
+[
+  {
+    "shot": "01_rel_roll_overview",
+    "frames": 600,
+    "properDuration": 9.983333333332979,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "02_rel_roll_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333464,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "02_rel_roll_exit",
+    "frames": 600,
+    "properDuration": 9.983333333333213,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "03_si_soft_roll_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333206,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "03_si_soft_roll_exit",
+    "frames": 600,
+    "properDuration": 9.983333333333379,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "04_si_hard_roll_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333206,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "04_si_hard_roll_exit",
+    "frames": 600,
+    "properDuration": 9.983333333333379,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "05_dust_rel_roll_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333464,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "05_dust_rel_roll_exit",
+    "frames": 600,
+    "properDuration": 9.983333333333213,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "06_dust_si_roll_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333206,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "06_dust_si_roll_exit",
+    "frames": 600,
+    "properDuration": 9.983333333333379,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "07_rel_flip_edge_far_overview",
+    "frames": 600,
+    "properDuration": 9.983333333333219,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "08_rel_flip_edge_far_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333462,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "08_rel_flip_edge_far_exit",
+    "frames": 600,
+    "properDuration": 9.98333333333332,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "09_dust_rel_flip_overview",
+    "frames": 600,
+    "properDuration": 9.983333333333219,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "10_dust_rel_flip_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333462,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "10_dust_rel_flip_exit",
+    "frames": 600,
+    "properDuration": 9.98333333333332,
+    "charts": [
+      0
+    ]
+  },
+  {
+    "shot": "11_dust_si_flip_entry",
+    "frames": 600,
+    "properDuration": 9.983333333333379,
+    "charts": [
+      0,
+      1
+    ]
+  },
+  {
+    "shot": "11_dust_si_flip_exit",
+    "frames": 600,
+    "properDuration": 9.983333333333379,
+    "charts": [
+      0
+    ]
+  }
+]

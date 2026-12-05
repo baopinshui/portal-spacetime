@@ -1,0 +1,128 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>凝胶穿越门沿 · 直径切片</title>
+<style>
+:root{color-scheme:dark;font:15px/1.5 "Microsoft YaHei",sans-serif;background:#10191e;color:#e5eff0}
+*{box-sizing:border-box}body{max-width:1400px;margin:auto;padding:22px}h1{font-size:clamp(22px,3vw,36px);margin:0}
+header,.bar,.key{display:flex;align-items:center;flex-wrap:wrap;gap:14px}header{justify-content:space-between}
+small,.note{color:#abc0c6}.views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+figure{position:relative;margin:0;background:#152129;border:1px solid #314249;border-radius:8px;overflow:hidden}
+figcaption{position:absolute;top:12px;left:15px;font-weight:600;color:#d3e1e6}
+canvas{display:block;width:100%;height:clamp(270px,52vh,640px)}
+button,select{background:#23363f;border:1px solid #425760;color:inherit;border-radius:5px;padding:7px 12px;font:inherit}
+button{cursor:pointer}input[type=range]{width:100%;accent-color:#8cdac9;margin:12px 0}
+.key{gap:8px;font-size:13px}.ramp{width:100px;height:8px;border-radius:8px;background:linear-gradient(90deg,#5fcab0,#f9c062,#e76054)}
+output{font-variant-numeric:tabular-nums}.note{font-size:13px}.bar{margin:8px 0}label{white-space:nowrap}
+@media(max-width:650px){body{padding:12px}.views{grid-template-columns:1fr}canvas{height:32vh}}
+</style><header><h1>凝胶穿越门沿</h1><span id="meta"></span></header>
+<div class="views"><figure><figcaption>入口侧</figcaption><canvas></canvas></figure><figure><figcaption>出口侧</figcaption><canvas></canvas></figure></div>
+<div class="bar"><button id="play" disabled>播放</button><output id="clock">正在读取切片…</output>
+<label>回放 <select id="rate"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value="1" selected>1×</option><option value="4">4×</option></select></label>
+<label>着色 <select id="field"><option>损伤</option><option>最大主伸长比</option></select></label>
+<label><input type="checkbox" id="lock"> 固定门沿近景</label>
+<button id="onset" disabled>首次损伤</button><button id="failure" disabled>首次完全失效</button></div>
+<input id="slider" type="range" min="0" value="0" step="1" aria-label="物理时间" disabled>
+<div class="key"><span id="lo"></span><span class="ramp"></span><span id="hi"></span></div>
+<p id="stats"></p><p class="note">两幅图使用相同尺度。横轴沿门直径，纵轴沿门法向。黄色实线为门喉，虚线为弯曲区外缘。完全失效单元不填色，灰点为材料节点。</p>
+<script>
+const M=__META__, base='__DATA__', frames=M.frames, n=M.n, N=(n+1)**2,T=2*n*n, bytes=6*N+2*T;
+const get=id=>document.getElementById(id), canv=[...document.querySelectorAll('canvas')];
+const tri=new Int32Array(3*T),px=new Float64Array(N),pz=new Float64Array(N),w=new Float64Array(N);
+let k=0;
+for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+ const s=n+1,f=(i+j)%2,a=i*s+j+f*s,b=a+(1-2*f)*s,c=a+1,d=b+1;
+ for(const v of (f?[a,c,b,d,b,c]:[a,b,c,d,c,b]))tri[k++]=v;
+}
+get('meta').textContent=M.speed+' m/s　·　'+n+' × '+n+' 格　·　'+(880/n).toFixed(2)+' mm';
+get('slider').max=frames.length-1;
+get('lock').checked=M.speed===.1;
+const colors=Array.from({length:32},(_,i)=>{
+ const a=i<16?[95,202,176]:[249,192,98], b=i<16?[249,192,98]:[231,96,84],f=(i%16)/15;
+ const [r,g,blue]=a.map((v,j)=>Math.round(v+(b[j]-v)*f));return (255<<24)|(blue<<16)|(g<<8)|r;
+});
+const raster=document.createElement('canvas'),rc=raster.getContext('2d');let pixels,rgba;
+function tissue(W,H,dpr,sg,damage,values){
+ const width=Math.round(W*dpr),height=Math.round(H*dpr);
+ if(!pixels||width!==raster.width||height!==raster.height){
+  raster.width=width;raster.height=height;pixels=rc.createImageData(width,height);rgba=new Uint32Array(pixels.data.buffer);
+ }else rgba.fill(0);
+ for(let i=0;i<N;i++)if(sg*w[i]>=0){
+  const x=Math.floor(px[i]),z=Math.floor(pz[i]);if(x>=0&&x<width&&z>=0&&z<height)rgba[z*width+x]=0x99b2aa9c;
+ }
+ for(let i=0;i<T;i++){
+  if(damage[i]===255)continue;
+  const a=tri[3*i],b=tri[3*i+1],c=tri[3*i+2],wa=sg*w[a],wb=sg*w[b],wc=sg*w[c];
+  if(wa<0&&wb<0&&wc<0)continue;
+  const ax=px[a],az=pz[a],bx=px[b],bz=pz[b],cx=px[c],cz=pz[c];
+  const det=(bx-ax)*(cz-az)-(cx-ax)*(bz-az);if(det===0)continue;
+  const left=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),right=Math.min(width-1,Math.floor(Math.max(ax,bx,cx)-.5));
+  const top=Math.max(0,Math.ceil(Math.min(az,bz,cz)-.5)),bottom=Math.min(height-1,Math.floor(Math.max(az,bz,cz)-.5));
+  const ux=(cz-az)/det,uz=(ax-cx)/det,vx=(az-bz)/det,vz=(bx-ax)/det;
+  const solid=wa>=0&&wb>=0&&wc>=0,color=colors[values[i]>>3];
+  for(let y=top;y<=bottom;y++){
+   let u=(left+.5-ax)*ux+(y+.5-az)*uz,v=(left+.5-ax)*vx+(y+.5-az)*vz,idx=y*width+left;
+   for(let x=left;x<=right;x++,idx++,u+=ux,v+=vx)
+    if(u>=0&&v>=0&&u+v<=1&&(solid||wa+u*(wb-wa)+v*(wc-wa)>=0))rgba[idx]=color;
+  }
+ }
+ rc.putImageData(pixels,0,0);return raster;
+}
+let buffer,playing=false,anchor=0,start=0,highlight=null;
+function draw(){
+ if(!buffer)return;
+ const frame=+get('slider').value,F=frames[frame],row=M.rows[frame],pos=new Uint16Array(buffer,frame*bytes,3*N);
+ const damage=new Uint8Array(buffer,frame*bytes+6*N,T), values=get('field').selectedIndex?new Uint8Array(buffer,frame*bytes+6*N+T,T):damage;
+ const R=M.geometry.R,a=M.geometry.a,h=M.geometry.h;
+ let xmin=R-.64,xmax=R+.64,zmin=-.42,zmax=1.46;
+ for(let i=0;i<N;i++){
+  const x=F[1]+pos[3*i]*F[4],z=F[2]+pos[3*i+1]*F[5];w[i]=F[3]+pos[3*i+2]*F[6];
+  if(!get('lock').checked){xmin=Math.min(xmin,x-.04);xmax=Math.max(xmax,x+.04);zmin=Math.min(zmin,z-.04);zmax=Math.max(zmax,z+.04);}
+ }
+ canv.forEach((el,side)=>{
+  const dpr=Math.min(window.devicePixelRatio||1,2),W=el.clientWidth,H=el.clientHeight;
+  if(el.width!==Math.round(W*dpr)||el.height!==Math.round(H*dpr)){el.width=Math.round(W*dpr);el.height=Math.round(H*dpr);}
+  const c=el.getContext('2d'),sc=Math.min((W-28)/(xmax-xmin),(H-66)/(zmax-zmin)),cx=(xmin+xmax)/2,cz=(zmin+zmax)/2;
+  const X=x=>W/2+(x-cx)*sc,Z=z=>H/2+10-(z-cz)*sc,sg=side?-1:1;
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  function rim(radius,dash){c.beginPath();c.moveTo(X(-R),Z(radius));c.lineTo(X(R),Z(radius));
+   c.arc(X(R),Z(0),sc*radius,-Math.PI/2,Math.PI/2);c.lineTo(X(-R),Z(-radius));
+   c.arc(X(-R),Z(0),sc*radius,Math.PI/2,1.5*Math.PI);c.closePath();c.setLineDash(dash);c.stroke();}
+  c.strokeStyle='#a39a69';rim(a,[4,5]);c.strokeStyle='#efc66b';rim(a-h,[]);c.setLineDash([]);
+  for(let i=0;i<N;i++){px[i]=dpr*X(F[1]+pos[3*i]*F[4]);pz[i]=dpr*Z(F[2]+pos[3*i+1]*F[5]);}
+  c.drawImage(tissue(W,H,dpr,sg,damage,values),0,0,W,H);
+  if(highlight){
+   c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([3,2]);
+   for(const id of highlight.triangles){const u=tri[3*id],v=tri[3*id+1],j=tri[3*id+2];
+    if(sg*(w[u]+w[v]+w[j])>=0){c.beginPath();c.arc((px[u]+px[v]+px[j])/(3*dpr),(pz[u]+pz[v]+pz[j])/(3*dpr),9,0,2*Math.PI);c.stroke();}}
+   c.lineWidth=1;c.setLineDash([]);
+  }
+  const bar=Math.pow(10,Math.floor(Math.log10((W*.3)/sc)));
+  c.fillStyle='#dbe5e8';c.fillRect(14,H-15,bar*sc,2);c.font='12px sans-serif';c.fillText(bar+' m',14,H-20);
+ });
+ get('clock').textContent=F[0].toFixed(3)+' / '+frames.at(-1)[0].toFixed(3)+' s';
+ get('lo').textContent=get('field').selectedIndex?'伸长比 1':'无损伤';
+ get('hi').textContent=get('field').selectedIndex?'2 及以上':'接近完全失效';
+ get('stats').textContent='受损参考面积 '+(row.damaged_area*1e4).toFixed(1)+' cm²　·　完全失效 '+(row.failed_area*1e4).toFixed(1)+' cm²　·　累计断裂耗散 '+row.fracture.toFixed(2)+' J/m'+(highlight?'　·　白圈标出 '+highlight.time.toFixed(5)+' s 触发事件的材料单元':'');
+}
+function stop(){playing=false;get('play').textContent='播放';}
+function tick(now){
+ if(!playing)return;let t=start+(now-anchor)/1000*(+get('rate').value),i=+get('slider').value;
+ while(i+1<frames.length&&frames[i+1][0]<=t)i++;
+ if(i!==+get('slider').value){get('slider').value=i;draw();}
+ if(i===frames.length-1)stop();else requestAnimationFrame(tick);
+}
+get('play').onclick=()=>{if(playing){stop();return;}highlight=null;if(+get('slider').value===frames.length-1)get('slider').value=0;
+ draw();start=frames[+get('slider').value][0];anchor=performance.now();playing=true;get('play').textContent='暂停';requestAnimationFrame(tick);};
+get('slider').oninput=()=>{stop();highlight=null;draw();};get('field').onchange=draw;get('lock').onchange=draw;
+get('rate').onchange=()=>{start=frames[+get('slider').value][0];anchor=performance.now();};window.onresize=draw;
+(async()=>{try{let raw;
+ if(Uint8Array.fromBase64)raw=Uint8Array.fromBase64(base);
+ else{const s=atob(base);raw=new Uint8Array(s.length);for(let i=0;i<s.length;i++)raw[i]=s.charCodeAt(i);}
+ buffer=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ if(buffer.byteLength!==frames.length*bytes)throw Error('帧数据不完整');
+ get('play').disabled=get('slider').disabled=false;
+ for(const key of ['onset','failure']){
+  const event=M.rows.at(-1)[key];if(!event)continue;get(key).disabled=false;
+  get(key).onclick=()=>{stop();highlight=event;get('slider').value=frames.findIndex(f=>f[0]>=event.time-1e-10);draw();};
+ }draw();}
+ catch(e){get('clock').textContent='读取失败 · '+e.message;}})();
+</script></html>

@@ -1,0 +1,22 @@
+const fs=require('fs'),path=require('path'),os=require('os'),{spawn}=require('child_process'),{pathToFileURL}=require('url'),{once}=require('events');
+(async()=>{
+const mode=Number(process.argv[2]),dir=__dirname,out=path.join(dir,'final'+mode);fs.mkdirSync(out,{recursive:true});const prof=fs.mkdtempSync(path.join(dir,'chrome-')),html=fs.readFileSync('portal_realtime_v3_3.html','utf8'),file=path.join(out,'scene.html');
+const hook=fs.readFileSync(path.join(dir,'left.js'),'utf8');
+fs.writeFileSync(file,html.replace('syncParameters();syncCameraUI();initialize();',hook+'syncParameters();syncCameraUI();initialize();'));
+const chrome=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-sandbox','--use-angle=vulkan','--enable-unsafe-webgpu','--remote-debugging-port=0','--user-data-dir='+prof,'about:blank'],{windowsHide:true,stdio:'ignore'});let enc;
+try{
+const delay=ms=>new Promise(r=>setTimeout(r,ms));let port;for(let i=0;i<100&&!port;i++){await delay(150);try{port=fs.readFileSync(path.join(prof,'DevToolsActivePort'),'utf8').split(/\r?\n/)[0]}catch{}}
+const pages=await(await fetch('http://localhost:'+port+'/json/list')).json(),ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);await once(ws,'open');let id=0,pending=new Map();ws.onmessage=e=>{let m=JSON.parse(e.data);if(pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id)}};function send(method,params){return new Promise(r=>{pending.set(++id,r);ws.send(JSON.stringify({id,method,params}))})}async function ev(expression){let m=await send('Runtime.evaluate',{expression,returnByValue:true});if(m.result?.exceptionDetails||m.error)throw Error(JSON.stringify(m).slice(0,900));return m.result.result.value}
+await send('Page.navigate',{url:pathToFileURL(file).href});let state;for(let i=0;i<240;i++){await delay(500);state=await ev('window.portalDebug?.getState().render');if(state?.ready||state?.stopped)break}console.log('ready',state?.ready,state?.renderer,state?.stage);if(!state?.ready)throw Error(JSON.stringify(state));
+const info=await ev('startDiameter('+fs.readFileSync('tmp/single-rim/storyboard.json','utf8')+')');console.log(info);
+await ev("window.rayDesk=document.createElement('iframe');rayDesk.style.display='none';document.body.appendChild(rayDesk);rayDesk.srcdoc="+JSON.stringify(fs.readFileSync(path.join(dir,'desk.html'),'utf8'))+";true");
+for(let i=0;i<200;i++){if(await ev('!!rayDesk.contentWindow.portalEmbedding?.getStatus().total'))break;await delay(100)}
+await ev('rayDesk.contentWindow.eval('+JSON.stringify(fs.readFileSync(path.join(dir,'desk.js'),'utf8'))+');rayDesk.contentWindow.installDiameterDesk(rayPanel,'+mode+');true');
+const check=process.argv.includes('--check'),frames=check?[460,503,550,585,600,624,645,665,684,695,706,720,731,745,765,805,840,876]:Array.from({length:877},(_,i)=>i);
+const poses=[];for(const i of frames){const fname=path.join(out,'f'+String(i).padStart(4,'0')+'.jpg');if(!check&&fs.existsSync(fname))continue;const buf=Buffer.from(await ev('window.diameterFrame('+i+')'),'base64');fs.writeFileSync(fname,buf);if(i>502)poses.push(await ev("poseRecord"));if(i%150===0)console.log(i);}
+fs.writeFileSync(path.join(out,check?'check-poses.json':'poses.json'),JSON.stringify(poses));ws.close();
+}finally{chrome.kill();enc?.kill()}
+})().catch(e=>{console.error(e);process.exit(1)});
+
+
+

@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "exterior_radial",
+    "n": 8,
+    "side": 0.11,
+    "clearance": 0.001,
+    "end": 0.03333333333333333,
+    "rms_position_m": 1.5329956326629524e-06,
+    "old_failed": 72,
+    "fast_failed": 72,
+    "old_fracture_J": 0.048780112916264204,
+    "fast_fracture_J": 0.04961940597969493
+  },
+  {
+    "mode": "interior_radial",
+    "n": 8,
+    "side": 0.11,
+    "clearance": 0.001,
+    "end": 0.03333333333333333,
+    "rms_position_m": 1.6834338833137288e-06,
+    "old_failed": 220,
+    "fast_failed": 220,
+    "old_fracture_J": 0.2178933421909425,
+    "fast_fracture_J": 0.2212247329201096
+  },
+  {
+    "mode": "normal_face",
+    "n": 8,
+    "side": 0.11,
+    "clearance": 0.001,
+    "end": 0.03333333333333333,
+    "rms_position_m": 1.2391019302625823e-06,
+    "old_failed": 24,
+    "fast_failed": 24,
+    "old_fracture_J": 0.01646854695813971,
+    "fast_fracture_J": 0.016782174811916517
+  }
+]

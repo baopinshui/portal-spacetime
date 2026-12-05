@@ -1,0 +1,1 @@
+(function(){var p=app.project,s=p.activeSequence;if(p.path!==File("D:/传送门/剪辑/传送门.prproj").fsName||!s||s.name!=="传送门")throw Error("工程不符");var rv=p.save();if(rv!==0&&rv!==true)throw Error("save");return s.getPlayerPosition().ticks;})();

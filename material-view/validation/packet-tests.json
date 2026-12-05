@@ -1,0 +1,12 @@
+{
+  "preuploadedScreenTiles": true,
+  "overlappingGPUWindows": true,
+  "backgroundDecode": true,
+  "preloadedBoundary": true,
+  "mergedOffsets": true,
+  "textureRows": true,
+  "activeRootOffset": true,
+  "seekAndRetire": true,
+  "checksumVerified": true,
+  "releaseDuringSeek": true
+}

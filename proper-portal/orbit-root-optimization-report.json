@@ -1,0 +1,295 @@
+{
+  "version": "disc-portal-proper-time-3.9.7",
+  "scope": "Locked circular-motion elastic datasets. Generic arbitrary-motion fallbacks remain available; this is not a closed-form solution for every accelerated worldline.",
+  "methods": [
+    "Conservative cylinder and analytic phase-dependent bounds, including Fermi simultaneity offsets.",
+    "Squared distance to the rest disk minus a squared; analytic first and second derivatives; critical-point detection for grazing entries.",
+    "Bracketed boundary roots and safeguarded Newton refinement replace tiny distance-field steps for the bounded circular branch.",
+    "One shared equation-evaluation site in a flat control loop avoids repeated compiler inlining. Exact stationary-mouth and constant-control simplifications.",
+    "Stress and strain skip relativistic color/brightness transforms and emitting-velocity reconstruction in full, mapped and direct paths; checker textures retain these transforms."
+  ],
+  "rootReference": {
+    "rays": 10240,
+    "classificationMismatch": [
+      8310,
+      9898
+    ],
+    "mismatchDetails": [
+      [
+        8310,
+        1.1575231626537175e-06,
+        9.999999980506448e+18,
+        -0.016252640850378267
+      ],
+      [
+        9898,
+        1e+20,
+        9.815964858717052e-07,
+        -0.016335867398129533
+      ]
+    ],
+    "maxRootError": 9.96857700563663e-05,
+    "rootErrorP99": 5.1192423698154165e-06,
+    "meanEquationEvaluations": 7.401757717132568,
+    "maxResidual": 9.685754776000977e-07,
+    "floatContactAmbiguities": 2
+  },
+  "rootReferenceANGLE": {
+    "rays": 10240,
+    "classificationMismatch": [
+      8192,
+      8310,
+      9898
+    ],
+    "mismatchDetails": [
+      [
+        8192,
+        1e+20,
+        2.2252385178944678e-07,
+        -0.09
+      ],
+      [
+        8310,
+        1.1575231626537175e-06,
+        9.999999980506448e+18,
+        -0.016252640850378267
+      ],
+      [
+        9898,
+        1e+20,
+        1.1123805734314374e-06,
+        -0.016335867398129533
+      ]
+    ],
+    "maxRootError": 8.751850628030237e-05,
+    "rootErrorP99": 5.454684590136029e-06,
+    "meanEquationEvaluations": 6.361914157867432,
+    "maxResidual": 1.1771917343139648e-06,
+    "ambiguousOriginResiduals": [
+      -3.2776570239867464e-07,
+      1.2499552465294883e-07,
+      -1.3848483582101778e-08
+    ],
+    "floatContactAmbiguities": 3,
+    "backend": "ANGLE D3D11"
+  },
+  "overviewEdgeReference": [
+    {
+      "frame": 360,
+      "rays": 8596,
+      "missedOrSpuriousHits": 0,
+      "maxDistanceError": 0.00017149157043405694
+    },
+    {
+      "frame": 420,
+      "rays": 8680,
+      "missedOrSpuriousHits": 0,
+      "maxDistanceError": 0.00010071982069970176
+    },
+    {
+      "frame": 480,
+      "rays": 7756,
+      "missedOrSpuriousHits": 0,
+      "maxDistanceError": 3.5939873549217793e-05
+    }
+  ],
+  "overviewLayoutCorrection": "Replaced partial matrix-column writes in a loop with the explicit full spacetime rotation matrix. GPU probes showed inconsistent tetrad columns with the old loop, producing incorrect boundary derivatives and false misses. Status-only video checks did not detect these false misses; independent edge references now test them.",
+  "overviewLayoutProbe": {
+    "rootCause": "GPU evaluation of a loop that partially overwrites matrix columns in a returned struct produced an inconsistent transformed tetrad. The scalar boundary location was correct, but its derivative used inconsistent axes, creating false misses.",
+    "fix": "One explicit 4x4 spacetime rotation matrix multiplied by the complete tetrad.",
+    "probe": {
+      "frame": 420,
+      "pixel": [
+        1240,
+        602
+      ],
+      "lambda": 4.958575232712815,
+      "float64Derivative": -0.17992405,
+      "oldGPUDerivative": 0.6097434759140015,
+      "newGPUDerivative": -0.17992345988750458
+    },
+    "initialEdgeSample": {
+      "rays": 8680,
+      "oldMissedOrSpuriousHits": 1753,
+      "newMissedOrSpuriousHits": 0
+    },
+    "limitationOfEarlierAudit": "False misses returned the ordinary no-intersection result, so a status-only audit did not detect the visual error."
+  },
+  "rootReferenceLimits": "10240 rays against independent float64 isolation. Origin contacts within a few float32 ULPs are identified separately; all other hit/miss classifications agree. Tests do not constitute a proof for every possible ray.",
+  "nativeFullFrameComparison": {
+    "frames": [
+      {
+        "second": 6.0,
+        "oldMedianMS": 134.99910000246018,
+        "oldStatuses": {
+          "0": 2073600
+        },
+        "newMedianMS": 118.95410000579432,
+        "newStatuses": {
+          "0": 2073600
+        },
+        "speedup": 1.1348839594085811,
+        "drawTimeReductionPercent": 11.885264417594977
+      },
+      {
+        "second": 7.0,
+        "oldMedianMS": 134.92779998341575,
+        "oldStatuses": {
+          "0": 2073600
+        },
+        "newMedianMS": 116.97689996799454,
+        "newStatuses": {
+          "0": 2073600
+        },
+        "speedup": 1.1534567937800768,
+        "drawTimeReductionPercent": 13.304078194136116
+      },
+      {
+        "second": 8.0,
+        "oldMedianMS": 132.0172999985516,
+        "oldStatuses": {
+          "0": 2073600
+        },
+        "newMedianMS": 125.43299997923896,
+        "newStatuses": {
+          "0": 2073600
+        },
+        "speedup": 1.0524925659148905,
+        "drawTimeReductionPercent": 4.987452416755145
+      }
+    ],
+    "dataColor": {
+      "0": {
+        "opaqueBodyPixels": 7195,
+        "maxChannelDifference": 199,
+        "meanChannelDifference": 45.611906416492936
+      },
+      "1": {
+        "opaqueBodyPixels": 7195,
+        "maxChannelDifference": 0,
+        "meanChannelDifference": 0.0
+      },
+      "2": {
+        "opaqueBodyPixels": 7195,
+        "maxChannelDifference": 0,
+        "meanChannelDifference": 0.0
+      }
+    }
+  },
+  "measurementLimits": "RTX 4060 Laptop, native OpenGL, 1920x1080 full rays, same-context old/new sample medians including readback, with the corrected layout and requested camera direction; not browser FPS.",
+  "wholeOverviewVideo": {
+    "frames": 600,
+    "pixelsPerFrame": 2073600,
+    "allStatusesOK": true,
+    "fps": 60,
+    "seconds": 10,
+    "sha256": "c8a44be18fa60612e1ba0d6e2b4c71d6cd9515e43c662e138d9be94217663999"
+  },
+  "compileVariants": [
+    {
+      "shader": "fragmentShader.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.022363999974913895,
+      "compileAndLinkSeconds": 10.0502567999647,
+      "log": ""
+    },
+    {
+      "shader": "thinFragmentShader.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.029163500003051013,
+      "compileAndLinkSeconds": 8.640372800000478,
+      "log": ""
+    },
+    {
+      "shader": "mapUnits.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.026103799988050014,
+      "compileAndLinkSeconds": 14.101189300010446,
+      "log": ""
+    },
+    {
+      "shader": "resolveSolid.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.03334169997833669,
+      "compileAndLinkSeconds": 22.074733299959917,
+      "log": ""
+    },
+    {
+      "shader": "direct.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.03348089999053627,
+      "compileAndLinkSeconds": 16.885628700023517,
+      "log": ""
+    },
+    {
+      "shader": "raster.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.003491499985102564,
+      "compileAndLinkSeconds": 0.17687550000846386,
+      "log": ""
+    },
+    {
+      "shader": "genericSolid.frag",
+      "linked": true,
+      "fragmentCompileSeconds": 0.03299569996306673,
+      "compileAndLinkSeconds": 18.01120519998949,
+      "log": ""
+    }
+  ],
+  "originalInertialShader": "byte-identical; units-elastic.cjs passed",
+  "sourceSHA256": {
+    "elastic-view/orbit.js": "4292d41338ae28fea98f28901318aecb802c70e0817db12670f96e5d5caf77e8",
+    "elastic-view/orbit-hit.glsl": "d23b1e734df44cf07f971f6edb3221f01a5b8b891e89b72028bb12dc537a9831",
+    "elastic-view/app.js": "eb710a0ff47ecc65b8a86d89bf033b0ec6ce0c56445fbacac42ab1cd4e922e39",
+    "elastic-view/surface.glsl": "907f00864a12cebd6badb1f19739f5620c95e41d33961e8f42d8c2ffe27ab1ad",
+    "elastic-view/resolve.js": "d9671c6b3b0cb698f7f647633368b766243dbbc9dfdd6980675d8298ab12f353",
+    "elastic-view/raster.js": "c5b59fca9ad9b2c8e04cf3b6de9ab6339d7c18311c312fc2a7c663a0fd2d9405",
+    "proper-portal/units-build.cjs": "b840341a704c7c408aad993cd1c413bea59230f636d7365d35321d9a3fd2a10c",
+    "portal_realtime_v3_3.html": "c2f886533b6b64091005f54ecd8ec1315dc93118baeb976a85e57551cf58145e",
+    "elastic-view/shaders/solid.frag": "68129de9ba2ff692c6382d4f10130aa6d2d5a34a7042c6aa6ecbcd2d532d94e0",
+    "elastic-view/overview_layout.py": "b24a2d47d3cbfbcbb76e7fdb1d764f33a6f0fd2fcdec8f6cc58157eb6161a44e"
+  },
+  "videos": [
+    "D:\\传送门\\视频输出\\双门同框\\双门同框_相对论_10s.mp4",
+    "D:\\传送门\\视频输出\\中心扫过三组\\中心扫过_三组对照_30s.mp4"
+  ],
+  "angleColdCompile": {
+    "backend": "VS Code bundled ANGLE D3D11 via native EGL, not the browser runtime",
+    "newFullShader": {
+      "elapsedSeconds": 325.2719381,
+      "status": "terminated after time limit"
+    },
+    "oldFullShader": {
+      "elapsedSeconds": 326.7229812,
+      "status": "terminated after time limit"
+    },
+    "boundaryModule": {
+      "linked": true,
+      "linkSeconds": 1.4283363000140525,
+      "rayTestPassed": true
+    },
+    "limitation": "Full native ANGLE cold compilation was not validated to completion. Both old and new monolithic shaders exceeded five minutes. Native OpenGL variants and rendering passed."
+  },
+  "centerVideo": {
+    "version": "3.9.7",
+    "shaderSHA256": "68129de9ba2ff692c6382d4f10130aa6d2d5a34a7042c6aa6ecbcd2d532d94e0",
+    "renderSeconds": {
+      "rel_entry": 211.27412100002402,
+      "rel_exit": 152.69379540003138,
+      "soft_entry": 191.04957500001183,
+      "soft_exit": 140.59399570000824,
+      "hard_entry": 177.28594390000217,
+      "hard_exit": 111.01362240000162
+    },
+    "totalSeconds": 1055.431615300011,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "frames": 1800,
+    "durationSeconds": 30,
+    "physicalColor": "Stress/strain colors bypass relativistic color and intensity transforms; ordinary textures retain them.",
+    "fullDecodePassed": true
+  }
+}

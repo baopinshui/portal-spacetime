@@ -1,0 +1,1 @@
+(function(){var s=app.project.activeSequence,T=Number(s.timebase),a=[];for(var i=0;i<s.audioTracks.numTracks;i++){var cs=s.audioTracks[i].clips;for(var j=0;j<cs.numItems;j++){var c=cs[j];if(c.start.ticks/T<48153&&c.end.ticks/T>47584)a.push([i,c.start.ticks/T,c.end.ticks/T,c.inPoint.ticks/T,c.projectItem.getMediaPath()].join('|'));}}return a.join('\n')||'no audio';})()

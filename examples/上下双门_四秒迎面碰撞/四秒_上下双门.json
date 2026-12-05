@@ -1,0 +1,268 @@
+{
+  "version": "portal-studio-1",
+  "scene": {
+    "version": "disc-portal-proper-time-3.9.3",
+    "units": "metres; internal ct and beta; public controls in seconds",
+    "lightSpeedLocked": true,
+    "params": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.1909859317102744
+    },
+    "settings": {
+      "lightSpeed": 1,
+      "fov": 92,
+      "scale": 1,
+      "timeScale": 3.0,
+      "keySmoothing": 0.18,
+      "mouseSmoothing": 0.12,
+      "rayMode": 0,
+      "rayMix": 0,
+      "rayTransition": 1,
+      "brakeDuration": 1,
+      "diagramPair": "nearest",
+      "step": 0.1,
+      "budget": 512,
+      "tint": false,
+      "doppler": true,
+      "colorShift": true,
+      "brightnessMin": 0.5,
+      "brightnessMax": 2,
+      "fogDistance": 170,
+      "debug": 0,
+      "exposure": 1.1,
+      "transferEnabled": false,
+      "dynamicScale": 1
+    },
+    "mouths": [
+      {
+        "center": [
+          0.0,
+          0.0,
+          1.25
+        ],
+        "basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clock": -5.5,
+        "gluing": {
+          "handedness": "preserve",
+          "twist": 0
+        }
+      },
+      {
+        "center": [
+          0.0,
+          6.6,
+          1.25
+        ],
+        "basis": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "velocity": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "clock": 0,
+        "motion": {
+          "mode": "loop",
+          "reference": 0,
+          "keys": [
+            {
+              "tau": 0,
+              "a": [
+                0.06349206349206349,
+                0,
+                0
+              ],
+              "omega": [
+                0,
+                0.1587301587301587,
+                0
+              ]
+            },
+            {
+              "tau": 43.18975841337723,
+              "a": [
+                0.06349206349206349,
+                0,
+                0
+              ],
+              "omega": [
+                0,
+                0.1587301587301587,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "objects": [
+      {
+        "id": "ground",
+        "name": "四象限地板",
+        "type": "plane",
+        "chart": 0,
+        "position": [
+          0,
+          -3.5,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.5,
+          1,
+          1
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "style": 0
+      }
+    ],
+    "camera": {
+      "mode": "static",
+      "state": {
+        "chart": 0,
+        "q": [
+          0.0,
+          10.45,
+          7.25
+        ]
+      },
+      "forward": [
+        0.0,
+        -0.5877852522924731,
+        -0.8090169943749475
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "speed": 2.4,
+      "acceleration": 0.7,
+      "coordinateTime": 3.35,
+      "properTime": 0
+    },
+    "elasticResult": {
+      "asset": "vertical_y_delay55.psolid.gz",
+      "color": 1,
+      "lod": true,
+      "section": false,
+      "axis": 1,
+      "side": 1,
+      "cut": 0,
+      "opacity": 1
+    }
+  },
+  "timeline": {
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "shots": [
+      {
+        "id": "上门吞入_下门出射_迎面相撞",
+        "kind": "physics",
+        "duration": 4,
+        "timeScale": 3.0,
+        "camera": {
+          "mode": "static",
+          "chart": 0,
+          "path": [
+            {
+              "t": 0.0,
+              "position": [
+                0.0,
+                10.45,
+                7.25
+              ],
+              "ease": "linear"
+            },
+            {
+              "t": 12.0,
+              "position": [
+                0.0,
+                -0.043723849372385715,
+                5.556850710790491
+              ],
+              "ease": "linear"
+            }
+          ],
+          "orientation": [
+            {
+              "t": 0.0,
+              "angles": [
+                0.0,
+                -36.0,
+                0.0
+              ],
+              "ease": "cubic"
+            },
+            {
+              "t": 11.95,
+              "angles": [
+                0.0,
+                -16.0,
+                0.0
+              ],
+              "ease": "linear"
+            }
+          ],
+          "fov": 92
+        },
+        "diagram": {
+          "visible": false
+        }
+      }
+    ]
+  }
+}

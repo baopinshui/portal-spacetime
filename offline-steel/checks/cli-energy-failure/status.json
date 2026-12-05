@@ -1,0 +1,11 @@
+{
+  "schema": "steel-intrinsic-fem-multiplicative-j2-alpha-reference-1",
+  "mode": "CPU research reference",
+  "production_ready": false,
+  "pid": 43584,
+  "state": "failed_last_valid_saved",
+  "time_s": 0.0,
+  "error_type": "ValueError",
+  "error": "Numerical energy budget exceeded; candidate not committed",
+  "steps": 0
+}

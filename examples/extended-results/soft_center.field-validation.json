@@ -1,0 +1,182 @@
+{
+  "source": "rebuild-11\\highres\\production\\soft_center\\simulation.h5",
+  "sourceConfig": {
+    "id": "soft_center",
+    "metric": "common-motion-flat",
+    "geometry": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.1909859317102744,
+      "L": 0.3
+    },
+    "n": 48,
+    "dt_max": 0.0033333333333333335,
+    "start": -6.0,
+    "end": 48.0,
+    "sample_dt": 0.016666666666666666,
+    "backend": "CUDA float64",
+    "parameters": {
+      "n": 48,
+      "threads": 4,
+      "params": {
+        "mu": 0.18,
+        "lam": 0,
+        "muv": 0.1,
+        "relax": 0.4
+      },
+      "law": "causal",
+      "t": -6.0,
+      "speed": 0.4,
+      "radius": 3,
+      "offset": 0,
+      "spin": 0.25,
+      "body_speed": 0,
+      "c": 0
+    },
+    "physical_c": 299792458,
+    "SI_limit": true,
+    "source_sha256": {
+      "solver.cpp": "59489c9f5d2f9bd9ecc54b4a436d4c445c19261ebcd5df2e3e377395c1d69795",
+      "solid.py": "936033a2315938fc7749147d3cdee624f032a7197006c2dceae924240c545923",
+      "gpu.py": "8e5bf816ae16fb49ad6c2749bf92c7b420e8d31060f8b19a4bc673d79128022e"
+    }
+  },
+  "maxRelaxationReconstructionError": 6.909330219073695e-09,
+  "relaxationCheckpointErrors": [
+    3.3995639636685837e-10,
+    6.981208944267792e-10,
+    6.909330219073695e-09,
+    4.744189929795084e-09,
+    2.002040311310793e-09,
+    7.990306194471941e-10,
+    2.773352658635986e-10,
+    2.1346702183677735e-10,
+    9.389600208464799e-11,
+    3.626099420728224e-11,
+    2.2141843913914272e-11,
+    1.9916290838750683e-11,
+    6.716627254377272e-12,
+    2.950972799453666e-12,
+    3.626765554542999e-12,
+    2.362332551797408e-12,
+    6.431521981653532e-13,
+    4.554134847012392e-13,
+    5.768718835952313e-13,
+    3.2573943542502093e-13,
+    9.392486788328824e-14,
+    1.474376176702208e-13,
+    1.5298873279334657e-13,
+    1.2523315717771766e-13,
+    1.3855583347321954e-13,
+    1.2034817586936697e-13,
+    1.2256862191861728e-13
+  ],
+  "surfaceN": 48,
+  "stressUnit": "Pa",
+  "strainDefinition": "max abs principal engineering strain sqrt(eig(C))-1",
+  "stressDefinition": "rest-frame von Mises Cauchy stress",
+  "displayHz": 30,
+  "simulationHz": 60,
+  "c": 299792458,
+  "kind": "FEM",
+  "offset": 0,
+  "metric": "common-motion-flat",
+  "geometry": {
+    "motion": "orbit",
+    "radius": 3,
+    "exitX": -10,
+    "entryX": 3,
+    "speed": 0.4,
+    "omega": 0.13333333333333333
+  },
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "formatRevision": 2,
+  "frames": 1621,
+  "vertices": 25993,
+  "triangles": 27648,
+  "nodes": 1727,
+  "blocks": 27,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 270,
+  "patches": 864,
+  "volumeN": 24,
+  "start": -6.0,
+  "end": 48.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 0.10218703746795654,
+  "maxStress": 43.57896041870117,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1621,
+        25993,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 674154448
+    },
+    "stress": {
+      "offset": 674154448,
+      "shape": [
+        1621,
+        25993
+      ],
+      "dtype": "float32",
+      "bytes": 168538612
+    },
+    "material": {
+      "offset": 842693060,
+      "shape": [
+        25993,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 311916
+    },
+    "triangles": {
+      "offset": 843004976,
+      "shape": [
+        27648,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 331776
+    },
+    "bounds": {
+      "offset": 843336752,
+      "shape": [
+        3,
+        27,
+        1727,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 6714576
+    },
+    "fineBounds": {
+      "offset": 850051328,
+      "shape": [
+        3,
+        270,
+        864,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 22394880
+    },
+    "volumeMap": {
+      "offset": 872446208,
+      "shape": [
+        15625
+      ],
+      "dtype": "int32",
+      "bytes": 62500
+    }
+  }
+}

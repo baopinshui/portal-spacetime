@@ -1,0 +1,15 @@
+{
+  "version": "portal-embedding-1",
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "params": { "R": 1.55, "a": 1, "h": 0.41 },
+  "shots": [
+    {
+      "id": "paper-portal",
+      "kind": "paperFilm",
+      "title": "折纸、连接与穿行",
+      "duration": 54
+    }
+  ]
+}

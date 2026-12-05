@@ -1,0 +1,163 @@
+{
+  "htmlSha256": "807b4641b6465302c70a0f3d1896b48ae02212d3fe24d1c1767020c87be57d1d",
+  "shots": [
+    {
+      "shot": "00_rel_center_overview",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "rel_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "rel_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "soft_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "soft_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "hard_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "hard_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "01_rel_roll_overview",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "02_rel_roll_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "02_rel_roll_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "03_si_soft_roll_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "03_si_soft_roll_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "04_si_hard_roll_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "04_si_hard_roll_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "05_dust_rel_roll_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "05_dust_rel_roll_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "06_dust_si_roll_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "06_dust_si_roll_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "07_rel_flip_edge_far_overview",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "08_rel_flip_edge_far_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "08_rel_flip_edge_far_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "09_dust_rel_flip_overview",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "10_dust_rel_flip_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "10_dust_rel_flip_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "11_dust_si_flip_entry",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    },
+    {
+      "shot": "11_dust_si_flip_exit",
+      "previewFrames": 4,
+      "geometryMatches": true,
+      "shaderMatchesHTML": true
+    }
+  ],
+  "sampledFrames": 104,
+  "failedRayPixels": 0
+}

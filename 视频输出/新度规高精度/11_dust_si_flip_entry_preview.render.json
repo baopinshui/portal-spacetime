@@ -1,0 +1,44 @@
+{
+  "frames": 4,
+  "seconds": 1.0311691000024439,
+  "drawSeconds": [
+    0.1504099000012502,
+    0.10094359999857261,
+    0.23678280000240193,
+    0.018333599997276906
+  ],
+  "resolution": [
+    640,
+    360
+  ],
+  "fps": 60,
+  "preview": true,
+  "statusAudit": [
+    {
+      "frame": 0,
+      "counts": {
+        "0": 230400
+      }
+    },
+    {
+      "frame": 120,
+      "counts": {
+        "0": 230400
+      }
+    },
+    {
+      "frame": 300,
+      "counts": {
+        "0": 230400
+      }
+    },
+    {
+      "frame": 599,
+      "counts": {
+        "0": 230400
+      }
+    }
+  ],
+  "backend": "native OpenGL; application GLSL and physical camera integration",
+  "retainedCentralPixelsOnly": false
+}

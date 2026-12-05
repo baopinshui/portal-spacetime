@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>过顶翻转 · 相机轨迹编辑器</title>
+<style>
+:root{color-scheme:dark;--bg:#101419;--panel:#191f25;--line:#333d45;--ink:#e9eded;--muted:#a2adb4;--mint:#86dcc3;--amber:#efbc78;--mono:Consolas,'Courier New',monospace;font:14px 'Segoe UI','Microsoft YaHei UI',sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,select,input{font:inherit}button,select{cursor:pointer}button{background:#252d33;color:var(--ink);border:1px solid #3b454d;border-radius:6px;padding:7px 12px}button:hover,select:hover{background:#354048}button:disabled{opacity:.38;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button.primary{background:var(--mint);color:#102d24;border-color:var(--mint);font-weight:650}button.primary:hover{background:#a2ebd6}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);background:#171c21}h1,h2,p{margin:0}h1{font-size:20px;font-weight:600;letter-spacing:.03em}.subhead{color:var(--muted);font-size:12px;margin-top:4px}.actions,.group,.row,.playtools{display:flex;align-items:center;gap:7px}.actions{flex-wrap:wrap}.iconbtn{min-width:32px;padding:6px 9px}.divline{height:19px;width:1px;margin:0 3px;background:var(--line)}main{max-width:1900px;margin:auto;padding:14px 20px 16px}.workspace{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(330px,1fr);gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelhead{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;min-height:45px;border-bottom:1px solid var(--line)}h2,.paneltitle{font-size:14px;font-weight:650}.paneltitle:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;background:var(--mint)}.camera .paneltitle:before{background:var(--amber)}.seg{display:inline-flex;gap:2px;border:1px solid #38434a;border-radius:6px;padding:2px}.seg button{font-size:12px;min-height:25px;background:transparent;border:0;padding:2px 9px;border-radius:4px;color:var(--muted)}.seg button.active{background:#36434a;color:var(--ink)}.scene{display:flex;flex-direction:column;min-height:425px}.stage{flex:1;position:relative;min-height:310px;background:#141b20}.stage canvas,.film canvas{width:100%;height:100%;display:block;touch-action:none}.stage canvas{position:absolute;inset:0}.legend{position:absolute;left:15px;top:14px;color:#a6b3b8;font-size:11px;pointer-events:none;display:flex;gap:15px}.legend i{display:inline-block;width:18px;height:2px;vertical-align:middle;margin-right:6px;background:var(--mint)}.legend span+span i{background:var(--amber)}.foot{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:8px 12px;border-top:1px solid var(--line)}.foot button{font-size:12px;padding:3px 8px}.right{display:flex;flex-direction:column;gap:12px}.camera .panelhead{padding-top:8px;padding-bottom:8px;min-height:39px}.meta{font:12px var(--mono);color:var(--muted)}.film{position:relative;aspect-ratio:16/9;max-height:33vh;min-height:135px;background:#202930}.film canvas{object-fit:contain}.props{flex:1}.props .panelhead{min-height:39px;padding:6px 13px}.fields{padding:10px 13px 12px;min-height:105px}.fields label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:0}.fields input{width:100%;min-width:0;padding:4px 7px;background:#10161b;color:var(--ink);border:1px solid #39444b;border-radius:4px;font:13px var(--mono)}.fields input:disabled{color:#9ba6a9;background:#1b2228}.fieldrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}.fields .row{justify-content:space-between;gap:8px}.fields .row label{display:flex;flex-direction:row;align-items:center;white-space:nowrap}.fields .row input{width:89px}.fields select{max-width:52%;font-size:12px}.hint{color:var(--muted);font-size:11px;margin-top:8px}
+select{border:1px solid #3c474e;color:#dfe8eb;background:#222b31;border-radius:5px;padding:5px 7px}.timeline{margin-top:12px}.transport{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 13px;border-bottom:1px solid var(--line)}.play{background:#244437;border-color:#42715e;color:#b6ecd8;min-width:64px}.time{font:14px var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}.time small{color:var(--muted);font-size:12px}.playtools select{font-size:12px}.playtools label{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted)}input[type=checkbox]{accent-color:var(--mint)}.railwrap{padding:5px 12px 9px}.tracks{width:100%;height:89px;display:block;touch-action:none}.status{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;color:var(--muted);font-size:12px;margin-top:5px}.status #msg{color:var(--mint)}.warning{color:var(--amber)!important}
+@media(min-width:1550px){.film{max-height:37vh}.stage{min-height:470px}}@media(max-width:950px){main{padding:10px}.workspace{grid-template-columns:minmax(0,1.2fr) minmax(295px,1fr)}header{padding:10px 14px}.panelhead{padding-left:9px;padding-right:9px}.foot{font-size:11px}}@media(max-width:720px){.workspace{display:flex;flex-direction:column}.scene{min-height:330px}.stage{min-height:245px}.right{display:grid;grid-template-columns:1fr}.film{max-height:none}.status{align-items:flex-start}h1{font-size:17px}header{align-items:flex-start}.actions{justify-content:flex-end}.actions .divline{display:none}.actions button{padding:5px 8px}.timeline{margin-top:10px}.playtools{flex-wrap:wrap}}
+</style></head><body>
+<header><div><h1>过顶翻转 · 轨迹编辑器</h1><p class="subhead">第四节 · 时间机器</p></div>
+<div class="actions"><button id="undo" class="iconbtn" title="撤销 Ctrl+Z" aria-label="撤销">↶</button><button id="redo" class="iconbtn" title="重做 Ctrl+Shift+Z" aria-label="重做">↷</button><span class="divline"></span><button id="import">导入存档</button><button id="export" class="primary">导出 JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header>
+<main><div class="workspace"><section class="panel scene"><div class="panelhead"><h2 class="paneltitle">轨迹视图</h2><div id="views" class="seg"><button data-view="orbit" class="active">透视</button><button data-view="top">俯视</button><button data-view="front">正视</button><button data-view="side">侧视</button></div></div>
+<div class="stage"><canvas id="stage" aria-label="三维相机轨迹和可拖动控制柄"></canvas><div class="legend"><span><i></i>相机轨迹</span><span><i></i>相机视锥</span></div></div>
+<div class="foot"><span>拖点移动 · 拖圆柄调切线 · 空白处旋转 · 滚轮缩放</span><button id="fit">适配视图</button></div></section>
+<div class="right"><section class="panel camera"><div class="panelhead"><h2 class="paneltitle">相机取景</h2><span class="meta" id="lens"></span></div><div class="film"><canvas id="film" aria-label="十六比九相机预览，拖动调整所选朝向"></canvas></div></section>
+<section class="panel props"><div class="panelhead"><div id="modes" class="seg"><button data-mode="position" class="active">位置</button><button data-mode="orientation">朝向</button></div><span id="keyname" class="meta"></span></div>
+<div class="fields"><div class="row"><label>钟面秒 <input type="number" id="keytime" step=".001"></label><select id="aimSpace" hidden aria-label="朝向基准"><option value="independent">独立朝向</option><option value="followCube">跟随方块</option></select><select id="part" aria-label="轨迹编辑对象"></select></div><div class="fieldrow" id="fields"></div><p class="hint" id="fieldhint"></p></div></section></div></div>
+<section class="panel timeline"><div class="transport"><div class="playtools"><button class="play" id="play" title="空格播放或暂停">▶ 播放</button><button class="iconbtn" id="rewind" aria-label="回到起点" title="回到起点">⏮</button><span class="time"><b id="time">0.000</b> <small id="length"></small></span><select id="pace" aria-label="预览速度"><option value="dial">钟面原速 · 1×</option><option value="model">模拟器 1× · 慢看</option></select><label><input type="checkbox" id="loop" checked>循环</label></div>
+<div class="group"><button id="add">＋ 关键点</button><button id="remove">移除关键点</button></div></div><div class="railwrap"><canvas id="tracks" class="tracks" tabindex="0" aria-label="时间标尺、位置关键点、朝向关键点。拖动关键点独立调时"></canvas></div></section>
+<div class="status"><span id="msg" role="status" aria-live="polite"></span><span>时间标尺用钟面秒 · 拖动菱形可独立调时</span></div></main>
+<script>
+const REF = {"path":[[-0.8567440157536872,2.65,0.10189196115191823],[-2.127786652141282,2.65,0.25305616486719656],[-3.398829288528876,2.65,0.4042203685824749],[-3.7,2.57,-0.64],[-3.16,2.28,-1.76],[-1.78,1.39,-2.56],[0,0.41,-2.55],[0,0.41,-2.55],[0,0.41,-2.55]],"rate":[0.0004993089411696461,-0.0024798453284652494,-0.0011137412413977366,0.013469593800522262],"accel":[-2.4734993035457897e-06,4.666354018109664e-05,1.9887834265208465e-05,-0.0002781310223554101],"now":[-0.36788231948605443,-0.19384609854334964,1.2109801105435019,239.05056584700446],"t0":239.05056584700446,"waiting":[-6.08,0.94,5.4],"seg":{"pair":0,"id":"incoming-lab-clock","type":"clock","chart":0,"O":[-388.40632888888905,489.3440305715009,0.94,-56.0380484550021],"U":[1.666666666666667,-1.3240027462370776,0,0.15746271220341496],"E":[[0,0.11809703415256118,0,0.993002059677808],[0,0,1,0],[1.3333333333333337,-1.655003432796347,0,0.19682839025426865]],"clock":0,"half":[0.54,0.54,0.54],"color":[0.97,0.68,0.22],"clipPlanes":[{"n":[0,-0.993002059677808,0,0.11809703415256118],"c":6.952655341231834}],"properMin":-1e+30,"properMax":1e+30},"tail":[17.668510394460796,17.710745142771586,17.7520707588401,17.792707951593158,17.833294997700133,17.874845877206955,17.918704161328503,17.966493595942673,18.020066278624693,18.081449281355706,18.152790525335007,18.23630466862069,18.334219721618812,18.44872505973663,18.58192145681076,18.735773717216556,18.912066438860332,19.114664323495802,19.348393118000853,19.61622255277474,19.92094419446839,20.26511091282481,20.65097884269221,21.080452879503706,21.55503670861484,22.07578833098791,22.64328200980979,23.257577524727253,23.91819758248175,24.62411419482305,25.373744796678626,26.16495883965371,26.995095558033935,27.860993566560808,28.759032911347155,29.685190157397884,30.635107058298694,31.604173315733078,32.587623898585434,33.58065135348617,34.57853350075155,35.57677687176938,36.57127620597882,37.5584902876904,38.535634365089635,39.50088935586582,40.45362800600466,41.39465813038106,42.3264830258867,43.253579109923294,44.18269079919146,45.121182150755274,46.07044702628473,47.0301610884697,48,49.04833243715566,50.237171375945664,51.55665892865333,52.996937207561984,54.54814832495498,56.200434393115614,57.943937524327225,59.768799830873135,61.66516342503671,63.62317041910126,65.63296292535011,67.68468305606658,69.768472923534,71.87447464003573,73.99283031785507,76.11368206927536,78.2271720065799,80.3234422420521,82.39263488797519,84.42489205663259,86.41035586030756,88.33916841128345,90.2014718218436,91.98740820427133,93.68711967085,95.29074833386288,96.78843630559335,98.17032569832472,99.42655862434032,100.5472771959235,101.52262352535756,102.34273972492582,102.99776790691165,103.47785018359836,103.77312866726926]};
+const FPS = 60, END = 320, D = 12.8, UNIT = 24;
+const clamp = (x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t;
+const add=(a,b)=>a.map((n,i)=>n+b[i]), sub=(a,b)=>a.map((n,i)=>n-b[i]), mul=(a,s)=>a.map(n=>n*s);
+const dot=(a,b)=>a.reduce((s,n,i)=>s+n*b[i],0), length=a=>Math.hypot(...a);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const l=length(a);return l>0?mul(a,1/l):[0,0,0]};
+const mix=(a,b,t)=>a.map((n,i)=>lerp(n,b[i],t)), zero=()=>[0,0,0];
+const ease=u=>{u=clamp(u,0,1);return u*u*u*(10+u*(-15+6*u))}, ramp=(k,a,b)=>ease((k-a)/(b-a));
+const integral=u=>u**4*(2.5+u*(-3+u)), rad=x=>x*Math.PI/180, deg=x=>x*180/Math.PI;
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function originalSeconds(u){
+  const t=(u-.21)/.42;
+  return D/UNIT*(u+.65*(t<=0?0:t<1?.42*integral(t):u-.42));
+}
+const T=originalSeconds(1),dt=REF.rate[3],cruise=(D-dt*33)/(END-33);
+const secondsPerU=u=>D/UNIT*(1+.65*ramp(u,.21,.63));
+function invertIncreasing(fn,y,hi){
+  let lo=0;if(y<=fn(0))return 0;if(y>=fn(hi))return hi;
+  for(let i=0;i<39;i++){const m=(lo+hi)/2;if(fn(m)<y)lo=m;else hi=m}return (lo+hi)/2;
+}
+function sourceU(seconds){
+  const q=clamp(seconds,0,T)*UNIT/D;
+  if(q<=.21)return q;if(q>=.63+.65*.21)return (q+.65*.42)/1.65;
+  return invertIncreasing(originalSeconds,seconds,1);
+}
+const atFrameU=k=>clamp((k<66?dt*k+(cruise-dt)*66*integral(k/66):cruise*k-(cruise-dt)*33)/D,0,1);
+const frameAtU=u=>u>=atFrameU(66)?Math.min(END,(D*u+(cruise-dt)*33)/cruise):invertIncreasing(atFrameU,u,66);
+function bezier(points,u){
+  let row=points;while(row.length>1)row=row.slice(1).map((p,i)=>mix(row[i],p,u));return row[0];
+}
+const baseDerivative=REF.path.slice(1).map((p,i)=>mul(sub(p,REF.path[i]),8));
+const base=u=>bezier(REF.path,u),baseD=u=>bezier(baseDerivative,u);
+function segment(keys,t,field){
+  let i=0;while(i<keys.length-2 && t>keys[i+1][field])i++;return i;
+}
+function cubic(a,b,da,db,h,x){
+  const x2=x*x,x3=x2*x;
+  return [a*(2*x3-3*x2+1)+b*(3*x2-2*x3)+h*(da*(x3-2*x2+x)+db*(x3-x2)),
+    (a-b)*(6*x2-6*x)/h+da*(3*x2-4*x+1)+db*(3*x2-2*x)];
+}
+// Source-time warps and orientation channels are interpolated independently of position.
+function channel(keys,t,field,warp=false){
+  const n=keys.length;
+  if(t<keys[0].time)return [keys[0][field],0];
+  if(t>keys[n-1].time)return [keys[n-1][field],0];
+  const secant=i=>(keys[i+1][field]-keys[i][field])/(keys[i+1].time-keys[i].time);
+  function slope(i){
+    if(i===0)return warp&&keys[0].time===0?secant(0):0;
+    if(i===n-1)return warp&&keys[i].time===T?secant(i-1):0;
+    const a=secant(i-1),b=secant(i);
+    return a*b>0?2*a*b/(a+b):0;
+  }
+  const i=segment(keys,t,'time'),a=keys[i],b=keys[i+1],h=b.time-a.time;
+  return cubic(a[field],b[field],slope(i),slope(i+1),h,(t-a.time)/h);
+}
+function defaults(){
+  return {
+    aimSpace:'independent',
+    position:[0,.22,.48,.73,1].map(u=>({u,time:originalSeconds(u),source:originalSeconds(u),offset:zero(),tangent:zero()})),
+    orientation:[0,56,119,189,251,320].map(k=>{const t=originalSeconds(atFrameU(k));return {time:t,source:t,yaw:0,pitch:0,roll:0,fov:0}})
+  };
+}
+function pathGeometry(track,u){
+  const i=segment(track,u,'u'),a=track[i],b=track[i+1],h=b.u-a.u,x=(u-a.u)/h;
+  const off=a.offset.map((n,j)=>cubic(n,b.offset[j],a.tangent[j],b.tangent[j],h,x));
+  return {p:add(base(u),off.map(v=>v[0])),d:add(baseD(u),off.map(v=>v[1]))};
+}
+function positionAt(model,t){
+  const [s,ds]=channel(model.position,t,'source',true),u=sourceU(s);
+  const {p,d}=pathGeometry(model.position,u);
+  return {p,u,v:mul(d,ds/(secondsPerU(u)*UNIT))};
+}
+const reject=(v,n)=>sub(v,mul(n,dot(v,n)));
+function boosted(t,x,v){
+  const g=1/Math.sqrt(1-dot(v,v));return add(x,mul(v,g*t+g*g/(g+1)*dot(v,x)));
+}
+const aberrate=(n,v)=>norm(mul(boosted(1,mul(n,-1),mul(v,-1)),-1));
+function transport(a,b,v){
+  const c=dot(a,b);
+  if(c<-.9999999)return norm(reject(v,b));
+  return norm(reject(sub(v,mul(add(a,b),dot(v,b)/(1+c))),b));
+}
+const sampleCount=160;
+let guide=null,baseGuide=null;
+function buildGuide(pointAt,firstUp){
+  const list=[];let prev,up=firstUp;
+  for(let i=0;i<=sampleCount;i++){
+    const n=norm(mul(pointAt(i/sampleCount),-1));
+    if(prev)up=transport(prev,n,up);
+    list.push({n,up});prev=n;
+  }
+  return list;
+}
+function directionGuide(model,u,n){
+  if(!baseGuide){const n0=norm(mul(base(0),-1));baseGuide=buildGuide(base,norm(reject([0,1,0],n0)));}
+  if(!guide||guide.track!==model.position){
+    const first=baseGuide[0],n0=norm(mul(pathGeometry(model.position,0).p,-1));
+    guide={track:model.position,list:buildGuide(v=>pathGeometry(model.position,v).p,transport(first.n,n0,first.up))};
+  }
+  const i=Math.min(sampleCount,Math.floor(u*sampleCount)),ref=baseGuide[i],cur=guide.list[i];
+  const orig=norm(mul(base(u),-1)),a=transport(ref.n,orig,ref.up),b=transport(cur.n,n,cur.up);
+  const y=norm(reject([0,1,0],orig));
+  return add(mul(b,dot(a,y)),mul(cross(n,b),dot(cross(orig,a),y)));
+}
+function cubeFrame(model,u,p,v){
+  const n=norm(mul(p,-1)),axis=aberrate(n,v),up=directionGuide(model,u,n);
+  return {axis,up:reject(mul(boosted(0,mul(up,-1),mul(v,-1)),-1),axis)};
+}
+function turn(k){
+  const rise=72,fall=123,area=END-(rise+fall)/2;
+  if(k<rise)return rise*integral(k/rise)/area;
+  if(k<END-fall)return (k-rise/2)/area;
+  return k>=END?1:1-fall*integral((END-k)/fall)/area;
+}
+function carry(k,n,i){
+  if(k>=n)return 0;const u=k/n;
+  return (REF.rate[i]*k*(1+3*u)+.5*REF.accel[i]*k*k)*(1-u)**3;
+}
+function framing(k,fov){
+  const c=1-ramp(k,0,115),s=Math.tan(rad(fov)/2);
+  const x=(REF.now[0]*c+carry(k,115,0))*s,y=(REF.now[1]*c+carry(k,115,1))*s;
+  const a=REF.now[2]+wrap(-Math.PI/2-REF.now[2])*turn(k)+carry(k,72,2);
+  const axis=norm([x,y,1]),up=norm(reject([Math.cos(a),-Math.sin(a),0],axis));
+  return [cross(up,axis),up,axis];
+}
+function pose(model,t){
+  const {p,u,v}=positionAt(model,t),o=model.orientation;
+  const k=frameAtU(sourceU(channel(o,t,'source',true)[0]));
+  const fov=85-37*ramp(k,0,158)+13*ramp(k,158,277)+channel(o,t,'fov')[0];
+  const yaw=channel(o,t,'yaw')[0],pitch=channel(o,t,'pitch')[0],roll=channel(o,t,'roll')[0];
+  const state={p,v,u,k,fov,yaw,pitch,roll,axes:null};
+  if(dot(v,v)>=1)return {...state,error:'相机速度达到光速'};
+  if(length(p)<1e-9)return {...state,error:'相机与方块中心重合'};
+  if(fov<=1||fov>=179)return {...state,error:'水平视角超出可投影范围'};
+  let frame;
+  if(model.aimSpace==='independent'){
+    // Evaluate all three reference axes at the orientation-track time. Changing
+    // the position track or its timing cannot turn the camera in this mode.
+    const q=atFrameU(k),eye=base(q),vel=mul(baseD(q),1/(secondsPerU(q)*UNIT));
+    const n=norm(mul(eye,-1)),axis=aberrate(n,vel);
+    frame={axis,up:reject(mul(boosted(0,mul(reject([0,1,0],n),-1),mul(vel,-1)),-1),axis)};
+  }else frame=cubeFrame(model,u,p,v);
+  const {axis,up}=frame;
+  if(length(up)<1e-10)return {...state,error:'视线与方块竖轴重合，朝向参考退化'};
+  const vertical=norm(up),world=[mul(cross(vertical,axis),-1),vertical,axis],screen=framing(k,fov);
+  let [r,y,f]=[0,1,2].map(i=>add(add(mul(world[0],screen[0][i]),mul(world[1],screen[1][i])),mul(world[2],screen[2][i])));
+  function pair(a,b,angle){const c=Math.cos(rad(angle)),s=Math.sin(rad(angle));return [add(mul(a,c),mul(b,s)),add(mul(b,c),mul(a,-s))]}
+  [f,r]=pair(f,r,yaw);[f,y]=pair(f,y,pitch);[r,y]=pair(r,y,roll);
+  return {...state,axes:[r,y,f]};
+}
+const frameSource=k=>k<=END?originalSeconds(atFrameU(k)):REF.tail[k-END-1]/UNIT;
+function bake(model){
+  const frames=[];
+  for(let k=0;k<411;k++){
+    const time=frameSource(k),s=pose(model,time);
+    frames.push({frame:55409+k,sourceSeconds:time,coordinateTime:REF.t0+time*UNIT,
+      eye:add(REF.waiting,s.p),velocity:s.v,restAxes:s.axes,horizontalFov:s.fov,...(s.error?{error:s.error}:{})});
+  }
+  return frames;
+}
+function saveData(model){
+  return {format:'portal-overhead-camera',version:1,coordinates:'lab XYZ; +Y up; local origin at waiting cube; c=1',
+    source:{sequence:'传送门',fps:60,startFrame:55409,cutFrame:55659,settledFrame:55729,replayFrame:55820,
+      modelUnitsPerDialSecond:UNIT,durationSeconds:T,coordinateTimeAtStart:REF.t0,cubeOrigin:REF.waiting,
+      baseBezier:REF.path,sourceSecondsAtSequenceFrames:Array.from({length:411},(_,k)=>frameSource(k))},
+    tracks:structuredClone(model),samples:bake(model)};
+}
+function validate(data){
+  if(data?.format!=='portal-overhead-camera'||data.version!==1)throw Error('请选择本镜头导出的 JSON 存档');
+  const tracks=data.tracks;
+  if(!['independent','followCube'].includes(tracks?.aimSpace))throw Error('存档的朝向模式无效');
+  const number=x=>typeof x==='number'&&Number.isFinite(x);
+  for(const name of ['position','orientation']){
+    const keys=tracks?.[name];
+    if(!Array.isArray(keys)||keys.length<2||keys.length>512)throw Error('关键点数量无效');
+    for(const [i,key] of keys.entries()){
+      if(!key||!number(key.time)||!number(key.source)||key.time<0||key.time>T||key.source<0||key.source>T||
+        (i&&(key.time-keys[i-1].time<1e-7||key.source<=keys[i-1].source)))throw Error('关键点时间顺序无效');
+      if(name==='position'){
+        if(!number(key.u)||key.u<0||key.u>1||Math.abs(key.source-originalSeconds(key.u))>1e-8||
+           ![key.offset,key.tangent].every(v=>Array.isArray(v)&&v.length===3&&v.every(number)))throw Error('轨迹坐标无效');
+      }else if(!['yaw','pitch','roll','fov'].every(k=>number(key[k])))throw Error('朝向数值无效');
+    }
+    if(keys[0].source!==0||Math.abs(keys.at(-1).source-T)>1e-9)throw Error('存档与当前镜头的时间范围不符');
+    if(name==='position'&&(keys[0].time!==0||keys.at(-1).time!==T))throw Error('轨迹起止时间无效');
+  }
+  return structuredClone(tracks);
+}
+
+const $=id=>document.getElementById(id);
+const stage=$('stage'),film=$('film'),rail=$('tracks');
+const ink='#e4eceb',muted='#a1b0b6',mint='#8ce1c6',amber='#f0bb72';
+let pick=[],marks=[],railMap,external,curveCache=null;
+let cameraView={kind:'orbit',yaw:2.45,pitch:.55,zoom:1.15,focus:[-1.25,.98,-.65],size:6.3};
+function canvasSize(canvas){
+  const box=canvas.getBoundingClientRect(),w=box.width,h=box.height,dpr=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  ctx.lineJoin='round';ctx.lineCap='round';return {ctx,w,h};
+}
+function line(ctx,points,color,width=1,dash=[]){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+  let open=false;for(const p of points){if(!p){open=false;continue}if(open)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1]);open=true}
+  ctx.stroke();ctx.setLineDash([]);
+}
+function poly(ctx,points,color){
+  if(points.some(p=>!p))return;
+  ctx.beginPath();ctx.moveTo(...points[0].slice(0,2));for(const p of points.slice(1))ctx.lineTo(...p.slice(0,2));ctx.closePath();ctx.fillStyle=color;ctx.fill();
+  ctx.strokeStyle=color;ctx.lineWidth=.55;ctx.stroke();
+}
+function circle(ctx,x,y,r,fill,stroke,width=1.4){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}
+}
+function diamond(ctx,x,y,r,fill,stroke){
+  const a=[[x,y-r],[x+r,y],[x,y+r],[x-r,y]];poly(ctx,a,fill);if(stroke)line(ctx,[...a,a[0]],stroke,1);
+}
+function viewBasis(w,h){
+  const {kind,yaw,pitch,focus,size,zoom}=cameraView, cp=Math.cos(pitch);
+  let back=[cp*Math.sin(yaw),Math.sin(pitch),cp*Math.cos(yaw)],up=[0,1,0];
+  if(kind==='top'){back=[0,1,0];up=[0,0,-1]}
+  if(kind==='front')back=[0,0,1];if(kind==='side')back=[1,0,0];
+  const f=mul(back,-1),r=norm(cross(f,up)),y=cross(r,f),dist=size*2.45,eye=add(focus,mul(back,dist));
+  const scale=Math.min(w/(size*1.25),h/size)*zoom,ortho=kind!=='orbit';
+  const project=p=>{
+    const d=sub(p,eye),z=dot(d,f);if(z<.02)return null;
+    const s=scale*(ortho?1:dist/z);return [w*.5+s*dot(d,r),h*.51-s*dot(d,y),z];
+  };
+  return {project,eye,r,y,f,dist,scale,ortho};
+}
+const moveV=REF.seg.U.slice(1).map(x=>x/REF.seg.U[0]);
+const movingBasis=REF.seg.E.map(e=>sub(e.slice(1),mul(moveV,e[0])));
+const stillBasis=[[1,0,0],[0,1,0],[0,0,1]];
+const centerAt=t=>sub(add(REF.seg.O.slice(1),mul(moveV,t-REF.seg.O[0])),REF.waiting);
+function lightDelay(d,v){
+  const d2=dot(d,d);if(d2===0)return 0;const dv=dot(d,v);
+  return d2/(Math.sqrt(dv*dv+(1-dot(v,v))*d2)+dv);
+}
+function buildCubes(t,viewer,optical){
+  const cubes=[{center:zero(),axes:stillBasis,v:zero(),moving:false},{center:centerAt(t),axes:movingBasis,v:moveV,moving:true}];
+  const faces=[];
+  for(const cube of cubes){
+    const {center,axes,v,moving}=cube;
+    const point=q=>{let p=center;for(let j=0;j<3;j++)p=add(p,mul(axes[j],q[j]));
+      return optical&&moving?sub(p,mul(v,lightDelay(sub(p,viewer),v))):p};
+    const delay=optical?lightDelay(sub(center,viewer),v):0;
+    const reading=Math.max(0,Math.floor((moving?(t-delay-REF.seg.O[0])/REF.seg.U[0]:t-delay)/UNIT));
+    for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+      const i=(axis+1)%3,j=(axis+2)%3;
+      // Keep the face lettering upright on the vertical walls.
+      const a=axis===1?0:axis===2?0:2,b=axis===1?2:1;
+      const horizontal=axis===2?sign:axis===0?-sign:1;
+      const uv=(x,y)=>{const q=zero();q[axis]=sign*.54;q[a]=x*.54*horizontal;q[b]=y*.54;return point(q)};
+      const mid=uv(0,0),edgeA=sub(uv(.001,0),mid),edgeB=sub(uv(0,.001),mid);
+      let n=norm(cross(edgeA,edgeB));const outward=mul(cross(axes[i],axes[j]),sign);
+      if(dot(n,outward)<0)n=mul(n,-1);
+      if(dot(n,sub(viewer,mid))<=0)continue;
+      faces.push({uv,axis,sign,moving,reading,depth:length(sub(mid,viewer))});
+    }
+  }
+  return faces.sort((a,b)=>b.depth-a.depth);
+}
+const glyphs=['1111110','0110000','1101101','1111001','0110011','1011011','1011111','1110000','1111111','1111011'];
+const segments=[[[0,1],[1,1]],[[1,1],[1,.5]],[[1,.5],[1,0]],[[0,0],[1,0]],[[0,.5],[0,0]],[[0,1],[0,.5]],[[0,.5],[1,.5]]];
+function drawCubes(ctx,faces,project,detail){
+  for(const face of faces){
+    const {uv,axis,sign,moving,reading}=face, p=(x,y)=>project(uv(x,y));
+    const quad=(x0,y0,x1,y1,color)=>poly(ctx,[p(x0,y0),p(x1,y0),p(x1,y1),p(x0,y1)],color);
+    const palettes=moving?[['#a78358','#dfb981'],['#c19e6b','#f2d8a2'],['#997b55','#d3af78']]:
+      [['#758e83','#a3b8a8'],['#b1c4b2','#d2ddc7'],['#80988b','#b0c0ac']];
+    const colors=palettes[axis];
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++)quad(i/2-1,j/2-1,(i+1)/2-1,(j+1)/2-1,colors[(i+j+(sign>0?1:0))%2]);
+    // Subdivide the face bands because aberration bends projected straight edges.
+    for(let i=0;i<6;i++)quad(-.94+i*1.88/6,-.39,-.94+(i+1)*1.88/6,.39,moving?'#44382e':'#293a36');
+    const chars=('+'+reading).split(''),unit=1.36/chars.length;
+    chars.forEach((ch,i)=>{
+      const left=-.68+i*unit+unit*.10,wide=unit*.74;
+      const stroke=(x0,y0,x1,y1)=>{
+        const h=.04;
+        if(y0===y1)quad(left+wide*x0-h*.3,-.26+.52*y0-h,left+wide*x1+h*.3,-.26+.52*y1+h,'#f3f1d6');
+        else quad(left+wide*x0-h,-.26+.52*Math.min(y0,y1),left+wide*x1+h,-.26+.52*Math.max(y0,y1),'#f3f1d6');
+      };
+      if(ch==='+'){stroke(.1,.5,.85,.5);stroke(.48,.2,.48,.8)}
+      else segments.forEach((seg,j)=>{if(glyphs[Number(ch)]?.[j]==='1')stroke(...seg[0],...seg[1])});
+    });
+    if(!detail)line(ctx,[p(-1,-1),p(1,-1),p(1,1),p(-1,1),p(-1,-1)],'#24312d',.9);
+  }
+}
+function absoluteTime(){return REF.t0+time*UNIT}
+function knotPoint(key){return add(base(key.u),key.offset)}
+function handlePoint(keys,i,side){
+  const j=side==='in'?i-1:i+1;if(j<0||j>=keys.length)return null;
+  const k=keys[i],factor=(keys[j].u-k.u)/3;
+  return add(knotPoint(k),mul(add(baseD(k.u),k.tangent),factor));
+}
+function drawExternal(state){
+  const {ctx,w,h}=canvasSize(stage);external=viewBasis(w,h);const proj=external.project;
+  const bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#1b252c');bg.addColorStop(1,'#11191e');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  for(let i=-7;i<=7;i++){
+    line(ctx,[proj([i,-.55,-7]),proj([i,-.55,7])],i===0?'#40524e':'#2a343a',i===0?1.1:.7);
+    line(ctx,[proj([-7,-.55,i]),proj([7,-.55,i])],i===0?'#48514f':'#2a343a',i===0?1.1:.7);
+  }
+  const keys=model.position;
+  if(!curveCache||curveCache.track!==keys)curveCache={track:keys,points:Array.from({length:151},(_,i)=>pathGeometry(keys,i/150).p)};
+  line(ctx,curveCache.points.map(proj),'#0c2621',5);
+  line(ctx,curveCache.points.map(proj),mint,2.25);
+  drawCubes(ctx,buildCubes(absoluteTime(),external.eye,false),proj,false);
+  if(state.axes){
+    const [r,y,f]=state.axes,span=Math.tan(rad(state.fov/2)),inv=mul(state.v,-1);
+    const corners=[[-1,1],[1,1],[1,-1],[-1,-1]].map(([x,z])=>{
+      const ray=norm(add(f,add(mul(r,span*x),mul(y,span*9/16*z))));
+      return proj(add(state.p,mul(aberrate(ray,inv),.65)));
+    });
+    const origin=proj(state.p);line(ctx,[...corners,corners[0]],amber,1.5);
+    for(const c of corners)line(ctx,[origin,c],amber,1);
+  }
+  pick=[];
+  if(mode==='position'){
+    const pos=proj(knotPoint(keys[selected.position]));
+    for(const side of ['in','out']){
+      const world=handlePoint(keys,selected.position,side);if(!world)continue;const point=proj(world);
+      if(!pos||!point)continue;
+      line(ctx,[pos,point],'#cadbd4',1.2,[4,3]);
+      if(Math.hypot(pos[0]-point[0],pos[1]-point[1])>3){
+        circle(ctx,...point.slice(0,2),5,part===side?'#d7ebe2':'#252e31','#b1c6bd',1.7);
+        pick.push({point,world,kind:side,i:selected.position});
+      }
+    }
+  }
+  keys.forEach((key,i)=>{
+    const world=knotPoint(key),point=proj(world);if(!point)return;
+    const active=i===selected.position&&mode==='position';
+    circle(ctx,...point.slice(0,2),active?7:5,active?mint:'#1c3731',mint,active?2:1.5);
+    if(active){circle(ctx,...point.slice(0,2),2,'#24433a');ctx.fillStyle=ink;ctx.font='11px Consolas';ctx.fillText('P'+(i+1),point[0]+10,point[1]-9)}
+    pick.push({point,world,kind:'node',i});
+  });
+  const eye=proj(state.p);if(eye){circle(ctx,...eye.slice(0,2),3,amber);circle(ctx,...eye.slice(0,2),11,'transparent','#cb9f6555',1)}
+  const anchor=[w-42,h-34];
+  for(const [v,label,color] of [[[1,0,0],'X','#d69989'],[[0,1,0],'Y','#97b89e'],[[0,0,1],'Z','#91b0cc']]){
+    const dx=dot(v,external.r)*20,dy=-dot(v,external.y)*20;
+    if(Math.hypot(dx,dy)<3)continue;
+    line(ctx,[anchor,[anchor[0]+dx,anchor[1]+dy]],color,1.4);
+    ctx.fillStyle=color;ctx.font='10px Consolas';ctx.fillText(label,anchor[0]+dx*1.25-3,anchor[1]+dy*1.25+3);
+  }
+}
+function drawFilm(state){
+  const {ctx,w,h}=canvasSize(film);
+  const W=Math.min(w,h*16/9),H=W*9/16,ox=(w-W)/2,oy=(h-H)/2;
+  ctx.fillStyle='#10161b';ctx.fillRect(0,0,w,h);
+  ctx.save();ctx.beginPath();ctx.rect(ox,oy,W,H);ctx.clip();
+  const bg=ctx.createLinearGradient(0,oy,0,oy+H);bg.addColorStop(0,'#29343c');bg.addColorStop(1,'#1b242b');ctx.fillStyle=bg;ctx.fillRect(ox,oy,W,H);
+  if(state.axes){
+    const [r,y,f]=state.axes,scale=W/2/Math.tan(rad(state.fov/2));
+    const project=p=>{const ray=aberrate(norm(sub(p,state.p)),state.v),z=dot(ray,f);if(z<.0001)return null;
+      return [w/2+scale*dot(ray,r)/z,h/2-scale*dot(ray,y)/z,z]};
+    drawCubes(ctx,buildCubes(absoluteTime(),state.p,true),project,true);
+    const cx=w/2,cy=h/2;line(ctx,[[cx-4,cy],[cx+4,cy]],'#e0f4e044',1);line(ctx,[[cx,cy-4],[cx,cy+4]],'#e0f4e044',1);
+  }else{
+    ctx.font='14px "Microsoft YaHei UI"';ctx.fillStyle=amber;ctx.textAlign='center';ctx.fillText(state.error,w/2,h/2);ctx.textAlign='left';
+  }
+  ctx.restore();$('lens').textContent=state.fov.toFixed(1)+'° HFOV  ·  '+length(state.v).toFixed(2)+' c';
+}
+function drawTime(){
+  const {ctx,w,h}=canvasSize(rail),left=48,right=w-18,span=right-left;
+  const x=t=>left+t/T*span;railMap={left,right,seconds:px=>clamp((px-left)/span*T,0,T)};
+  ctx.font='11px Consolas';ctx.fillStyle=muted;
+  for(let ms=0;ms<=700;ms+=100){const X=x(ms/1000);ctx.fillText((ms/1000).toFixed(1),X-8,13);line(ctx,[[X,20],[X,h-2]],'#39434a',.7)}
+  marks=[];
+  for(const [name,label,y,color] of [['position','位置',39,mint],['orientation','朝向',70,amber]]){
+    ctx.fillStyle=muted;ctx.font='12px "Microsoft YaHei UI"';ctx.fillText(label,1,y+4);line(ctx,[[left,y],[right,y]],'#4a565f',1);
+    model[name].forEach((k,i)=>{const X=x(k.time),active=mode===name&&selected[name]===i;
+      if(active)circle(ctx,X,y,10,'#343e43','#657174',.8);
+      diamond(ctx,X,y,active?6:5,active?color:'#293238',color);marks.push({x:X,y,name,i});
+    });
+  }
+  const head=x(time);line(ctx,[[head,19],[head,h-2]],'#eff7f2',1.1);
+  poly(ctx,[[head-4,18],[head+4,18],[head,24]],'#eff7f2');
+}
+
+let model=defaults(),mode='position',selected={position:0,orientation:0},part='node';
+let time=0,playing=false,lastStamp=null,rafId=0,pending=null,hist=[],future=[],drag=null;
+let notice='拖动绿色轨迹点，或在下方选取朝向关键点。';
+const current=()=>model[mode][selected[mode]],copy=x=>JSON.parse(JSON.stringify(x));
+function say(s){notice=s;$('msg').textContent=s}
+function invalidated(){curveCache=null;guide=null}
+function remember(){pending=JSON.stringify(model)}
+function commit(){
+  if(pending&&pending!==JSON.stringify(model)){hist.push(pending);if(hist.length>80)hist.shift();future=[]}
+  pending=null;$('undo').disabled=!hist.length;$('redo').disabled=!future.length;
+}
+function historyAction(reverse){
+  stop();const from=reverse?future:hist,to=reverse?hist:future;if(!from.length)return;
+  to.push(JSON.stringify(model));model=JSON.parse(from.pop());invalidated();
+  for(const name of ['position','orientation'])selected[name]=Math.min(selected[name],model[name].length-1);
+  part='node';refresh();say(reverse?'已重做':'已撤销');
+}
+function stop(){playing=false;lastStamp=null;$('play').textContent='▶ 播放'}
+function selectKey(name,i,seek=true){
+  stop();mode=name;selected[name]=i;part='node';if(seek)time=model[name][i].time;
+  refresh();
+}
+function render(){
+  const state=pose(model,time);drawExternal(state);drawFilm(state);drawTime();
+  $('time').textContent=time.toFixed(3);$('msg').textContent=state.error||notice;
+  $('msg').classList.toggle('warning',!!state.error);
+}
+function renderSoon(){if(!rafId)rafId=requestAnimationFrame(tick)}
+function tick(stamp){
+  rafId=0;
+  if(playing){
+    if(lastStamp!==null)time+=(stamp-lastStamp)/1000/($('pace').value==='model'?UNIT:1);
+    lastStamp=stamp;
+    if(time>=T){if($('loop').checked)time%=T;else{time=T;stop()}}
+  }
+  render();if(playing)renderSoon();
+}
+function allowedTime(name,i){
+  const keys=model[name],g=.0001;
+  if(name==='position'&&(i===0||i===keys.length-1))return [keys[i].time,keys[i].time];
+  return [i?keys[i-1].time+g:0,i<keys.length-1?keys[i+1].time-g:T];
+}
+function setKeyTime(t){
+  const i=selected[mode],[a,b]=allowedTime(mode,i);if(a>b)return;
+  current().time=clamp(t,a,b);time=current().time;
+}
+function setGeometry(key,i,which,point){
+  if(which==='node')key.offset=sub(point,base(key.u));
+  else{
+    const other=model.position[i+(which==='in'?-1:1)];if(!other)return;
+    key.tangent=sub(mul(sub(point,knotPoint(key)),3/(other.u-key.u)),baseD(key.u));
+  }
+  invalidated();
+}
+function showFields(){
+  const i=selected[mode],key=current(),keys=model[mode],pos=mode==='position';
+  [...$('modes').children].forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));
+  $('keyname').textContent=(pos?'P':'R')+(i+1)+' / '+keys.length;
+  const kt=$('keytime'),[lo,hi]=allowedTime(mode,i);kt.value=Number(key.time.toFixed(6));kt.disabled=hi-lo<1e-8;
+  kt.min=lo;kt.max=hi;
+  $('remove').disabled=i===0||i===keys.length-1;
+  const selector=$('part');selector.hidden=!pos;$('aimSpace').hidden=pos;$('aimSpace').value=model.aimSpace;
+  if(pos){
+    const choices=[['node','轨迹点'],...(i>0?[['in','入切线控制柄']]:[]),...(i<keys.length-1?[['out','出切线控制柄']]:[])];
+    if(!choices.some(x=>x[0]===part))part='node';
+    selector.replaceChildren(...choices.map(([value,text])=>new Option(text,value)));selector.value=part;
+  }
+  const values=pos?(part==='node'?knotPoint(key):handlePoint(keys,i,part)):[key.yaw,key.pitch,key.roll,key.fov];
+  const names=pos?['X','Y','Z']:['偏航 °','俯仰 °','滚转 °','视角偏移 °'];
+  const fields=$('fields');fields.replaceChildren();fields.style.gridTemplateColumns='repeat('+values.length+',minmax(0,1fr))';
+  values.forEach((v,j)=>{
+    const label=document.createElement('label'),input=document.createElement('input');
+    label.textContent=names[j];input.type='number';input.step=pos?'.02':'1';input.value=Number(v.toFixed(5));input.dataset.axis=j;input.setAttribute('aria-label',names[j]);label.append(input);fields.append(label);
+    input.onchange=()=>{
+      const val=input.valueAsNumber;if(!Number.isFinite(val)){showFields();return}stop();remember();
+      if(pos){const point=part==='node'?knotPoint(key):handlePoint(keys,i,part);point[j]=val;setGeometry(key,i,part,point)}
+      else key[['yaw','pitch','roll','fov'][j]]=val;
+      time=key.time;commit();refresh();
+    };
+  });
+  $('fieldhint').textContent=pos?'相对静止方块中心的坐标；两侧切线联动。':'相对原取景的角度。拖动取景画面调偏航、俯仰，按住 Shift 拖动调滚转。';
+}
+function refresh(){showFields();$('undo').disabled=!hist.length;$('redo').disabled=!future.length;renderSoon()}
+function togglePlay(){
+  if(playing)stop();
+  else{if(time>=T-1e-8)time=0;playing=true;lastStamp=performance.now();$('play').textContent='Ⅱ 暂停'}
+  renderSoon();
+}
+function addKey(){
+  stop();const keys=model[mode],near=keys.findIndex(k=>Math.abs(k.time-time)<.00011);
+  if(near>=0){selectKey(mode,near);say('该时刻已有关键点');return}
+  if(time<=keys[0].time||time>=keys.at(-1).time){say('请在两个关键点之间选择插入时间');return}
+  remember();const src=channel(keys,time,'source',true)[0],i=segment(keys,time,'time')+1;
+  let key={time,source:src};
+  if(mode==='position'){
+    const u=sourceU(src),g=pathGeometry(keys,u);Object.assign(key,{u,offset:sub(g.p,base(u)),tangent:sub(g.d,baseD(u))});
+  }else for(const f of ['yaw','pitch','roll','fov'])key[f]=channel(keys,time,f)[0];
+  keys.splice(i,0,key);invalidated();commit();selectKey(mode,i);say('已在当前时刻加入'+(mode==='position'?'轨迹点':'朝向关键点'));
+}
+$('add').onclick=addKey;
+$('remove').onclick=()=>{
+  const i=selected[mode],keys=model[mode];if(i<=0||i>=keys.length-1)return;
+  stop();remember();keys.splice(i,1);invalidated();commit();selectKey(mode,i-1);say('已移除关键点，可撤销');
+};
+$('undo').onclick=()=>historyAction(false);$('redo').onclick=()=>historyAction(true);
+$('play').onclick=togglePlay;$('rewind').onclick=()=>{stop();time=0;renderSoon()};
+$('pace').onchange=()=>{lastStamp=performance.now();say($('pace').value==='dial'?'按方块钟面原速播放':'每秒推进一个模拟时间单位')};
+$('modes').onclick=e=>{const name=e.target.dataset.mode;if(!name)return;
+  const keys=model[name],i=keys.reduce((best,k,j)=>Math.abs(k.time-time)<Math.abs(keys[best].time-time)?j:best,0);
+  selectKey(name,i)};
+$('aimSpace').onchange=()=>{stop();remember();model.aimSpace=$('aimSpace').value;commit();refresh();say(model.aimSpace==='independent'?'相机朝向只由朝向时间轨驱动':'相机跟随方块，朝向关键点控制取景与翻滚')};
+$('part').onchange=()=>{part=$('part').value;refresh()};
+$('keytime').onchange=()=>{const t=$('keytime').valueAsNumber;if(Number.isFinite(t)){stop();remember();setKeyTime(t);commit()}refresh()};
+function localPoint(e,c){const b=c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+function capture(canvas,e,state){canvas.setPointerCapture(e.pointerId);drag={...state,canvas,id:e.pointerId,start:localPoint(e,canvas)}}
+function finish(e){
+  if(!drag||drag.id!==e.pointerId)return;const c=drag.canvas;drag=null;
+  if(c.hasPointerCapture(e.pointerId))c.releasePointerCapture(e.pointerId);commit();refresh();
+}
+for(const c of [stage,rail,film]){c.addEventListener('pointerup',finish);c.addEventListener('pointercancel',finish)}
+stage.onpointerdown=e=>{
+  if(e.button!==0&&e.button!==1&&e.button!==2)return;
+  const [x,y]=localPoint(e,stage),hit=e.button===0?pick.filter(v=>Math.hypot(v.point[0]-x,v.point[1]-y)<12).sort((a,b)=>Math.hypot(a.point[0]-x,a.point[1]-y)-Math.hypot(b.point[0]-x,b.point[1]-y))[0]:null;
+  if(hit){
+    selectKey('position',hit.i);part=hit.kind;showFields();remember();
+    capture(stage,e,{type:'space',world:hit.world,factor:(external.ortho?1:hit.point[2]/external.dist)/external.scale,
+      r:external.r,y:external.y});return;
+  }
+  if(e.button!==0||e.shiftKey){capture(stage,e,{type:'pan',focus:cameraView.focus.slice(),r:external.r,y:external.y});return}
+  if(cameraView.kind==='orbit')capture(stage,e,{type:'orbit',yaw:cameraView.yaw,pitch:cameraView.pitch});
+};
+stage.onpointermove=e=>{
+  if(!drag||drag.canvas!==stage||drag.id!==e.pointerId){const [x,y]=localPoint(e,stage);stage.style.cursor=pick.some(h=>Math.hypot(h.point[0]-x,h.point[1]-y)<12)?'grab':'crosshair';return}
+  const [x,y]=localPoint(e,stage),dx=x-drag.start[0],dy=y-drag.start[1];
+  if(drag.type==='space'){
+    setGeometry(current(),selected.position,part,add(drag.world,add(mul(drag.r,dx*drag.factor),mul(drag.y,-dy*drag.factor))));
+    showFields();stage.style.cursor='grabbing';
+  }else if(drag.type==='orbit'){
+    cameraView.yaw=drag.yaw-dx*.008;cameraView.pitch=clamp(drag.pitch+dy*.007,-1.48,1.48);
+  }else cameraView.focus=add(drag.focus,add(mul(drag.r,-dx/external.scale),mul(drag.y,dy/external.scale)));
+  renderSoon();
+};
+stage.oncontextmenu=e=>e.preventDefault();
+stage.addEventListener('wheel',e=>{e.preventDefault();cameraView.zoom=clamp(cameraView.zoom*Math.exp(-e.deltaY*.0014),.15,14);renderSoon()},{passive:false});
+$('views').onclick=e=>{
+  if(!e.target.dataset.view)return;cameraView.kind=e.target.dataset.view;
+  [...$('views').children].forEach(b=>b.classList.toggle('active',b===e.target));renderSoon();
+};
+$('fit').onclick=()=>{
+  const points=[[-.54,-.54,-.54],[.54,.54,.54],...model.position.map(k=>knotPoint(k)),...Array.from({length:61},(_,i)=>pathGeometry(model.position,i/60).p)];
+  const lo=[0,1,2].map(i=>Math.min(...points.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...points.map(p=>p[i])));
+  cameraView.focus=mix(lo,hi,.5);cameraView.size=Math.max(2,length(sub(hi,lo))*1.13);cameraView.zoom=1;renderSoon();
+};
+rail.onpointerdown=e=>{
+  if(e.button!==0)return;stop();const [x,y]=localPoint(e,rail),hit=marks.find(m=>Math.hypot(m.x-x,m.y-y)<10);
+  if(hit){selectKey(hit.name,hit.i);remember();capture(rail,e,{type:'key',base:current().time})}
+  else{time=railMap.seconds(x);capture(rail,e,{type:'scrub'});renderSoon()}
+};
+rail.onpointermove=e=>{
+  if(!drag||drag.canvas!==rail||drag.id!==e.pointerId)return;
+  const [x]=localPoint(e,rail);
+  if(drag.type==='key'){setKeyTime(drag.base+(x-drag.start[0])*T/(railMap.right-railMap.left));showFields()}
+  else time=railMap.seconds(x);renderSoon();
+};
+film.onpointerdown=e=>{
+  if(e.button!==0)return;
+  let index=selected.orientation;if(mode!=='orientation')index=model.orientation.reduce((best,k,i)=>Math.abs(k.time-time)<Math.abs(model.orientation[best].time-time)?i:best,0);
+  selectKey('orientation',index);remember();const k=current();
+  capture(film,e,{type:'aim',yaw:k.yaw,pitch:k.pitch,roll:k.roll,rollOnly:e.shiftKey});
+};
+film.onpointermove=e=>{
+  if(!drag||drag.canvas!==film||drag.id!==e.pointerId)return;
+  const [x,y]=localPoint(e,film),dx=x-drag.start[0],dy=y-drag.start[1],key=current();
+  if(drag.rollOnly)key.roll=drag.roll+dx*.35;
+  else{key.yaw=drag.yaw-dx*.16;key.pitch=drag.pitch+dy*.16}
+  showFields();renderSoon();
+};
+$('export').onclick=()=>{
+  try{
+    const data=saveData(model),str=JSON.stringify(data);
+    const url=URL.createObjectURL(new Blob([str],{type:'application/json'})),a=document.createElement('a');
+    a.href=url;a.download='过顶翻转_相机轨迹.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+    const n=data.samples.filter(s=>s.error).length;say(n?'已导出；其中 '+n+' 帧需调整相机参数后渲染':'已导出位置、朝向和 411 帧剪辑映射');
+  }catch(e){say('导出失败：'+e.message)}
+};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];if(!file)return;
+  try{const next=validate(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));stop();remember();model=next;invalidated();commit();
+    selected={position:0,orientation:0};time=0;part='node';refresh();say('已载入 '+file.name)}
+  catch(e){say('无法载入：'+e.message)}finally{$('file').value=''}
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select,textarea,button'))return;
+  if(e.code==='Space'){e.preventDefault();togglePlay()}
+  else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();historyAction(e.shiftKey)}
+  else if(e.key==='Home'){e.preventDefault();stop();time=0;renderSoon()}
+  else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stop();time=clamp(time+(e.key==='ArrowRight'?1:-1)*.001,0,T);renderSoon()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();renderSoon()}});
+$('length').textContent='/ '+T.toFixed(3)+' s';
+new ResizeObserver(renderSoon).observe(document.querySelector('main'));
+refresh();
+
+</script></body></html>

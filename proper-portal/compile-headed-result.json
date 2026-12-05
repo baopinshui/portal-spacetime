@@ -1,0 +1,53 @@
+{
+  "ms": 170175.20000004768,
+  "ticks": 1687,
+  "gap": 116.30000001192093,
+  "pixel": [
+    101,
+    120,
+    139,
+    255
+  ],
+  "error": 0,
+  "render": {
+    "version": "disc-portal-proper-time-3.7.1",
+    "stage": "rendering",
+    "errors": [],
+    "shaderCompileMS": 10.099999964237213,
+    "frameCount": 2,
+    "contextLost": false,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "analyticReady": false,
+    "properCompileState": {
+      "kind": "finite",
+      "phase": "ready",
+      "parallel": true,
+      "ms": 168777.89999997616
+    },
+    "properCompiling": false,
+    "finiteCompileCount": 1,
+    "finiteLinkMS": 168777.89999997616,
+    "properCompileMS": 168777.89999997616,
+    "finiteCompileMS": 168777.89999997616,
+    "paused": false,
+    "stopped": false,
+    "ready": true,
+    "resolution": [
+      478,
+      249
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "protocol": "file:"
+  },
+  "errors": []
+}

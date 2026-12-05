@@ -1,0 +1,333 @@
+<!doctype html><meta charset=utf-8><script id="vert" type="text/plain">#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}</script><script id="frag" type="text/plain">#version 300 es
+// PROPER_CLOCK_UPGRADE
+precision highp float;
+precision highp int;
+const float PI=3.141592653589793,TAU=6.283185307179586;
+uniform vec3 uParams;
+uniform vec2 uResolution;
+uniform float uFov;
+uniform vec4 uMotion; // omega, amplitude, frequency, acceleration-ramp turns
+uniform int uRKStages; // fixed to 4 at runtime, preventing driver unrolling bloat
+uniform ivec4 uCounts; // 8 vertices/mouths, 3 axes, 2 sides, 7 clock segments
+float R(){return uParams.x;} float aa(){return uParams.y;} float hh(){return uParams.z;} float LL(){return PI*hh()*.5;}
+float sm(float x){return x*x*x*(10.+x*(-15.+6.*x));}
+float sm1(float x){return 30.*x*x*(1.-x)*(1.-x);}
+float sm2(float x){return 60.*x*(1.-x)*(1.-2.*x);}
+float si(float x){return x*x*x*x*(2.5+x*(-3.+x));}
+const float filmClock=55.;
+vec3 rampJet(float x,float d){
+  if(x<=0.)return vec3(0);if(x>=d)return vec3(x-.5*d,1,0);
+  float u=x/d;
+  return vec3(d*u*u*u*(1.-.5*u),u*u*(3.-2.*u),6.*u*(1.-u)/d);
+}
+vec3 anglesAt(float time,int side){
+  float t=time/filmClock;vec3 m=rampJet(t-.45,1.75);
+  if(side==0)m-=rampJet(t-14.75,1.60);
+  return .90*m*vec3(1.,1./filmClock,1./(filmClock*filmClock));
+}
+vec3 movement(float time){
+  return .90*rampJet(time/filmClock-14.75,1.60)*vec3(1.,1./filmClock,1./(filmClock*filmClock));
+}
+
+vec3 blend(float s){float x=clamp((s+LL())/(2.*LL()),0.,1.);return vec3(sm(x),sm1(x)/(2.*LL()),sm2(x)/(4.*LL()*LL()));}
+vec3 jj(vec3 x){return vec3(x.z,0.,-x.x);}
+vec3 ry(vec3 x,float t){float c=cos(t),s=sin(t);return vec3(c*x.x+s*x.z,x.y,-s*x.x+c*x.z);}
+vec3 qb(vec4 a,vec4 b,vec3 y){return (a.x*b.x-dot(a.yzw,b.yzw))*y+a.yzw*dot(b.yzw,y)+b.yzw*dot(a.yzw,y)+a.x*cross(b.yzw,y)+b.x*cross(a.yzw,y);}
+struct Quat{vec4 q,t,s,tt,ts,ss;};
+Quat quats(int kind,vec3 f,vec3 m){vec4 q,qf,qff,qt,qft,qtt;
+ if(kind==1){float A=(1.-cos(PI*f.x))*.5,C=sin(PI*f.x)*.5,Af=PI*C,Aff=PI*PI*cos(PI*f.x)*.5,Cf=PI*cos(PI*f.x)*.5,Cff=-PI*PI*C,z=m.x*.5,co=cos(z),sn=sin(z),b=1.-co;
+ q=vec4(1.-A*b,C*b,A*sn,C*sn);qf=vec4(-Af*b,Cf*b,Af*sn,Cf*sn);qff=vec4(-Aff*b,Cff*b,Aff*sn,Cff*sn);qt=vec4(-A*sn,C*sn,A*co,C*co)*.5;qtt=vec4(-A*co,C*co,-A*sn,-C*sn)*.25;qft=vec4(-Af*sn,Cf*sn,Af*co,Cf*co)*.5;
+ }else{float z=f.x*m.x*.5,co=cos(z),sn=sin(z);vec4 d=vec4(-sn,0.,co,0.);q=vec4(co,0.,sn,0.);qf=d*m.x*.5;qff=-q*m.x*m.x*.25;qt=d*f.x*.5;qtt=-q*f.x*f.x*.25;qft=d*.5-q*f.x*m.x*.25;}
+ return Quat(q,qt*m.y,qf*f.y,qtt*m.y*m.y+qt*m.z,qft*f.y*m.y,qff*f.y*f.y+qf*f.z);
+}
+struct Base{vec3 y,du,dv,ds,uu,uv,us,vv,vs,ss;float w,ws,wss;};
+Base bas(vec4 z,int chart,bool extended){float u=z.y,v=z.z,s=z.w,b,S,C,w,ws,wss,bss;
+ if(extended&&abs(s)>LL()){float k=sign(s);b=aa()+k*(s-k*LL());S=k;C=0.;w=k*hh();ws=0.;wss=0.;bss=0.;}
+ else{C=cos(s/hh());S=sin(s/hh());b=aa()-hh()*C;w=hh()*S;ws=C;wss=-S/hh();bss=C/hh();}
+ Base B;B.w=w;B.ws=ws;B.wss=wss;
+ if(chart!=3){float sig=chart==2?-1.:1.;B.y=vec3(u,v,sig*b);B.du=vec3(1.,0.,0.);B.dv=vec3(0.,1.,0.);B.ds=vec3(0.,0.,sig*S);B.uu=vec3(0.);B.uv=vec3(0.);B.us=vec3(0.);B.vv=vec3(0.);B.vs=vec3(0.);B.ss=vec3(0.,0.,sig*bss);}
+ else{float cb=cos(u),sb=sin(u),cp=cos(v),sp=sin(v),A=R()+b*cb;B.y=vec3(A*cp,A*sp,b*sb);B.du=vec3(-b*sb*cp,-b*sb*sp,b*cb);B.dv=vec3(-A*sp,A*cp,0.);B.ds=vec3(S*cb*cp,S*cb*sp,S*sb);B.uu=vec3(-b*cb*cp,-b*cb*sp,-b*sb);B.uv=vec3(b*sb*sp,-b*sb*cp,0.);B.us=vec3(-S*sb*cp,-S*sb*sp,S*cb);B.vv=vec3(-A*cp,-A*sp,0.);B.vs=vec3(-S*cb*sp,S*cb*cp,0.);B.ss=vec3(bss*cb*cp,bss*cb*sp,bss*sb);}
+ return B;
+}
+float properClock(float T){float beta=uMotion.y*uMotion.z,b2=beta*beta;if(b2==0.)return T;float theta=uMotion.z*T,cycles=floor(theta/TAU),x=theta-cycles*TAU,s=sin(x),co=cos(x),I=x,mean=1.,total=x,rate=1.,power=co,coefficient=1.,bpower=1.;for(int n=1;n<=18;n++){float N=float(n);I=s*power/(2.*N)+(2.*N-1.)/(2.*N)*I;mean*=(2.*N-1.)/(2.*N);coefficient*=(N-1.5)/N;bpower*=b2;total+=coefficient*bpower*I;rate+=coefficient*bpower*mean;power*=co*co;}return (total+cycles*TAU*rate)/uMotion.z;}
+// x=T, y=displacement, z=velocity, w=gamma.
+vec4 harmonic(float T){float d=uMotion.y*sin(uMotion.z*T),v=uMotion.y*uMotion.z*cos(uMotion.z*T);return vec4(T,d,v,inversesqrt(1.-v*v));}
+vec4 harmonicAtTau(float tau){if(uMotion.z==0.||uMotion.y==0.)return harmonic(tau);float T=tau/(properClock(TAU/uMotion.z)*uMotion.z/TAU);for(int j=0;j<5;j++){vec4 h=harmonic(T);float delta=(properClock(T)-tau)*h.w;T-=delta;if(abs(delta)<1.e-5)break;}return harmonic(T);}
+vec2 properAcceleration(float tau){vec4 h=harmonicAtTau(tau);float ac=-uMotion.z*uMotion.z*h.y,j=-uMotion.z*uMotion.z*h.z;return vec2(h.w*h.w*h.w*ac,pow(h.w,4.)*j+3.*pow(h.w,6.)*h.z*ac*ac);}
+vec4 properLocal(vec4 X){float t=X.x;for(int j=0;j<8;j++){vec4 h=harmonic(t);float dz=X.w+13.-h.y,res=t-X.x+h.z*dz,der=1.-h.z*h.z-uMotion.z*uMotion.z*h.y*dz,dt=res/max(der,.05);t-=clamp(dt,-10.,10.);if(abs(dt)<1.e-5)break;}vec4 h=harmonic(t);return vec4(properClock(t),X.y-12.,X.z,h.w*(X.w+13.-h.y-h.z*(X.x-t)));}
+vec4 properWorld(vec4 X){vec4 h=harmonicAtTau(X.x);return vec4(h.x+h.w*h.z*X.w,12.+X.y,X.z,-13.+h.y+h.w*X.w);}
+vec4 properLocalK(vec4 X,vec4 K){vec4 h=harmonicAtTau(X.x);float a=-pow(h.w,3.)*uMotion.z*uMotion.z*h.y;return vec4(h.w*(K.x-h.z*K.w)/(1.+a*X.w),K.y,K.z,h.w*(K.w-h.z*K.x));}
+vec4 properWorldK(vec4 X,vec4 K){vec4 h=harmonicAtTau(X.x);float a=-pow(h.w,3.)*uMotion.z*uMotion.z*h.y,t=(1.+a*X.w)*K.x;return vec4(h.w*(t+h.z*K.w),K.y,K.z,h.w*(h.z*t+K.w));}
+
+struct Geo{Base b;vec3 f,m,wt,ws,wtt,wts,wss;mat4 E;float L;};
+float metricDot(Geo G,vec4 a,vec4 b){return dot(G.E*a,G.E*b)-G.L*G.L*a.x*b.x;}
+vec3 bodyAngular(vec4 q,vec4 d){return 2.*(q.x*d.yzw-d.x*q.yzw-cross(q.yzw,d.yzw));}
+// Orthogonal u/v tangents permit an exact 2x2 Schur solve. This avoids the
+// cancellation of a generic 4x4 inverse when accumulated winding stretches s.
+vec4 solveMetric(mat4 E,vec4 cov,float lapse){float lu=length(E[1].xyz),lv=length(E[2].xyz);vec3 U=E[1].xyz/lu,V=E[2].xyz/lv,N=cross(U,V);float tu=dot(E[0].xyz,U),tv=dot(E[0].xyz,V),tn=dot(E[0].xyz,N),su=dot(E[3].xyz,U),sv=dot(E[3].xyz,V),sn=dot(E[3].xyz,N),w=E[3].w,A=tn*tn-lapse*lapse,B=tn*sn,C=sn*sn+w*w,det=-(lapse*lapse*sn*sn+(lapse*lapse-tn*tn)*w*w),p=cov.x-cov.y*tu/lu-cov.z*tv/lv,q=cov.w-cov.y*su/lu-cov.z*sv/lv;float t=(C*p-B*q)/det,s=(A*q-B*p)/det;return vec4(t,cov.y/(lu*lu)-(tu*t+su*s)/lu,cov.z/(lv*lv)-(tv*t+sv*s)/lv,s);}
+// Constraint stabilization: retain all three canonical spatial momenta and
+// solve H=0 for p_t on the past-directed branch. Frequency is never reset.
+vec4 nullProject(Geo G,vec4 k){mat4 E=G.E;float lu=length(E[1].xyz),lv=length(E[2].xyz);vec3 U=E[1].xyz/lu,V=E[2].xyz/lv,N=cross(U,V);vec4 ambient=E*k;float au=dot(ambient.xyz,U),av=dot(ambient.xyz,V),an=dot(ambient.xyz,N),tu=dot(E[0].xyz,U),tv=dot(E[0].xyz,V),tn=dot(E[0].xyz,N),su=dot(E[3].xyz,U),sv=dot(E[3].xyz,V),sn=dot(E[3].xyz,N),w=E[3].w,C=sn*sn+w*w,P=sn*an+w*ambient.w,kt=-sqrt(max((P*P+C*(au*au+av*av))/(G.L*G.L*sn*sn+(G.L*G.L-tn*tn)*w*w),0.)),ks=(P-sn*tn*kt)/C;return vec4(kt,(au-tu*kt-su*ks)/lu,(av-tv*kt-sv*ks)/lv,ks);}
+Geo geo(int kind,vec4 z,int chart,bool extended){Geo G;G.L=1.;G.b=bas(z,chart,extended);G.f=blend(z.w);G.m=movement(z.x);Base B=G.b;vec3 f=G.f;G.wt=vec3(0.);G.ws=vec3(0.);G.wtt=vec3(0.);G.wts=vec3(0.);G.wss=vec3(0.);
+ if(kind==0){G.wt=vec3(0.,anglesAt(z.x,0).y+f.x*G.m.y,0.);G.ws=vec3(0.,f.y*G.m.x,0.);G.wtt=vec3(0.,anglesAt(z.x,0).z+f.x*G.m.z,0.);G.wts=vec3(0.,f.y*G.m.y,0.);G.wss=vec3(0.,f.z*G.m.x,0.);}
+ if(kind==1){Quat Q=quats(kind,f,G.m);G.wt=bodyAngular(Q.q,Q.t);G.ws=bodyAngular(Q.q,Q.s);G.wtt=bodyAngular(Q.q,Q.tt);G.wts=bodyAngular(Q.q,Q.ts);G.wss=bodyAngular(Q.q,Q.ss);}
+ // A common orthogonal ambient rotation cancels from all metric contractions.
+ if(kind<2)G.E=mat4(vec4(cross(G.wt,B.y),0.),vec4(B.du,0.),vec4(B.dv,0.),vec4(B.ds+cross(G.ws,B.y),B.ws));
+ else if(kind==2)G.E=mat4(vec4(f.x*G.m.y*jj(B.y),0.),vec4(B.du,0.),vec4(B.dv,0.),vec4(B.ds,B.ws));
+ else{G.L=1.+f.x*properAcceleration(z.x).x*B.y.z;G.E=mat4(vec4(0.),vec4(B.du,0.),vec4(B.dv,0.),vec4(B.ds,B.ws));}
+ return G;
+}
+vec4 connection(int kind,vec4 z,vec4 k,Geo G){Base B=G.b;vec3 yd=B.du*k.y+B.dv*k.z+B.ds*k.w,ydd=B.uu*k.y*k.y+B.vv*k.z*k.z+B.ss*k.w*k.w+2.*(B.uv*k.y*k.z+B.us*k.y*k.w+B.vs*k.z*k.w);vec4 acc,lo;
+ if(kind<2){vec3 w=G.wt*k.x+G.ws*k.w,wd=G.wtt*k.x*k.x+2.*G.wts*k.x*k.w+G.wss*k.w*k.w;acc=vec4(ydd+2.*cross(w,yd)+cross(wd,B.y)+cross(w,cross(w,B.y)),B.wss*k.w*k.w);lo=transpose(G.E)*acc;}
+ else if(kind==3){vec2 a=properAcceleration(z.x);vec3 Li=G.f.x*a.x*vec3(B.du.z,B.dv.z,B.ds.z)+vec3(0.,0.,G.f.y*a.x*B.y.z);float Lt=G.f.x*a.y*B.y.z;acc=vec4(ydd,B.wss*k.w*k.w);lo=transpose(G.E)*acc;lo.x-=G.L*(Lt*k.x*k.x+2.*dot(Li,k.yzw)*k.x);lo.yzw+=G.L*Li*k.x*k.x;}
+ else{vec3 Wd=G.f.x*G.m.y*jj(yd)+G.f.y*G.m.y*k.w*jj(B.y),Wt=G.f.x*G.m.z*jj(B.y);acc=vec4(ydd+k.x*(Wt*k.x+Wd),B.wss*k.w*k.w);vec4 K=G.E*k;lo=transpose(G.E)*acc;lo.x+=dot(vec4(Wd,0.),K);lo.y-=k.x*dot(vec4(G.f.x*G.m.y*jj(B.du),0.),K);lo.z-=k.x*dot(vec4(G.f.x*G.m.y*jj(B.dv),0.),K);lo.w-=k.x*dot(vec4(G.f.x*G.m.y*jj(B.ds)+G.f.y*G.m.y*jj(B.y),0.),K);}
+ return solveMetric(G.E,lo,G.L);
+}
+vec4 accel(int kind,vec4 z,vec4 k,int chart){return -connection(kind,z,k,geo(kind,z,chart,false));}
+void rk4(int kind,vec4 z,vec4 k,int chart,float dl,out vec4 Z,out vec4 K){vec4 sumZ=vec4(0.),sumK=vec4(0.),previousK=k,previousA=vec4(0.);for(int stage=0;stage<uRKStages;stage++){float offset=stage==0?0.:stage==3?1.:.5,weight=stage==0||stage==3?1.:2.;vec4 zk=z+dl*offset*previousK,kk=k+dl*offset*previousA,a=accel(kind,zk,kk,chart);sumZ+=weight*kk;sumK+=weight*a;previousK=kk;previousA=a;}Z=z+dl*sumZ/6.;K=k+dl*sumK/6.;}
+
+vec3 center(int i,float t){return i==0?vec3(-3.4,0,-.75):vec3(3.4,0,.75);}
+vec3 mouthVel(int i,float t){return vec3(0);}
+float angle(int i,float t){return anglesAt(t,i).x;}
+float rate(int i,float t){return anglesAt(t,i).y;}
+vec3 localPoint(int i,vec3 p,float t){return ry(p-center(i,t),-angle(i,t));}
+
+vec3 tint(int pair){if(pair==0)return vec3(.18,.82,.96);if(pair==1)return vec3(.83,.42,.98);if(pair==2)return vec3(1.,.65,.24);return vec3(.31,.93,.65);}
+
+vec3 unit(vec3 x){return normalize(x);}
+const float uSceneScale=2.;
+vec3 shadeLit(vec3 base,vec3 n,vec3 rd,float dist,float rough,vec3 sun){
+  vec3 halfV=unit(sun-rd);
+  float light=.25+.75*max(dot(n,sun),0.);
+  float spec=pow(max(dot(n,halfV),0.),mix(90.,8.,rough))*(1.-rough)*.9;
+  vec3 col=base*light+vec3(spec);
+  return col;
+}
+vec3 shade(vec3 base,vec3 n,vec3 rd,float dist,float rough){return shadeLit(base,n,rd,dist,rough,unit(vec3(-.4,.85,.3)));}
+float hash13(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+vec3 sky(vec3 d){
+  vec3 c=mix(vec3(.16,.24,.33),vec3(.014,.026,.060),pow(clamp(d.y*.5+.5,0.,1.),.65));
+  float sun=dot(d,unit(vec3(-.4,.85,.3)));
+  c+=vec3(1.,.71,.36)*pow(max(sun,0.),600.)*.8;
+  vec3 cell=floor(d*430.);float star=step(.9991,hash13(cell));
+  c+=star*vec3(.75,.85,1.)*smoothstep(0.,.25,d.y);
+  // Distant great-circle coordinate grid makes lensing and handedness easy to judge.
+  float lon=atan(d.z,d.x),lat=asin(clamp(d.y,-1.,1.));
+  vec2 grid=abs(fract(vec2(lon,lat)*12./PI+.5)-.5);
+  float line=1.-smoothstep(.009,.017,min(grid.x,grid.y));
+  c+=line*.035*vec3(.5,.8,1.);
+  return c;
+}
+vec3 boxChecker(vec3 p,vec3 normal,vec3 halfSize,vec3 base,float footprint){
+  vec2 uv=abs(normal.x)>.5?p.yz:(abs(normal.y)>.5?p.xz:p.xy);
+  float characteristic=max(min(halfSize.x,halfSize.y),min(max(halfSize.x,halfSize.y),halfSize.z));
+  float cell=max(.001,min(.5*uSceneScale,.5*characteristic));
+  uv/=cell;float width=max(2.*footprint/cell,.0001);
+  // Integrate the alternating square waves over the pixel footprint, avoiding
+  // flickering at a distance. Coordinates remain attached to each moving body.
+  vec2 lo=1.-abs(mod(uv-width*.5,2.)-1.),hi=1.-abs(mod(uv+width*.5,2.)-1.);
+  vec2 wave=clamp((hi-lo)/width,-1.,1.);
+  float checker=.5-.5*wave.x*wave.y;
+  return base*mix(.28,1.,checker);
+}
+int digitMask(int d){
+  if(d==0)return 63;if(d==1)return 6;if(d==2)return 91;if(d==3)return 79;if(d==4)return 102;
+  if(d==5)return 109;if(d==6)return 125;if(d==7)return 7;if(d==8)return 127;return 111;
+}
+float segmentGlyph(vec2 uv,int mask,float aa){
+  float ink=0.;
+  for(int k=0;k<7;k++){
+    if((mask&(1<<k))==0)continue;
+    vec2 c=k==0?vec2(.5,.90):k==1?vec2(.82,.70):k==2?vec2(.82,.30):k==3?vec2(.5,.10):k==4?vec2(.18,.30):k==5?vec2(.18,.70):vec2(.5,.50);
+    vec2 sz=(k==0||k==3||k==6)?vec2(.26,.045):vec2(.045,.16);
+    float sd=max(abs(uv.x-c.x)-sz.x,abs(uv.y-c.y)-sz.y);
+    ink=max(ink,1.-smoothstep(-aa,aa,sd));
+  }
+  return ink;
+}
+vec3 clockColor(vec3 p,vec3 normal,vec3 h,float reading,vec3 body,float footprint){
+  vec2 uv;
+  if(abs(normal.z)>.5)uv=vec2(normal.z*p.x,p.y)/h.xy;
+  else if(abs(normal.x)>.5)uv=vec2(-normal.x*p.z,p.y)/h.zy;
+  else uv=vec2(p.x,-normal.y*p.z)/h.xz;
+  vec2 panel=vec2(.91,.42),edge=abs(uv)-panel;
+  float border=max(edge.x,edge.y);
+  vec3 c=body*(.55+.45*step(0.,border));
+  if(border>0.)return c;
+  c=vec3(.010,.014,.018);
+  // Signed decimal, up to seven integral digits, one tenth. Every face shows τ_hit.
+  float rounded=floor(abs(reading)*10.+.5)/10.;
+  int digits=int(clamp(floor(log(max(rounded,1.))/log(10.))+1.,1.,7.));
+  int cells=digits+3;
+  float horizontal=(uv.x/panel.x*.5+.5)*float(cells);
+  int cell=int(floor(horizontal));vec2 guv=vec2(fract(horizontal),(uv.y/.33*.5+.5));
+  if(guv.y<0.||guv.y>1.||cell<0||cell>=cells)return c;
+  float aa=clamp(footprint/max(min(h.x,min(h.y,h.z)),1.e-6)*float(cells),.012,.18),ink=0.;
+  if(cell==0){
+    ink=segmentGlyph(guv,64,aa);
+    if(reading>=0.){float d=max(abs(guv.x-.5)-.045,abs(guv.y-.5)-.20);ink=max(ink,1.-smoothstep(-aa,aa,d));}
+  }else if(cell==digits+1){float d=length((guv-vec2(.5,.14))*vec2(1.,.75))-.07;ink=1.-smoothstep(-aa,aa,d);}
+  else{
+    float power=cell<=digits?pow(10.,float(digits-cell)):0.1;
+    int d=int(mod(floor(rounded/power+.0008),10.));
+    ink=segmentGlyph(guv,digitMask(d),aa);
+  }
+  if(abs(reading)>9999999.)ink=segmentGlyph(guv,64,aa);
+  return mix(c,vec3(1.,.95,.72)*1.6,ink);
+}
+
+// The palette, lighting, checker filtering, sky and clock typography are inherited
+// verbatim from v3.3; the props are repeated around the four experimental pairs.
+float sphereHit(vec3 ro,vec3 rd,vec3 c,float rad){vec3 q=ro-c;float b=dot(q,rd),d=b*b-dot(q,q)+rad*rad;if(d<0.)return 1e5;float t=-b-sqrt(d);return t>.00001?t:1e5;}
+float boxHit(vec3 ro,vec3 rd,vec3 c,vec3 h,out vec3 normal){vec3 inv=(2.*step(vec3(0.),rd)-1.)/max(abs(rd),vec3(1e-10)),q=ro-c,a=(-h-q)*inv,b=(h-q)*inv,lo=min(a,b),hi=max(a,b);float t=max(lo.x,max(lo.y,lo.z)),end=min(hi.x,min(hi.y,hi.z));normal=vec3(0.);if(t<.00001||t>end)return 1e5;normal=lo.x>=lo.y&&lo.x>=lo.z?vec3(-sign(rd.x),0.,0.):lo.y>=lo.z?vec3(0.,-sign(rd.y),0.):vec3(0.,0.,-sign(rd.z));return t;}
+void sceneSphere(vec3 ro,vec3 rd,vec3 c,float rad,vec3 base,inout float best,inout vec3 color){float t=sphereHit(ro,rd,c,rad);if(t>=best)return;vec3 n=(ro+t*rd-c)/rad;float stripes=step(0.,sin(atan(n.z,n.x)*12.)*sin(acos(clamp(n.y,-1.,1.))*10.));color=shade(base*mix(.22,1.,stripes),n,rd,t,.24);best=t;}
+void sceneBox(vec3 ro,vec3 rd,vec3 c,vec3 h,vec3 base,bool clock,float time,inout float best,inout vec3 color){vec3 n;float t=boxHit(ro,rd,c,h,n);if(t>=best)return;vec3 p=ro+t*rd-c;float footprint=max(.001,t*.002)/max(abs(dot(n,rd)),.12);vec3 b=clock?clockColor(p,n,h,time-t,base,footprint):boxChecker(p,n,h,base,footprint);color=shade(b,n,rd,t,.65);best=t;}
+float scene(vec3 ro,vec3 rd,float time,out vec3 color){float best=1e5;float ground=-R()-aa()-1.2;
+ if(rd.y<-.000001){float t=(ground-ro.y)/rd.y;if(t>0.){vec3 p=ro+t*rd;float cell=.75*R(),width=max(.0001,2.*t*uFov/(uResolution.y*cell*max(abs(rd.y),.08)));vec2 uv=p.xz/cell,lo=1.-abs(mod(uv-width*.5,2.)-1.),hi=1.-abs(mod(uv+width*.5,2.)-1.),wave=clamp((hi-lo)/width,-1.,1.);float checker=.5-.5*wave.x*wave.y;vec3 quad=p.x>=0.?(p.z>=0.?vec3(.90,.15,.09):vec3(.46,.10,.86)):(p.z>=0.?vec3(.60,.82,.04):vec3(.02,.57,.76));vec3 base=quad*mix(.20,.52,checker);color=shade(base,vec3(0,1,0),rd,t,.8);best=t;}}
+ for(int i=0;i<2;i++){
+   vec3 c=center(i,time),p=ro-c;
+   float station=clamp(dot(-p,rd),0.,best),angleHere=angle(i,time-station);
+   vec3 local=ry(p,-angleHere),dir=ry(rd,-angleHere);
+   vec3 dye=i==0?vec3(.97,.58,.065):vec3(.055,.68,.88);
+   for(int side=-1;side<=1;side+=2){
+     vec3 ball=vec3(float(side)*(R()+aa()+.44),0,0);
+     float t=sphereHit(local,dir,ball,.14);
+     if(t<best){vec3 n=ry(normalize(local+t*dir-ball),angleHere);color=shade(dye,n,rd,t,.30);best=t;}
+   }
+   vec3 signCenter=vec3(0,R()+aa()+.58,0),n;
+   float t=boxHit(local,dir,signCenter,vec3(.34,.43,.055),n);
+   if(t<best){
+     vec2 p=(local+t*dir-signCenter).xy;
+     if(n.z<0.)p.x=-p.x;
+     float glyph;
+     if(i==0){
+       float legs=abs(abs(p.x)-(.15-.53*p.y))*.89;
+       glyph=min(max(legs,abs(p.y)-.27),max(abs(p.y+.065),abs(p.x)-.15));
+     }else{
+       float stem=max(abs(p.x+.14),abs(p.y)-.27);
+       vec2 q=vec2((p.x+.12)*.86,mod(p.y+.27,.27)-.135);
+       float bowl=max(abs(length(q)-.13),-.12-p.x);
+       glyph=min(stem,max(bowl,abs(p.y)-.27));
+     }
+     vec3 base=mix(dye*.33,dye*1.25,abs(n.z)*(1.-smoothstep(.027,.043,glyph)));
+     color=shade(base,ry(n,angleHere),rd,t,.35);best=t;
+   }
+ }
+ return best;
+}
+
+// RGB master curve fitted in display space, with fixed black and white points.
+vec3 displayCurve(vec3 x){
+  vec3 rgb = x + x*(1.-x)*(.425 + x*(.441 - .510*x));
+  float luma = dot(rgb, vec3(.2126, .7152, .0722));
+  return clamp(mix(vec3(luma), rgb, 1.10), 0., 1.);
+}
+
+// PROPER_CLOCK_UPGRADE
+out vec4 outColor;
+uniform vec3 uEye,uRight,uUp,uForward;
+uniform float uTime,uStep,uLookback,uLensRise;
+uniform int uBudget,uDebug,uCameraChart,uCameraPair;
+uniform int uRefine,uReject;
+uniform vec4 uCameraZ;
+uniform mat4 uCameraFrame;
+uniform bool uDoppler,uColorShift,uBody,uSkin;
+uniform int uBodyPair,uHistoryCount;
+uniform sampler2D uHistory;
+uniform vec3 uHistoryInfo; // first time, sample interval, capacity
+uniform float uBodyRadius,uTidalScale;
+vec4 history(int id,float t,int offset){float index=clamp((t-uHistoryInfo.x)/uHistoryInfo.y,0.,float(max(0,uHistoryCount-1)));int j=clamp(int(floor(index)),0,max(0,uHistoryCount-2));float f=index-float(j);vec2 size=vec2(16.,float(max(2,uHistoryCount)));return mix(texture(uHistory,(vec2(float(id+offset),float(j))+.5)/size),texture(uHistory,(vec2(float(id+offset),float(min(j+1,uHistoryCount-1)))+.5)/size),f);}
+float capsule(vec3 p,vec3 a,vec3 b,float r){vec3 ab=b-a;float t=clamp(dot(p-a,ab)/max(dot(ab,ab),1e-12),0.,1.);return length(p-a-t*ab)-r;}
+// Distance in the local tangent metric; finite body visualization is a small-body approximation.
+float triangleDistance(vec3 p,vec3 a,vec3 b,vec3 c){vec3 ba=b-a,pa=p-a,cb=c-b,pb=p-b,ac=a-c,pc=p-c,n=cross(ba,ac);float outside=sign(dot(cross(ba,n),pa))+sign(dot(cross(cb,n),pb))+sign(dot(cross(ac,n),pc));if(outside<2.){vec3 d1=ba*clamp(dot(ba,pa)/max(dot(ba,ba),1e-15),0.,1.)-pa,d2=cb*clamp(dot(cb,pb)/max(dot(cb,cb),1e-15),0.,1.)-pb,d3=ac*clamp(dot(ac,pc)/max(dot(ac,ac),1e-15),0.,1.)-pc;return sqrt(min(dot(d1,d1),min(dot(d2,d2),dot(d3,d3))));}return abs(dot(n,pa))/sqrt(max(dot(n,n),1e-15));}
+float bodyDistance(vec4 z,mat3 Q,out vec3 color,out vec3 velocity){color=vec3(1.);velocity=vec3(0.);if(!uBody||uHistoryCount<2||z.x<uHistoryInfo.x||z.x>uHistoryInfo.x+float(uHistoryCount-1)*uHistoryInfo.y+.001)return 1e5;
+ vec3 p[8];float best=1e5,tid=0.,lighting=1.;int nearId=0;for(int i=0;i<uCounts.x;i++){vec4 h=history(i,z.x,0);p[i]=Q*(h.xyz-z.yzw);float d=length(p[i])-uBodyRadius;if(d<best){best=d;nearId=i;tid=h.w;}}
+ // All 28 elastic links are simulated; the twelve cube edges are drawn.
+ for(int i=0;i<uCounts.x;i++)for(int bit=0;bit<uCounts.y;bit++){int j=i^(1<<bit);if(j>i){float d=capsule(vec3(0),p[i],p[j],uBodyRadius*.28);if(d<best){best=d;nearId=i;tid=history(i,z.x,0).w;}}}
+ if(uSkin){for(int axis=0;axis<uCounts.y;axis++)for(int side=0;side<uCounts.z;side++){int b=side<<axis,ax=(axis+1)%3,ay=(axis+2)%3,i0=b,i1=b|(1<<ax),i2=b|(1<<ax)|(1<<ay),i3=b|(1<<ay);float d=min(triangleDistance(vec3(0),p[i0],p[i1],p[i2]),triangleDistance(vec3(0),p[i0],p[i2],p[i3]))-.008;if(d<best){best=d;nearId=i0;tid=history(i0,z.x,0).w;lighting=.4+.6*abs(dot(normalize(cross(p[i1]-p[i0],p[i2]-p[i0])),normalize(vec3(.3,.8,.5))));}}}
+ float f=1.-exp(-tid*uTidalScale);color=mix(vec3(.27,.8,1.),vec3(1.,.15,.06),f)*lighting;velocity=history(nearId,z.x,8).xyz;return best;
+}
+mat3 tangentMap(Geo G){float lu=length(G.E[1].xyz),lv=length(G.E[2].xyz);vec3 U=G.E[1].xyz/lu,V=G.E[2].xyz/lv,N=cross(U,V);float su=dot(G.E[3].xyz,U),sv=dot(G.E[3].xyz,V),sn=dot(G.E[3].xyz,N),w=G.E[3].w;return mat3(lu,0.,0.,0.,lv,0.,su,sv,sqrt(sn*sn+w*w));}
+void enterMouth(int i,inout vec4 z,inout vec4 k,out int chart){if(i==7){vec4 e=properLocal(z);k=properLocalK(e,k);z.x=e.x;vec3 r=e.yzw;float rho=length(r.xy);if(rho<=R()){chart=r.z>=0.?1:2;z.yzw=vec3(r.xy,LL());}else{chart=3;z.yzw=vec3(atan(r.z,rho-R()),atan(r.y,r.x),LL());}Base b=bas(z,chart,false);k.yzw=inverse(mat3(b.du,b.dv,b.ds))*k.yzw;return;}vec3 r=localPoint(i,z.yzw,z.x),v=ry(k.yzw-mouthVel(i,z.x)*k.x,-angle(i,z.x))-rate(i,z.x)*jj(r)*k.x;float kap=i%2==0?-1.:1.,rho=length(r.xy);if(rho<=R()){chart=r.z>=0.?1:2;z.yzw=vec3(r.xy,kap*LL());}else{chart=3;z.yzw=vec3(atan(r.z,rho-R()),atan(r.y,r.x),kap*LL());}Base b=bas(z,chart,false);k.yzw=inverse(mat3(b.du,b.dv,b.ds))*v;}
+void leaveMouth(int pair,int chart,inout vec4 z,inout vec4 k){int side=z.w>0.?1:0,i=pair*2+side;z.w=(side==1?1.:-1.)*LL();Base b=bas(z,chart,false);if(i==7){vec4 e=vec4(z.x,b.y),K=vec4(k.x,b.du*k.y+b.dv*k.z+b.ds*k.w);k=properWorldK(e,K);z=properWorld(e);z+=.0002/max(length(k.yzw),1e-6)*k;return;}vec3 v=b.du*k.y+b.dv*k.z+b.ds*k.w+rate(i,z.x)*jj(b.y)*k.x;z.yzw=center(i,z.x)+ry(b.y,angle(i,z.x));k.yzw=ry(v,angle(i,z.x))+mouthVel(i,z.x)*k.x;float ep=.0002/ max(length(k.yzw),1e-6);z+=ep*k;}
+float seamFraction(vec4 z,vec4 Z,int chart){float f=1.;if(Z.w>LL())f=min(f,(LL()-z.w)/(Z.w-z.w));if(Z.w< -LL())f=min(f,(-LL()-z.w)/(Z.w-z.w));if(chart==3){if(Z.y>PI*.5)f=min(f,(PI*.5-z.y)/(Z.y-z.y));if(Z.y< -PI*.5)f=min(f,(-PI*.5-z.y)/(Z.y-z.y));}else if(length(Z.yz)>R()){vec2 d=Z.yz-z.yz;float A=dot(d,d),B=dot(z.yz,d),C=dot(z.yz,z.yz)-R()*R();f=min(f,(-B+sqrt(max(0.,B*B-A*C)))/max(A,1e-20));}return clamp(f,0.,1.);}
+vec3 radiate(vec3 c,float energy){float D=1./max(energy,.03);if(uColorShift){float lum=dot(c,vec3(.2126,.7152,.0722));vec3 shift=vec3(pow(D,-1.2),1.,pow(D,1.2));c*=shift;c*=lum/max(dot(c,vec3(.2126,.7152,.0722)),1e-6);}if(uDoppler)c*=clamp(pow(D,3.),.05,12.);return c*1.5/(1.+c*.35);}
+void main(){vec2 uv=(gl_FragCoord.xy*2.-uResolution)/uResolution.y;vec3 dir=normalize(uForward+uFov*(uv.x*uRight+(uv.y-uLensRise)*uUp));vec4 z=vec4(uTime,uEye),k=vec4(-1.,dir);int chart=uCameraChart,pair=uCameraPair;float travel=0.,error=0.,cachedScene=-1.;int events=0,steps=0;vec3 col=vec3(0.),cachedColor;bool done=false;int status=0,lastMouth=-1;
+ if(chart>0){vec3 d=normalize(vec3(uv*uFov,1.));z=uCameraZ;k=-uCameraFrame[0]+d.x*uCameraFrame[1]+d.y*uCameraFrame[2]+d.z*uCameraFrame[3];}
+ for(int it=0;it<uBudget;it++){steps=it+1;if(chart>0&&uTime-z.x>uLookback){status=2;break;}if(any(isnan(z))||any(isinf(z))||any(isnan(k))||any(isinf(k))||k.x>=0.){status=3;break;}
+ if(chart==0){float energy=max(abs(k.x),1e-6),dl=1e5;vec3 v=k.yzw/energy;float speed=length(v);if(abs(speed-1.)>.025){status=4;break;}v/=max(speed,1e-9);k.yzw=v*energy;
+ if(cachedScene<0.)cachedScene=scene(z.yzw,v,z.x,cachedColor);vec3 sceneColor=cachedColor;float sceneHit=cachedScene;
+ float nearest=1e5,frameDist=1e5;int hit=-1,frameId=0;bool possible=false;
+ for(int i=0;i<uCounts.x;i++){vec3 bound=z.yzw-center(i,0.);float rad=R()+aa()+.2+(i==7?uMotion.y:0.),b=dot(bound,v),cc=dot(bound,bound)-rad*rad;if(cc>0.&&(b>0.||b*b<cc))continue;possible=true;vec3 r=localPoint(i,z.yzw,z.x);float sd=length(vec2(max(length(r.xy)-R(),0.),r.z))-aa();float vmax=uMotion.x*(R()+aa()+.68);float boundSpeed=i==7?(1.+vmax)*inversesqrt(1.-vmax*vmax):1.+vmax;float safe=max(0.,sd)/boundSpeed;if(safe<nearest){nearest=safe;hit=i;}float fr=length(vec2(length(r.xy)-(R()+aa()+.12),r.z))-.045;fr=max(0.,fr)/boundSpeed;if(fr<frameDist){frameDist=fr;frameId=i;}}
+ if(!possible&&!uBody){col=radiate(sceneHit<1e4?sceneColor:sky(v),energy);done=true;break;}
+ if(frameDist<.002){col=radiate((frameId==0?vec3(.94,.51,.052):vec3(.055,.58,.80)),energy);done=true;break;}
+ if(nearest<.00008&&hit>=0){vec3 r=localPoint(hit,z.yzw,z.x),lv=ry(v+mouthVel(hit,z.x),-angle(hit,z.x))+rate(hit,z.x)*jj(r);float rho=length(r.xy);vec3 n=normalize(vec3(r.xy*(rho>R()?(rho-R())/max(rho,1e-9):0.),r.z));if(hit==7)lv=properLocalK(properLocal(z),k).yzw;if(dot(n,lv)<-.00001){pair=hit/2;enterMouth(hit,z,k,chart);events++;lastMouth=hit;continue;}nearest=.002;}
+ float bd=1e5;vec3 bc,bv;vec4 bz;
+ if(uBody){for(int side=0;side<uCounts.z;side++){int i=2*uBodyPair+side;vec3 r=localPoint(i,z.yzw,z.x);float kap=side==1?1.:-1.;vec4 q=vec4(i==7?properLocal(z).x:z.x,r.xy,kap*LL()+kap*(r.z-aa()));if(r.z>=aa()-.002&&length(r.xy)<R()+1.5){vec3 C,V;float d=bodyDistance(q,mat3(1.),C,V);if(d<bd){bd=d;bc=C;bv=V;bz=q;}}}
+ if(bd<.006){Geo G=geo(uBodyPair,bz,1,true);vec4 U=vec4(1.,bv),kk=k;int side=bz.w>0.?1:0,i=2*uBodyPair+side;vec3 r=localPoint(i,z.yzw,z.x),lv=ry(k.yzw-mouthVel(i,z.x)*k.x,-angle(i,z.x))-rate(i,z.x)*jj(r)*k.x;if(i==7){vec4 e=properLocal(z);kk=properLocalK(e,k);lv=kk.yzw;}kk.yzw=vec3(lv.xy,(side==1?1.:-1.)*lv.z);float en=metricDot(G,kk,U)/sqrt(max(-metricDot(G,U,U),1e-6));col=radiate(bc,en);done=true;break;}}
+ dl=min(min(nearest,frameDist),sceneHit);dl=min(dl,bd*.25);dl=clamp(dl,.00005,12.);
+ if(sceneHit<=dl+.00001){col=radiate(sceneColor,energy);done=true;break;}
+ z+=k*(dl/energy);travel+=dl;cachedScene-=dl;if(length(z.yzw)>100.&&dl>4.){col=radiate(sky(v),energy);done=true;break;}
+ }else{cachedScene=-1.;Geo G=geo(pair,z,chart,false);float en=abs(k.x);vec4 tangent=G.E*k;float nm=abs(dot(tangent,tangent)-G.L*G.L*k.x*k.x)/max(en*en,1e-8);error=max(error,nm);if(nm>.04){status=5;break;}
+ float bd=1e5;vec3 bc,bv;if(uBody&&pair==uBodyPair&&chart==1){bd=bodyDistance(z,tangentMap(G),bc,bv);if(bd<.006){vec4 U=vec4(1.,bv);float e=metricDot(G,k,U)/sqrt(max(-metricDot(G,U,U),1e-6));col=radiate(bc,e);done=true;break;}}
+ float quality=sqrt(uStep/.06),stiffness=pair==0?1.+abs(G.m.x)*abs(G.f.y):pair==1?1.+PI*abs(G.f.y):1.;float dl=min(uStep/max(en,1e-7),.06*quality/max(abs(k.w)*stiffness,1e-7));dl=min(dl,.055*quality*hh()/max(abs(k.w),1e-7));if(chart==3)dl=min(dl,.08*quality/max(max(abs(k.y),abs(k.z)),1e-7));dl=min(dl,max(.001,bd*.2)/max(en,1e-7));
+ vec4 Z=z,K=k;float lo=0.,hi=dl;int rejected=0,bisected=0;bool refining=false,finalTrial=false;
+ // One RK call site serves error rejection and seam bisection. Besides reducing
+ // instructions, it avoids pathological inlining in Windows shader compilers.
+ for(int attempt=0;attempt<uReject+uRefine+3;attempt++){
+  rk4(pair,z,k,chart,dl,Z,K);if(finalTrial)break;
+  float fraction=seamFraction(z,Z,chart);
+  if(!refining){Geo trial=geo(pair,Z,chart,false);vec4 tangentEnd=trial.E*K;float drift=abs(dot(tangentEnd,tangentEnd)-trial.L*trial.L*K.x*K.x)/max(K.x*K.x,1e-9);if(drift>=nm+.00008*pow(uStep/.06,2.)&&rejected<uReject){dl*=.5;rejected++;continue;}if(fraction>=.999999)break;refining=true;hi=dl;lo=0.;dl*=.5;}
+  else{if(fraction<.999999)hi=dl;else lo=dl;bisected++;if(bisected>=uRefine){dl=hi;finalTrial=true;}else dl=(lo+hi)*.5;}
+ }
+ Geo accepted=geo(pair,Z,chart,false);vec4 ak=accepted.E*K;float preProjection=abs(dot(ak,ak)-accepted.L*accepted.L*K.x*K.x)/max(K.x*K.x,1e-9);error=max(error,preProjection);if(preProjection>.02){status=5;break;}z=Z;k=nullProject(accepted,K);travel+=dl*en;
+ if(abs(z.w)>=LL()-.000001&&z.w*k.w>0.){leaveMouth(pair,chart,z,k);chart=0;events++;continue;}
+ if(chart==3&&abs(z.y)>=PI*.5-.000001&&z.y*k.y>0.){float sig=sign(z.y),cp=cos(z.z),sp=sin(z.z),b=aa()-hh()*cos(z.w/hh());vec2 radial=-sig*b*k.y*vec2(cp,sp),azimuth=R()*k.z*vec2(-sp,cp);z.yz=R()*vec2(cp,sp)*(1.-.000001);k.yz=radial+azimuth;chart=sig>0.?1:2;events++;}
+ else if(chart!=3&&length(z.yz)>=R()-.000001&&dot(z.yz,k.yz)>0.){float sig=chart==1?1.:-1.,ph=atan(z.z,z.y),b=aa()-hh()*cos(z.w/hh()),rad=dot(z.yz,k.yz)/max(length(z.yz),1e-9),az=(-sin(ph)*k.y+cos(ph)*k.z)/R();z.yz=vec2(sig*(PI*.5-.000001),ph);k.yz=vec2(-sig*rad/b,az);chart=3;events++;}
+ }
+ }
+ if(!done){if(status>=3)col=vec3(1.,.03,.55);else if(status==2)col=mix(vec3(.13,.17,.22),vec3(.3,.35,.4),step(.5,fract((gl_FragCoord.x+gl_FragCoord.y)/12.)));else col=mix(vec3(.14,.07,.23),vec3(.47,.19,.58),step(.5,fract((gl_FragCoord.x-gl_FragCoord.y)/14.)));}
+ if(uDebug==1)col=vec3(float(steps)/float(uBudget),float(events)/10.,min(error*1000.,1.));if(uDebug==2)col=vec3(clamp(error*10000.,0.,1.),.15,done?.3:0.);if(uDebug==3)col=vec3(float(done?0:status==0?1:status)/255.,float(min(steps,255))/255.,float(min(events,255))/255.);
+ vec3 displayRGB=uDebug==3?col:pow(max(col,vec3(0.)),vec3(1./2.2));
+ outColor=vec4(uDebug==0&&done?displayCurve(min(displayRGB,1.)):displayRGB,1.);
+}
+</script><script>const cv=document.createElement('canvas'), gl=cv.getContext('webgl2',{alpha:false,depth:false,antialias:false,preserveDrawingBuffer:true});
+if(!gl)throw Error('Field WebGL2 unavailable');
+const prog=gl.createProgram();
+for(const [kind,id] of [[gl.VERTEX_SHADER,'vert'],[gl.FRAGMENT_SHADER,'frag']]){
+  const sh=gl.createShader(kind);gl.shaderSource(sh,document.getElementById(id).textContent);gl.compileShader(sh);gl.attachShader(prog,sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+}
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);gl.bindVertexArray(gl.createVertexArray());
+const loc=n=>gl.getUniformLocation(prog,n), f=(n,x)=>gl.uniform1f(loc(n),x),i=(n,x)=>gl.uniform1i(loc(n),x);
+const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,16,2,0,gl.RGBA,gl.FLOAT,null);
+gl.uniform3f(loc('uParams'),1.533333,.766667,.345);gl.uniform4f(loc('uMotion'),.90/55,0.,0.,2.);
+gl.uniform4i(loc('uCounts'),2,3,2,7);i('uRKStages',4);i('uRefine',6);i('uReject',4);
+f('uStep',.08);f('uLookback',150.);i('uBudget',3200);i('uColorShift',1);i('uDoppler',1);
+i('uCameraChart',0);i('uCameraPair',0);i('uBody',0);
+window.fieldFrame=(k,diagnostic=0)=>{
+  const w=960,h=1080;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  gl.viewport(0,0,w,h);gl.uniform2f(loc('uResolution'),w,h);
+  // Lens at the upper quarter of the physical diameter, with a horizontal optical axis.
+  
+  const progress=Math.min(1,Math.max(0,(k-1114)/72));
+  const q=progress**3*(10+progress*(-15+6*progress));
+  // The final optical axis is normal to A's stopped face.
+  const facing=.90*(14.75+.80-.45-.875)-4*Math.PI, range=12.35;
+  const z=15.6+(-.75+range*Math.cos(facing)-15.6)*q;
+  const x=.30+(-3.4+range*Math.sin(facing)-.30)*q;
+  const yaw=facing*(q+.55*q*(1-q));
+  f('uLensRise',.277*q);
+  gl.uniform3f(loc('uEye'),x,1.15,z);
+  gl.uniform3f(loc('uForward'),-Math.sin(yaw),0,-Math.cos(yaw));gl.uniform3f(loc('uRight'),Math.cos(yaw),0,-Math.sin(yaw));gl.uniform3f(loc('uUp'),0,1,0);
+  
+  const initial=Math.tan(52*Math.PI/360),final=Math.tan(26.13*Math.PI/360);
+  f('uFov',initial*Math.pow(final/initial,q));f('uTime',k/60*55+z+q*(range-z));i('uDebug',diagnostic);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  return cv;
+};
+</script>

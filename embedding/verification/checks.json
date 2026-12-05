@@ -1,0 +1,21 @@
+{
+  "source": {
+    "chapters": 16,
+    "duration": 197.46666666666664
+  },
+  "handoff": [
+    {
+      "width": 640,
+      "height": 360,
+      "changedChannels": 0,
+      "maxDifference": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "changedChannels": 0,
+      "maxDifference": 0
+    }
+  ],
+  "pageErrors": []
+}

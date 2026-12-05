@@ -1,0 +1,16 @@
+{
+  "wall_seconds": 2.4720916000005673,
+  "rigid": {
+    "offset": 0,
+    "quadrature_order": 14,
+    "wall_seconds": 1.533401499998945,
+    "center_velocity_chart": [
+      -5.063144874879923e-05,
+      -0.3999999952627357
+    ],
+    "omega_world": -9.743524310317484e-05,
+    "speed": 0.3999999984671652,
+    "energy_drift": 7.931155732165962e-13,
+    "rhs_evaluations": 4229
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "vertexCompileSeconds": 0.03156979999039322,
+  "fourSeparateFeedbackOutputsLinked": true,
+  "log": "Vertex info\n-----------\n0(101) : warning C7050: \"pmHitFrame.z\" might be used before being initialized\n0(101) : warning C7050: \"pmHitFrame.a\" might be used before being initialized\n0(101) : warning C7050: \"pmHitFrame.w\" might be used before being initialized\n0(101) : warning C7050: \"pmHitEvent\" might be used before being initialized\n0(101) : warning C7050: \"pmHitK\" might be used before being initialized\n"
+}

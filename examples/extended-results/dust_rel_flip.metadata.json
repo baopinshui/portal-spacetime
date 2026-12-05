@@ -1,0 +1,135 @@
+{
+  "source": "rebuild-11\\highres\\production\\dust_rel_flip\\simulation.h5",
+  "sourceConfig": {
+    "id": "dust_rel_flip",
+    "metric": "common-motion-flat",
+    "c": 1.0,
+    "n": 128,
+    "particles": 16641,
+    "geometry": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.1909859317102744,
+      "axis_distance": 3,
+      "center_speed": 0.4
+    },
+    "start": -6,
+    "end": 48,
+    "integrator": "DOP853 on exact invariant px=0, ps=-gamma*v",
+    "rtol": 2e-13,
+    "atol": 2e-15,
+    "max_step": 0.02,
+    "extension": "y-translation symmetry restores the complete cube"
+  },
+  "c": 1,
+  "geometry": {
+    "motion": "orbit",
+    "radius": 3,
+    "exitX": -10,
+    "entryX": 3,
+    "speed": 0.4,
+    "omega": 0.13333333333333333
+  },
+  "kind": "尘埃立方体 · 翻转 · 薄片恢复",
+  "matter": "dust",
+  "surfaceN": 32,
+  "offset": 0,
+  "stressUnit": "",
+  "stressDefinition": "none: noninteracting particles",
+  "strainDefinition": "max abs principal rest-frame engineering strain of particle-label map; gradients on original 129x129 sheet; Y restored by translation symmetry",
+  "displayHz": 30,
+  "volumeRestoration": "q(X,Y,Z,t)=(sheet_x(X,Z,t),Y,sheet_s(X,Z,t)); p_y=0; metric independent of Y inside validated face domain",
+  "initialStrainMax": 2.546851618490109e-13,
+  "maxThroatRadius": 0.641660213470459,
+  "metric": "common-motion-flat",
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "formatRevision": 2,
+  "frames": 1621,
+  "vertices": 9521,
+  "triangles": 12288,
+  "nodes": 767,
+  "blocks": 27,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 270,
+  "patches": 384,
+  "volumeN": 16,
+  "start": -6.0,
+  "end": 48.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 0.17202624678611755,
+  "maxStress": 0.0,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1621,
+        9521,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 246936656
+    },
+    "stress": {
+      "offset": 246936656,
+      "shape": [
+        1621,
+        9521
+      ],
+      "dtype": "float32",
+      "bytes": 61734164
+    },
+    "material": {
+      "offset": 308670820,
+      "shape": [
+        9521,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 114252
+    },
+    "triangles": {
+      "offset": 308785072,
+      "shape": [
+        12288,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 147456
+    },
+    "bounds": {
+      "offset": 308932528,
+      "shape": [
+        3,
+        27,
+        767,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 2982096
+    },
+    "fineBounds": {
+      "offset": 311914624,
+      "shape": [
+        3,
+        270,
+        384,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 9953280
+    },
+    "volumeMap": {
+      "offset": 321867904,
+      "shape": [
+        4913
+      ],
+      "dtype": "int32",
+      "bytes": 19652
+    }
+  }
+}

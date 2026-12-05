@@ -1,0 +1,299 @@
+{
+  "metric": "common-motion-flat",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "shots": [
+    {
+      "id": "00_rel_center_overview",
+      "name": "rel_center",
+      "asset": "rel_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\00_rel_center_overview.scene.json",
+      "capture": "newmetric-00_rel_center_overview",
+      "group": "40",
+      "view": "overview"
+    },
+    {
+      "id": "rel_entry",
+      "name": "rel_center",
+      "asset": "rel_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\rel_entry.scene.json",
+      "capture": "newmetric-rel_entry",
+      "group": "40",
+      "view": "entry"
+    },
+    {
+      "id": "rel_exit",
+      "name": "rel_center",
+      "asset": "rel_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\rel_exit.scene.json",
+      "capture": "newmetric-rel_exit",
+      "group": "40",
+      "view": "exit"
+    },
+    {
+      "id": "soft_entry",
+      "name": "soft_center",
+      "asset": "soft_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\soft_entry.scene.json",
+      "capture": "newmetric-soft_entry",
+      "group": "40",
+      "view": "entry"
+    },
+    {
+      "id": "soft_exit",
+      "name": "soft_center",
+      "asset": "soft_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\soft_exit.scene.json",
+      "capture": "newmetric-soft_exit",
+      "group": "40",
+      "view": "exit"
+    },
+    {
+      "id": "hard_entry",
+      "name": "hard_center",
+      "asset": "hard_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\hard_entry.scene.json",
+      "capture": "newmetric-hard_entry",
+      "group": "40",
+      "view": "entry"
+    },
+    {
+      "id": "hard_exit",
+      "name": "hard_center",
+      "asset": "hard_center.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\hard_exit.scene.json",
+      "capture": "newmetric-hard_exit",
+      "group": "40",
+      "view": "exit"
+    },
+    {
+      "id": "01_rel_roll_overview",
+      "name": "rel_roll",
+      "asset": "rel_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\01_rel_roll_overview.scene.json",
+      "capture": "newmetric-01_rel_roll_overview",
+      "group": "110",
+      "view": "overview"
+    },
+    {
+      "id": "02_rel_roll_entry",
+      "name": "rel_roll",
+      "asset": "rel_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\02_rel_roll_entry.scene.json",
+      "capture": "newmetric-02_rel_roll_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "02_rel_roll_exit",
+      "name": "rel_roll",
+      "asset": "rel_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\02_rel_roll_exit.scene.json",
+      "capture": "newmetric-02_rel_roll_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "03_si_soft_roll_entry",
+      "name": "si_soft_roll",
+      "asset": "si_soft_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\03_si_soft_roll_entry.scene.json",
+      "capture": "newmetric-03_si_soft_roll_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "03_si_soft_roll_exit",
+      "name": "si_soft_roll",
+      "asset": "si_soft_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\03_si_soft_roll_exit.scene.json",
+      "capture": "newmetric-03_si_soft_roll_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "04_si_hard_roll_entry",
+      "name": "si_hard_roll",
+      "asset": "si_hard_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\04_si_hard_roll_entry.scene.json",
+      "capture": "newmetric-04_si_hard_roll_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "04_si_hard_roll_exit",
+      "name": "si_hard_roll",
+      "asset": "si_hard_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\04_si_hard_roll_exit.scene.json",
+      "capture": "newmetric-04_si_hard_roll_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "05_dust_rel_roll_entry",
+      "name": "dust_rel_roll",
+      "asset": "dust_rel_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\05_dust_rel_roll_entry.scene.json",
+      "capture": "newmetric-05_dust_rel_roll_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "05_dust_rel_roll_exit",
+      "name": "dust_rel_roll",
+      "asset": "dust_rel_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\05_dust_rel_roll_exit.scene.json",
+      "capture": "newmetric-05_dust_rel_roll_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "06_dust_si_roll_entry",
+      "name": "dust_si_roll",
+      "asset": "dust_si_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\06_dust_si_roll_entry.scene.json",
+      "capture": "newmetric-06_dust_si_roll_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "06_dust_si_roll_exit",
+      "name": "dust_si_roll",
+      "asset": "dust_si_roll.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\06_dust_si_roll_exit.scene.json",
+      "capture": "newmetric-06_dust_si_roll_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "07_rel_flip_edge_far_overview",
+      "name": "rel_flip_edge_far",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\07_rel_flip_edge_far_overview.scene.json",
+      "capture": "newmetric-07_rel_flip_edge_far_overview",
+      "group": "110",
+      "view": "overview"
+    },
+    {
+      "id": "08_rel_flip_edge_far_entry",
+      "name": "rel_flip_edge_far",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\08_rel_flip_edge_far_entry.scene.json",
+      "capture": "newmetric-08_rel_flip_edge_far_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "08_rel_flip_edge_far_exit",
+      "name": "rel_flip_edge_far",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\08_rel_flip_edge_far_exit.scene.json",
+      "capture": "newmetric-08_rel_flip_edge_far_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "09_dust_rel_flip_overview",
+      "name": "dust_rel_flip",
+      "asset": "dust_rel_flip.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\09_dust_rel_flip_overview.scene.json",
+      "capture": "newmetric-09_dust_rel_flip_overview",
+      "group": "110",
+      "view": "overview"
+    },
+    {
+      "id": "10_dust_rel_flip_entry",
+      "name": "dust_rel_flip",
+      "asset": "dust_rel_flip.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\10_dust_rel_flip_entry.scene.json",
+      "capture": "newmetric-10_dust_rel_flip_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "10_dust_rel_flip_exit",
+      "name": "dust_rel_flip",
+      "asset": "dust_rel_flip.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\10_dust_rel_flip_exit.scene.json",
+      "capture": "newmetric-10_dust_rel_flip_exit",
+      "group": "110",
+      "view": "exit"
+    },
+    {
+      "id": "11_dust_si_flip_entry",
+      "name": "dust_si_flip",
+      "asset": "dust_si_flip.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\11_dust_si_flip_entry.scene.json",
+      "capture": "newmetric-11_dust_si_flip_entry",
+      "group": "110",
+      "view": "entry"
+    },
+    {
+      "id": "11_dust_si_flip_exit",
+      "name": "dust_si_flip",
+      "asset": "dust_si_flip.psolid.gz",
+      "scene": "D:\\传送门\\视频输出\\新度规高精度\\11_dust_si_flip_exit.scene.json",
+      "capture": "newmetric-11_dust_si_flip_exit",
+      "group": "110",
+      "view": "exit"
+    }
+  ],
+  "segments110": [
+    {
+      "index": 1,
+      "name": "rel_roll",
+      "view": "overview"
+    },
+    {
+      "index": 2,
+      "name": "rel_roll",
+      "view": "split"
+    },
+    {
+      "index": 3,
+      "name": "si_soft_roll",
+      "view": "split"
+    },
+    {
+      "index": 4,
+      "name": "si_hard_roll",
+      "view": "split"
+    },
+    {
+      "index": 5,
+      "name": "dust_rel_roll",
+      "view": "split"
+    },
+    {
+      "index": 6,
+      "name": "dust_si_roll",
+      "view": "split"
+    },
+    {
+      "index": 7,
+      "name": "rel_flip_edge_far",
+      "view": "overview"
+    },
+    {
+      "index": 8,
+      "name": "rel_flip_edge_far",
+      "view": "split"
+    },
+    {
+      "index": 9,
+      "name": "dust_rel_flip",
+      "view": "overview"
+    },
+    {
+      "index": 10,
+      "name": "dust_rel_flip",
+      "view": "split"
+    },
+    {
+      "index": 11,
+      "name": "dust_si_flip",
+      "view": "split"
+    }
+  ]
+}

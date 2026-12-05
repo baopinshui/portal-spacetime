@@ -1,0 +1,2 @@
+(function(){var s=app.project.activeSequence,T=Number(s.timebase);if(app.project.path!==File("D:/传送门/剪辑/传送门.prproj").fsName||s.name!=="传送门")throw Error("工程不符");app.enableQE();var q=qe.project.getActiveSequence(),one=new Time();one.ticks=String(T);for(var i=0;i<4;i++){var n=[47200,47520,47900,48200][i],t=new Time();t.ticks=String(n*T);q.exportFramePNG(t.getFormatted(one,108),File("D:/传送门/tmp/line-sync-1202c/cue"+i+".png").fsName);}s.setPlayerPosition("205558214400000");return s.getPlayerPosition().ticks;})()
+

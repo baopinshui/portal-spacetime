@@ -1,0 +1,2 @@
+(function(){var p=app.project,s=p.activeSequence,T=Number(s.timebase),out=[];if(p.path!==File("D:/传送门/剪辑/传送门.prproj").fsName)throw Error("project");for(var k=0;k<s.videoTracks.numTracks;k++){var cs=s.videoTracks[k].clips;for(var j=0;j<cs.numItems;j++){var c=cs[j];if(c.end.ticks/T<=27500||c.start.ticks/T>=28650)continue;out.push([k,c.name,c.start.ticks/T,c.end.ticks/T,c.inPoint.ticks/T,c.outPoint.ticks/T,c.projectItem.getMediaPath(),c.components.numItems,c.getSpeed()].join(" / "));}}return out.join("\n");})();
+

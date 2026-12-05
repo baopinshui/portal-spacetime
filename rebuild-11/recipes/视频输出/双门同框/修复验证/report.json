@@ -1,0 +1,57 @@
+{
+  "frames": [
+    {
+      "second": 6.0,
+      "oldMedianMS": 134.99910000246018,
+      "oldStatuses": {
+        "0": 2073600
+      },
+      "newMedianMS": 118.95410000579432,
+      "newStatuses": {
+        "0": 2073600
+      },
+      "speedup": 1.1348839594085811
+    },
+    {
+      "second": 7.0,
+      "oldMedianMS": 134.92779998341575,
+      "oldStatuses": {
+        "0": 2073600
+      },
+      "newMedianMS": 116.97689996799454,
+      "newStatuses": {
+        "0": 2073600
+      },
+      "speedup": 1.1534567937800768
+    },
+    {
+      "second": 8.0,
+      "oldMedianMS": 132.0172999985516,
+      "oldStatuses": {
+        "0": 2073600
+      },
+      "newMedianMS": 125.43299997923896,
+      "newStatuses": {
+        "0": 2073600
+      },
+      "speedup": 1.0524925659148905
+    }
+  ],
+  "dataColor": {
+    "0": {
+      "opaqueBodyPixels": 7195,
+      "maxChannelDifference": 199,
+      "meanChannelDifference": 45.611906416492936
+    },
+    "1": {
+      "opaqueBodyPixels": 7195,
+      "maxChannelDifference": 0,
+      "meanChannelDifference": 0.0
+    },
+    "2": {
+      "opaqueBodyPixels": 7195,
+      "maxChannelDifference": 0,
+      "meanChannelDifference": 0.0
+    }
+  }
+}

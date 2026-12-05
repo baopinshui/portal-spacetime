@@ -1,0 +1,354 @@
+{
+  "params": {
+    "R": 2,
+    "a": 0.3,
+    "h": 0.12
+  },
+  "mouths": [
+    {
+      "center": [
+        7.5,
+        0,
+        1.65
+      ],
+      "basis": [
+        [
+          0.11809703415256118,
+          0,
+          0.993002059677808
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -0.993002059677808,
+          0,
+          0.11809703415256118
+        ]
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "clock": 0,
+      "gluing": {
+        "twist": 0,
+        "handedness": "preserve"
+      },
+      "unitC": 1
+    },
+    {
+      "center": [
+        -5.7,
+        0,
+        296.7047466666667
+      ],
+      "basis": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "velocity": [
+        0,
+        0,
+        -0.8
+      ],
+      "clock": 0,
+      "unitC": 1
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "name": "四象限地板",
+      "type": "plane",
+      "chart": 0,
+      "position": [
+        0,
+        -3.5,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.5,
+        1,
+        1
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "style": 0
+    },
+    {
+      "id": "A-rim-clock",
+      "name": "A-rim-clock",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        6.294541036180331,
+        -0.42,
+        0.9977970511054001
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "time": 0,
+      "proper": 216.5,
+      "color": [
+        0.98,
+        0.63,
+        0.12
+      ],
+      "style": 0
+    },
+    {
+      "id": "B-rim-clock",
+      "name": "B-rim-clock",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        -4.8500000000000005,
+        0.27,
+        295.9727466666667
+      ],
+      "velocity": [
+        0,
+        0,
+        -0.8
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.43,
+        0.43,
+        0.43
+      ],
+      "time": 0,
+      "proper": 215.524,
+      "color": [
+        0.08,
+        0.83,
+        0.91
+      ],
+      "style": 0
+    },
+    {
+      "id": "ground-clock-left",
+      "name": "ground-clock-left",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        9.8,
+        -2.8,
+        -0.85
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        58,
+        0,
+        0
+      ],
+      "size": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "time": 0,
+      "proper": 216.5,
+      "color": [
+        0.98,
+        0.63,
+        0.12
+      ],
+      "style": 0
+    },
+    {
+      "id": "ground-clock-right",
+      "name": "ground-clock-right",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        -8.65,
+        -2.8,
+        -5.35
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        20,
+        0,
+        0
+      ],
+      "size": [
+        0.7,
+        0.7,
+        0.7
+      ],
+      "time": 0,
+      "proper": 216.5,
+      "color": [
+        0.98,
+        0.63,
+        0.12
+      ],
+      "style": 0
+    },
+    {
+      "id": "incoming-lab-clock",
+      "name": "incoming-lab-clock",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        -6.08,
+        0.94,
+        5.4
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.54,
+        0.54,
+        0.54
+      ],
+      "time": 0,
+      "proper": 216.5,
+      "color": [
+        0.97,
+        0.68,
+        0.22
+      ],
+      "style": 0
+    }
+  ],
+  "camera": {
+    "mode": "static",
+    "state": {
+      "pair": 0,
+      "chart": 0,
+      "q": [
+        -11.5,
+        16,
+        -14
+      ]
+    },
+    "U": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "E": [
+      [
+        0,
+        -0.8405710350936327,
+        0,
+        0.5417013337270077
+      ],
+      [
+        0,
+        0.31559597382742954,
+        0.8127580015629905,
+        0.48971789042187347
+      ],
+      [
+        0,
+        0.4402720934439695,
+        -0.5826014339969768,
+        0.6831808346544355
+      ]
+    ],
+    "beta": 0,
+    "gamma": 1,
+    "frameError": 2.220446049250313e-16,
+    "speed": 2.4,
+    "acceleration": 0.7,
+    "coordinateTime": 258.83174129160733,
+    "properTime": 258.83174129160733,
+    "transitions": 0,
+    "lastError": "",
+    "frozen": false,
+    "lastAdvance": null
+  },
+  "settings": {
+    "transferEnabled": false,
+    "lightSpeed": 1,
+    "fov": 50,
+    "scale": 1,
+    "timeScale": 0,
+    "keySmoothing": 0.18,
+    "mouseSmoothing": 0.12,
+    "rayMode": 0,
+    "rayMix": 0,
+    "rayTransition": 1,
+    "brakeDuration": 1,
+    "diagramPair": "nearest",
+    "step": 0.1,
+    "budget": 512,
+    "tint": false,
+    "doppler": true,
+    "colorShift": true,
+    "brightnessMin": 0.5,
+    "brightnessMax": 2,
+    "fogDistance": 0,
+    "debug": 0,
+    "exposure": 1.5
+  }
+}

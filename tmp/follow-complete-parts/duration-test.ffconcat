@@ -1,0 +1,5 @@
+ffconcat version 1.0
+file 'segment-00.mp4'
+duration 2.0
+file 'segment-01.mp4'
+duration 2.0

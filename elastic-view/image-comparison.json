@@ -1,0 +1,18 @@
+[
+  {
+    "a": "rel-640-generic.png",
+    "b": "rel-640-direct.png",
+    "meanMaxChannelDifference": 0.0006575520833333333,
+    "maximum": 8,
+    "pixelsOver2": 3,
+    "pixelsOver16": 0
+  },
+  {
+    "a": "rel-640-orbit.png",
+    "b": "rel-640-direct.png",
+    "meanMaxChannelDifference": 0.08708984375,
+    "maximum": 35,
+    "pixelsOver2": 2961,
+    "pixelsOver16": 252
+  }
+]

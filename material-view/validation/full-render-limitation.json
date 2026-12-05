@@ -1,0 +1,11 @@
+{
+  "backend": "ANGLE Vulkan SwiftShader CPU",
+  "hardwareGPUUsed": false,
+  "materialFullDrawPassed": false,
+  "materialFailure": "LLVM ERROR: Local variable exceeds stack size limit",
+  "ordinaryBaselineFullDrawPassed": false,
+  "ordinaryBaselineFailure": "Native process exited with code 1 after renderer identification; no Python traceback",
+  "shaderCompilation": "All seven delivered shaders pass glslang validation",
+  "browserColdStartValidated": false,
+  "hardwareFPSMeasured": false
+}

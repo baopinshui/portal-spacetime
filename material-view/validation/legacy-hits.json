@@ -1,0 +1,23 @@
+{
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA-572.47.0.0)",
+  "scenes": {
+    "rel_center": {
+      "maxPositionErrorM": 4.76837158203125e-07,
+      "maxTimeErrorSeconds": 7.099969341339804e-08,
+      "maxHitDistanceErrorM": 1.3642013073009163e-07,
+      "hitRays": 5
+    },
+    "rel_roll": {
+      "maxPositionErrorM": 2.3499366008650213e-07,
+      "maxTimeErrorSeconds": 0.0,
+      "maxHitDistanceErrorM": 1.3828277587932258e-07,
+      "hitRays": 5
+    },
+    "hard_center": {
+      "maxPositionErrorM": 4.76837158203125e-07,
+      "maxTimeErrorSeconds": 6.058449459700241e-16,
+      "maxHitDistanceErrorM": 1.3642013073009163e-07,
+      "hitRays": 5
+    }
+  }
+}

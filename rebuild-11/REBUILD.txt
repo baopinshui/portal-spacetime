@@ -1,0 +1,45 @@
+重建入口（2026-11-17）
+
+保留的11个物理场景：
+1 rel_center：轴距3，中心速度0.4，正中静止方块，c=1，软弹性。
+2 soft_center：同上，真实光速，SI软材料。
+3 hard_center：同上，真实光速，SI硬材料。
+4 rel_roll：固定中心，法向滚转0.25 rad/s，方块以0.5正中入射，c=1。
+5 si_soft_roll：同上，真实光速，SI软材料。
+6 si_hard_roll：同上，真实光速，SI硬材料。
+7 rel_flip_edge_far：轴距2，中心速度0.4，方块向远离转轴方向偏移1，c=1。
+8 dust_rel_flip：场景1的无内力尘埃。
+9 dust_si_flip：场景2的无内力尘埃。
+10 dust_rel_roll：场景4的无内力尘埃。
+11 dust_si_roll：场景5的无内力尘埃。
+另一端均静止；保持手性拼接，twist=0；R=2，方块固有半边长0.44。
+新非惯性几何 a=0.3，h=0.6/pi，L=a。只在正面区求解；计算检查穿越时未碰到门框。
+软材料比模量 mu/rho=0.18，muv/rho=0.10，lambda=0，Maxwell松弛0.4s。
+SI密度1000，软mu=180Pa、muv=100Pa；硬mu=4.5GPa、muv=2.5GPa。
+
+新求解器：
+rel/solver.cpp、soft/solver.cpp 是新度规的完整非线性求解器，分别为 c=1 和稳定SI极限。
+hardflip 与 hardroll 是新度规的小应变模态计算，保持旧材料模型。
+run_fem.py <id> [n] 可重算五组FEM；本次n=8，dt<=1/300，输出30Hz。
+run_dust.py 重算四组尘埃；翻转DOP853，滚转解析模板。
+hardflip/hard_elastic.py --p 4 --dt 0.008333333333333333 --cases center
+hardroll/hard.py --p 4 --dt 0.008333333333333333 --end 60
+export_modal.py flip / roll 将模态解采样到统一预览格式；make_preview.py 输出页面和60fps总览视频。
+提高硬材料阶数时，hardflip/hard_elastic.py 的 PMAX 必须同步提高，删除新生成的forcing缓存后重新积分载荷；export_modal.py 的路径也要对应阶数和频率。
+本次硬材料滚转只保留领先刚体运动与小应变模态，尚未运行高精度阶段的一阶整体运动反馈审计。不能把低分辨率预览当作最终高精度报告。
+
+正式视频重建：
+recipes/视频输出 保存旧成片的相机场景、render设置、manifest和制作记录；只保留描述，无视频或图像备份。
+中心扫过三组：30秒、1800帧，每组10秒，入口/出口画面布局及相机见对应scene.json。
+滚转与翻转十一段：110秒、6600帧，镜头顺序见manifest.json；overview整画幅，split由entry/exit配对裁切拼接。
+正式视频统一1920×1080、60fps。elastic-view/assemble_extended_video.py 保存精确ffmpeg裁切、标签和拼接命令。
+elastic-view/rerender_center_videos.py 保存三组对照的拼接命令。
+elastic-view/extended_video_scenes.py、extended_video_batch.py、render_movie.py、render_extended.py 与导出/捕获源码保留。
+重建时先把新模拟导出为新的psolid/metadata，再将recipes中的场景与manifest恢复到工作路径并修改几何h和数据版本；重新捕获渲染输入，禁止使用旧几何缓存。
+旧离线导出器还需对接新结果格式和新度规，这一步尚未作为本次形状预览的一部分实施。
+
+当前预览：
+preview.html可选择11组，覆盖完整保存时段，拖动旋转视角；preview.mp4为12秒11宫格总览，60fps。
+仅展示统一门坐标下的形状，不包含光线传播、相对论光学、正式应力着色。
+metric-verification.json：126个采样与当前v3.3使用的度规模块比较。
+results/*/summary.json：本次低分辨率计算检查；能量漂移不是空间离散误差界。

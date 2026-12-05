@@ -1,0 +1,31 @@
+{
+  "offset": 0,
+  "quadrature_order": 14,
+  "wall_seconds": 1.533401499998945,
+  "center_velocity_chart": [
+    -5.063144874879923e-05,
+    -0.3999999952627357
+  ],
+  "omega_world": -9.743524310317484e-05,
+  "speed": 0.3999999984671652,
+  "energy_drift": 7.931155732165962e-13,
+  "rhs_evaluations": 4229,
+  "label": "center",
+  "method": "linear viscoelastic Legendre Ritz about volume-integrated rigid motion",
+  "polynomial_order": 4,
+  "elastic_modes": 47,
+  "dt": 0.00833333333333333,
+  "mu_over_rho": 4500000.0,
+  "muv_over_rho": 2500000.0,
+  "relax_seconds": 0.4,
+  "density_kg_m3": 1000.0,
+  "max_displacement_m": 5.679405676490137e-10,
+  "max_principal_strain": 1.6577045484250237e-09,
+  "max_elastic_velocity_m_s": 1.3269872572788078e-09,
+  "nonrigid_v_rms_final": 9.390647797046886e-22,
+  "heat_specific_final": 2.7826773741590648e-12,
+  "heat_clipping_sum": 4.9412474345144554e-39,
+  "neglected_acceleration_residual_max": 3.56505843118613e-10,
+  "rim_clearance": 1.3575268735441524,
+  "elastic_wall_seconds": 3.7801827999992383
+}

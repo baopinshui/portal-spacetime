@@ -1,0 +1,22 @@
+{
+  "version": "3.9.7",
+  "shaderSHA256": "68129de9ba2ff692c6382d4f10130aa6d2d5a34a7042c6aa6ecbcd2d532d94e0",
+  "renderSeconds": {
+    "rel_entry": 211.27412100002402,
+    "rel_exit": 152.69379540003138,
+    "soft_entry": 191.04957500001183,
+    "soft_exit": 140.59399570000824,
+    "hard_entry": 177.28594390000217,
+    "hard_exit": 111.01362240000162
+  },
+  "totalSeconds": 1055.431615300011,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "frames": 1800,
+  "durationSeconds": 30,
+  "physicalColor": "Stress/strain colors bypass relativistic color and intensity transforms; ordinary textures retain them.",
+  "fullDecodePassed": true
+}

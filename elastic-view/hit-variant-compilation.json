@@ -1,0 +1,51 @@
+[
+  {
+    "shader": "fragmentShader.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.022363999974913895,
+    "compileAndLinkSeconds": 10.0502567999647,
+    "log": ""
+  },
+  {
+    "shader": "thinFragmentShader.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.029163500003051013,
+    "compileAndLinkSeconds": 8.640372800000478,
+    "log": ""
+  },
+  {
+    "shader": "mapUnits.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.026103799988050014,
+    "compileAndLinkSeconds": 14.101189300010446,
+    "log": ""
+  },
+  {
+    "shader": "resolveSolid.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.03334169997833669,
+    "compileAndLinkSeconds": 22.074733299959917,
+    "log": ""
+  },
+  {
+    "shader": "direct.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.03348089999053627,
+    "compileAndLinkSeconds": 16.885628700023517,
+    "log": ""
+  },
+  {
+    "shader": "raster.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.003491499985102564,
+    "compileAndLinkSeconds": 0.17687550000846386,
+    "log": ""
+  },
+  {
+    "shader": "genericSolid.frag",
+    "linked": true,
+    "fragmentCompileSeconds": 0.03299569996306673,
+    "compileAndLinkSeconds": 18.01120519998949,
+    "log": ""
+  }
+]

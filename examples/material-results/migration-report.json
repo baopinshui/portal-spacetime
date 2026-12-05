@@ -1,0 +1,68 @@
+[
+  {
+    "file": "dust_rel_flip.psolid.gz",
+    "arrayBytes": 321887556,
+    "arraySha256": "d8a13d266a4f0bac4228de634a1b98c23d4f4de9972121c8f985607fd8d1da96",
+    "outputBytes": 69531186
+  },
+  {
+    "file": "dust_rel_roll.psolid.gz",
+    "arrayBytes": 304086348,
+    "arraySha256": "93f8a4426a34b41808e2d8f02f1d56613d282adba656d03d0bc9e2a392dae40f",
+    "outputBytes": 102041109
+  },
+  {
+    "file": "dust_si_flip.psolid.gz",
+    "arrayBytes": 321887556,
+    "arraySha256": "ca11463cc5ff108b822407c8a37b081f68c491aa70366b73338353da0bf42722",
+    "outputBytes": 69435327
+  },
+  {
+    "file": "dust_si_roll.psolid.gz",
+    "arrayBytes": 304086348,
+    "arraySha256": "f27b3a56d865a1b76aa4931424a5c9283fef17c0ad37cbb75409d0164253a49f",
+    "outputBytes": 102140208
+  },
+  {
+    "file": "rel_center.psolid.gz",
+    "arrayBytes": 872508708,
+    "arraySha256": "6dd679016d071974656525baf87726ce8ab4577e053bfa32847b73d8052c0f42",
+    "outputBytes": 455961986
+  },
+  {
+    "file": "soft_center.psolid.gz",
+    "arrayBytes": 872508708,
+    "arraySha256": "cba9677c2490588ba3ebe67ff524d754da3339c0d794e548cee4e942b8052572",
+    "outputBytes": 452766566
+  },
+  {
+    "file": "hard_center.psolid.gz",
+    "arrayBytes": 514169892,
+    "arraySha256": "6017a2e454dfdff89728afd024c4c055702f2f4a825d071049bec3c9b4b1ff17",
+    "outputBytes": 97444118
+  },
+  {
+    "file": "rel_roll.psolid.gz",
+    "arrayBytes": 1017846828,
+    "arraySha256": "dc7157de2b1aeb46165b7697c8ad9e03f1c764914a526563df4156ee812e72d5",
+    "outputBytes": 665404062
+  },
+  {
+    "file": "si_soft_roll.psolid.gz",
+    "arrayBytes": 1017846828,
+    "arraySha256": "c6131f8391502b2b416526a919e8ef37d43343225ed7ca0c7104a5e6c6a0b403",
+    "outputBytes": 660672473
+  },
+  {
+    "file": "si_hard_roll.psolid.gz",
+    "arrayBytes": 189708300,
+    "arraySha256": "842556865ac4c3379d91055b07086c3137771a9a0cbdf4325b9be1891c1f9ac6",
+    "outputBytes": 65481876
+  },
+  {
+    "file": "rel_flip_edge_far.psolid.gz",
+    "arrayBytes": 872508708,
+    "arraySha256": "c1ee88f29601cf06d43fb6e85da160471c4fc4da4456b6cdb0c8a8a57544a504",
+    "outputBytes": 469636890
+  }
+]

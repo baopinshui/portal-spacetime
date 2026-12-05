@@ -1,0 +1,2 @@
+(function(){var p=app.project,s=p.activeSequence,T=4233600000,out=[];
+for(var h=0;h<p.sequences.numSequences;h++){var seq=p.sequences[h];for(var j=0;j<seq.videoTracks.numTracks;j++){var clips=seq.videoTracks[j].clips;for(var i=0;i<clips.numItems;i++){var c=clips[i],path=c.projectItem.getMediaPath();if((Number(c.end.ticks)>=61150*T&&Number(c.start.ticks)<62021*T)||path.indexOf('实体门分屏')>=0)out.push([seq.name,j,c.name,path,c.start.ticks/T,c.end.ticks/T,c.inPoint.ticks/T,c.outPoint.ticks/T,c.projectItem.canChangeMediaPath()].join(' | '));}}}return out.join('\n');})()

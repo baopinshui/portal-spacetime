@@ -1,0 +1,181 @@
+{
+  "source": "rebuild-11\\highres\\production\\rel_center\\simulation.h5",
+  "sourceConfig": {
+    "id": "rel_center",
+    "metric": "common-motion-flat",
+    "geometry": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.1909859317102744,
+      "L": 0.3
+    },
+    "n": 48,
+    "dt_max": 0.0033333333333333335,
+    "start": -6.0,
+    "end": 48.0,
+    "sample_dt": 0.016666666666666666,
+    "backend": "CUDA float64",
+    "parameters": {
+      "n": 48,
+      "threads": 4,
+      "params": {
+        "mu": 0.18,
+        "lam": 0,
+        "muv": 0.1,
+        "relax": 0.4
+      },
+      "law": "causal",
+      "t": -6.0,
+      "speed": 0.4,
+      "radius": 3,
+      "offset": 0,
+      "spin": 0.25,
+      "body_speed": 0
+    },
+    "physical_c": 1,
+    "SI_limit": false,
+    "source_sha256": {
+      "solver.cpp": "e1b8416cda7e5e55b8ae284ca201963e074fbde83ceb74321b0626961783b21b",
+      "solid.py": "eab054670c987cecb248e2b86ddf5a19d08dd08aa2290c7abe595a6604caa537",
+      "gpu.py": "30e900baa827aaf08d78cb7a114a7c15306660745270be58b9cdbfb08e810435"
+    }
+  },
+  "maxRelaxationReconstructionError": 7.813231395203957e-09,
+  "relaxationCheckpointErrors": [
+    4.5653969493741897e-10,
+    5.519167345369169e-10,
+    7.813231395203957e-09,
+    5.1397648359596815e-09,
+    1.6292756033209344e-09,
+    7.015327208037547e-10,
+    4.604210346315085e-10,
+    1.927207282648169e-10,
+    6.972222799106476e-11,
+    6.41766639830621e-11,
+    4.954769927678626e-11,
+    2.160904788439666e-11,
+    9.144907053837414e-12,
+    3.2314151354739806e-12,
+    4.288680521824517e-12,
+    3.2249758419311547e-12,
+    2.319033853837027e-12,
+    1.497024726404561e-12,
+    9.670042544485113e-13,
+    5.276890036043369e-13,
+    4.7839510131098e-13,
+    5.099254352103344e-13,
+    4.489741911584133e-13,
+    4.988232049640828e-13,
+    4.735101200026293e-13,
+    4.616307336391401e-13,
+    4.82058837292243e-13
+  ],
+  "surfaceN": 48,
+  "stressUnit": "rho0 c0^2",
+  "strainDefinition": "max abs principal engineering strain sqrt(eig(C))-1",
+  "stressDefinition": "rest-frame von Mises Cauchy stress",
+  "displayHz": 30,
+  "simulationHz": 60,
+  "c": 1,
+  "kind": "FEM",
+  "offset": 0,
+  "metric": "common-motion-flat",
+  "geometry": {
+    "motion": "orbit",
+    "radius": 3,
+    "exitX": -10,
+    "entryX": 3,
+    "speed": 0.4,
+    "omega": 0.13333333333333333
+  },
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "formatRevision": 2,
+  "frames": 1621,
+  "vertices": 25993,
+  "triangles": 27648,
+  "nodes": 1727,
+  "blocks": 27,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 270,
+  "patches": 864,
+  "volumeN": 24,
+  "start": -6.0,
+  "end": 48.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 0.10768220573663712,
+  "maxStress": 0.04672984033823013,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1621,
+        25993,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 674154448
+    },
+    "stress": {
+      "offset": 674154448,
+      "shape": [
+        1621,
+        25993
+      ],
+      "dtype": "float32",
+      "bytes": 168538612
+    },
+    "material": {
+      "offset": 842693060,
+      "shape": [
+        25993,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 311916
+    },
+    "triangles": {
+      "offset": 843004976,
+      "shape": [
+        27648,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 331776
+    },
+    "bounds": {
+      "offset": 843336752,
+      "shape": [
+        3,
+        27,
+        1727,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 6714576
+    },
+    "fineBounds": {
+      "offset": 850051328,
+      "shape": [
+        3,
+        270,
+        864,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 22394880
+    },
+    "volumeMap": {
+      "offset": 872446208,
+      "shape": [
+        15625
+      ],
+      "dtype": "int32",
+      "bytes": 62500
+    }
+  }
+}

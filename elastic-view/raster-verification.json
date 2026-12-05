@@ -1,0 +1,40 @@
+{
+  "comparisons": [
+    {
+      "resolution": [
+        640,
+        480
+      ],
+      "pixels": 307200,
+      "maxChannelDifference": 0.06393358111381531,
+      "meanMaxChannelDifference": 6.638356921939703e-07,
+      "pixelsAbove2Over255": 3,
+      "reference": "reference-final-640",
+      "candidate": "raster-final-640"
+    },
+    {
+      "resolution": [
+        1912,
+        994
+      ],
+      "pixels": 1900528,
+      "maxChannelDifference": 0.098075270652771,
+      "meanMaxChannelDifference": 8.113099738693563e-07,
+      "pixelsAbove2Over255": 20,
+      "reference": "reference-final-1912",
+      "candidate": "raster-final-1912"
+    }
+  ],
+  "hamiltonianCheck": {
+    "samples": 4000,
+    "lightSpeeds": [
+      1,
+      3,
+      1000,
+      299792458
+    ],
+    "maxScaledError": 4.371568067131281e-15,
+    "reference": "complex-step derivatives of the Hamiltonian; conserved p_t and p_y"
+  },
+  "hostRegression": "tests/elastic-raster.cjs; tests/elastic-load.cjs; tests/units-elastic.cjs; tests/units-physics.cjs"
+}

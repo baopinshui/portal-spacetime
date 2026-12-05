@@ -1,0 +1,29 @@
+{
+  "position": [
+    -7,
+    4,
+    6.5
+  ],
+  "positionUnchanged": true,
+  "oldForward": [
+    0.5,
+    -4,
+    -5.5
+  ],
+  "newForward": [
+    0,
+    -4,
+    -5.522680508593631
+  ],
+  "pitchDegrees": -35.915286875637115,
+  "horizontalDirection": [
+    0,
+    0,
+    -1
+  ],
+  "staticMouthNormal": [
+    0,
+    0,
+    1
+  ]
+}

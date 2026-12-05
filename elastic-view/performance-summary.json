@@ -1,0 +1,88 @@
+{
+  "version": "disc-portal-proper-time-3.9.1",
+  "case": "rel_center, observer 6 s, material Y=0 cut, stress colors",
+  "backend": "Native offscreen OpenGL; not browser WebGL FPS. Full-resolution raster prepass rebuilt every measured frame. CPU selection reported separately.",
+  "reference": "Previous full-surface shader, with the same corrected intrinsic-depth bounds; no geometric LOD.",
+  "default": "exact raster / direct resolve / full geodesic fallback; transfer interpolation remains optional",
+  "measurements": [
+    {
+      "resolution": [
+        640,
+        480
+      ],
+      "beforeMS": 80.90460003586486,
+      "afterMS": 39.738900028169155,
+      "speedup": 2.035904365206766,
+      "beforeSamplesMS": [
+        81.3895000028424,
+        78.27449997421354,
+        94.81219999724999,
+        79.15010000579059,
+        80.90460003586486
+      ],
+      "afterSamplesMS": [
+        39.738900028169155,
+        39.07830000389367,
+        41.50750004919246,
+        40.620499989017844,
+        38.93759998027235
+      ],
+      "cpuCandidateSamplesMS": [
+        7.700199999999313,
+        3.354700000003504,
+        3.0230000000010477,
+        3.867500000000291,
+        2.6810999999943306,
+        2.980999999999767
+      ]
+    },
+    {
+      "resolution": [
+        1912,
+        994
+      ],
+      "beforeMS": 303.9697000058368,
+      "afterMS": 163.43939997022972,
+      "speedup": 1.8598312283403176,
+      "beforeSamplesMS": [
+        305.35590002546087,
+        301.03309999685735,
+        306.7143999505788,
+        303.9697000058368,
+        286.9503000401892
+      ],
+      "afterSamplesMS": [
+        160.78149998793378,
+        163.521199952811,
+        166.44270002143458,
+        160.9164000255987,
+        163.43939997022972
+      ],
+      "cpuCandidateSamplesMS": [
+        15.757000000005064,
+        6.079299999997602,
+        2.93579999999929,
+        5.556499999998778,
+        3.3669000000008964,
+        3.0566000000035274
+      ]
+    }
+  ],
+  "candidateTimeWindowSeconds": 0.1,
+  "fullResolution100FPSVerified": false,
+  "shaderSHA256": "0d5fa31e1809b132446fa97fac60dd04f37a5651a303185bf3ffc10cf35a2318",
+  "rasterVertexSHA256": "7fafbde83ddb609b54308a516db92ce8208584aad119d0ed0a3535b69b809d33",
+  "rasterFragmentSHA256": "f992b58ce5dc9383e7c0985474186a95c2b3dee8c846adb5258506b176116d8f",
+  "htmlSHA256": "9ddb66ee50a8264717eb7f6841f06a1165d7b9f632ec5124f894f95a387da861",
+  "optionalTransfer": {
+    "resolution": [
+      1912,
+      994
+    ],
+    "afterMS": 138.8740999973379,
+    "approximate": true,
+    "meanMaxChannelDifferenceFromDirect": 1.8304392142454162e-05,
+    "pixelsAbove2Over255": 1086,
+    "defaultEnabled": false
+  }
+}

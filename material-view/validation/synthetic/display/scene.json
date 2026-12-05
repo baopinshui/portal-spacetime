@@ -1,0 +1,111 @@
+{
+  "version": "disc-portal-unified-3.13.0",
+  "params": {
+    "R": 2.0,
+    "a": 0.09,
+    "h": 0.05729577951308232
+  },
+  "mouths": [
+    {
+      "center": [
+        -6.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "clock": 0,
+      "gluing": {
+        "handedness": "preserve",
+        "twist": 0
+      }
+    },
+    {
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "clock": 0
+    }
+  ],
+  "objects": [],
+  "settings": {
+    "lightSpeed": 299792458.0,
+    "timeScale": 0,
+    "rayMode": 0,
+    "rayMix": 0,
+    "budget": 512,
+    "step": 0.1,
+    "transferEnabled": false
+  },
+  "camera": {
+    "state": {
+      "chart": 0,
+      "q": [
+        -3.1,
+        1.1,
+        3
+      ]
+    },
+    "forward": [
+      1.1,
+      -1.1,
+      -3
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "coordinateTime": 2997.9245800000003,
+    "properTime": 0,
+    "mode": "static"
+  },
+  "elasticResult": {
+    "asset": "result.material.json",
+    "color": 0
+  }
+}

@@ -1,0 +1,2 @@
+(function(){var s=app.project.activeSequence,T=Number(s.timebase);if(app.project.path!==File("D:/传送门/剪辑/传送门.prproj").fsName||s.name!=="传送门")throw Error("工程不符");var original=s.getPlayerPosition().ticks;app.enableQE();var q=qe.project.getActiveSequence(),one=new Time();one.ticks=String(T);for(var i=0;i<8;i++){var n=[47123,47157,47191,47503,47554,47639,47761,47841][i],t=new Time();t.ticks=String(n*T);q.exportFramePNG(t.getFormatted(one,108),File("D:/传送门/tmp/desk-holonomy-labels/cue"+i+".png").fsName);}s.setPlayerPosition(original);return s.getPlayerPosition().ticks;})()
+

@@ -1,0 +1,20 @@
+{
+  "html": "D:\\传送门\\offline-rim\\慢波速门框预览.html",
+  "bytes": 19874064,
+  "frames": 301,
+  "nodes": 4913,
+  "edges": 13872,
+  "first_time": 0.0,
+  "last_time": 30.0,
+  "source_status": "time_limit_unsettled",
+  "material_display": {
+    "viewer": "D:\\传送门\\portal_realtime_v3_3.html",
+    "scene": "D:\\传送门\\examples\\material-results\\slow-rim-exterior\\scene.json",
+    "folder": "D:\\传送门\\examples\\material-results\\slow-rim-exterior",
+    "bytes": 1534337389,
+    "start": 0.0,
+    "end": 30.0,
+    "packets": 326,
+    "termination": "time_limit_unsettled"
+  }
+}

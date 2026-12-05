@@ -1,0 +1,29 @@
+{
+  "static": {
+    "normalizedFrameBounds": [
+      [
+        -0.4319137439336996,
+        -0.1725537915759169
+      ],
+      [
+        -0.05123115889843645,
+        0.41217432487419287
+      ]
+    ],
+    "minBorderPixels": 317.42586456793583
+  },
+  "moving": {
+    "normalizedFrameBounds": [
+      [
+        0.05106998649403555,
+        -0.5713180239458087
+      ],
+      [
+        0.6813197667834834,
+        0.4921296277869592
+      ]
+    ],
+    "minBorderPixels": 231.48826706926332
+  },
+  "note": "600 camera events; light-travel delay solved for a conservative enclosing cylinder, 2880 surface samples per event."
+}

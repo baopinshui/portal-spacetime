@@ -1,0 +1,1 @@
+(function(){var p=app.project,s=p.activeSequence,T=Number(s.timebase),tr=s.videoTracks[0];if(p.path!==File('D:/传送门/剪辑/传送门.prproj').fsName)throw Error('工程不符');for(var j=0;j<tr.clips.numItems;j++){var c=tr.clips[j];if(c.start.ticks/T===46712){var item=c.projectItem;return [item.getInPoint(1).ticks/T,item.getOutPoint(1).ticks/T,c.inPoint.ticks/T,c.outPoint.ticks/T].join('|');}}})()

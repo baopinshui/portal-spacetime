@@ -1,0 +1,38 @@
+{
+  "profile": "D:\\传送门\\proper-portal\\cache-status-profile",
+  "rows": [
+    {
+      "name": "first-open",
+      "rows": [
+        {
+          "kind": "finite",
+          "ms": 204106.60000002384,
+          "translated": 242926,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    },
+    {
+      "name": "reload",
+      "rows": [
+        {
+          "kind": "finite",
+          "ms": 389.5,
+          "translated": 121220,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    },
+    {
+      "name": "browser-restart",
+      "rows": [
+        {
+          "kind": "finite",
+          "ms": 204681.89999997616,
+          "translated": 242926,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        }
+      ]
+    }
+  ]
+}

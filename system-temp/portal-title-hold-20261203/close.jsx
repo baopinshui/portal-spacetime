@@ -1,0 +1,1 @@
+﻿(function(){var p=app.project,f=File('D:/传送门/剪辑/传送门.prproj');if(p.path!==f.fsName||!p.activeSequence||p.activeSequence.name!=='传送门')throw Error('项目已切换');var ok=p.save();if(ok!==true&&ok!==0)throw Error('保存失败');p.closeDocument(0,0);return 'CLOSED_FOR_REFRESH';})();

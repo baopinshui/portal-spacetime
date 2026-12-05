@@ -1,0 +1,111 @@
+{
+  "source": "rebuild-11\\highres\\dust-roll\\results\\si\\simulation.h5",
+  "c": 299792458,
+  "geometry": {
+    "motion": "roll",
+    "radius": 3,
+    "exitX": -3,
+    "entryX": 3,
+    "speed": 0,
+    "omega": 0.25
+  },
+  "kind": "尘埃立方体 · 精确测地线",
+  "matter": "dust",
+  "surfaceN": 32,
+  "offset": 0,
+  "stressUnit": "",
+  "stressDefinition": "none: noninteracting particles",
+  "strainDefinition": "max abs principal engineering strain of particle-label map in instantaneous local rest frame; no elastic force",
+  "displayHz": 30,
+  "metric": "common-motion-flat",
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "formatRevision": 2,
+  "frames": 1531,
+  "vertices": 9521,
+  "triangles": 12288,
+  "nodes": 767,
+  "blocks": 26,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 255,
+  "patches": 384,
+  "volumeN": 16,
+  "start": -3.0,
+  "end": 48.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 0.1675911545753479,
+  "maxStress": 0.0,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1531,
+        9521,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 233226416
+    },
+    "stress": {
+      "offset": 233226416,
+      "shape": [
+        1531,
+        9521
+      ],
+      "dtype": "float32",
+      "bytes": 58306604
+    },
+    "material": {
+      "offset": 291533020,
+      "shape": [
+        9521,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 114252
+    },
+    "triangles": {
+      "offset": 291647272,
+      "shape": [
+        12288,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 147456
+    },
+    "bounds": {
+      "offset": 291794728,
+      "shape": [
+        3,
+        26,
+        767,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 2871648
+    },
+    "fineBounds": {
+      "offset": 294666376,
+      "shape": [
+        3,
+        255,
+        384,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 9400320
+    },
+    "volumeMap": {
+      "offset": 304066696,
+      "shape": [
+        4913
+      ],
+      "dtype": "int32",
+      "bytes": 19652
+    }
+  }
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "prefix": "rel",
+    "suffix": "near",
+    "error": 5.704285932495168e-10
+  },
+  {
+    "prefix": "rel",
+    "suffix": "center",
+    "error": 5.704285932495168e-10
+  },
+  {
+    "prefix": "rel",
+    "suffix": "far",
+    "error": 5.704285932495168e-10
+  },
+  {
+    "prefix": "soft",
+    "suffix": "near",
+    "error": 1.437361785150415e-9
+  },
+  {
+    "prefix": "soft",
+    "suffix": "center",
+    "error": 1.437361785150415e-9
+  },
+  {
+    "prefix": "soft",
+    "suffix": "far",
+    "error": 1.437361785150415e-9
+  },
+  {
+    "prefix": "hard",
+    "suffix": "near",
+    "error": 1.437361785150415e-9
+  },
+  {
+    "prefix": "hard",
+    "suffix": "center",
+    "error": 1.437361785150415e-9
+  },
+  {
+    "prefix": "hard",
+    "suffix": "far",
+    "error": 1.437361785150415e-9
+  }
+]

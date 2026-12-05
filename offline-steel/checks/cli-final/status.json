@@ -1,0 +1,25 @@
+{
+  "schema": "steel-intrinsic-fem-multiplicative-j2-alpha-reference-1",
+  "mode": "CPU research reference",
+  "production_ready": false,
+  "pid": 38688,
+  "state": "completed",
+  "time_s": 0.0008,
+  "steps": 40,
+  "wall_s": 0.40110380000260193,
+  "diagnostic": {
+    "time_s": 0.0008,
+    "dt_s": 2e-05,
+    "newton_iterations": 2,
+    "residual_evaluations": 12,
+    "residual_m": 1.2713613019613938e-13,
+    "constraint_m": 6.938893903907228e-18,
+    "normal_velocity_m_s": 7.814546938125192e-06,
+    "total_J": 0.2828309610976607,
+    "numerical_energy_defect_J": 1.134326930596341e-05,
+    "step_energy_defect_J": -2.062449844242309e-08,
+    "max_plastic_strain": 0.0,
+    "max_damage": 0.0,
+    "wall_s": 0.015385700011393055
+  }
+}

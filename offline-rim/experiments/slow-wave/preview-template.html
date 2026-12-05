@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,"Microsoft YaHei",sans-serif;background:#0c1119;color:#e9eff7}*{box-sizing:border-box}body{margin:0}main{max-width:1480px;margin:auto;padding:25px 32px}h1{font-size:27px;margin:0 0 10px;font-weight:620}.sub{color:#a9b6c9;line-height:1.8;font-size:14px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between}.badge{background:#263448;padding:9px 14px;border-radius:6px;color:#c9e0ff}.stats{display:flex;flex-wrap:wrap;gap:12px;margin:19px 0}.stat{background:#151e2b;border:1px solid #273347;padding:12px 18px;min-width:160px;border-radius:8px}.stat b{display:block;font-size:21px;margin-top:5px}.stat span{font-size:12px;color:#96a8c0}.viewport{position:relative}canvas{display:block;width:100%;height:510px;background:#101925;border:1px solid #2c3b50;border-radius:10px;touch-action:none}.labels{position:absolute;top:13px;left:0;width:100%;display:flex;pointer-events:none}.labels span{width:50%;padding-left:21px;font-size:14px;color:#abc7e8}.controls{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:15px 0}button,select{background:#243349;border:1px solid #435871;color:#f0f6fc;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit;font-size:13px}input[type=range]{flex:1;min-width:180px;accent-color:#73d9cb}label{font-size:13px;color:#bdcbdc}#time{font:14px ui-monospace,monospace;min-width:120px}.note{border-left:3px solid #c89756;padding:9px 14px;background:#211d19;color:#e4c89b;font-size:14px;line-height:1.65}.legend{display:flex;gap:20px;margin:16px 0;font-size:13px;color:#b2c1d4}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}details{font-size:13px;line-height:1.85;color:#a8b8cc;margin-top:18px}summary{cursor:pointer}#loading{position:absolute;top:45%;left:0;width:100%;text-align:center;color:#b9d9fb}.controls .spacer{flex:1}a{color:#9fceff}@media(max-width:760px){main{padding:16px}h1{font-size:22px}.top{align-items:flex-start}canvas{height:410px}.stat{min-width:130px;padding:10px}.sub{font-size:12px}}
+</style>
+<main>__SELECTOR__<div class="top"><h1>__HEADING__</h1><span id="status" class="badge">加载结果</span></div>
+<div class="sub">新度规 · 静止门 · 初速 3 m/s 后自由运动。左右展示嵌入坐标的两侧，方便分辨穿门后的材料。</div>
+__VIEWER_LINK__
+<div class="stats"><div class="stat"><span>瞬时纵波速</span><b id="waves">—</b></div><div class="stat"><span>有效结果截止</span><b id="end">—</b></div><div class="stat"><span>完全损伤单元占比</span><b id="failed">—</b></div><div class="stat"><span>最大能量账目误差</span><b id="error">—</b></div></div>
+<div class="viewport"><canvas id="view"></canvas><div class="labels"><span>入口侧 · W ≥ 0</span><span>出口侧 · W ≤ 0</span></div><div id="loading">正在解压内嵌轨迹…</div></div>
+<div class="controls"><button id="play" disabled>播放</button><button id="first">起始</button><button id="last">末态</button><span id="time">0.0000 s</span><input id="slider" type="range" min="0" step="0.001" value="0"><select id="rate" aria-label="播放速度"><option value="0.1">0.1×</option><option value="0.25" selected>0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option></select></div>
+<div class="controls"><button id="top">俯视</button><button id="orbit">立体视角</button><button id="reset">重置缩放</button><label><input id="follow" type="checkbox" checked> 跟随物体并自动取景</label><label><input id="links" type="checkbox" checked> 显示承载连接</label><label><input id="points" type="checkbox" checked> 显示材料点</label><span class="spacer"></span><span class="sub">拖动旋转 · 滚轮缩放</span></div>
+<div class="legend"><span><i class="dot" style="background:#64d8d0"></i>未损伤</span><span><i class="dot" style="background:#e8a56c"></i>损伤增加</span><span><i class="dot" style="background:#f16f76"></i>完全损伤区域</span><span><i class="dot" style="background:#8da8dc"></i>门框几何参考</span></div>
+<div id="reason" class="note"></div>
+<details><summary>显示方式、参数与精度说明</summary><div id="details"></div><p>这是一份真实保存轨迹的抽样预览，未重算或补演数值失败之后的运动。连线只在沿线每段细网格边仍有承载单元时显示；颜色表示邻近损伤。抽样点可能漏掉很小的碎块和细裂纹。</p><p>Q=(X,Y,Z,W) 是四维空间等距嵌入，W 不是时间。左右视窗按 W 的符号分开，门喉在 W=0 处衔接；这是嵌入投影示意，不是两扇门在实验室中的实际距离或光线追踪画面。</p></details>
+</main>
+<script>
+const DATA=__DATA__;
+const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d');
+let positions,damage,support,t=0,playing=false,yaw=.24,pitch=.45,zoom=1,drag=null,lastStamp=0;
+const N=DATA.nodes,E=DATA.edges.length,F=DATA.times.length,T=DATA.times,g=DATA.geometry;
+const names={settled:'形变已稳定',time_limit_unsettled:'达到时间上限，尚未稳定',truncated_numerical:'数值截断',paused:'已暂停'};
+const p=DATA.material;
+$('status').textContent=names[DATA.summary.status]||DATA.summary.status;
+$('waves').textContent=Math.sqrt((p.bulk+4*(p.mu+p.muv)/3)/p.rho).toFixed(3)+' m/s';
+$('end').textContent=T.at(-1).toFixed(6)+' s';
+$('failed').textContent=DATA.summary.failed_elements===undefined?'—':(100*DATA.summary.failed_elements/(6*DATA.solver_n**3)).toFixed(3)+' %';
+$('error').textContent=DATA.summary.max_relative_energy_error===undefined?'—':(100*DATA.summary.max_relative_energy_error).toFixed(4)+' %';
+$('reason').textContent=DATA.summary.cutoff?`停止原因：${DATA.summary.cutoff.reason}。失败尝试发生在 ${DATA.summary.cutoff.attempted_time.toFixed(6)} s；显示截止最后通过检查的状态。`:DATA.summary.status==='settled'?'各碎块的内部形变与振动满足连续稳定判据。':DATA.summary.status==='paused'?'这是已保存的暂停断点预览。':'达到设定时间上限时仍未满足内部稳定判据。';
+$('details').textContent=`R=${g.R} m；a=${g.a} m；h=${g.h.toFixed(8)} m。方块边长 ${DATA.body.side} m，初速 ${DATA.body.speed} m/s。计算网格 ${DATA.solver_n}³ × 6 四面体；显示网格 ${(DATA.display_n+1)}³ 个材料点，共 ${F} 帧。ρ=${p.rho} kg/m³；μ=${p.mu.toPrecision(5)} Pa；K=${p.bulk.toPrecision(5)} Pa；Gf=${p.Gf.toPrecision(5)} J/m²。所有显示数据已内嵌，打开本文件不需要移动硬盘。`;
+$('slider').max=T.at(-1);
+function index(time){let lo=0,hi=T.length-1;while(lo<hi){let m=Math.ceil((lo+hi)/2);if(T[m]<=time)lo=m;else hi=m-1}return lo}
+function color(d,a=1){const r=Math.round(100+141*d),gg=Math.round(216-105*d),b=Math.round(208-90*d);return `rgba(${r},${gg},${b},${a})`}
+function draw(){
+ if(!positions)return;
+ const W=canvas.clientWidth,H=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const frame=index(t),next=Math.min(F-1,frame+1),u=next===frame?0:(t-T[frame])/(T[next]-T[frame]);
+ const q=new Float32Array(N*4);let center=[0,0,0],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<N;i++)for(let j=0;j<4;j++){const v=positions[(frame*N+i)*4+j]*(1-u)+positions[(next*N+i)*4+j]*u;q[i*4+j]=v;if(j<3){center[j]+=v/N;lo[j]=Math.min(lo[j],v);hi[j]=Math.max(hi[j],v)}}
+ let radius=Math.max(.65,...hi.map((v,j)=>(v-lo[j])*.62));if(!$('follow').checked){center=[g.R+.2,0,0];radius=1.5}
+ const scale=Math.min(W*.23,H*.42)/radius*zoom,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function project(a,side){const x=a[0]-center[0],y=a[1]-center[1],z=a[2]-center[2],xx=cy*x+sy*y,yy=-sy*x+cy*y;return[W*(side?.75:.25)+xx*scale,H*.53+(yy*sp-z*cp)*scale,yy*cp+z*sp]}
+ function line(a,b,side,stroke,width){const aa=project(a,side),bb=project(b,side);ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(aa[0],aa[1]);ctx.lineTo(bb[0],bb[1]);ctx.stroke()}
+ function clip(a,b,sign){const wa=sign*a[3],wb=sign*b[3];if(wa<0&&wb<0)return null;if(wa>=0&&wb>=0)return[a,b];let f=wa/(wa-wb),c=a.map((v,j)=>v+f*(b[j]-v));return wa>=0?[a,c]:[c,b]}
+ const get=i=>[q[i*4],q[i*4+1],q[i*4+2],q[i*4+3]];
+ for(let side=0;side<2;side++){
+  ctx.save();ctx.beginPath();ctx.rect(side*W/2+1,35,W/2-2,H-36);ctx.clip();
+  for(const z of [-g.a,g.a]){let prev=null;for(let i=0;i<=160;i++){let phi=i*Math.PI/80,a=[g.R*Math.cos(phi),g.R*Math.sin(phi),z];if(prev)line(prev,a,side,'#718bb480',1);prev=a}}
+  for(let j=-9;j<=9;j++){const phi=j*.045;let prev=null;for(let k=0;k<=24;k++){const theta=-Math.PI/2+k*Math.PI/24,r=g.R+g.a*Math.cos(theta),a=[r*Math.cos(phi),r*Math.sin(phi),g.a*Math.sin(theta)];if(prev)line(prev,a,side,'#667f9c44',1);prev=a}}
+  const sign=side?-1:1;
+  if($('links').checked)for(let e=0;e<E;e++){let strength=support[frame*E+e];if(!strength)continue;let [a,b]=DATA.edges[e],pair=clip(get(a),get(b),sign);if(pair)line(pair[0],pair[1],side,color(1-strength/255,.27),.8)}
+  if($('points').checked){let order=[];for(let i=0;i<N;i++)if(sign*q[i*4+3]>=-1e-9){const a=project(get(i),side);order.push([a[2],a[0],a[1],i])}order.sort((a,b)=>b[0]-a[0]);for(const [,x,y,i] of order){ctx.fillStyle=color(damage[frame*N+i]/255,.9);ctx.beginPath();ctx.arc(x,y,1.5,0,Math.PI*2);ctx.fill()}}
+  ctx.restore();
+ }
+ ctx.strokeStyle='#324157';ctx.beginPath();ctx.moveTo(W/2,0);ctx.lineTo(W/2,H);ctx.stroke();
+ $('time').textContent=t.toFixed(4)+' s';$('slider').value=t;
+ window.previewState={time:t,frame,frames:F,nodes:N,ready:true};
+}
+function pause(){playing=false;$('play').textContent='播放'}
+$('slider').oninput=()=>{pause();t=+$('slider').value;draw()};
+$('play').onclick=()=>{playing=!playing;if(playing&&t>=T.at(-1))t=T[0];$('play').textContent=playing?'暂停':'播放'};
+$('first').onclick=()=>{pause();t=T[0];draw()};$('last').onclick=()=>{pause();t=T.at(-1);draw()};
+$('top').onclick=()=>{yaw=0;pitch=0;draw()};$('orbit').onclick=()=>{yaw=.24;pitch=.45;draw()};$('reset').onclick=()=>{zoom=1;draw()};
+for(const id of ['follow','links','points'])$(id).onchange=draw;
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()};
+canvas.onpointerup=()=>drag=null;canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.15,Math.min(10,zoom*Math.exp(-e.deltaY*.001)));draw()};
+window.addEventListener('resize',draw);
+async function load(){
+ const encoded=Uint8Array.from(atob(DATA.binary),c=>c.charCodeAt(0));
+ const raw=await new Response(new Blob([encoded]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ if(raw.byteLength!==DATA.raw_bytes)throw Error('内嵌数据长度校验失败');
+ positions=new Float32Array(raw,0,F*N*4);damage=new Uint8Array(raw,F*N*4*4,F*N);support=new Uint8Array(raw,F*N*4*4+F*N,F*E);
+ $('loading').style.display='none';$('play').disabled=false;t=T[0];draw();
+ function tick(now){if(lastStamp&&playing){t=Math.min(T.at(-1),t+(now-lastStamp)/1000*+$('rate').value);draw();if(t>=T.at(-1))pause()}lastStamp=now;requestAnimationFrame(tick)}requestAnimationFrame(tick);
+}
+load().catch(e=>{$('loading').textContent='无法加载预览：'+e.message;console.error(e)});
+</script></html>

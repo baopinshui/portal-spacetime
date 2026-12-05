@@ -1,0 +1,1 @@
+(function(){var p=app.project,s=p.activeSequence,f=File('D:/传送门/剪辑/传送门.prproj'),b=File('D:/传送门/tmp/chapter-six-static-return/before.prproj');if(!s||s.name!=='传送门'||p.path!==f.fsName||b.exists)throw Error('工程状态有变');var r=p.save();if(r!==0&&r!==true)throw Error('保存失败');if(!f.copy(b.fsName))throw Error('备份失败');return 'Saved '+s.getPlayerPosition().ticks/4233600000;})();

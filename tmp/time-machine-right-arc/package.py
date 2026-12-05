@@ -1,0 +1,11 @@
+from pathlib import Path
+d=Path('tmp/time-machine-right-arc')
+p=d/'shot.js';s=p.read_text().replace('quintic(upper,behind,vu,zero,zero,zero,duration-bend)','quintic(upper,behind,vu,zero,au,zero,duration-bend)')
+i=s.index(' // Join the acceleration');j=s.index(' function bezier(',i);s=s[:i]+s[j:];s=s.replace('u*u*(u-1)*.042','u*u*(u-1)*(2/(77/2.86+36/1.64))');p.write_text(s,'utf8')
+r=d/'render.cjs';s=r.read_text('utf8');s=s.replace('for(const i of frames){','const audit=[];for(const i of frames){').replace('if(i%120===0)console.log(i);','if(i<=410)audit.push(await ev("arcInfo"));if(i%120===0)console.log(i);').replace('\n}\nws.close();','\nfs.writeFileSync(path.join(out,"arc.json"),JSON.stringify(audit));\n}\nws.close();');r.write_text(s,'utf8')
+src=Path('tmp/time-machine-close-return')
+s=(src/'pack.py').read_text('utf-8-sig').replace('time-machine-close-return','time-machine-right-arc').replace('1982','1957').replace('i+225','i+250').replace('f0385.jpg','f0410.jpg').replace('f0386.jpg','f0411.jpg').replace('第四节_时间机器_贴近静止方块顶面','第四节_时间机器_沿右上方绕到方块身后').replace('第四节_时间机器_越过顶边接续穿门','第四节_时间机器_右后方归位再穿门')
+(d/'pack.py').write_text(s,'utf8')
+s=(src/'install.jsx').read_text('utf-8-sig').replace('第四节_时间机器_贴近静止方块顶面','第四节_时间机器_沿右上方绕到方块身后').replace('第四节_时间机器_越过顶边接续穿门','第四节_时间机器_右后方归位再穿门').replace('第四节_时间机器_擦身顺势右滚','第四节_时间机器_贴近静止方块顶面').replace('第四节_时间机器_右滚归位再次穿门','第四节_时间机器_越过顶边接续穿门').replace('time-machine-close-return/','time-machine-right-arc/').replace('55434+[0,92,225,350]','55409+[0,80,190,304]')
+(d/'install.jsx').write_text(s,'utf8')
+s=(src/'preview.py').read_text('utf-8-sig').replace('time-machine-close-return','time-machine-right-arc').replace('range(775)','range(800)').replace('1982+i','1957+i').replace('贴近方块越过顶边','从右上方绕到右后方');(d/'preview.py').write_text(s,'utf8')

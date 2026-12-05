@@ -1,0 +1,1 @@
+(function(){var s=app.project.activeSequence,T=Number(s.timebase),v=s.videoTracks[0],r=[];for(var i=0;i<v.clips.numItems;i++){var c=v.clips[i];if(c.start.ticks/T<7241 && c.end.ticks/T>3623)r.push([c.name,c.start.ticks/T,c.end.ticks/T,c.inPoint.ticks/T,c.projectItem.getMediaPath()]);}return [app.project.path,s.name,r.join('|')].join(' @@ ');})();

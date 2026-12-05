@@ -1,0 +1,31 @@
+{
+  "method": "three-dimensional small-strain viscoelastic Ritz about exact leading rigid motion",
+  "p": 4,
+  "dt": 0.00833333333333333,
+  "elastic_modes": 183,
+  "c_m_s": 299792458.0,
+  "density_kg_m3": 1000.0,
+  "mu_over_rho": 4500000.0,
+  "muv_over_rho": 2500000.0,
+  "relax_seconds": 0.4,
+  "cube_half": 0.44,
+  "geometry": {
+    "R": 2,
+    "a": 0.3,
+    "h": 0.1909859317102744,
+    "omega": 0.25,
+    "edge_speed": 0.5,
+    "body_speed": 0.5,
+    "gluing": "preserve"
+  },
+  "rigid_energy_error": 4.163336342344337e-17,
+  "peak_elastic_displacement_rms": 8.436122436893719e-10,
+  "peak_elastic_velocity_rms": 1.9565947509713036e-09,
+  "final_elastic_velocity_rms": 5.541081734782709e-23,
+  "final_heat_specific": 2.5133699129899485e-11,
+  "heat_clipping_sum": 0.0,
+  "final_center_speed_leading": 0.5,
+  "final_angle": -0.00038188618156492006,
+  "final_omega_leading": 0.0,
+  "wall_seconds": 2.648593699999765
+}

@@ -1,0 +1,43 @@
+{
+  "evidence": "Captured stdout from tests/proper-thin-startup.cjs --finite; the test asserted rendering success then failed its final first-frame diagnostic assertion. The original test did not save its report before this assertion.",
+  "backend": "Edge / ANGLE D3D11 / RTX 4060 Laptop GPU",
+  "resolution": [
+    1912,
+    994
+  ],
+  "scene": "finite-startup-repro.json",
+  "watchdogDisabled": false,
+  "actualDynamicShaders": true,
+  "inertialStartupStubbed": true,
+  "allThreeWarmupsCompleted": true,
+  "framesCompleted": 12,
+  "frameCompletionMS": [
+    75.40000003576279,
+    65.69999998807907,
+    55.5,
+    53.80000001192093,
+    56.30000001192093,
+    54,
+    45.30000001192093,
+    45.60000002384186,
+    46.30000001192093,
+    42.80000001192093,
+    54.40000003576279,
+    47.59999996423721
+  ],
+  "glError": 0,
+  "contextLost": false,
+  "readPixelAlpha": 255,
+  "pageErrors": [],
+  "compileCounts": {
+    "finite": 1,
+    "mapFinite": 1,
+    "resolve": 1,
+    "mapThin": 0
+  },
+  "warmupHistoryLength": 3,
+  "firstFrameDiagnostic": "submitted (incorrect; fixed after this run)",
+  "diagnosticCorrectionVerified": "startup-scheduling-hardware-result.json and startup-scheduling-result.json",
+  "scope": "Full-size rendering tested before immutable texture allocation and nonblocking explicit-frame diagnostic polling were added. Final allocation and polling were tested on D3D11 with small kernels and with real kernels on SwiftShader. Cold startup still exceeds five minutes. No fresh FPS acceptance benchmark.",
+  "sourceHashNote": "The first hardware run did not persist its original source hash before the diagnostic assertion failed. All computational GLSL is identical to the final version; later JS allocation and diagnostic changes are separately covered as described in scope."
+}

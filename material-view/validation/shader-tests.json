@@ -1,0 +1,46 @@
+{
+  "backend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+  "hardwareGPUUsed": false,
+  "polynomialCases": 1024,
+  "maxRootError": 4.667020202520078e-07,
+  "curvedSimplexError": 3.6502995071074906e-10,
+  "transparentLayers": [
+    0.708712100982666,
+    0.25,
+    1.0,
+    0.9165152311325073
+  ],
+  "actualCheckpointExteriorRays": [
+    [
+      2.559999942779541,
+      1.0,
+      0.1599999964237213,
+      1.0
+    ],
+    [
+      1.559999942779541,
+      1.0,
+      0.1599999964237213,
+      1.0
+    ],
+    [
+      2.559999942779541,
+      1.0,
+      0.1599999964237213,
+      1.0
+    ],
+    [
+      9.999999980506448e+18,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "rimCurvedHit": [
+    0.05999999865889549,
+    1.0,
+    0.5800000429153442,
+    1.0
+  ],
+  "scope": "GLSL intersection correctness; not browser presentation or hardware FPS"
+}

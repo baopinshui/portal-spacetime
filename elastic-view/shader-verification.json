@@ -1,0 +1,22 @@
+[
+  {
+    "file": "fragmentShader.frag",
+    "seconds": 0.031184400024358183,
+    "log": ""
+  },
+  {
+    "file": "inertialFragmentShader.frag",
+    "seconds": 0.03236749995267019,
+    "log": ""
+  },
+  {
+    "file": "solid.frag",
+    "seconds": 0.023283200047444552,
+    "log": ""
+  },
+  {
+    "file": "thinFragmentShader.frag",
+    "seconds": 0.01838229998247698,
+    "log": ""
+  }
+]

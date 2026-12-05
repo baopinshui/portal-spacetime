@@ -1,0 +1,5 @@
+{
+  "randomKnownIntersections": 20000,
+  "worstAbsoluteError": 2.535922583035699e-10,
+  "causalDirections": "spacelike, null-scale and timelike-scale; oblique simultaneity planes"
+}

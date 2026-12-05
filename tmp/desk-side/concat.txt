@@ -1,0 +1,3 @@
+file 'old0.mp4'
+duration 45.833333333
+file 'tail.mp4'

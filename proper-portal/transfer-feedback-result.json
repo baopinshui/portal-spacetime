@@ -1,0 +1,186 @@
+{
+  "rows": [
+    {
+      "mix": 0,
+      "time": 0,
+      "layer": 0,
+      "valid": 148,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0,
+      "time": 0,
+      "layer": 1,
+      "valid": 1,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0,
+      "time": 0,
+      "layer": 2,
+      "valid": 0,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0,
+      "time": 4,
+      "layer": 0,
+      "valid": 108,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0,
+      "time": 4,
+      "layer": 1,
+      "valid": 2,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0,
+      "time": 4,
+      "layer": 2,
+      "valid": 1,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0.5,
+      "time": 0,
+      "layer": 0,
+      "valid": 145,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0.5,
+      "time": 0,
+      "layer": 1,
+      "valid": 1,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0.5,
+      "time": 0,
+      "layer": 2,
+      "valid": 0,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0.5,
+      "time": 4,
+      "layer": 0,
+      "valid": 99,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0.5,
+      "time": 4,
+      "layer": 1,
+      "valid": 1,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 0.5,
+      "time": 4,
+      "layer": 2,
+      "valid": 0,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 1,
+      "time": 0,
+      "layer": 0,
+      "valid": 136,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 1,
+      "time": 0,
+      "layer": 1,
+      "valid": 1,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 1,
+      "time": 0,
+      "layer": 2,
+      "valid": 0,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 1,
+      "time": 4,
+      "layer": 0,
+      "valid": 90,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 1,
+      "time": 4,
+      "layer": 1,
+      "valid": 2,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    },
+    {
+      "mix": 1,
+      "time": 4,
+      "layer": 2,
+      "valid": 0,
+      "pathMismatch": 0,
+      "maxRelative": 0,
+      "nonfinite": 0,
+      "copyMismatch": 0
+    }
+  ],
+  "error": 0,
+  "lost": false
+}

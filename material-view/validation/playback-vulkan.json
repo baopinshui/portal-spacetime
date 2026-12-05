@@ -1,0 +1,107 @@
+{
+  "buildSha256": "fd2b2c48d77285fce9c0b4d96fe3226e5ad63eb2a59c8bcea1b606fd737f2597",
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA-572.47.0.0)",
+  "resolution": [
+    1912,
+    994
+  ],
+  "initialGpuPercent": 1,
+  "scene": "examples/material-results/slow-rim-exterior/scene.json",
+  "observer": [
+    -1.698,
+    0.01,
+    0.239
+  ],
+  "forward": [
+    -1,
+    -0.018,
+    -0.4
+  ],
+  "horizontalFovDegrees": 65,
+  "rayReuse": false,
+  "rate": 1,
+  "scope": "Native offscreen ANGLE Vulkan. Original gzip packets, SHA-256, background workers, index construction, texture uploads, screen tiles and both atlas drawing passes. A frame is counted only when a new simulation time completes glFinish. Static mouth markers included. No browser compositor, UI, monitor presentation or browser sandbox. Initial and playback-buffer delays reported separately. The offline solve was suspended during measurement.",
+  "summary": {
+    "before3": {
+      "start": 1e-05,
+      "end": 3,
+      "initialMs": 1539.9251,
+      "bufferMs": 0.04310000000009495,
+      "wallSeconds": 4.8706845,
+      "frames": 10,
+      "blocked": 35,
+      "frameGapMs": {
+        "median": 366.08,
+        "p95": 1385.94,
+        "max": 1385.94
+      },
+      "renderMs": {
+        "median": 36.09,
+        "p95": 173.84,
+        "max": 173.84
+      },
+      "distinctFramesPerWallSecond": 2.053
+    },
+    "after3": {
+      "start": 1e-05,
+      "end": 3,
+      "initialMs": 2478.6775000000002,
+      "bufferMs": 2194.3552,
+      "peakWindowBytes": 2205989264,
+      "wallSeconds": 3.1589343000000007,
+      "frames": 65,
+      "blocked": 1,
+      "frameGapMs": {
+        "median": 50.88,
+        "p95": 92.81,
+        "max": 111.3
+      },
+      "renderMs": {
+        "median": 40.06,
+        "p95": 86.58,
+        "max": 104.53
+      },
+      "distinctFramesPerWallSecond": 20.577
+    },
+    "after30": {
+      "start": 1e-05,
+      "end": 30,
+      "initialMs": 2133.2517000000003,
+      "bufferMs": 2106.9865000000004,
+      "peakWindowBytes": 2205989264,
+      "wallSeconds": 30.1245983,
+      "frames": 675,
+      "blocked": 13,
+      "frameGapMs": {
+        "median": 43.74,
+        "p95": 58.4,
+        "max": 133.57
+      },
+      "renderMs": {
+        "median": 36.59,
+        "p95": 48.34,
+        "max": 126.96
+      },
+      "distinctFramesPerWallSecond": 22.407
+    }
+  },
+  "rgba8": {
+    "samples": 13,
+    "changedPixels": 0,
+    "hashByTime": {
+      "30": "d9a86586beabc257e7fa7259cf0fc3b04408a290f75b4c003d5c4cb4885a2fb3",
+      "0.00001": "313c190f48dbe85661c8d6fb9770cfbf20a0f8cfea5cdb0221918b66e6921eff",
+      "0.1": "eb7cc5c6ce0c48403db138fc922f98de67d9bab7d457cd9d9ba516826fd0d3e0",
+      "0.13333333333333333": "d1b8af744e0136fefc74e4dd83101c05af2160f9af468ecc3c4878db731d6696",
+      "0.134": "fc9bf0839f58c7bf756a071b975a1402e875c0c3cc5f9be7ab24a6d2ea0d2451",
+      "0.31": "af1b6edf3a9e37ee3152edf3bf109af79846ad93ec344e1763ce0a5b20d3306f",
+      "0.6": "a03fab9688bd353f51abcb00ad4e189fb7e0e4111edecf5d8129a90cfd4fc5d5",
+      "0.95": "6617ca6c6ecc7a890ad9d2d090698833acf7d5525d9d7b590e2836ef02c9c0a4",
+      "1.25": "55fa6c8128f2f6cf7c70ab6372f709ba61ce61a693e56caffc49fb9429c20ce8",
+      "2.31": "f2c96f762a6fca9ad0c68434ebc1cdc7e537e0496971880f66b5d290a369ded6",
+      "6.45": "f96224664ee8f665fd306e04cfe16e698af2f238f64cc8ed062ebac6140ea405",
+      "15.35": "0b9a4648d4e273b4702b1e92a871b17220b32b64b92fee13a42b24d6c4f8a4a6",
+      "29.95": "908b34d120a2caa374ab112990ab4fe16ed7afc84e9436b08087961f85151c5d"
+    }
+  }
+}

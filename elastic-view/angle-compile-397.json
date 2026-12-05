@@ -1,0 +1,17 @@
+{
+  "backend": "VS Code bundled ANGLE D3D11 via native EGL, not the browser runtime",
+  "newFullShader": {
+    "elapsedSeconds": 325.2719381,
+    "status": "terminated after time limit"
+  },
+  "oldFullShader": {
+    "elapsedSeconds": 326.7229812,
+    "status": "terminated after time limit"
+  },
+  "boundaryModule": {
+    "linked": true,
+    "linkSeconds": 1.4283363000140525,
+    "rayTestPassed": true
+  },
+  "limitation": "Full native ANGLE cold compilation was not validated to completion. Both old and new monolithic shaders exceeded five minutes. Native OpenGL variants and rendering passed."
+}

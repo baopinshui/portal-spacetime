@@ -1,0 +1,201 @@
+{
+  "source": "rebuild-11\\highres\\hardflip\\results\\hard_center_p16_dt240\\simulation.h5",
+  "sourceSummary": {
+    "offset": 0,
+    "quadrature_order": 14,
+    "wall_seconds": 1.0480098000007274,
+    "center_velocity_chart": [
+      -5.063144779752534e-05,
+      -0.3999999952552528
+    ],
+    "omega_world": -9.743524341991867e-05,
+    "speed": 0.3999999984596822,
+    "energy_drift": 7.931155732165962e-13,
+    "rhs_evaluations": 4229,
+    "label": "center",
+    "method": "linear viscoelastic Legendre Ritz about volume-integrated rigid motion",
+    "polynomial_order": 16,
+    "elastic_modes": 575,
+    "dt": 0.004166666666666667,
+    "mu_over_rho": 4500000.0,
+    "muv_over_rho": 2500000.0,
+    "relax_seconds": 0.4,
+    "density_kg_m3": 1000.0,
+    "max_displacement_m": 5.620285690210927e-10,
+    "max_principal_strain": 1.926788216713059e-09,
+    "max_elastic_velocity_m_s": 1.293696170517647e-09,
+    "nonrigid_v_rms_final": 4.382692145934764e-21,
+    "heat_specific_final": 2.9866292822400645e-12,
+    "heat_clipping_sum": 1.003987261998592e-38,
+    "neglected_acceleration_residual_max": 3.5981998534809444e-10,
+    "rim_clearance": 1.3575268735401231,
+    "elastic_wall_seconds": 4.261165899999469,
+    "first_order_elastic_feedback": true,
+    "leading_omega_world": -9.743524310317484e-05,
+    "leading_speed": 0.3999999984671652,
+    "feedback_audit": {
+      "convergence": {
+        "p8_vs_p16_max_displacement_rms_m": 5.838094889927708e-13,
+        "p12_vs_p16_max_displacement_rms_m": 5.918416688969545e-14,
+        "dt120_vs_dt240_max_displacement_rms_m": 2.177089981455682e-15,
+        "max_displacement_rms_m": 2.0358621366401249e-10
+      },
+      "feedback_coarse": {
+        "dt": 0.1,
+        "final_correction": [
+          4.5920308322976934e-11,
+          3.634437410110022e-10,
+          9.52021372368739e-13,
+          7.482550462954203e-12,
+          1.4905844056894528e-11,
+          3.1452940320689404e-13
+        ],
+        "max_abs_correction": [
+          4.5920308322976934e-11,
+          3.634437410110022e-10,
+          1.2635950772128802e-12,
+          1.007030572079431e-11,
+          1.4905844056894528e-11,
+          3.003609589016154e-12
+        ],
+        "wall_seconds": 50.098649399998976
+      },
+      "feedback_fine": {
+        "dt": 0.05,
+        "final_correction": [
+          4.58850509856793e-11,
+          3.6346172119176534e-10,
+          9.51273890371405e-13,
+          7.482927677924698e-12,
+          1.501184503377433e-11,
+          3.1674382117254136e-13
+        ],
+        "max_abs_correction": [
+          4.58850509856793e-11,
+          3.6346172119176534e-10,
+          1.26282755650016e-12,
+          1.0070303740847841e-11,
+          1.501184503377433e-11,
+          3.0062163231259783e-12
+        ],
+        "wall_seconds": 57.85696689999895
+      },
+      "feedback_refinement_max_difference": [
+        3.525733729763163e-14,
+        1.79801807631208e-14,
+        2.4925130076733757e-15,
+        1.252008000543152e-15,
+        1.0600097687980299e-13,
+        2.608013929207539e-15
+      ]
+    }
+  },
+  "surfaceN": 24,
+  "stressUnit": "Pa",
+  "strainDefinition": "max abs principal infinitesimal strain",
+  "stressDefinition": "rest-frame von Mises Cauchy stress",
+  "displayHz": 30,
+  "simulationHz": 240,
+  "c": 299792458.0,
+  "kind": "Legendre p16 / 575 elastic modes",
+  "offset": 0,
+  "metric": "common-motion-flat",
+  "geometry": {
+    "motion": "orbit",
+    "radius": 3,
+    "exitX": -10,
+    "entryX": 3,
+    "speed": 0.4,
+    "omega": 0.13333333333333333
+  },
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "formatRevision": 2,
+  "frames": 1621,
+  "vertices": 15625,
+  "triangles": 6912,
+  "nodes": 431,
+  "blocks": 27,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 270,
+  "patches": 216,
+  "volumeN": 24,
+  "start": -6.0,
+  "end": 48.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 1.9333838974233686e-09,
+  "maxStress": 21.442607879638672,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1621,
+        15625,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 405250000
+    },
+    "stress": {
+      "offset": 405250000,
+      "shape": [
+        1621,
+        15625
+      ],
+      "dtype": "float32",
+      "bytes": 101312500
+    },
+    "material": {
+      "offset": 506562500,
+      "shape": [
+        15625,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 187500
+    },
+    "triangles": {
+      "offset": 506750000,
+      "shape": [
+        6912,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 82944
+    },
+    "bounds": {
+      "offset": 506832944,
+      "shape": [
+        3,
+        27,
+        431,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 1675728
+    },
+    "fineBounds": {
+      "offset": 508508672,
+      "shape": [
+        3,
+        270,
+        216,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 5598720
+    },
+    "volumeMap": {
+      "offset": 514107392,
+      "shape": [
+        15625
+      ],
+      "dtype": "int32",
+      "bytes": 62500
+    }
+  }
+}

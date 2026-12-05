@@ -1,0 +1,528 @@
+{
+  "version": "disc-portal-proper-time-3.9.6",
+  "application": "D:/传送门/portal_realtime_v3_3.html",
+  "shaderSHA256": "c42f3e2b89fd3cc16a44e4c9f4bc040d816c8777981d4040422f605e5125f582",
+  "implemented": [
+    "静止/惯性门在非惯性场景中的边界求交：平面、特殊方向二次式、归一化圆环四次式；不再沿静态边界距离场步进。",
+    "近重根用几何二次种子和固定次数修正；凸支撑线排除近切但不相交的光线，避免宽容差误判。",
+    "匀速自身法向滚转不改变圆盘集合；边界直接走静态代数分支，命中标架仍继续滚转。静止时间截面的类空射线也直接求交。",
+    "一般加速/转动使用凸支撑平面和解析二阶变化上界跨过空白区；控制及导数上界在 CPU 每条轨迹只计算一次。",
+    "内部出入口和正面/圆环接缝：在已计算 RK 步的三次密集输出上定位，直接计算切向量，消除为了命中边界而反复重积分。",
+    "密集输出直接使用 RK 平均导数，避免相近坐标相减再除小步长造成切向量精度损失。",
+    "固定边界圆柱判定用平方半径；缓存已命中的门事件、标架和切向量，交接时复用。",
+    "锁定圆轨道数据：解析空间坐标和小钟差求解、圆柱世界管剔除；SI 光线曲率位移低于阈值时用仿射交点。",
+    "弹性体查询用最近门交点截断，避免查询必然先被门挡住的世界管；四维包围盒改用向量 slab 运算。",
+    "随门标记只对凸包/球采用支撑面跳步，不把非凸字形的局部切平面当作全局分离平面。",
+    "保留原有惯性着色器逐字节相同；未增加树结构。双浮点四次式及较慢包围盒方案经 GPU 对比未采用。"
+  ],
+  "remainingNumerics": [
+    "任意含时门的世界管与直线相交一般仍是非线性/超越方程；保留有界的标量定位及复杂运动回退，不宣称所有运动都有闭式交点。",
+    "内部边界定位仍使用固定上限标量二分，只评估低次插值和几何不等式，不重新求度规或积分。",
+    "真正退化到 float 精度内的切触仍保留未决诊断，测试不把这些点算作可可靠分类样本。"
+  ],
+  "verification": {
+    "algebraic": [
+      {
+        "a": 0.3,
+        "rays": 512,
+        "unresolved": 11,
+        "nearTangent": 84,
+        "maxParameterError": 4.839607209028429e-05,
+        "mismatches": [],
+        "axialRollAndFrozenTimeMatches": true
+      },
+      {
+        "a": 0.02,
+        "rays": 512,
+        "unresolved": 15,
+        "nearTangent": 92,
+        "maxParameterError": 1.4455507195698658e-05,
+        "mismatches": [],
+        "axialRollAndFrozenTimeMatches": true
+      },
+      {
+        "a": 0.0001,
+        "rays": 512,
+        "unresolved": 28,
+        "nearTangent": 97,
+        "maxParameterError": 1.978685948422765e-06,
+        "mismatches": [],
+        "axialRollAndFrozenTimeMatches": true
+      }
+    ],
+    "constantMotionDenseBoundary": [
+      {
+        "chart": 1,
+        "side": 0,
+        "timeComponent": 0.0,
+        "maxEventError": 5.092622927804769e-07,
+        "maxFrameTangentError": 4.224986582812562e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 0,
+        "timeComponent": -1.0,
+        "maxEventError": 4.791597802977776e-07,
+        "maxFrameTangentError": 8.560065225537983e-07,
+        "maxNormError": 1.2516975402832031e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 0,
+        "timeComponent": -1.25,
+        "maxEventError": 4.908343953502481e-07,
+        "maxFrameTangentError": 1.0000444490287919e-06,
+        "maxNormError": 1.9669532775878906e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 1,
+        "timeComponent": 0.0,
+        "maxEventError": 9.360787771584e-07,
+        "maxFrameTangentError": 5.47481420198892e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 1,
+        "timeComponent": -1.0,
+        "maxEventError": 1.0622761692502536e-06,
+        "maxFrameTangentError": 7.65780498568347e-07,
+        "maxNormError": 1.3113021850585938e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 1,
+        "timeComponent": -1.25,
+        "maxEventError": 1.1227656386836316e-06,
+        "maxFrameTangentError": 9.816687907004962e-07,
+        "maxNormError": 1.9669532775878906e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 0,
+        "timeComponent": 0.0,
+        "maxEventError": 5.092622927804769e-07,
+        "maxFrameTangentError": 4.224986582812562e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 0,
+        "timeComponent": -1.0,
+        "maxEventError": 4.842304406338371e-07,
+        "maxFrameTangentError": 8.601791137152759e-07,
+        "maxNormError": 1.5497207641601562e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 0,
+        "timeComponent": -1.25,
+        "maxEventError": 6.491845851996914e-07,
+        "maxFrameTangentError": 1.2449605719666579e-06,
+        "maxNormError": 2.1457672119140625e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 1,
+        "timeComponent": 0.0,
+        "maxEventError": 9.360787771584e-07,
+        "maxFrameTangentError": 5.47481420198892e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 1,
+        "timeComponent": -1.0,
+        "maxEventError": 9.513723284726439e-07,
+        "maxFrameTangentError": 8.109846589832159e-07,
+        "maxNormError": 1.1920928955078125e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 1,
+        "timeComponent": -1.25,
+        "maxEventError": 1.1432696283009136e-06,
+        "maxFrameTangentError": 1.090129671865725e-06,
+        "maxNormError": 1.9669532775878906e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 0,
+        "timeComponent": 0.0,
+        "maxEventError": 2.8641354674618924e-06,
+        "maxFrameTangentError": 1.028708652484056e-06,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 0,
+        "timeComponent": -1.0,
+        "maxEventError": 3.816595835814951e-06,
+        "maxFrameTangentError": 1.8768365634969086e-06,
+        "maxNormError": 2.0265579223632812e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 0,
+        "timeComponent": -1.25,
+        "maxEventError": 4.292730864108307e-06,
+        "maxFrameTangentError": 1.5884945696598152e-06,
+        "maxNormError": 2.562999725341797e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 1,
+        "timeComponent": 0.0,
+        "maxEventError": 6.67594076730893e-06,
+        "maxFrameTangentError": 1.3732823163081775e-06,
+        "maxNormError": 9.5367431640625e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 1,
+        "timeComponent": -1.0,
+        "maxEventError": 6.67572021484375e-06,
+        "maxFrameTangentError": 1.3202685522628599e-06,
+        "maxNormError": 1.3113021850585938e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 1,
+        "timeComponent": -1.25,
+        "maxEventError": 6.675741133221891e-06,
+        "maxFrameTangentError": 1.4651761830464238e-06,
+        "maxNormError": 1.9669532775878906e-06,
+        "rays": 4800
+      }
+    ],
+    "varyingMotionDenseBoundary": [
+      {
+        "chart": 1,
+        "side": 0,
+        "timeComponent": 0.0,
+        "maxEventError": 5.181770461604174e-07,
+        "maxFrameTangentError": 3.6986216400691774e-07,
+        "maxNormError": 7.152557373046875e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 0,
+        "timeComponent": -1.0,
+        "maxEventError": 3.791020617427421e-07,
+        "maxFrameTangentError": 1.199664893647423e-06,
+        "maxNormError": 1.4901161193847656e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 0,
+        "timeComponent": -1.25,
+        "maxEventError": 3.845539140456822e-07,
+        "maxFrameTangentError": 1.2175491974630859e-06,
+        "maxNormError": 2.5033950805664062e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 1,
+        "timeComponent": 0.0,
+        "maxEventError": 9.360787771584e-07,
+        "maxFrameTangentError": 4.278250571587705e-07,
+        "maxNormError": 7.152557373046875e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 1,
+        "timeComponent": -1.0,
+        "maxEventError": 9.212545819536899e-07,
+        "maxFrameTangentError": 1.0951085869237431e-06,
+        "maxNormError": 1.2516975402832031e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 1,
+        "side": 1,
+        "timeComponent": -1.25,
+        "maxEventError": 1.1052252375520766e-06,
+        "maxFrameTangentError": 1.2062579344274127e-06,
+        "maxNormError": 2.1457672119140625e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 0,
+        "timeComponent": 0.0,
+        "maxEventError": 5.181234428164316e-07,
+        "maxFrameTangentError": 4.2221105900352995e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 0,
+        "timeComponent": -1.0,
+        "maxEventError": 3.613339458752307e-07,
+        "maxFrameTangentError": 1.2069940567016602e-06,
+        "maxNormError": 1.3113021850585938e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 0,
+        "timeComponent": -1.25,
+        "maxEventError": 3.743870422567852e-07,
+        "maxFrameTangentError": 1.430821839676355e-06,
+        "maxNormError": 2.2649765014648438e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 1,
+        "timeComponent": 0.0,
+        "maxEventError": 9.353372547593608e-07,
+        "maxFrameTangentError": 4.65790634507357e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 1,
+        "timeComponent": -1.0,
+        "maxEventError": 9.176018238576944e-07,
+        "maxFrameTangentError": 9.840408665695577e-07,
+        "maxNormError": 1.6689300537109375e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 2,
+        "side": 1,
+        "timeComponent": -1.25,
+        "maxEventError": 1.012018174151308e-06,
+        "maxFrameTangentError": 1.2087921277270652e-06,
+        "maxNormError": 2.384185791015625e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 0,
+        "timeComponent": 0.0,
+        "maxEventError": 2.862303290385171e-06,
+        "maxFrameTangentError": 6.584241987184214e-07,
+        "maxNormError": 7.748603820800781e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 0,
+        "timeComponent": -1.0,
+        "maxEventError": 2.872921186281019e-06,
+        "maxFrameTangentError": 1.2165226053184597e-06,
+        "maxNormError": 1.7881393432617188e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 0,
+        "timeComponent": -1.25,
+        "maxEventError": 2.8666054276982322e-06,
+        "maxFrameTangentError": 1.2606241170942667e-06,
+        "maxNormError": 2.1457672119140625e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 1,
+        "timeComponent": 0.0,
+        "maxEventError": 6.6757743297785055e-06,
+        "maxFrameTangentError": 1.3238174005891779e-06,
+        "maxNormError": 9.5367431640625e-07,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 1,
+        "timeComponent": -1.0,
+        "maxEventError": 6.675761596852681e-06,
+        "maxFrameTangentError": 1.9095737116003875e-06,
+        "maxNormError": 1.3113021850585938e-06,
+        "rays": 4800
+      },
+      {
+        "chart": 3,
+        "side": 1,
+        "timeComponent": -1.25,
+        "maxEventError": 6.199406925588846e-06,
+        "maxFrameTangentError": 2.171483174606692e-06,
+        "maxNormError": 2.0265579223632812e-06,
+        "rays": 4800
+      }
+    ],
+    "compiledVariants": [
+      {
+        "shader": "fragmentShader.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.022036900045350194,
+        "compileAndLinkSeconds": 8.63900119997561,
+        "log": ""
+      },
+      {
+        "shader": "thinFragmentShader.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.02151009999215603,
+        "compileAndLinkSeconds": 7.106969699962065,
+        "log": ""
+      },
+      {
+        "shader": "mapUnits.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.020091200014576316,
+        "compileAndLinkSeconds": 18.350977399968542,
+        "log": ""
+      },
+      {
+        "shader": "resolveSolid.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.024838700017426163,
+        "compileAndLinkSeconds": 25.321889799961355,
+        "log": ""
+      },
+      {
+        "shader": "direct.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.024114400031976402,
+        "compileAndLinkSeconds": 21.676647400017828,
+        "log": ""
+      },
+      {
+        "shader": "raster.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.003279700002167374,
+        "compileAndLinkSeconds": 0.10843309998745099,
+        "log": ""
+      },
+      {
+        "shader": "genericSolid.frag",
+        "linked": true,
+        "fragmentCompileSeconds": 0.026023400016129017,
+        "compileAndLinkSeconds": 13.692996300000232,
+        "log": ""
+      }
+    ],
+    "cpuTests": [
+      "tests/units-elastic.cjs",
+      "tests/units-physics.cjs",
+      "tests/proper-core.cjs",
+      "tests/proper-thin-critical.cjs",
+      "tests/proper-hit-bounds.cjs"
+    ],
+    "controlHullChecks": 32800,
+    "varyingTrajectorySupportChecks": 8000
+  },
+  "performance": [
+    {
+      "scene": "rel",
+      "frame": 0,
+      "oldMS": 152.054300007876,
+      "newMS": 150.0763000221923,
+      "timeReductionPercent": 1.3008510680600605,
+      "oldStatuses": {
+        "0": 2073387,
+        "4": 213
+      },
+      "newStatuses": {
+        "0": 2073600
+      }
+    },
+    {
+      "scene": "rel",
+      "frame": 300,
+      "oldMS": 292.64910001074895,
+      "newMS": 250.27949997456744,
+      "timeReductionPercent": 14.477953301283097,
+      "oldStatuses": {
+        "0": 2072759,
+        "4": 841
+      },
+      "newStatuses": {
+        "0": 2073600
+      }
+    },
+    {
+      "scene": "rel",
+      "frame": 599,
+      "oldMS": 102.51949995290488,
+      "newMS": 103.5915999673307,
+      "timeReductionPercent": -1.0457522860707558,
+      "oldStatuses": {
+        "0": 2073600
+      },
+      "newStatuses": {
+        "0": 2073600
+      }
+    },
+    {
+      "scene": "soft",
+      "frame": 0,
+      "oldMS": 141.83119998779148,
+      "newMS": 132.99610000103712,
+      "timeReductionPercent": 6.229306377944244,
+      "oldStatuses": {
+        "0": 2073438,
+        "4": 162
+      },
+      "newStatuses": {
+        "0": 2073600
+      }
+    },
+    {
+      "scene": "soft",
+      "frame": 300,
+      "oldMS": 199.8911999980919,
+      "newMS": 200.75730001553893,
+      "timeReductionPercent": -0.433285716157239,
+      "oldStatuses": {
+        "0": 2073556,
+        "4": 44
+      },
+      "newStatuses": {
+        "0": 2073600
+      }
+    },
+    {
+      "scene": "soft",
+      "frame": 599,
+      "oldMS": 63.12340003205463,
+      "newMS": 60.24159997468814,
+      "timeReductionPercent": 4.565343526969534,
+      "oldStatuses": {
+        "0": 2073600
+      },
+      "newStatuses": {
+        "0": 2073600
+      }
+    }
+  ],
+  "measurementLimits": "RTX 4060 Laptop，native OpenGL，1920×1080 全分辨率完整光线，128×64 分块提交、glFinish、同一上下文交替前后版本，预热后各三次中位数。不是浏览器/ANGLE FPS，不是全场景性能保证。",
+  "video": "此前输出的 MP4 没有在此次着色器修复中重新编码。"
+}

@@ -1,0 +1,232 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "mode": "CUDA float64",
+  "n": 64,
+  "body_side_m": 0.88,
+  "initial_speed_m_s": 3.0,
+  "time_limit_s": 5,
+  "benchmark": {
+    "direction": "exterior_radial",
+    "start_s": 0.5,
+    "span_s": 0.016666666666666666,
+    "method": "One frame advanced per material from its archived checkpoint. Sorted iteration order may differ. Includes device backup, per-step audits and CPU synchronizations. Excludes setup, warmup, HDF5 I/O and GUI.",
+    "reference": {
+      "start": 0.5,
+      "duration": 0.016666666666666666,
+      "steps": 320,
+      "dt": 5.208333333333334e-05,
+      "wall_s": 23.102993399999832,
+      "max_energy_error": 0.00030508858477310376,
+      "end": {
+        "t": 0.5166666666666515,
+        "steps": 9920,
+        "kinetic_J": 3055.8711337759514,
+        "elastic_J": 3.7348883305730696,
+        "contact_J": 0.0048371449397312215,
+        "heat_J": 13.793513690438617,
+        "fracture_J": 86.18200679365003,
+        "total_J": 3159.586379735553,
+        "angular_momentum_z": 1.089475731852474e-12,
+        "manifold_residual_m": 1.3877787807814457e-17,
+        "normal_velocity_m_s": 2.220446049250313e-16,
+        "max_speed_m_s": 4.326914603387983,
+        "damage_max": 1.0,
+        "failed_elements": 156594,
+        "damaged_elements": 332117,
+        "plastic_strain_max": 0.0,
+        "min_J": 0.7626833876227886,
+        "max_stretch": 1.53351921585555,
+        "max_kirchhoff_vm_Pa": 3956.7669042127336
+      }
+    },
+    "fast": {
+      "start": 0.5,
+      "duration": 0.016666666666666666,
+      "steps": 80,
+      "dt": 0.00020833333333333335,
+      "wall_s": 5.100989399999889,
+      "max_energy_error": 0.00030549304656063685,
+      "end": {
+        "t": 0.5166666666666693,
+        "steps": 9680,
+        "kinetic_J": 3055.8670599031943,
+        "elastic_J": 3.7391092488553026,
+        "contact_J": 0.004849489573663263,
+        "heat_J": 13.793849913406644,
+        "fracture_J": 86.18278872271495,
+        "total_J": 3159.5876572777447,
+        "angular_momentum_z": 1.0935974348313948e-12,
+        "manifold_residual_m": 1.3877787807814457e-17,
+        "normal_velocity_m_s": 2.220446049250313e-16,
+        "max_speed_m_s": 4.326914603387983,
+        "damage_max": 1.0,
+        "failed_elements": 156594,
+        "damaged_elements": 332117,
+        "plastic_strain_max": 0.0,
+        "min_J": 0.7628918150245227,
+        "max_stretch": 1.5336067832293638,
+        "max_kirchhoff_vm_Pa": 3956.6574791444214
+      }
+    },
+    "slow_wave": {
+      "start": 0.5,
+      "duration": 0.016666666666666666,
+      "steps": 11,
+      "dt": 0.0015151515151515152,
+      "wall_s": 0.7439488999998503,
+      "max_energy_error": 1.3667559520775848e-05,
+      "end": {
+        "t": 0.5166666666666662,
+        "steps": 341,
+        "kinetic_J": 3158.475013736121,
+        "elastic_J": 0.002873517712142901,
+        "contact_J": 9.302154332132855e-05,
+        "heat_J": 0.0005436316950331551,
+        "fracture_J": 0.18736675703746908,
+        "total_J": 3158.665890664109,
+        "angular_momentum_z": 3.081511293964029e-10,
+        "manifold_residual_m": 1.3877787807814457e-17,
+        "normal_velocity_m_s": 1.6653345369377348e-16,
+        "max_speed_m_s": 3.041644945108861,
+        "damage_max": 1.0,
+        "failed_elements": 294799,
+        "damaged_elements": 295779,
+        "plastic_strain_max": 0.0,
+        "min_J": 0.9211659018843942,
+        "max_stretch": 1.5147530676663938,
+        "max_kirchhoff_vm_Pa": 4.6710101456654085
+      }
+    },
+    "speedup_over_previous": 4.52912005659144,
+    "ratio_to_slow_wave": 6.856639481557021,
+    "endpoint_difference_from_reference": {
+      "q": {
+        "rms": 2.57116178341465e-06,
+        "maximum": 4.144484113178552e-05
+      },
+      "v": {
+        "rms": 0.007218677286901089,
+        "maximum": 0.05242890860183293
+      },
+      "damage": {
+        "rms": 1.53142451841583e-05,
+        "maximum": 0.006313525911234463
+      }
+    }
+  },
+  "initial_impact": {
+    "direction": "exterior_radial",
+    "time_s": 0.1,
+    "legacy": {
+      "t": 0.1,
+      "steps": 1920,
+      "kinetic_J": 3156.6896102889705,
+      "elastic_J": 1.3249948282122936,
+      "contact_J": 0.0,
+      "heat_J": 0.03747778515250776,
+      "fracture_J": 0.5838005935887094,
+      "total_J": 3158.635883495924,
+      "angular_momentum_z": -3.2314120997078977e-12,
+      "manifold_residual_m": 5.273559366969494e-16,
+      "normal_velocity_m_s": 6.661338147750939e-16,
+      "max_speed_m_s": 3.1449036754570097,
+      "damage_max": 1.0,
+      "failed_elements": 623,
+      "damaged_elements": 5024,
+      "plastic_strain_max": 0.0,
+      "min_J": 0.9751632561060243,
+      "max_stretch": 1.4012305318771228,
+      "max_kirchhoff_vm_Pa": 4473.394690820676,
+      "relative_energy_error": 4.1674796312496924e-06,
+      "max_log_length_rate_s": 101.83083999153477,
+      "rms_log_length_rate_s": 0.8243758949044425,
+      "nodes_in_curved_rim": 4279,
+      "volume_average_damage": 0.0014361453976257268
+    },
+    "fast": {
+      "t": 0.1,
+      "steps": 324,
+      "kinetic_J": 3156.689659111264,
+      "elastic_J": 1.3242656539700954,
+      "contact_J": 0.0,
+      "heat_J": 0.037738968121378114,
+      "fracture_J": 0.5937177868458374,
+      "total_J": 3158.645381520201,
+      "angular_momentum_z": -6.170997740584383e-12,
+      "manifold_residual_m": 6.314393452555578e-16,
+      "normal_velocity_m_s": 6.661338147750939e-16,
+      "max_speed_m_s": 3.1368940798963676,
+      "damage_max": 1.0,
+      "failed_elements": 625,
+      "damaged_elements": 5020,
+      "plastic_strain_max": 0.0,
+      "min_J": 0.9751649384076423,
+      "max_stretch": 1.3989949071713559,
+      "max_kirchhoff_vm_Pa": 4474.365478265428,
+      "status": "time_limit_unsettled",
+      "max_relative_energy_error": 7.174494117942152e-06,
+      "wall_seconds": 31.54821759999959,
+      "initial_mode": "exterior_radial",
+      "end_requested": 0.1,
+      "settled": false,
+      "cutoff": null
+    },
+    "endpoint_difference_from_reference": {
+      "q": {
+        "rms": 9.011095493758226e-06,
+        "maximum": 0.002657745345358955
+      },
+      "v": {
+        "rms": 0.0021679359249851173,
+        "maximum": 0.4585648770048842
+      },
+      "damage": {
+        "rms": 0.0008363028102882477,
+        "maximum": 0.18175770342350006
+      }
+    },
+    "trial_with_80_steps_per_frame": {
+      "fracture_J": 0.6130553218996742,
+      "failed_elements": 608
+    }
+  },
+  "three_directions_small_mesh": [
+    {
+      "mode": "exterior_radial",
+      "n": 8,
+      "side": 0.11,
+      "clearance": 0.001,
+      "end": 0.03333333333333333,
+      "rms_position_m": 1.5329956326629524e-06,
+      "old_failed": 72,
+      "fast_failed": 72,
+      "old_fracture_J": 0.048780112916264204,
+      "fast_fracture_J": 0.04961940597969493
+    },
+    {
+      "mode": "interior_radial",
+      "n": 8,
+      "side": 0.11,
+      "clearance": 0.001,
+      "end": 0.03333333333333333,
+      "rms_position_m": 1.6834338833137288e-06,
+      "old_failed": 220,
+      "fast_failed": 220,
+      "old_fracture_J": 0.2178933421909425,
+      "fast_fracture_J": 0.2212247329201096
+    },
+    {
+      "mode": "normal_face",
+      "n": 8,
+      "side": 0.11,
+      "clearance": 0.001,
+      "end": 0.03333333333333333,
+      "rms_position_m": 1.2391019302625823e-06,
+      "old_failed": 24,
+      "fast_failed": 24,
+      "old_fracture_J": 0.01646854695813971,
+      "fast_fracture_J": 0.016782174811916517
+    }
+  ],
+  "full_five_seconds_measured": false
+}

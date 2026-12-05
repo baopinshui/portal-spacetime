@@ -1,0 +1,6 @@
+{
+  "samples": 126,
+  "maxDifference": 2.7755575615628914e-16,
+  "source": "current proper-portal/core.js used in v3.3",
+  "metric": "common-motion-flat"
+}

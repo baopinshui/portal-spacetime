@@ -1,0 +1,5 @@
+import pathlib,ctypes as C,json
+from native_gl import context,fn,shader
+folder=pathlib.Path(__file__).parent;context();vs,seconds,log=shader((folder/'shaders'/'mapSolid.vert').read_text(encoding='utf8'),35633);fs,_,_=shader('#version 300 es\nprecision highp float;out vec4 unusedColor;void main(){unusedColor=vec4(0.);}',35632);p=fn('glCreateProgram',C.c_uint,[])()
+for s in [vs,fs]:fn('glAttachShader',None,[C.c_uint,C.c_uint])(p,s)
+names=(C.c_char_p*4)(b'outColor',b'properOutK',b'properOutMeta',b'properOutSolid');fn('glTransformFeedbackVaryings',None,[C.c_uint,C.c_int,C.POINTER(C.c_char_p),C.c_uint])(p,4,names,35981);fn('glLinkProgram',None,[C.c_uint])(p);ok=C.c_int();fn('glGetProgramiv',None,[C.c_uint,C.c_uint,C.POINTER(C.c_int)])(p,35714,C.byref(ok));message=C.create_string_buffer(20000);fn('glGetProgramInfoLog',None,[C.c_uint,C.c_int,C.POINTER(C.c_int),C.c_char_p])(p,len(message),None,message);assert ok.value,message.value.decode();r={'vertexCompileSeconds':seconds,'fourSeparateFeedbackOutputsLinked':True,'log':log+message.value.decode()};print(r);(folder/'feedback-verification.json').write_text(json.dumps(r,indent=2))

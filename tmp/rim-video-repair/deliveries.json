@@ -1,0 +1,621 @@
+[
+  {
+    "clip": "第四节_双门运动假设与度规问号.mp4",
+    "start": 41571,
+    "end": 42813,
+    "sourceFrames": 1242,
+    "sha256": "14c07c697f250f37d1359e6bcbb20664d4276cdfd0c1391aecaad7a8edca9110",
+    "fullSequenceCheck": {
+      "frames": 1242,
+      "median": 0.26430555555555557,
+      "maximum": 0.7955555555555556,
+      "maximumAt": 954,
+      "pct95": 0.6398506944444444,
+      "maxBigDiffFraction": 0.013333333333333334,
+      "darkest": 94.83048611111111,
+      "worst": [
+        954,
+        953,
+        946,
+        949,
+        957,
+        958
+      ]
+    }
+  },
+  {
+    "clip": "第四节_门内外路径比较地面钟.mp4",
+    "start": 42813,
+    "end": 43846,
+    "sourceFrames": 1033,
+    "sha256": "cb559571c75c9159260636e14348124f3033ab99a3e5769169514bfe36bc2e8e",
+    "fullSequenceCheck": {
+      "frames": 1033,
+      "median": 0.19430555555555556,
+      "maximum": 0.6628009259259259,
+      "maximumAt": 350,
+      "pct95": 0.4258101851851851,
+      "maxBigDiffFraction": 0.0075,
+      "darkest": 41.98710648148148,
+      "worst": [
+        350,
+        479,
+        478,
+        359,
+        477,
+        419
+      ]
+    }
+  },
+  {
+    "clip": "第四节_门内外路径_左右竖分屏.mp4",
+    "start": 43846,
+    "end": 44497,
+    "sourceFrames": 651,
+    "sha256": "98d469fcf9bc3ed5c708e3d6b2dee958b3823b7ba3e5b9f0641d1526b9db44ec",
+    "fullSequenceCheck": {
+      "frames": 651,
+      "median": 0.25090277777777775,
+      "maximum": 0.4236111111111111,
+      "maximumAt": 51,
+      "pct95": 0.3356134259259259,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 40.26284722222222,
+      "worst": [
+        51,
+        49,
+        50,
+        41,
+        46,
+        47
+      ]
+    }
+  },
+  {
+    "clip": "第四节_殴打直觉_竖分屏盖香蕉.mp4",
+    "start": 44497,
+    "end": 44749,
+    "sourceFrames": 252,
+    "sha256": "33aeb4e64c8a9220b5cdddf60572b4d18e0cb8e0b7c58c830b82e7b325f16c40",
+    "fullSequenceCheck": {
+      "frames": 252,
+      "median": 0.22628472222222223,
+      "maximum": 0.3979861111111111,
+      "maximumAt": 18,
+      "pct95": 0.3208055555555555,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 0.0,
+      "worst": [
+        18,
+        14,
+        15,
+        17,
+        45,
+        16
+      ]
+    }
+  },
+  {
+    "clip": "第四节_B门经过_横向俯视定格_弱反光.png",
+    "start": 44749,
+    "end": 45543,
+    "sourceFrames": 1,
+    "sha256": "edf4f33f09fda28440c1511e2e20085f928b0e0d3a4017810cb05331074ad904",
+    "fullSequenceCheck": {
+      "frames": 1,
+      "median": 0.13342592592592592,
+      "maximum": 0.13342592592592592,
+      "maximumAt": 0,
+      "pct95": 0.13342592592592592,
+      "maxBigDiffFraction": 0.005486111111111111,
+      "darkest": 147.35182870370372,
+      "worst": [
+        0
+      ]
+    }
+  },
+  {
+    "clip": "第四节_和乐定义_叠化到螺线管桌面.mp4",
+    "start": 45543,
+    "end": 46047,
+    "sourceFrames": 504,
+    "sha256": "5a195845e301713b038196f20bd4e51f7338771aaf36806bcdf6966afaf9b96d",
+    "fullSequenceCheck": {
+      "frames": 504,
+      "median": 0.085625,
+      "maximum": 0.4123611111111111,
+      "maximumAt": 19,
+      "pct95": 0.2661678240740741,
+      "maxBigDiffFraction": 0.005416666666666667,
+      "darkest": 37.80229166666667,
+      "worst": [
+        19,
+        21,
+        17,
+        22,
+        18,
+        6
+      ]
+    }
+  },
+  {
+    "clip": "第四节_重提原题_双门慢镜背景与快退.mp4",
+    "start": 48391,
+    "end": 49450,
+    "sourceFrames": 1059,
+    "sha256": "e0510482233762510302407938b6bcce8d5b17fedc2fc63221a3a637bcb5c0e7",
+    "fullSequenceCheck": {
+      "frames": 1059,
+      "median": 0.2992592592592593,
+      "maximum": 0.6758796296296297,
+      "maximumAt": 476,
+      "pct95": 0.48733796296296295,
+      "maxBigDiffFraction": 0.007430555555555556,
+      "darkest": 44.530648148148146,
+      "worst": [
+        476,
+        478,
+        472,
+        469,
+        468,
+        473
+      ]
+    }
+  },
+  {
+    "clip": "第四节_双门共速_连续缓运镜.mp4",
+    "start": 49450,
+    "end": 49980,
+    "sourceFrames": 530,
+    "sha256": "26d19ceff206b6ce04ee9cfc52d974df89cc1c8b71759bd057d0775b2d4971d6",
+    "fullSequenceCheck": {
+      "frames": 530,
+      "median": 0.13940972222222223,
+      "maximum": 0.7262268518518519,
+      "maximumAt": 133,
+      "pct95": 0.5282407407407407,
+      "maxBigDiffFraction": 0.009305555555555555,
+      "darkest": 105.1169212962963,
+      "worst": [
+        133,
+        134,
+        132,
+        137,
+        135,
+        136
+      ]
+    }
+  },
+  {
+    "clip": "第四节_双门分屏滑入_恢复频移.mp4",
+    "start": 49980,
+    "end": 50951,
+    "sourceFrames": 971,
+    "sha256": "48c970dc9b6b898d66ba7287464e9d02ff79665f225285152e6b6a0b8ff4ea39",
+    "fullSequenceCheck": {
+      "frames": 971,
+      "median": 0.22796296296296295,
+      "maximum": 0.5421527777777778,
+      "maximumAt": 121,
+      "pct95": 0.3688194444444445,
+      "maxBigDiffFraction": 0.005347222222222222,
+      "darkest": 118.5892361111111,
+      "worst": [
+        121,
+        120,
+        118,
+        116,
+        119,
+        123
+      ]
+    }
+  },
+  {
+    "clip": "第四节_双门与纸面性质对照_频移.mp4",
+    "start": 50951,
+    "end": 51559,
+    "sourceFrames": 608,
+    "sha256": "06aaa25470913ccb04da4d0553012a2c3a281f19fd7e0d17221969dd01ac1a3d",
+    "fullSequenceCheck": {
+      "frames": 608,
+      "median": 0.22023148148148147,
+      "maximum": 0.27131944444444445,
+      "maximumAt": 1,
+      "pct95": 0.2640717592592593,
+      "maxBigDiffFraction": 0.00034722222222222224,
+      "darkest": 133.68266203703703,
+      "worst": [
+        1,
+        65,
+        2,
+        67,
+        61,
+        55
+      ]
+    }
+  },
+  {
+    "clip": "第四节_A门双钟_频移与连续环绕.mp4",
+    "start": 51559,
+    "end": 51962,
+    "sourceFrames": 403,
+    "sha256": "962ab23dec72659e300332fc010d5f29e337f4301144395181a916e47ae60b6d",
+    "fullSequenceCheck": {
+      "frames": 403,
+      "median": 0.4144212962962963,
+      "maximum": 0.5541203703703703,
+      "maximumAt": 113,
+      "pct95": 0.49301157407407403,
+      "maxBigDiffFraction": 0.005486111111111111,
+      "darkest": 127.85569444444444,
+      "worst": [
+        113,
+        109,
+        107,
+        105,
+        111,
+        110
+      ]
+    }
+  },
+  {
+    "clip": "第四节_A门双钟_持续环绕.mp4",
+    "start": 51962,
+    "end": 52730,
+    "sourceFrames": 768,
+    "sha256": "4fe0c7e939897988e00608151b8c69d990be32e1db9d7466230bf1afe1e899e4",
+    "fullSequenceCheck": {
+      "frames": 768,
+      "median": 0.37924768518518515,
+      "maximum": 0.48314814814814816,
+      "maximumAt": 766,
+      "pct95": 0.406625,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 132.600625,
+      "worst": [
+        766,
+        478,
+        358,
+        718,
+        749,
+        118
+      ]
+    }
+  },
+  {
+    "clip": "第四节_时间机器_环绕回撤与归位.mp4",
+    "start": 52730,
+    "end": 53486,
+    "sourceFrames": 756,
+    "sha256": "7e983ee42731f0a104dcd8c392aad09a66c852f16402c64f52be738e7fd2d296",
+    "fullSequenceCheck": {
+      "frames": 756,
+      "median": 0.5381018518518519,
+      "maximum": 0.7546064814814815,
+      "maximumAt": 358,
+      "pct95": 0.6551793981481482,
+      "maxBigDiffFraction": 0.00951388888888889,
+      "darkest": 126.95456018518519,
+      "worst": [
+        358,
+        754,
+        331,
+        334,
+        342,
+        330
+      ]
+    }
+  },
+  {
+    "clip": "第四节_时间机器_侧后归位表盘稳定.mp4",
+    "start": 53486,
+    "end": 55693,
+    "sourceFrames": 2207,
+    "sha256": "f8ac7b9bd1d2e3aaf09223f8415728b593b2a0e3481740ea3c7fd019b5b0f7fc",
+    "fullSequenceCheck": {
+      "frames": 2207,
+      "median": 0.41006944444444443,
+      "maximum": 0.9790509259259259,
+      "maximumAt": 238,
+      "pct95": 0.8202361111111107,
+      "maxBigDiffFraction": 0.011180555555555555,
+      "darkest": 62.2631712962963,
+      "worst": [
+        238,
+        187,
+        191,
+        175,
+        159,
+        195
+      ]
+    }
+  },
+  {
+    "clip": "第四节_时间机器_侧后接续表盘稳定.mp4",
+    "start": 55693,
+    "end": 56131,
+    "sourceFrames": 438,
+    "sha256": "6f4606f669da88ae5854dea7e58062d3f77a7f5c760c1f7fddaf9c1c5636628e",
+    "fullSequenceCheck": {
+      "frames": 438,
+      "median": 0.3583912037037037,
+      "maximum": 0.6400231481481482,
+      "maximumAt": 363,
+      "pct95": 0.5648159722222221,
+      "maxBigDiffFraction": 0.0045138888888888885,
+      "darkest": 103.3425,
+      "worst": [
+        363,
+        365,
+        359,
+        367,
+        369,
+        366
+      ]
+    }
+  },
+  {
+    "clip": "第四节_侧视尺缩与0.95c共速悬停.mp4",
+    "start": 56131,
+    "end": 57311,
+    "sourceFrames": 1180,
+    "sha256": "e508153404d7a581cd2f58c97beaf06ed5885a8867b3619d2397638fcd55cd01",
+    "fullSequenceCheck": {
+      "frames": 1180,
+      "median": 0.2572800925925926,
+      "maximum": 0.9022453703703703,
+      "maximumAt": 334,
+      "pct95": 0.7569236111111111,
+      "maxBigDiffFraction": 0.017708333333333333,
+      "darkest": 122.6262962962963,
+      "worst": [
+        334,
+        336,
+        333,
+        332,
+        330,
+        335
+      ]
+    }
+  },
+  {
+    "clip": "第四节_门的手性切换与静态观者移位.mp4",
+    "start": 57311,
+    "end": 57834,
+    "sourceFrames": 523,
+    "sha256": "264ae1dc23f4c48f6a42d4b2727634dabac6afa5400321b0a9ffa964bcd606ab",
+    "fullSequenceCheck": {
+      "frames": 523,
+      "median": 0.31680555555555556,
+      "maximum": 0.5007870370370371,
+      "maximumAt": 251,
+      "pct95": 0.43047453703703703,
+      "maxBigDiffFraction": 0.0009722222222222222,
+      "darkest": 121.29201388888889,
+      "worst": [
+        251,
+        249,
+        247,
+        233,
+        250,
+        254
+      ]
+    }
+  },
+  {
+    "clip": "第四节_钟面手性_连续推拉.mp4",
+    "start": 57834,
+    "end": 58190,
+    "sourceFrames": 356,
+    "sha256": "95609745ede3ff873bb75f5d852f1031959edcd325804f979fa2e9a2d767464a",
+    "fullSequenceCheck": {
+      "frames": 356,
+      "median": 0.7034027777777778,
+      "maximum": 0.9231944444444444,
+      "maximumAt": 252,
+      "pct95": 0.857193287037037,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 118.57122685185185,
+      "worst": [
+        252,
+        256,
+        248,
+        268,
+        264,
+        272
+      ]
+    }
+  },
+  {
+    "clip": "第四节_地面箭头_平缓俯视.mp4",
+    "start": 58190,
+    "end": 58416,
+    "sourceFrames": 226,
+    "sha256": "19a7fae78fb15a1d867b686c47fe11ca9fc81c9bafeab692dcfbc7c409ae3cb7",
+    "fullSequenceCheck": {
+      "frames": 226,
+      "median": 0.2894791666666667,
+      "maximum": 0.5195833333333333,
+      "maximumAt": 51,
+      "pct95": 0.4445775462962963,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 125.13782407407408,
+      "worst": [
+        51,
+        55,
+        49,
+        57,
+        61,
+        53
+      ]
+    }
+  },
+  {
+    "clip": "第四节_再穿门看地面复原.mp4",
+    "start": 58416,
+    "end": 58616,
+    "sourceFrames": 200,
+    "sha256": "6d4bfb3002fab367c693dbaec1eb7ccdd9251af98e792ba019bca91f8553d1da",
+    "fullSequenceCheck": {
+      "frames": 200,
+      "median": 0.2618865740740741,
+      "maximum": 0.3584259259259259,
+      "maximumAt": 199,
+      "pct95": 0.3081724537037037,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 133.35537037037037,
+      "worst": [
+        199,
+        198,
+        59,
+        197,
+        55,
+        61
+      ]
+    }
+  },
+  {
+    "clip": "第四节_前视与拼接滚转.mp4",
+    "start": 58616,
+    "end": 59011,
+    "sourceFrames": 395,
+    "sha256": "451579b35f6d94007046eb0b9bdc340b06ab371d1e0b6a8a9742614b38c9b7f0",
+    "fullSequenceCheck": {
+      "frames": 395,
+      "median": 0.39381944444444444,
+      "maximum": 0.5093981481481481,
+      "maximumAt": 220,
+      "pct95": 0.49000231481481477,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 120.02155092592592,
+      "worst": [
+        220,
+        200,
+        212,
+        224,
+        214,
+        226
+      ]
+    }
+  },
+  {
+    "clip": "第四节_撤出回望与旋门立柱.mp4",
+    "start": 59011,
+    "end": 59360,
+    "sourceFrames": 349,
+    "sha256": "b9ef01cf14b57da37f0f6f266b474f2513de0d827c12c102c619bd8721d9fa03",
+    "fullSequenceCheck": {
+      "frames": 349,
+      "median": 0.40011574074074074,
+      "maximum": 0.5525462962962963,
+      "maximumAt": 77,
+      "pct95": 0.49823148148148144,
+      "maxBigDiffFraction": 0.0014583333333333334,
+      "darkest": 118.12668981481481,
+      "worst": [
+        77,
+        75,
+        79,
+        82,
+        98,
+        86
+      ]
+    }
+  },
+  {
+    "clip": "第四节_立柱正视与棋盘方块出射.mp4",
+    "start": 59360,
+    "end": 59614,
+    "sourceFrames": 291,
+    "sha256": "b7ac1c959c95e9b7e5a5923e0a4b98f3ac2dcd4bd413a0092124782e7d876016",
+    "fullSequenceCheck": {
+      "frames": 291,
+      "median": 0.3766435185185185,
+      "maximum": 0.40912037037037036,
+      "maximumAt": 118,
+      "pct95": 0.3932523148148148,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 128.58680555555554,
+      "worst": [
+        118,
+        175,
+        99,
+        119,
+        117,
+        211
+      ]
+    }
+  },
+  {
+    "clip": "第四节_三种出射_渐慢至静止.mp4",
+    "start": 59614,
+    "end": 59722,
+    "sourceFrames": 108,
+    "sha256": "4eb9a0d4b5a81cb0a88df19d6554c16d0dd23bb76d7d7c30fdb65fe67232b4a8",
+    "fullSequenceCheck": {
+      "frames": 108,
+      "median": 0.29150462962962964,
+      "maximum": 0.3068518518518519,
+      "maximumAt": 33,
+      "pct95": 0.3020902777777778,
+      "maxBigDiffFraction": 0.0,
+      "darkest": 129.76787037037036,
+      "worst": [
+        33,
+        35,
+        34,
+        43,
+        39,
+        41
+      ]
+    }
+  },
+  {
+    "clip": "第五节_地面标题与高空横移切换.mp4",
+    "start": 59722,
+    "end": 60144,
+    "sourceFrames": 422,
+    "sha256": "4b20d0d05772d17a5b5fd25ad74aa72e03f168ec4bb5ff97fed27fbe0e6dd820",
+    "fullSequenceCheck": {
+      "frames": 422,
+      "median": 0.4743287037037037,
+      "maximum": 0.925625,
+      "maximumAt": 337,
+      "pct95": 0.6786099537037037,
+      "maxBigDiffFraction": 0.007083333333333333,
+      "darkest": 129.49300925925925,
+      "worst": [
+        337,
+        338,
+        383,
+        104,
+        336,
+        381
+      ]
+    }
+  },
+  {
+    "clip": "第五节_双门boost与嵌入构造实体门分屏.mp4",
+    "start": 60144,
+    "end": 60435,
+    "sourceFrames": 291,
+    "sha256": "5eac4a9cdb9db64f63cc3dc1c48ba13bad12520fc0e4b34b953fc2e7959b3803",
+    "fullSequenceCheck": {
+      "frames": 291,
+      "median": 0.7133796296296296,
+      "maximum": 0.8918287037037037,
+      "maximumAt": 7,
+      "pct95": 0.8213078703703705,
+      "maxBigDiffFraction": 0.005347222222222222,
+      "darkest": 97.30196759259259,
+      "worst": [
+        7,
+        151,
+        149,
+        2,
+        161,
+        169
+      ]
+    }
+  }
+]

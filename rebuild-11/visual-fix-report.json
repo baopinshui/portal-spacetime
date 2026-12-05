@@ -1,0 +1,55 @@
+{
+  "causes": [
+    {
+      "component": "GPU uParams",
+      "old_h": 0.12,
+      "new_h": 0.1909859317102744,
+      "effect": "inconsistent atlas boundary and detached surface fragments"
+    },
+    {
+      "component": "CPU elasticWorld / elasticFineTree",
+      "old_h": 0.12,
+      "new_h": 0.1909859317102744,
+      "effect": "displaced slice BVH rejected valid slice triangles, exposing alternating bottom surface patches"
+    },
+    {
+      "component": "overview pmMarkerTube",
+      "effect": "incoming-mouth rigid layout omitted marker bounds transformation"
+    }
+  ],
+  "same_frame": 599,
+  "original_opacity_retained": 0.2,
+  "fixed_crop": "D:\\传送门\\视频输出\\新度规高精度\\cube-bounds-crop.png",
+  "checks": [
+    "tests/elastic-metric-geometry.cjs passed",
+    "tests/common-flat-preservation.cjs passed",
+    "26 of 26 saved scenes accepted",
+    "full-size corrected overview sampled frames report zero ray failure statuses"
+  ],
+  "optical_flow": [
+    {
+      "c": 1.0,
+      "roll": false,
+      "points": 4096,
+      "maxRelativeDifference": 1.8449667038566986e-07
+    },
+    {
+      "c": 299792458.0,
+      "roll": false,
+      "points": 4096,
+      "maxRelativeDifference": 2.220446049250313e-16
+    },
+    {
+      "c": 1.0,
+      "roll": true,
+      "points": 4096,
+      "maxRelativeDifference": 1.681951715681862e-07
+    },
+    {
+      "c": 299792458.0,
+      "roll": true,
+      "points": 4096,
+      "maxRelativeDifference": 1.7763568394002505e-15
+    }
+  ]
+}

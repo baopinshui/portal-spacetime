@@ -1,0 +1,29 @@
+[
+  {
+    "a": 0.3,
+    "rays": 512,
+    "unresolved": 11,
+    "nearTangent": 84,
+    "maxParameterError": 4.839607209028429e-05,
+    "mismatches": [],
+    "axialRollAndFrozenTimeMatches": true
+  },
+  {
+    "a": 0.02,
+    "rays": 512,
+    "unresolved": 15,
+    "nearTangent": 92,
+    "maxParameterError": 1.4455507195698658e-05,
+    "mismatches": [],
+    "axialRollAndFrozenTimeMatches": true
+  },
+  {
+    "a": 0.0001,
+    "rays": 512,
+    "unresolved": 28,
+    "nearTangent": 97,
+    "maxParameterError": 1.978685948422765e-06,
+    "mismatches": [],
+    "axialRollAndFrozenTimeMatches": true
+  }
+]

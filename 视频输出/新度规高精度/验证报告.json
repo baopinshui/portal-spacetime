@@ -1,0 +1,33 @@
+{
+  "metric": "common-motion-flat",
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "source": "rebuild-11/highres",
+  "optics": "current application null geodesic shader and saved physical cameras",
+  "videos": [
+    {
+      "file": "D:\\传送门\\视频输出\\新度规高精度\\双门同框与三组对照_新度规_40s.mp4",
+      "seconds": 40,
+      "frames": 2400,
+      "fps": 60,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fullDecode": "passed",
+      "sha256": "c81e47c79d9779dd91303397fbf245d2db177789fa05460d09bc9cb87d954dac"
+    },
+    {
+      "file": "D:\\传送门\\视频输出\\新度规高精度\\滚转与翻转_介质与尘埃_新度规_110s.mp4",
+      "seconds": 110,
+      "frames": 6600,
+      "fps": 60,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fullDecode": "passed",
+      "sha256": "5b10bff73670631563f6e23fde859e13cb718070561cbc6e7d5b92f93e2f7b88"
+    }
+  ]
+}

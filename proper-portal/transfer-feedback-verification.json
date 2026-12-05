@@ -1,0 +1,109 @@
+{
+  "version": "3.8.3",
+  "sourceSHA256": "1ff9d4509ef326eef039832086a20b0d7440ab49142b5f34023935a25422f746",
+  "change": "Replace complex mapFinite MRT fragment execution with transform feedback; immutable RGBA32F array storage; retain original integrator and full-resolution resolve/fallback; poll completed explicit-frame fences before replacing them.",
+  "oldSixGLSLSourcesUnchanged": true,
+  "payloadComparison": {
+    "backend": "SwiftShader",
+    "cases": 18,
+    "validSamples": 735,
+    "branchMismatches": 0,
+    "maximumRelativeDifference": 0,
+    "bufferTextureMismatches": 0
+  },
+  "geodesicComparison": {
+    "cases": 35,
+    "maximumFourTangentError": 0.0003058107584939791
+  },
+  "finalAllocationAndScheduling": {
+    "backend": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "error": 0,
+    "explicitFirstFrame": "gpu-complete",
+    "contextLossHandling": "PASS"
+  },
+  "actualSceneSoftwareRender": {
+    "resolution": [
+      160,
+      83
+    ],
+    "rows": [
+      {
+        "scale": 0,
+        "resolved": 0,
+        "meanMaxChannelDelta": 0,
+        "badFraction": 0,
+        "maxDelta": 0,
+        "gpu": [
+          2556.1255
+        ],
+        "wall": [
+          0.19999998807907104
+        ],
+        "glError": 0
+      },
+      {
+        "scale": 0.125,
+        "resolved": 0.6191265060240964,
+        "meanMaxChannelDelta": 1.1493975903614457,
+        "badFraction": 0.007454819277108434,
+        "maxDelta": 133,
+        "gpu": [
+          3750.575
+        ],
+        "wall": [
+          0.5999999642372131
+        ],
+        "glError": 0
+      }
+    ],
+    "contextLost": false
+  },
+  "hardware": {
+    "evidence": "Captured stdout from tests/proper-thin-startup.cjs --finite; the test asserted rendering success then failed its final first-frame diagnostic assertion. The original test did not save its report before this assertion.",
+    "backend": "Edge / ANGLE D3D11 / RTX 4060 Laptop GPU",
+    "resolution": [
+      1912,
+      994
+    ],
+    "scene": "finite-startup-repro.json",
+    "watchdogDisabled": false,
+    "actualDynamicShaders": true,
+    "inertialStartupStubbed": true,
+    "allThreeWarmupsCompleted": true,
+    "framesCompleted": 12,
+    "frameCompletionMS": [
+      75.40000003576279,
+      65.69999998807907,
+      55.5,
+      53.80000001192093,
+      56.30000001192093,
+      54,
+      45.30000001192093,
+      45.60000002384186,
+      46.30000001192093,
+      42.80000001192093,
+      54.40000003576279,
+      47.59999996423721
+    ],
+    "glError": 0,
+    "contextLost": false,
+    "readPixelAlpha": 255,
+    "pageErrors": [],
+    "compileCounts": {
+      "finite": 1,
+      "mapFinite": 1,
+      "resolve": 1,
+      "mapThin": 0
+    },
+    "warmupHistoryLength": 3,
+    "firstFrameDiagnostic": "submitted (incorrect; fixed after this run)",
+    "diagnosticCorrectionVerified": "startup-scheduling-hardware-result.json and startup-scheduling-result.json",
+    "scope": "Full-size rendering tested before immutable texture allocation and nonblocking explicit-frame diagnostic polling were added. Final allocation and polling were tested on D3D11 with small kernels and with real kernels on SwiftShader. Cold startup still exceeds five minutes. No fresh FPS acceptance benchmark.",
+    "sourceHashNote": "The first hardware run did not persist its original source hash before the diagnostic assertion failed. All computational GLSL is identical to the final version; later JS allocation and diagnostic changes are separately covered as described in scope."
+  },
+  "limitations": [
+    "Cold preparation still exceeds five minutes.",
+    "Full-resolution hardware run completed rendering but failed its then-stale first-frame diagnostic assertion; that diagnostic defect is fixed and covered by subsequent D3D11 and software regression tests.",
+    "No new 100 FPS or inertial timing claim; original inertial GLSL remains byte-for-byte unchanged."
+  ]
+}

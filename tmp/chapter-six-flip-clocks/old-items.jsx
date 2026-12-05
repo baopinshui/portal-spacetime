@@ -1,0 +1,1 @@
+﻿(function(){var a=["第六节_门面三钟翻转一周.mp4","第六节_轴心中点与外缘的钟差.mp4","第六节_翻转后三钟读数.mp4"],n=0;for(var i=0;i<a.length;i++){n+=app.project.rootItem.findItemsMatchingMediaPath(File('D:/传送门/剪辑/视频/'+a[i]).fsName,1).length;}return 'OLD_ITEMS '+n;})();

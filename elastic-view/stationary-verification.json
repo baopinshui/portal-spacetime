@@ -1,0 +1,11 @@
+{
+  "samples": 4000,
+  "lightSpeeds": [
+    1,
+    3,
+    1000,
+    299792458
+  ],
+  "maxScaledError": 4.371568067131281e-15,
+  "reference": "complex-step derivatives of the Hamiltonian; conserved p_t and p_y"
+}

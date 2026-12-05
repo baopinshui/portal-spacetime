@@ -1,0 +1,204 @@
+{
+  "version": "disc-portal-unified-3.10.2",
+  "units": "metres; internal ct and beta; public controls in seconds",
+  "lightSpeedLocked": true,
+  "params": {
+    "R": 2,
+    "a": 0.3,
+    "h": 0.12
+  },
+  "settings": {
+    "lightSpeed": 1,
+    "fov": 120,
+    "scale": 1,
+    "timeScale": 1,
+    "keySmoothing": 0.18,
+    "mouseSmoothing": 0.12,
+    "rayMode": 0,
+    "rayMix": 0,
+    "rayTransition": 1,
+    "brakeDuration": 1,
+    "diagramPair": "nearest",
+    "step": 0.1,
+    "budget": 1024,
+    "tint": false,
+    "doppler": true,
+    "colorShift": true,
+    "brightnessMin": 0.5,
+    "brightnessMax": 2,
+    "fogDistance": 170,
+    "debug": 0,
+    "exposure": 1.1,
+    "transferEnabled": false,
+    "dynamicScale": 1
+  },
+  "mouths": [
+    {
+      "center": [
+        -10,
+        0,
+        0
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "clock": 0,
+      "gluing": {
+        "handedness": "preserve",
+        "twist": 0
+      }
+    },
+    {
+      "center": [
+        3,
+        0,
+        0
+      ],
+      "basis": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "velocity": [
+        0,
+        0,
+        -0.4
+      ],
+      "clock": 0,
+      "motion": {
+        "mode": "loop",
+        "reference": 0,
+        "keys": [
+          {
+            "tau": 0,
+            "a": [
+              0.06349206349206349,
+              0,
+              0
+            ],
+            "omega": [
+              0,
+              0.1587301587301587,
+              0
+            ]
+          },
+          {
+            "tau": 43.18975841337723,
+            "a": [
+              0.06349206349206349,
+              0,
+              0
+            ],
+            "omega": [
+              0,
+              0.1587301587301587,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "name": "四象限地板",
+      "type": "plane",
+      "chart": 0,
+      "position": [
+        0,
+        -3.5,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.5,
+        1,
+        1
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "style": 0
+    }
+  ],
+  "camera": {
+    "mode": "free",
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "speed": 2.4,
+    "acceleration": 0.7,
+    "state": {
+      "chart": 0,
+      "q": [
+        -10,
+        1.1,
+        6
+      ]
+    },
+    "forward": [
+      0,
+      -0.5,
+      -6
+    ],
+    "coordinateTime": 1.6,
+    "properTime": 1.6
+  },
+  "elasticResult": {
+    "asset": "dust_rel_flip.psolid.gz",
+    "color": 2,
+    "lod": true,
+    "section": true,
+    "axis": 1,
+    "side": 1,
+    "cut": 0,
+    "opacity": 0.2
+  }
+}

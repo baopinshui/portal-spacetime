@@ -1,0 +1,92 @@
+[
+  {
+    "second": 6.0,
+    "limitFactor": 1,
+    "limits": [
+      10,
+      512,
+      384,
+      12
+    ],
+    "statuses": {
+      "0": 2073600
+    },
+    "unresolvedSites": {},
+    "samples": []
+  },
+  {
+    "second": 7.0,
+    "limitFactor": 1,
+    "limits": [
+      10,
+      512,
+      384,
+      12
+    ],
+    "statuses": {
+      "0": 2073600
+    },
+    "unresolvedSites": {},
+    "samples": []
+  },
+  {
+    "second": 8.0,
+    "limitFactor": 1,
+    "limits": [
+      10,
+      512,
+      384,
+      12
+    ],
+    "statuses": {
+      "0": 2073600
+    },
+    "unresolvedSites": {},
+    "samples": []
+  },
+  {
+    "second": 6.0,
+    "limitFactor": 4,
+    "limits": [
+      10,
+      2048,
+      384,
+      12
+    ],
+    "statuses": {
+      "0": 2073600
+    },
+    "unresolvedSites": {},
+    "samples": []
+  },
+  {
+    "second": 7.0,
+    "limitFactor": 4,
+    "limits": [
+      10,
+      2048,
+      384,
+      12
+    ],
+    "statuses": {
+      "0": 2073600
+    },
+    "unresolvedSites": {},
+    "samples": []
+  },
+  {
+    "second": 8.0,
+    "limitFactor": 4,
+    "limits": [
+      10,
+      2048,
+      384,
+      12
+    ],
+    "statuses": {
+      "0": 2073600
+    },
+    "unresolvedSites": {},
+    "samples": []
+  }
+]

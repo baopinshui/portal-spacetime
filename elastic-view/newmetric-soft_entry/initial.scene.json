@@ -1,0 +1,258 @@
+{
+  "version": "disc-portal-unified-3.10.2",
+  "units": "metres; internal ct and beta; public controls in seconds",
+  "lightSpeedLocked": true,
+  "elasticResult": {
+    "asset": "soft_center.psolid.gz",
+    "color": 1,
+    "lod": true,
+    "section": true,
+    "axis": 1,
+    "side": 1,
+    "cut": 0,
+    "opacity": 0.2
+  },
+  "params": {
+    "R": 2,
+    "a": 0.3,
+    "h": 0.1909859317102744
+  },
+  "settings": {
+    "transferEnabled": false,
+    "lightSpeed": 299792458,
+    "fov": 120,
+    "scale": 1,
+    "timeScale": 1,
+    "keySmoothing": 0.18,
+    "mouseSmoothing": 0.12,
+    "rayMode": 0,
+    "rayMix": 0,
+    "rayTransition": 1,
+    "brakeDuration": 1,
+    "diagramPair": "nearest",
+    "step": 0.1,
+    "budget": 512,
+    "tint": false,
+    "doppler": true,
+    "colorShift": true,
+    "brightnessMin": 0.5,
+    "brightnessMax": 2,
+    "fogDistance": 170,
+    "debug": 0,
+    "exposure": 1.1,
+    "dynamicScale": 1,
+    "transferScale": 0.125,
+    "transferTolerance": 0.65
+  },
+  "camera": {
+    "mode": "free",
+    "state": {
+      "pair": 0,
+      "chart": 0,
+      "q": [
+        3,
+        0.85,
+        -1.65
+      ]
+    },
+    "U": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "E": [
+      [
+        0,
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.9805806756909201,
+        0.19611613513818404
+      ],
+      [
+        0,
+        0,
+        -0.19611613513818404,
+        0.9805806756909201
+      ]
+    ],
+    "beta": 0,
+    "gamma": 1,
+    "frameError": 1.1102230246251565e-16,
+    "speed": 2.4,
+    "acceleration": 0.7,
+    "coordinateTime": -899377374,
+    "properTime": -899377374,
+    "transitions": 0,
+    "lastError": "",
+    "frozen": false,
+    "lastAdvance": null
+  },
+  "mouths": [
+    {
+      "center": [
+        -10,
+        0,
+        0
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "clock": 0,
+      "gluing": {
+        "twist": 0,
+        "handedness": "preserve"
+      },
+      "unitC": 299792458
+    },
+    {
+      "center": [
+        3,
+        0,
+        0
+      ],
+      "basis": [
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "velocity": [
+        0,
+        0,
+        -1.3342563807926083e-9
+      ],
+      "clock": 0,
+      "motion": {
+        "mode": "loop",
+        "reference": 0,
+        "keys": [
+          {
+            "tau": 0,
+            "a": [
+              5.934133632285966e-19,
+              0,
+              0
+            ],
+            "omega": [
+              0,
+              4.4475212693086945e-10,
+              0
+            ]
+          },
+          {
+            "tau": 14127386754.816399,
+            "a": [
+              5.934133632285966e-19,
+              0,
+              0
+            ],
+            "omega": [
+              0,
+              4.4475212693086945e-10,
+              0
+            ]
+          }
+        ]
+      },
+      "unitC": 299792458
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "name": "四象限地板",
+      "type": "plane",
+      "chart": 0,
+      "position": [
+        0,
+        -3.5,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.5,
+        1,
+        1
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "style": 0
+    }
+  ],
+  "sceneSummary": [
+    {
+      "id": "ground",
+      "name": "四象限地板",
+      "segments": 1,
+      "crossings": 0
+    }
+  ],
+  "render": {
+    "version": "disc-portal-unified-3.10.2",
+    "stage": "initializing",
+    "errors": [],
+    "shaderCompileMS": null,
+    "frameCount": 0,
+    "contextLost": false,
+    "paused": false,
+    "stopped": false,
+    "ready": false,
+    "resolution": [
+      640,
+      360
+    ],
+    "fps": 0,
+    "userAgent": "static-test",
+    "protocol": "file:"
+  }
+}

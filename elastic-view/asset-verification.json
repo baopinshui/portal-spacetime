@@ -1,0 +1,98 @@
+[
+  {
+    "name": "hard_center",
+    "bytes": 99076037,
+    "frames": 1621,
+    "vertices": 15625,
+    "maxStress": 22.146175384521484,
+    "maxStrain": 1.9487735869461176e-09,
+    "maxRelaxationError": null,
+    "auditSeconds": 0.9640657000127248
+  },
+  {
+    "name": "hard_far",
+    "bytes": 98053113,
+    "frames": 1621,
+    "vertices": 15625,
+    "maxStress": 69.7573013305664,
+    "maxStrain": 5.884163378766516e-09,
+    "maxRelaxationError": null,
+    "auditSeconds": 1.0198544000159018
+  },
+  {
+    "name": "hard_near",
+    "bytes": 98362408,
+    "frames": 1621,
+    "vertices": 15625,
+    "maxStress": 43.962398529052734,
+    "maxStrain": 3.896290845517569e-09,
+    "maxRelaxationError": null,
+    "auditSeconds": 1.006685699976515
+  },
+  {
+    "name": "rel_center",
+    "bytes": 455889080,
+    "frames": 1621,
+    "vertices": 25993,
+    "maxStress": 0.05069643259048462,
+    "maxStrain": 0.10228190571069717,
+    "maxRelaxationError": 1.8121070199939027e-08,
+    "maxPositionMidpointErrorMetres": 6.82972069922262e-05,
+    "auditSeconds": 6.616296800028067
+  },
+  {
+    "name": "rel_far",
+    "bytes": 448522313,
+    "frames": 1621,
+    "vertices": 25993,
+    "maxStress": 0.1656343936920166,
+    "maxStrain": 0.3676585257053375,
+    "maxRelaxationError": 2.896118567186079e-07,
+    "maxPositionMidpointErrorMetres": 0.00023628208617682236,
+    "auditSeconds": 6.455802299955394
+  },
+  {
+    "name": "rel_near",
+    "bytes": 466071788,
+    "frames": 1621,
+    "vertices": 25993,
+    "maxStress": 0.10366488993167877,
+    "maxStrain": 0.18967898190021515,
+    "maxRelaxationError": 2.96504127916819e-08,
+    "maxPositionMidpointErrorMetres": 4.769340552070697e-05,
+    "auditSeconds": 6.957527499995194
+  },
+  {
+    "name": "soft_center",
+    "bytes": 453790037,
+    "frames": 1621,
+    "vertices": 25993,
+    "maxStress": 44.99124526977539,
+    "maxStrain": 0.10043713450431824,
+    "maxRelaxationError": 1.426332618681414e-08,
+    "maxPositionMidpointErrorMetres": 6.824098058728963e-05,
+    "auditSeconds": 7.131807499972638
+  },
+  {
+    "name": "soft_far",
+    "bytes": 452813379,
+    "frames": 1621,
+    "vertices": 25993,
+    "maxStress": 136.9687042236328,
+    "maxStrain": 0.327867716550827,
+    "maxRelaxationError": 2.025782028347578e-06,
+    "maxPositionMidpointErrorMetres": 0.00041009625046664204,
+    "auditSeconds": 6.663119600038044
+  },
+  {
+    "name": "soft_near",
+    "bytes": 470034145,
+    "frames": 1621,
+    "vertices": 25993,
+    "maxStress": 100.9312744140625,
+    "maxStrain": 0.18146759271621704,
+    "maxRelaxationError": 1.0373519598871894e-08,
+    "maxPositionMidpointErrorMetres": 5.7009513888207984e-05,
+    "auditSeconds": 6.651418499997817
+  }
+]

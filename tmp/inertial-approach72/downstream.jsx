@@ -1,0 +1,1 @@
+(function(){var p=app.project,s=p.activeSequence,T=Number(s.timebase),a=[];for(var k=0;k<2;k++){var ts=k?s.audioTracks:s.videoTracks;for(var j=0;j<ts.numTracks;j++){var cs=ts[j].clips;for(var i=0;i<cs.numItems;i++){var c=cs[i];if(c.end.ticks/T>27948)a.push([k?"A":"V",j,c.name,c.start.ticks/T,c.end.ticks/T,c.inPoint.ticks/T,c.outPoint.ticks/T]);}}}return a.join("\n");})();

@@ -1,0 +1,48 @@
+{
+  "version": "3.8.1",
+  "changes": [
+    "Serialize dynamic shader links; keep KHR asynchronous polling.",
+    "Zero-thickness direct rendering no longer prepares mapThin or resolve.",
+    "Consolidate finite-limit localization and RK flow call sites without changing equations or step policy.",
+    "Separate linked and first GPU-completed frame diagnostics.",
+    "Stop-state snapshot and context-loss poll race fixed."
+  ],
+  "gpuRegression": {
+    "cases": 35,
+    "maxError": 0.0003058107584939791
+  },
+  "contextLossRegression": "PASS both pending-link and post-link deliberate WebGL context loss",
+  "hardwareStartup": {
+    "passed": true,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "resolution": [
+      1912,
+      994
+    ],
+    "linkMS": 376101.3000000119,
+    "firstFrameCompletionMS": 3368.199999988079,
+    "subsequentFrames": [
+      32.200000047683716,
+      32.89999997615814,
+      32.69999998807907,
+      33.30000001192093,
+      33.59999996423721,
+      20.80000001192093,
+      21.5,
+      32.5,
+      21.5,
+      31.5,
+      22.099999964237213
+    ],
+    "contextLost": false,
+    "mapThinCompileCount": 0,
+    "resolveCompileCount": 0,
+    "sourceScope": "Final thin GLSL tested unchanged. UI hint and context-loss early-return guard were updated during hardware compilation and verified separately."
+  },
+  "unmodifiedShaderIDs": [
+    "fragmentShader",
+    "mapFiniteFragmentShader",
+    "resolveFragmentShader",
+    "inertialFragmentShader"
+  ]
+}

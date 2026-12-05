@@ -1,0 +1,109 @@
+{
+  "source": "rebuild-11\\highres\\hardroll\\results\\hard_p16_dt480\\simulation.h5",
+  "metric": "common-motion-flat",
+  "c": 299792458,
+  "geometry": {
+    "motion": "roll",
+    "radius": 3,
+    "exitX": -3,
+    "entryX": 3,
+    "speed": 0,
+    "omega": 0.25
+  },
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "kind": "p16 / 7359 modes with first-order rigid feedback",
+  "surfaceN": 16,
+  "offset": 0,
+  "stressUnit": "Pa",
+  "stressDefinition": "rest-frame von Mises Cauchy stress",
+  "displayHz": 30,
+  "formatRevision": 2,
+  "frames": 1891,
+  "vertices": 4913,
+  "triangles": 3072,
+  "nodes": 191,
+  "blocks": 32,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 315,
+  "patches": 96,
+  "volumeN": 16,
+  "start": -3.0,
+  "end": 60.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 3.805884496443923e-09,
+  "maxStress": 72.66297149658203,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1891,
+        4913,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 148647728
+    },
+    "stress": {
+      "offset": 148647728,
+      "shape": [
+        1891,
+        4913
+      ],
+      "dtype": "float32",
+      "bytes": 37161932
+    },
+    "material": {
+      "offset": 185809660,
+      "shape": [
+        4913,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 58956
+    },
+    "triangles": {
+      "offset": 185868616,
+      "shape": [
+        3072,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 36864
+    },
+    "bounds": {
+      "offset": 185905480,
+      "shape": [
+        3,
+        32,
+        191,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 880128
+    },
+    "fineBounds": {
+      "offset": 186785608,
+      "shape": [
+        3,
+        315,
+        96,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 2903040
+    },
+    "volumeMap": {
+      "offset": 189688648,
+      "shape": [
+        4913
+      ],
+      "dtype": "int32",
+      "bytes": 19652
+    }
+  }
+}

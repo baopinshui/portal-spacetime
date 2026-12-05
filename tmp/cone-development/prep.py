@@ -1,0 +1,12 @@
+from pathlib import Path
+p=Path('tmp/thin-deep-flip');d=Path('tmp/cone-development')
+def old(n):return (p/n).read_text(encoding='utf-8-sig')
+def write(n,s):(d/n).write_text(s,encoding='utf8')
+write('render.cjs',old('render.cjs').replace("const hook=fs.readFileSync(path.join(dir,'orbit.js'),'utf8');","const hook=fs.readFileSync(path.join(dir,'patch.js'),'utf8')+'\\n'+fs.readFileSync(path.join(dir,'orbit.js'),'utf8');").replace("[0,40,80,115,150,185,220,263,300,345,360,378,395,414,431,445,460,480,520,541]","[0,28,48,68,87,108,129,149,170,192,215,234,251]"))
+write('desk.js',old('desk.js').replace('frame(960,1080','frame(window.filmWidth||960,1080'))
+write('desk.html',old('desk.html'))
+s=old('orbit.js');s=s[:s.index('  window.orbitFrame=n=>{')];s=s.replace('frames=542','frames=252')
+write('orbit.js',s)
+f=old('insert.jsx').replace('26294,b=26836','26836,b=27088').replace('第二节_厚门框零内长_分面跟拍','@LAST@').replace('第二节_薄门面与固有长度_翻纸环绕','第二节_锥形奇点与局部展开').replace('@LAST@','第二节_薄门面与固有长度_翻纸环绕').replace('verified 26294-26836','verified 26836-27088')
+write('insert.jsx',f)
+write('frames.jsx',old('frames.jsx').replace('26293,26294,26409,26557,26672,26708,26739,26835','26835,26836,26884,26944,26985,27051,27087').replace('thin-deep-flip','cone-development'))

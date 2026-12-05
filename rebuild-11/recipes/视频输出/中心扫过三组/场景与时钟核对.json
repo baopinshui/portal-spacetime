@@ -1,0 +1,107 @@
+[
+  {
+    "case": "rel",
+    "view": "entry",
+    "frames": 600,
+    "fps": 60,
+    "cameraProperDuration": 10,
+    "maxProperTimeErrorSeconds": 1.2967404927621828e-13,
+    "startCoordinateSeconds": -3.0,
+    "lastCoordinateSeconds": 6.960868896577422,
+    "charts": [
+      0,
+      1
+    ],
+    "renderSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "case": "rel",
+    "view": "exit",
+    "frames": 600,
+    "fps": 60,
+    "cameraProperDuration": 10,
+    "maxProperTimeErrorSeconds": 1.900701818158268e-13,
+    "startCoordinateSeconds": 1.6,
+    "lastCoordinateSeconds": 11.58333333333332,
+    "charts": [
+      0
+    ],
+    "renderSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "case": "soft",
+    "view": "entry",
+    "frames": 600,
+    "fps": 60,
+    "cameraProperDuration": 10,
+    "maxProperTimeErrorSeconds": 4.796163466380676e-14,
+    "startCoordinateSeconds": -3.0,
+    "lastCoordinateSeconds": 6.983333333333378,
+    "charts": [
+      0,
+      1
+    ],
+    "renderSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "case": "soft",
+    "view": "exit",
+    "frames": 600,
+    "fps": 60,
+    "cameraProperDuration": 10,
+    "maxProperTimeErrorSeconds": 4.796163466380676e-14,
+    "startCoordinateSeconds": -3.0,
+    "lastCoordinateSeconds": 6.9833333333333805,
+    "charts": [
+      0
+    ],
+    "renderSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "case": "hard",
+    "view": "entry",
+    "frames": 600,
+    "fps": 60,
+    "cameraProperDuration": 10,
+    "maxProperTimeErrorSeconds": 4.796163466380676e-14,
+    "startCoordinateSeconds": -3.0,
+    "lastCoordinateSeconds": 6.983333333333378,
+    "charts": [
+      0,
+      1
+    ],
+    "renderSize": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "case": "hard",
+    "view": "exit",
+    "frames": 600,
+    "fps": 60,
+    "cameraProperDuration": 10,
+    "maxProperTimeErrorSeconds": 4.796163466380676e-14,
+    "startCoordinateSeconds": -3.0,
+    "lastCoordinateSeconds": 6.9833333333333805,
+    "charts": [
+      0
+    ],
+    "renderSize": [
+      1920,
+      1080
+    ]
+  }
+]

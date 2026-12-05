@@ -1,0 +1,108 @@
+{
+  "schema": "portal-rim-fracture-1",
+  "metric": "symmetric-new-static-isometric-embedding",
+  "geometry": {
+    "R": 2.0,
+    "a": 0.09,
+    "h": 0.05729577951308232,
+    "static": true,
+    "gluing": "preserve",
+    "twist": 0.0
+  },
+  "units": {
+    "length": "m",
+    "time": "s",
+    "mass": "kg",
+    "stress": "Pa",
+    "fracture_energy": "J/m^2",
+    "c": 299792458.0
+  },
+  "body": {
+    "side": 0.88,
+    "center_x": 2.0,
+    "center_y": 0.0,
+    "front_clearance": 0.2,
+    "speed": 3.0,
+    "initial_mode": "exterior_radial"
+  },
+  "environment": {
+    "gravity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "air_drag": false,
+    "self_gravity": false,
+    "portal_backreaction": false
+  },
+  "solver": {
+    "n": 64,
+    "duration": 5.0,
+    "fps": 60,
+    "cfl": 0.12,
+    "checkpoint_seconds": 0.5,
+    "diagnostic_seconds": 0.1,
+    "contact": true,
+    "contact_diameter_dx": 0.8,
+    "contact_stiffness_factor": 0.25,
+    "energy_error_stop": 0.05,
+    "low_velocity_beta_limit": 0.0001
+  },
+  "materials": {
+    "gel": {
+      "label": "Slow-wave gel-like surrogate: cL=0.75 m/s, uniformly scaled stiffness and fracture energy",
+      "rho": 1030.0,
+      "mu": 11.213709677419354,
+      "bulk": 556.9475806451612,
+      "muv": 5.606854838709677,
+      "relax": 0.1,
+      "yield": 0.0,
+      "hardening": 0.0,
+      "onset": 0.1,
+      "Gf": 0.011213709677419354,
+      "kind": 0
+    },
+    "steel": {
+      "label": "S235-like mild steel",
+      "rho": 7850.0,
+      "mu": 80769230769.23077,
+      "bulk": 175000000000.0,
+      "muv": 0.0,
+      "relax": 1.0,
+      "yield": 235000000.0,
+      "hardening": 1000000000.0,
+      "onset": 0.12,
+      "Gf": 50000.0,
+      "kind": 1
+    }
+  },
+  "settling": {
+    "hold_seconds": 2.0,
+    "minimum_seconds": 2.0,
+    "max_log_length_rate_s": 0.01,
+    "rms_log_length_rate_s": 0.001,
+    "damage_change": 1e-05,
+    "energy_change_fraction": 0.0001
+  },
+  "experiment": {
+    "label": "慢波速 · 门外径向入射",
+    "target_longitudinal_speed_m_s": 0.75,
+    "material_scale_factor": 0.0011213709677419354,
+    "scaled_fields": [
+      "mu",
+      "bulk",
+      "muv",
+      "Gf"
+    ],
+    "preserved": [
+      "density",
+      "Poisson ratio",
+      "damage onset strain",
+      "relaxation time",
+      "mesh",
+      "geometry",
+      "initial velocity"
+    ],
+    "origin": "User requested slower waves after checkpointing the 3-direction gel experiment"
+  }
+}

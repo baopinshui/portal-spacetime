@@ -1,0 +1,134 @@
+{
+  "version": "portal-embedding-1",
+  "fps": 60,
+  "width": 1920,
+  "height": 1080,
+  "params": {
+    "R": 2,
+    "a": 0.7,
+    "h": 0.45
+  },
+  "source": {
+    "note": "独立构造测试；不对应讲稿或时间轨道"
+  },
+  "shots": [
+    {
+      "id": "white-planes-to-colored-portal",
+      "kind": "construction",
+      "title": "构建二维传送门",
+      "duration": 40,
+      "keys": [
+        {
+          "t": 0,
+          "cut": 0,
+          "join": 0,
+          "connectSweep": 0,
+          "paint": 0,
+          "dimensionOpacity": 0,
+          "angles": [
+            0,
+            0,
+            0
+          ],
+          "zoom": 1.45,
+          "planeOpacity": 1
+        },
+        {
+          "t": 3,
+          "cut": 0
+        },
+        {
+          "t": 7,
+          "cut": 1
+        },
+        {
+          "t": 8,
+          "join": 0
+        },
+        {
+          "t": 11,
+          "join": 1,
+          "planeOpacity": 0.6
+        },
+        {
+          "t": 12,
+          "connectSweep": 0
+        },
+        {
+          "t": 19,
+          "connectSweep": 1
+        },
+        {
+          "t": 20,
+          "dimensionOpacity": 0
+        },
+        {
+          "t": 22,
+          "dimensionOpacity": 1
+        },
+        {
+          "t": 25,
+          "dimensionOpacity": 1
+        },
+        {
+          "t": 27,
+          "dimensionOpacity": 0
+        },
+        {
+          "t": 33,
+          "paint": 0
+        },
+        {
+          "t": 37,
+          "paint": 1,
+          "planeOpacity": 1
+        },
+        {
+          "t": 40,
+          "paint": 1
+        }
+      ],
+      "geodesicLines": [
+        {
+          "type": "meridian",
+          "u": 0.375,
+          "start": 25,
+          "drawDuration": 3,
+          "color": "#ff759c",
+          "width": 5
+        },
+        {
+          "type": "meridian",
+          "u": 0.18,
+          "start": 26,
+          "drawDuration": 3,
+          "color": "#8fffe0",
+          "width": 5
+        },
+        {
+          "type": "cylinder",
+          "from": [
+            0.53,
+            0.08
+          ],
+          "to": [
+            0.69,
+            0.92
+          ],
+          "start": 27,
+          "drawDuration": 3,
+          "color": "#81cfff",
+          "width": 5
+        },
+        {
+          "type": "neck",
+          "u": 0,
+          "start": 28,
+          "drawDuration": 5,
+          "color": "#ffee8c",
+          "width": 5
+        }
+      ]
+    }
+  ]
+}

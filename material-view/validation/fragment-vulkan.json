@@ -1,0 +1,93 @@
+{
+  "old": {
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA-572.47.0.0)",
+    "resolution": [
+      1912,
+      994
+    ],
+    "start": 1e-05,
+    "end": 3,
+    "initialMs": 2854.3515,
+    "bufferMs": 2325.8367,
+    "warmMs": 0,
+    "peakWindowBytes": 2051931232,
+    "wallSeconds": 3.182454,
+    "frames": 65,
+    "blocked": 5,
+    "frameGapMs": {
+      "median": 47.55,
+      "p95": 86.38,
+      "max": 118.37
+    },
+    "renderMs": {
+      "median": 36.5,
+      "p95": 65.68,
+      "max": 111.45
+    }
+  },
+  "new": {
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA-572.47.0.0)",
+    "resolution": [
+      1912,
+      994
+    ],
+    "start": 1e-05,
+    "end": 3,
+    "initialMs": 2324.1318,
+    "bufferMs": 2423.4520999999995,
+    "warmMs": 0,
+    "peakWindowBytes": 2317288784,
+    "wallSeconds": 3.7225213000000004,
+    "frames": 65,
+    "blocked": 12,
+    "frameGapMs": {
+      "median": 36.8,
+      "p95": 163,
+      "max": 214.58
+    },
+    "renderMs": {
+      "median": 29.99,
+      "p95": 119.9,
+      "max": 183.88
+    }
+  },
+  "full": {
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA-572.47.0.0)",
+    "resolution": [
+      1912,
+      994
+    ],
+    "start": 1e-05,
+    "end": 30,
+    "initialMs": 2559.8030000000003,
+    "bufferMs": 2289.8674,
+    "warmMs": 0,
+    "peakWindowBytes": 2103836384,
+    "wallSeconds": 33.281351300000004,
+    "frames": 909,
+    "blocked": 140,
+    "frameGapMs": {
+      "median": 30.94,
+      "p95": 91.16,
+      "max": 459.45
+    },
+    "renderMs": {
+      "median": 12.38,
+      "p95": 28.46,
+      "max": 171.81
+    }
+  },
+  "scope": "1912x994 native ANGLE Vulkan, screenshot pose, one ray path per pixel, completed distinct time frames; solver temporarily suspended",
+  "zeroPaletteRGB": [
+    0,
+    0,
+    0.5
+  ],
+  "fullAtPointSixSeconds": {
+    "isolated": 46475,
+    "analyticExterior": 22696,
+    "chartMesh": 23779,
+    "minFragmentRecords": 1925016,
+    "geometryAndPlaneMiB": 969.32
+  }
+}

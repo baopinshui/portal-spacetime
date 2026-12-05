@@ -1,0 +1,164 @@
+[
+  {
+    "chart": 1,
+    "side": 0,
+    "timeComponent": 0.0,
+    "maxEventError": 5.181770461604174e-07,
+    "maxFrameTangentError": 3.6986216400691774e-07,
+    "maxNormError": 7.152557373046875e-07,
+    "rays": 4800
+  },
+  {
+    "chart": 1,
+    "side": 0,
+    "timeComponent": -1.0,
+    "maxEventError": 3.791020617427421e-07,
+    "maxFrameTangentError": 1.199664893647423e-06,
+    "maxNormError": 1.4901161193847656e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 1,
+    "side": 0,
+    "timeComponent": -1.25,
+    "maxEventError": 3.845539140456822e-07,
+    "maxFrameTangentError": 1.2175491974630859e-06,
+    "maxNormError": 2.5033950805664062e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 1,
+    "side": 1,
+    "timeComponent": 0.0,
+    "maxEventError": 9.360787771584e-07,
+    "maxFrameTangentError": 4.278250571587705e-07,
+    "maxNormError": 7.152557373046875e-07,
+    "rays": 4800
+  },
+  {
+    "chart": 1,
+    "side": 1,
+    "timeComponent": -1.0,
+    "maxEventError": 9.212545819536899e-07,
+    "maxFrameTangentError": 1.0951085869237431e-06,
+    "maxNormError": 1.2516975402832031e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 1,
+    "side": 1,
+    "timeComponent": -1.25,
+    "maxEventError": 1.1052252375520766e-06,
+    "maxFrameTangentError": 1.2062579344274127e-06,
+    "maxNormError": 2.1457672119140625e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 2,
+    "side": 0,
+    "timeComponent": 0.0,
+    "maxEventError": 5.181234428164316e-07,
+    "maxFrameTangentError": 4.2221105900352995e-07,
+    "maxNormError": 7.748603820800781e-07,
+    "rays": 4800
+  },
+  {
+    "chart": 2,
+    "side": 0,
+    "timeComponent": -1.0,
+    "maxEventError": 3.613339458752307e-07,
+    "maxFrameTangentError": 1.2069940567016602e-06,
+    "maxNormError": 1.3113021850585938e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 2,
+    "side": 0,
+    "timeComponent": -1.25,
+    "maxEventError": 3.743870422567852e-07,
+    "maxFrameTangentError": 1.430821839676355e-06,
+    "maxNormError": 2.2649765014648438e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 2,
+    "side": 1,
+    "timeComponent": 0.0,
+    "maxEventError": 9.353372547593608e-07,
+    "maxFrameTangentError": 4.65790634507357e-07,
+    "maxNormError": 7.748603820800781e-07,
+    "rays": 4800
+  },
+  {
+    "chart": 2,
+    "side": 1,
+    "timeComponent": -1.0,
+    "maxEventError": 9.176018238576944e-07,
+    "maxFrameTangentError": 9.840408665695577e-07,
+    "maxNormError": 1.6689300537109375e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 2,
+    "side": 1,
+    "timeComponent": -1.25,
+    "maxEventError": 1.012018174151308e-06,
+    "maxFrameTangentError": 1.2087921277270652e-06,
+    "maxNormError": 2.384185791015625e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 3,
+    "side": 0,
+    "timeComponent": 0.0,
+    "maxEventError": 2.862303290385171e-06,
+    "maxFrameTangentError": 6.584241987184214e-07,
+    "maxNormError": 7.748603820800781e-07,
+    "rays": 4800
+  },
+  {
+    "chart": 3,
+    "side": 0,
+    "timeComponent": -1.0,
+    "maxEventError": 2.872921186281019e-06,
+    "maxFrameTangentError": 1.2165226053184597e-06,
+    "maxNormError": 1.7881393432617188e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 3,
+    "side": 0,
+    "timeComponent": -1.25,
+    "maxEventError": 2.8666054276982322e-06,
+    "maxFrameTangentError": 1.2606241170942667e-06,
+    "maxNormError": 2.1457672119140625e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 3,
+    "side": 1,
+    "timeComponent": 0.0,
+    "maxEventError": 6.6757743297785055e-06,
+    "maxFrameTangentError": 1.3238174005891779e-06,
+    "maxNormError": 9.5367431640625e-07,
+    "rays": 4800
+  },
+  {
+    "chart": 3,
+    "side": 1,
+    "timeComponent": -1.0,
+    "maxEventError": 6.675761596852681e-06,
+    "maxFrameTangentError": 1.9095737116003875e-06,
+    "maxNormError": 1.3113021850585938e-06,
+    "rays": 4800
+  },
+  {
+    "chart": 3,
+    "side": 1,
+    "timeComponent": -1.25,
+    "maxEventError": 6.199406925588846e-06,
+    "maxFrameTangentError": 2.171483174606692e-06,
+    "maxNormError": 2.0265579223632812e-06,
+    "rays": 4800
+  }
+]

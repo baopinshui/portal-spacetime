@@ -1,0 +1,186 @@
+{
+  "source": "rebuild-11\\highres\\production\\rel_roll\\simulation.h5",
+  "sourceConfig": {
+    "id": "rel_roll",
+    "metric": "common-motion-flat",
+    "geometry": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.1909859317102744,
+      "L": 0.3
+    },
+    "n": 48,
+    "dt_max": 0.0033333333333333335,
+    "start": -3.0,
+    "end": 60.0,
+    "sample_dt": 0.016666666666666666,
+    "backend": "CUDA float64",
+    "parameters": {
+      "n": 48,
+      "threads": 4,
+      "params": {
+        "mu": 0.18,
+        "lam": 0,
+        "muv": 0.1,
+        "relax": 0.4
+      },
+      "law": "causal",
+      "t": -3.0,
+      "speed": 0,
+      "radius": -1,
+      "offset": 0,
+      "spin": 0.25,
+      "body_speed": 0.5
+    },
+    "physical_c": 1,
+    "SI_limit": false,
+    "source_sha256": {
+      "solver.cpp": "e1b8416cda7e5e55b8ae284ca201963e074fbde83ceb74321b0626961783b21b",
+      "solid.py": "eab054670c987cecb248e2b86ddf5a19d08dd08aa2290c7abe595a6604caa537",
+      "gpu.py": "30e900baa827aaf08d78cb7a114a7c15306660745270be58b9cdbfb08e810435"
+    }
+  },
+  "maxRelaxationReconstructionError": 2.1679730899393235e-08,
+  "relaxationCheckpointErrors": [
+    5.19826648393007e-09,
+    2.1679730899393235e-08,
+    1.3379582775030485e-08,
+    4.4858992076513005e-09,
+    2.311983382519145e-09,
+    9.948339929621852e-10,
+    5.085933896253891e-10,
+    3.449185381754205e-10,
+    1.2720791087161842e-10,
+    5.124112245624701e-11,
+    2.598432580214194e-11,
+    1.587279960246768e-11,
+    1.2547198523227276e-11,
+    1.047012129773428e-11,
+    5.219878349005391e-12,
+    2.28649564559813e-12,
+    1.9939171841398817e-12,
+    2.501354809045231e-12,
+    2.1749295073258956e-12,
+    1.393950818488754e-12,
+    6.824540932370837e-13,
+    6.183942247162122e-13,
+    6.644684802381562e-13,
+    6.588063428125679e-13,
+    6.570299859731676e-13,
+    9.39359701135345e-13,
+    9.590106486712102e-13,
+    9.646727860967985e-13,
+    9.658940314238862e-13,
+    9.690026558928366e-13,
+    9.873213357991517e-13,
+    8.688605390716475e-13
+  ],
+  "surfaceN": 48,
+  "stressUnit": "rho0 c0^2",
+  "strainDefinition": "max abs principal engineering strain sqrt(eig(C))-1",
+  "stressDefinition": "rest-frame von Mises Cauchy stress",
+  "displayHz": 30,
+  "simulationHz": 60,
+  "c": 1,
+  "kind": "FEM",
+  "offset": 0,
+  "metric": "common-motion-flat",
+  "geometry": {
+    "motion": "roll",
+    "radius": 3,
+    "exitX": -3,
+    "entryX": 3,
+    "speed": 0,
+    "omega": 0.25
+  },
+  "a": 0.3,
+  "h": 0.1909859317102744,
+  "L": 0.3,
+  "formatRevision": 2,
+  "frames": 1891,
+  "vertices": 25993,
+  "triangles": 27648,
+  "nodes": 1727,
+  "blocks": 32,
+  "blockFrames": 60,
+  "fineBlockFrames": 6,
+  "fineBlocks": 315,
+  "patches": 864,
+  "volumeN": 24,
+  "start": -3.0,
+  "end": 60.0,
+  "dt": 0.033333333333333215,
+  "maxStrain": 0.17747603356838226,
+  "maxStress": 0.11422339081764221,
+  "arrays": {
+    "qstrain": {
+      "offset": 0,
+      "shape": [
+        1891,
+        25993,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 786444208
+    },
+    "stress": {
+      "offset": 786444208,
+      "shape": [
+        1891,
+        25993
+      ],
+      "dtype": "float32",
+      "bytes": 196611052
+    },
+    "material": {
+      "offset": 983055260,
+      "shape": [
+        25993,
+        3
+      ],
+      "dtype": "float32",
+      "bytes": 311916
+    },
+    "triangles": {
+      "offset": 983367176,
+      "shape": [
+        27648,
+        3
+      ],
+      "dtype": "int32",
+      "bytes": 331776
+    },
+    "bounds": {
+      "offset": 983698952,
+      "shape": [
+        3,
+        32,
+        1727,
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 7958016
+    },
+    "fineBounds": {
+      "offset": 991656968,
+      "shape": [
+        3,
+        315,
+        864,
+        2,
+        4
+      ],
+      "dtype": "float32",
+      "bytes": 26127360
+    },
+    "volumeMap": {
+      "offset": 1017784328,
+      "shape": [
+        15625
+      ],
+      "dtype": "int32",
+      "bytes": 62500
+    }
+  }
+}

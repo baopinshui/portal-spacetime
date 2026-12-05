@@ -1,0 +1,126 @@
+{
+  "render": {
+    "version": "disc-portal-proper-time-3.8.3",
+    "stage": "GPU 上下文已丢失",
+    "errors": [
+      "{\n  \"version\": \"disc-portal-proper-time-3.8.3\",\n  \"stage\": \"GPU 上下文已丢失\",\n  \"errors\": [],\n  \"shaderCompileMS\": 86.69999998807907,\n  \"frameCount\": 3,\n  \"contextLost\": true,\n  \"precision\": {\n    \"rangeMin\": 127,\n    \"rangeMax\": 127,\n    \"precision\": 23\n  },\n  \"floatULP\": 1.1920928955078125e-7,\n  \"versionGL\": \"WebGL 2.0 (OpenGL ES 3.0 Chromium)\",\n  \"shadingLanguage\": \"WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\",\n  \"renderer\": \"ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)\",\n  \"vendor\": \"Google Inc. (NVIDIA)\",\n  \"analyticReady\": false,\n  \"properCompileState\": {\n    \"kind\": \"finite\",\n    \"phase\": \"await-completion\",\n    \"parallel\": true,\n    \"start\": 355.7000000476837,\n    \"lost\": true,\n    \"elapsedMS\": 261.39999997615814\n  },\n  \"properCompiling\": false,\n  \"finiteCompileCount\": 1,\n  \"contextLostMessage\": \"\",\n  \"properPendingCompiles\": [\n    {\n      \"kind\": \"finite\",\n      \"elapsedMS\": 261.39999997615814,\n      \"parallel\": true\n    }\n  ],\n  \"properPreparing\": false,\n  \"paused\": false,\n  \"stopped\": true,\n  \"ready\": false,\n  \"resolution\": [\n    360,\n    240\n  ],\n  \"fps\": 0,\n  \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0\",\n  \"protocol\": \"file:\"\n}"
+    ],
+    "shaderCompileMS": 86.69999998807907,
+    "frameCount": 3,
+    "contextLost": true,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "analyticReady": false,
+    "properCompileState": {
+      "kind": "finite",
+      "phase": "await-completion",
+      "parallel": true,
+      "start": 355.7000000476837,
+      "lost": true,
+      "elapsedMS": 261.39999997615814
+    },
+    "properCompiling": false,
+    "finiteCompileCount": 1,
+    "contextLostMessage": "",
+    "properPendingCompiles": [
+      {
+        "kind": "finite",
+        "elapsedMS": 261.39999997615814,
+        "parallel": true
+      }
+    ],
+    "properPreparing": false,
+    "paused": false,
+    "stopped": true,
+    "ready": false,
+    "resolution": [
+      360,
+      240
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "protocol": "file:"
+  },
+  "noticeHidden": true,
+  "afterLink": {
+    "version": "disc-portal-proper-time-3.8.3",
+    "stage": "GPU 上下文已丢失",
+    "errors": [
+      "{\n  \"version\": \"disc-portal-proper-time-3.8.3\",\n  \"stage\": \"GPU 上下文已丢失\",\n  \"errors\": [],\n  \"shaderCompileMS\": 84.19999998807907,\n  \"frameCount\": 8,\n  \"contextLost\": true,\n  \"precision\": {\n    \"rangeMin\": 127,\n    \"rangeMax\": 127,\n    \"precision\": 23\n  },\n  \"floatULP\": 1.1920928955078125e-7,\n  \"versionGL\": \"WebGL 2.0 (OpenGL ES 3.0 Chromium)\",\n  \"shadingLanguage\": \"WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\",\n  \"renderer\": \"ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)\",\n  \"vendor\": \"Google Inc. (NVIDIA)\",\n  \"analyticReady\": false,\n  \"properCompileState\": {\n    \"kind\": \"finite\",\n    \"phase\": \"ready\",\n    \"parallel\": true,\n    \"ms\": 13,\n    \"lost\": true\n  },\n  \"properCompiling\": false,\n  \"finiteCompileCount\": 1,\n  \"finiteLinkMS\": 13,\n  \"properCompileMS\": 13,\n  \"finiteCompileMS\": 13,\n  \"properPreparing\": false,\n  \"properWarmup\": {\n    \"kind\": \"finite\",\n    \"phase\": \"gpu-complete\",\n    \"start\": 238.4000000357628,\n    \"glError\": 0,\n    \"elapsedMS\": 6.5\n  },\n  \"properWarmupHistory\": [\n    {\n      \"kind\": \"finite\",\n      \"phase\": \"gpu-complete\",\n      \"start\": 238.4000000357628,\n      \"glError\": 0,\n      \"elapsedMS\": 6.5\n    }\n  ],\n  \"properDrawStage\": \"finite\",\n  \"transferBypass\": null,\n  \"properFirstFrame\": {\n    \"kind\": \"finite\",\n    \"phase\": \"gpu-complete\",\n    \"atFrame\": 6,\n    \"start\": 245.4000000357628,\n    \"elapsedMS\": 3.099999964237213\n  },\n  \"properFrameInFlight\": 8,\n  \"properCompletedFrame\": 6,\n  \"contextLostMessage\": \"\",\n  \"properPendingCompiles\": [],\n  \"paused\": true,\n  \"stopped\": true,\n  \"ready\": false,\n  \"resolution\": [\n    360,\n    240\n  ],\n  \"fps\": 0,\n  \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0\",\n  \"protocol\": \"file:\"\n}"
+    ],
+    "shaderCompileMS": 84.19999998807907,
+    "frameCount": 8,
+    "contextLost": true,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "analyticReady": false,
+    "properCompileState": {
+      "kind": "finite",
+      "phase": "ready",
+      "parallel": true,
+      "ms": 13,
+      "lost": true
+    },
+    "properCompiling": false,
+    "finiteCompileCount": 1,
+    "finiteLinkMS": 13,
+    "properCompileMS": 13,
+    "finiteCompileMS": 13,
+    "properPreparing": false,
+    "properWarmup": {
+      "kind": "finite",
+      "phase": "gpu-complete",
+      "start": 238.4000000357628,
+      "glError": 0,
+      "elapsedMS": 6.5
+    },
+    "properWarmupHistory": [
+      {
+        "kind": "finite",
+        "phase": "gpu-complete",
+        "start": 238.4000000357628,
+        "glError": 0,
+        "elapsedMS": 6.5
+      }
+    ],
+    "properDrawStage": "finite",
+    "transferBypass": null,
+    "properFirstFrame": {
+      "kind": "finite",
+      "phase": "gpu-complete",
+      "atFrame": 6,
+      "start": 245.4000000357628,
+      "elapsedMS": 3.099999964237213
+    },
+    "properFrameInFlight": 8,
+    "properCompletedFrame": 6,
+    "contextLostMessage": "",
+    "properPendingCompiles": [],
+    "paused": true,
+    "stopped": true,
+    "ready": false,
+    "resolution": [
+      360,
+      240
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "protocol": "file:"
+  }
+}

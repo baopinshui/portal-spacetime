@@ -1,0 +1,195 @@
+{
+  "project": "D:\\传送门\\剪辑\\传送门.prproj",
+  "project_sha256": "88e208b695b053c175190f65125ba0bfa4bb81485c312501fb73e9374c06d3b8",
+  "sequence": "传送门",
+  "fps": 60,
+  "start_frame": 14152,
+  "end_frame": 20686,
+  "frames": 6534,
+  "captions": [
+    {
+      "screen": 51,
+      "text": "我做科普的一个特点，就是希望给大家看到物理的第一视角。",
+      "start_frame": 14152,
+      "end_frame": 14508,
+      "local_start_frame": 0,
+      "local_end_frame": 356
+    },
+    {
+      "screen": 52,
+      "text": "所以我们先来看看，它看起来是怎样的。",
+      "start_frame": 14508,
+      "end_frame": 14747,
+      "local_start_frame": 356,
+      "local_end_frame": 595
+    },
+    {
+      "screen": 53,
+      "text": "不过要直观理解我们看到了什么，",
+      "start_frame": 14747,
+      "end_frame": 14960,
+      "local_start_frame": 595,
+      "local_end_frame": 808
+    },
+    {
+      "screen": 54,
+      "text": "以及更多的性质，我们还是得回到二维类比中来。",
+      "start_frame": 14960,
+      "end_frame": 15250,
+      "local_start_frame": 808,
+      "local_end_frame": 1098
+    },
+    {
+      "screen": 55,
+      "text": "比如，两层二维平面可以由同一个平面以任意的角度折回来，",
+      "start_frame": 15250,
+      "end_frame": 15607,
+      "local_start_frame": 1098,
+      "local_end_frame": 1455
+    },
+    {
+      "screen": 56,
+      "text": "因此，两个门的相对位置和角度可以是任意的；",
+      "start_frame": 15607,
+      "end_frame": 15884,
+      "local_start_frame": 1455,
+      "local_end_frame": 1732
+    },
+    {
+      "screen": 57,
+      "text": "我们可以从跑道的直边前进到柱面的中点，此时侧向转头九十度，",
+      "start_frame": 15884,
+      "end_frame": 16267,
+      "local_start_frame": 1732,
+      "local_end_frame": 2115
+    },
+    {
+      "screen": 58,
+      "text": "柱面和我们看到的光可以在二维孔道的颈部绕圈。",
+      "start_frame": 16267,
+      "end_frame": 16570,
+      "local_start_frame": 2115,
+      "local_end_frame": 2418
+    },
+    {
+      "screen": 59,
+      "text": "因此在三维情况下，我们可以前进到门中间，",
+      "start_frame": 16570,
+      "end_frame": 16835,
+      "local_start_frame": 2418,
+      "local_end_frame": 2683
+    },
+    {
+      "screen": 60,
+      "text": "然后从内侧转过门框来到同一扇门的另一侧，",
+      "start_frame": 16835,
+      "end_frame": 17113,
+      "local_start_frame": 2683,
+      "local_end_frame": 2961
+    },
+    {
+      "screen": 61,
+      "text": "且我们可以看到与球形虫洞较为相似的多级像；",
+      "start_frame": 17113,
+      "end_frame": 17404,
+      "local_start_frame": 2961,
+      "local_end_frame": 3252
+    },
+    {
+      "screen": 62,
+      "text": "我们可以在二维情况下通过环面，",
+      "start_frame": 17404,
+      "end_frame": 17617,
+      "local_start_frame": 3252,
+      "local_end_frame": 3465
+    },
+    {
+      "screen": 63,
+      "text": "因此可以从门的外侧从门A的门框来到门B的门框；",
+      "start_frame": 17617,
+      "end_frame": 17920,
+      "local_start_frame": 3465,
+      "local_end_frame": 3768
+    },
+    {
+      "screen": 64,
+      "text": "比如我们可以得到一个h极小但是a较大的门，",
+      "start_frame": 17920,
+      "end_frame": 18198,
+      "local_start_frame": 3768,
+      "local_end_frame": 4046
+    },
+    {
+      "screen": 65,
+      "text": "在外部看很厚，但是通过它是瞬间的；",
+      "start_frame": 18198,
+      "end_frame": 18424,
+      "local_start_frame": 4046,
+      "local_end_frame": 4272
+    },
+    {
+      "screen": 66,
+      "text": "我们还可以得到一个a极小但是h极大的门，",
+      "start_frame": 18424,
+      "end_frame": 18689,
+      "local_start_frame": 4272,
+      "local_end_frame": 4537
+    },
+    {
+      "screen": 67,
+      "text": "在外部看很薄，但是通过它却需要不少的距离。",
+      "start_frame": 18689,
+      "end_frame": 18967,
+      "local_start_frame": 4537,
+      "local_end_frame": 4815
+    },
+    {
+      "screen": 68,
+      "text": "这时环面的自交还会产生锥形曲率奇点，",
+      "start_frame": 18967,
+      "end_frame": 19218,
+      "local_start_frame": 4815,
+      "local_end_frame": 5066
+    },
+    {
+      "screen": 69,
+      "text": "束缚态测地线等结构，如画面所示。",
+      "start_frame": 19218,
+      "end_frame": 19431,
+      "local_start_frame": 5066,
+      "local_end_frame": 5279
+    },
+    {
+      "screen": 70,
+      "text": "甚至，部分临界测地线会形成复杂的分形图像。",
+      "start_frame": 19431,
+      "end_frame": 19709,
+      "local_start_frame": 5279,
+      "local_end_frame": 5557
+    },
+    {
+      "screen": 71,
+      "text": "不过除此之外，时空上，这个传送门并没有黑洞那样丰富的性质，",
+      "start_frame": 19709,
+      "end_frame": 20078,
+      "local_start_frame": 5557,
+      "local_end_frame": 5926
+    },
+    {
+      "screen": 72,
+      "text": "这些光学现象本质也没有更深的内涵，",
+      "start_frame": 20078,
+      "end_frame": 20317,
+      "local_start_frame": 5926,
+      "local_end_frame": 6165
+    },
+    {
+      "screen": 73,
+      "text": "所以我们将目光放到更物理的部分：传送门的“质量”，和它的运动。",
+      "start_frame": 20317,
+      "end_frame": 20686,
+      "local_start_frame": 6165,
+      "local_end_frame": 6534
+    }
+  ]
+}

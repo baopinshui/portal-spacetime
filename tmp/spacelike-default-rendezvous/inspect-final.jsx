@@ -1,0 +1,1 @@
+(function(){var p=app.project,s=p.activeSequence,T=Number(s.timebase),tr=s.videoTracks[0],o=[];for(var i=0;i<tr.clips.numItems;i++){var c=tr.clips[i];if(c.end.ticks/T>=55650)o.push([c.start.ticks/T,c.end.ticks/T,c.projectItem.getMediaPath()].join('|'));}o.push(File('D:/传送门/剪辑/视频/第四节_回到静止方块身后再次穿门.mp4').fsName);return o.join('\n');})()

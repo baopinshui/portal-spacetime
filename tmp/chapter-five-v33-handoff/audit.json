@@ -1,0 +1,146 @@
+{
+  "tracks": [
+    {
+      "active": true,
+      "cycle": [
+        36.023595761162866,
+        4.3509640335059885e-12,
+        0,
+        5.400124791776761e-10
+      ],
+      "drift": [
+        1.2078094764201118e-13,
+        0,
+        1.4990521289378476e-11
+      ]
+    },
+    {
+      "active": true,
+      "cycle": [
+        28.883783988680207,
+        0,
+        0,
+        0
+      ],
+      "drift": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "settings": {
+    "transferEnabled": false,
+    "lightSpeed": 1,
+    "fov": 67,
+    "scale": 1,
+    "timeScale": 1,
+    "keySmoothing": 0.18,
+    "mouseSmoothing": 0.12,
+    "rayMode": 0,
+    "rayMix": 0,
+    "rayTransition": 1,
+    "brakeDuration": 1,
+    "diagramPair": "nearest",
+    "step": 0.08,
+    "budget": 768,
+    "tint": false,
+    "doppler": true,
+    "colorShift": true,
+    "brightnessMin": 0.25,
+    "brightnessMax": 4,
+    "fogDistance": 0,
+    "debug": 0,
+    "exposure": 1.5,
+    "dynamicScale": 1
+  },
+  "pivot": [
+    -3.560881,
+    -0.38,
+    2.228166
+  ],
+  "sequenceFrames": 2125,
+  "physicalSecondsPerFilmSecond": 9.736106962476475,
+  "slowRate": 0.085,
+  "slowBegin": 644,
+  "slowEnd": 664,
+  "cutFrame": 19,
+  "glitchFrames": 38,
+  "clock": [
+    [
+      0,
+      7
+    ],
+    [
+      160,
+      32.962951899937266
+    ],
+    [
+      252,
+      47.89164924240119
+    ],
+    [
+      315,
+      58.114561553001494
+    ],
+    [
+      644,
+      111.5008813972475
+    ],
+    [
+      664,
+      113.261494072962
+    ],
+    [
+      900,
+      116.51659916741663
+    ],
+    [
+      1500,
+      124.79229008552163
+    ],
+    [
+      2124,
+      133.39900864035084
+    ]
+  ],
+  "rayMix": [
+    [
+      19,
+      1
+    ],
+    [
+      159,
+      1
+    ],
+    [
+      160,
+      1
+    ],
+    [
+      180,
+      0.9278511104830802
+    ],
+    [
+      206,
+      0.5
+    ],
+    [
+      228,
+      0.11531020021773253
+    ],
+    [
+      251,
+      0.00001263364198023087
+    ],
+    [
+      252,
+      0
+    ],
+    [
+      2124,
+      0
+    ]
+  ],
+  "markers": 6
+}

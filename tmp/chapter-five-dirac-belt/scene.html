@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><iframe id="desk" src="desk.html"></iframe><script>
+const out=document.createElement('canvas');out.width=1920;out.height=1080;
+const ctx=out.getContext('2d',{alpha:false});
+const ease=x=>{const t=Math.min(1,Math.max(0,x));return t**3*(10+t*(-15+6*t));};
+let d;
+window.addEventListener('load',()=>{
+  d=document.getElementById('desk').contentWindow;
+  window.readyToRender=typeof d.limitFrame==='function' && !!d.DiracBelt;
+});
+function shotFrame(i){
+  const k=i+1562;d.shotSpin=d.DiracBelt.angle(i-252);
+  function layer(mode,opacity){
+    if(opacity<=0)return;
+    d.shotSubject=mode;ctx.globalAlpha=opacity;ctx.drawImage(d.limitFrame(k),0,0);
+  }
+  if(i<252){
+    const fade=ease((i-196)/55);
+    if(fade<1)layer('paper',1);layer('empty',fade);
+  }else{
+    const show=ease((i-251)/26);
+    if(show<1)layer('empty',1);layer('belt',show);
+  }
+  ctx.globalAlpha=1;
+  return out.toDataURL('image/jpeg',.974).split(',')[1];
+}
+</script>

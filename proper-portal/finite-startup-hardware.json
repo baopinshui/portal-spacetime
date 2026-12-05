@@ -1,0 +1,113 @@
+{
+  "render": {
+    "version": "disc-portal-proper-time-3.8.2",
+    "stage": "rendering",
+    "errors": [],
+    "shaderCompileMS": 80.10000002384186,
+    "frameCount": 14,
+    "contextLost": false,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "analyticReady": false,
+    "properCompileState": {
+      "kind": "resolve",
+      "phase": "ready",
+      "parallel": true,
+      "ms": 218943.70000004768
+    },
+    "properCompiling": false,
+    "finiteCompileCount": 1,
+    "finiteLinkMS": 476062.5,
+    "properCompileMS": 218943.70000004768,
+    "finiteCompileMS": 476062.5,
+    "mapFiniteCompileCount": 1,
+    "mapFiniteLinkMS": 327200.1999999881,
+    "mapFiniteCompileMS": 327200.1999999881,
+    "resolveCompileCount": 1,
+    "resolveLinkMS": 218943.70000004768,
+    "resolveCompileMS": 218943.70000004768,
+    "properPreparing": false,
+    "properWarmup": {
+      "kind": "resolve",
+      "phase": "gpu-complete",
+      "start": 1346533.7999999523,
+      "elapsedMS": 30.600000023841858
+    },
+    "properWarmupHistory": [
+      {
+        "kind": "finite",
+        "phase": "gpu-complete",
+        "start": 1022502.5999999642,
+        "elapsedMS": 37.30000001192093
+      },
+      {
+        "kind": "mapFinite",
+        "phase": "gpu-complete",
+        "start": 1022543.2999999523,
+        "elapsedMS": 323987.90000003576
+      },
+      {
+        "kind": "resolve",
+        "phase": "gpu-complete",
+        "start": 1346533.7999999523,
+        "elapsedMS": 30.600000023841858
+      }
+    ],
+    "properDrawStage": "finite",
+    "transferBypass": null,
+    "transferResolution": [
+      239,
+      125
+    ],
+    "properFirstFrame": {
+      "kind": "finite",
+      "phase": "gpu-complete",
+      "atFrame": 2,
+      "start": 1346569.699999988,
+      "elapsedMS": 251.30000001192093
+    },
+    "properFrameInFlight": 14,
+    "properCompletedFrame": 13,
+    "paused": true,
+    "stopped": false,
+    "ready": true,
+    "resolution": [
+      1912,
+      994
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "protocol": "about:"
+  },
+  "pixel": [
+    112,
+    116,
+    76,
+    255
+  ],
+  "frameCompletionMS": [
+    251.10000002384186,
+    43.60000002384186,
+    44.5,
+    44.69999998807907,
+    45,
+    43.799999952316284,
+    44.59999996423721,
+    45.09999996423721,
+    44.60000002384186,
+    43.19999998807907,
+    44.39999997615814,
+    44.30000001192093
+  ],
+  "error": 0,
+  "lost": false,
+  "sourceSHA256": "6ced1181e048a53805c1634815c5da08f05c24d0196e0025483bc7d634a73ae5"
+}

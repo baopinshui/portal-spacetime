@@ -1,0 +1,21 @@
+{
+  "rootCause": "GPU evaluation of a loop that partially overwrites matrix columns in a returned struct produced an inconsistent transformed tetrad. The scalar boundary location was correct, but its derivative used inconsistent axes, creating false misses.",
+  "fix": "One explicit 4x4 spacetime rotation matrix multiplied by the complete tetrad.",
+  "probe": {
+    "frame": 420,
+    "pixel": [
+      1240,
+      602
+    ],
+    "lambda": 4.958575232712815,
+    "float64Derivative": -0.17992405,
+    "oldGPUDerivative": 0.6097434759140015,
+    "newGPUDerivative": -0.17992345988750458
+  },
+  "initialEdgeSample": {
+    "rays": 8680,
+    "oldMissedOrSpuriousHits": 1753,
+    "newMissedOrSpuriousHits": 0
+  },
+  "limitationOfEarlierAudit": "False misses returned the ordinary no-intersection result, so a status-only audit did not detect the visual error."
+}

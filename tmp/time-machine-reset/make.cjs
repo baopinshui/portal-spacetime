@@ -1,0 +1,10 @@
+const path = require('path'), fs = require('fs');
+const dir = __dirname;
+const src = fs.readFileSync(path.join(dir,'../gate-a-orbit-shift/shot.js'),'utf8');
+const setup = src.slice(0, src.indexOf('  setScene(S);')).replace('function(source)', 'function(source,targetScene)');
+fs.writeFileSync(path.join(dir,'shot.js'), setup + fs.readFileSync(path.join(dir,'move.js'),'utf8'));
+let runner = fs.readFileSync(path.join(dir,'../gate-a-orbit-shift/render.cjs'),'utf8');
+runner = runner.slice(0,runner.indexOf('await ev("window.returnDesk')) + runner.slice(runner.indexOf('const scene=JSON.parse'));
+runner = runner.replace('const pose=null;', "const pose=JSON.parse(fs.readFileSync(path.join(dir,'../time-machine-flyby/飞出的方块擦过自己.json'),'utf8'));");
+runner = runner.replace('[121,151,970,1578,1579,1809,1981,2250,2510,2749]:Array.from({length:2750-121},(_,i)=>i+121)', '[0,75,185,300,445,600,755]:Array.from({length:756},(_,i)=>i)');
+fs.writeFileSync(path.join(dir,'render.cjs'),runner);

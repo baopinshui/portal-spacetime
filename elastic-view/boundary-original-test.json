@@ -1,0 +1,12 @@
+{
+  "rays": 8680,
+  "classificationMismatch": [],
+  "mismatchDetails": [],
+  "maxRootError": 9.511487729785273e-05,
+  "rootErrorP99": 6.871294258381507e-06,
+  "meanEquationEvaluations": 19.6167049407959,
+  "maxResidual": 4.544854164123535e-07,
+  "ambiguousOriginResiduals": [],
+  "floatContactAmbiguities": 0,
+  "backend": "native OpenGL"
+}

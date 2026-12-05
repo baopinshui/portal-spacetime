@@ -1,0 +1,274 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "duration": 110,
+  "segments": [
+    {
+      "index": 1,
+      "name": "rel_roll",
+      "view": "overview"
+    },
+    {
+      "index": 2,
+      "name": "rel_roll",
+      "view": "split"
+    },
+    {
+      "index": 3,
+      "name": "si_soft_roll",
+      "view": "split"
+    },
+    {
+      "index": 4,
+      "name": "si_hard_roll",
+      "view": "split"
+    },
+    {
+      "index": 5,
+      "name": "dust_rel_roll",
+      "view": "split"
+    },
+    {
+      "index": 6,
+      "name": "dust_si_roll",
+      "view": "split"
+    },
+    {
+      "index": 7,
+      "name": "rel_flip_edge_far",
+      "view": "overview"
+    },
+    {
+      "index": 8,
+      "name": "rel_flip_edge_far",
+      "view": "split"
+    },
+    {
+      "index": 9,
+      "name": "dust_rel_flip",
+      "view": "overview"
+    },
+    {
+      "index": 10,
+      "name": "dust_rel_flip",
+      "view": "split"
+    },
+    {
+      "index": 11,
+      "name": "dust_si_flip",
+      "view": "split"
+    }
+  ],
+  "shots": [
+    {
+      "id": "01_rel_roll_overview",
+      "segment": 1,
+      "name": "rel_roll",
+      "asset": "rel_roll.psolid.gz",
+      "view": "overview",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\01_rel_roll_overview.scene.json",
+      "capture": "extended-01_rel_roll_overview",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "02_rel_roll_entry",
+      "segment": 2,
+      "name": "rel_roll",
+      "asset": "rel_roll.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\02_rel_roll_entry.scene.json",
+      "capture": "extended-02_rel_roll_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "02_rel_roll_exit",
+      "segment": 2,
+      "name": "rel_roll",
+      "asset": "rel_roll.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\02_rel_roll_exit.scene.json",
+      "capture": "extended-02_rel_roll_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "03_si_soft_roll_entry",
+      "segment": 3,
+      "name": "si_soft_roll",
+      "asset": "si_soft_roll.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\03_si_soft_roll_entry.scene.json",
+      "capture": "extended-03_si_soft_roll_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "03_si_soft_roll_exit",
+      "segment": 3,
+      "name": "si_soft_roll",
+      "asset": "si_soft_roll.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\03_si_soft_roll_exit.scene.json",
+      "capture": "extended-03_si_soft_roll_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "04_si_hard_roll_entry",
+      "segment": 4,
+      "name": "si_hard_roll",
+      "asset": "si_hard_roll_slice.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\04_si_hard_roll_entry.scene.json",
+      "capture": "extended-04_si_hard_roll_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "04_si_hard_roll_exit",
+      "segment": 4,
+      "name": "si_hard_roll",
+      "asset": "si_hard_roll_slice.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\04_si_hard_roll_exit.scene.json",
+      "capture": "extended-04_si_hard_roll_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "05_dust_rel_roll_entry",
+      "segment": 5,
+      "name": "dust_rel_roll",
+      "asset": "dust_rel_roll.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\05_dust_rel_roll_entry.scene.json",
+      "capture": "extended-05_dust_rel_roll_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "05_dust_rel_roll_exit",
+      "segment": 5,
+      "name": "dust_rel_roll",
+      "asset": "dust_rel_roll.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\05_dust_rel_roll_exit.scene.json",
+      "capture": "extended-05_dust_rel_roll_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "06_dust_si_roll_entry",
+      "segment": 6,
+      "name": "dust_si_roll",
+      "asset": "dust_si_roll.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\06_dust_si_roll_entry.scene.json",
+      "capture": "extended-06_dust_si_roll_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "06_dust_si_roll_exit",
+      "segment": 6,
+      "name": "dust_si_roll",
+      "asset": "dust_si_roll.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\06_dust_si_roll_exit.scene.json",
+      "capture": "extended-06_dust_si_roll_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "07_rel_flip_edge_far_overview",
+      "segment": 7,
+      "name": "rel_flip_edge_far",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "view": "overview",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\07_rel_flip_edge_far_overview.scene.json",
+      "capture": "extended-07_rel_flip_edge_far_overview",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "08_rel_flip_edge_far_entry",
+      "segment": 8,
+      "name": "rel_flip_edge_far",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\08_rel_flip_edge_far_entry.scene.json",
+      "capture": "extended-08_rel_flip_edge_far_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "08_rel_flip_edge_far_exit",
+      "segment": 8,
+      "name": "rel_flip_edge_far",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\08_rel_flip_edge_far_exit.scene.json",
+      "capture": "extended-08_rel_flip_edge_far_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "09_dust_rel_flip_overview",
+      "segment": 9,
+      "name": "dust_rel_flip",
+      "asset": "dust_rel_flip.psolid.gz",
+      "view": "overview",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\09_dust_rel_flip_overview.scene.json",
+      "capture": "extended-09_dust_rel_flip_overview",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "10_dust_rel_flip_entry",
+      "segment": 10,
+      "name": "dust_rel_flip",
+      "asset": "dust_rel_flip.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\10_dust_rel_flip_entry.scene.json",
+      "capture": "extended-10_dust_rel_flip_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "10_dust_rel_flip_exit",
+      "segment": 10,
+      "name": "dust_rel_flip",
+      "asset": "dust_rel_flip.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\10_dust_rel_flip_exit.scene.json",
+      "capture": "extended-10_dust_rel_flip_exit",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "11_dust_si_flip_entry",
+      "segment": 11,
+      "name": "dust_si_flip",
+      "asset": "dust_si_flip.psolid.gz",
+      "view": "entry",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\11_dust_si_flip_entry.scene.json",
+      "capture": "extended-11_dust_si_flip_entry",
+      "seconds": 10,
+      "fps": 60
+    },
+    {
+      "id": "11_dust_si_flip_exit",
+      "segment": 11,
+      "name": "dust_si_flip",
+      "asset": "dust_si_flip.psolid.gz",
+      "view": "exit",
+      "scene": "D:\\传送门\\视频输出\\滚转与翻转_十一段\\11_dust_si_flip_exit.scene.json",
+      "capture": "extended-11_dust_si_flip_exit",
+      "seconds": 10,
+      "fps": 60
+    }
+  ]
+}

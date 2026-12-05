@@ -1,0 +1,107 @@
+传送门嵌入演示
+
+打开根目录 portal_embedding_studio.html 即可使用，不需要服务器或联网。
+推荐使用支持 WebCodecs 的 Edge / Chrome。HTML 已包含全部脚本和默认讲稿分镜。
+原 portal_realtime_v3_3.html 不需要改动。
+
+一、文件与操作
+
+打开页面默认显示“纸面连续镜头”，一段 54 秒的独立动画。
+空格播放，H 隐藏编辑界面；“镜头定位”可跳到对折、第一条半圆、绕孔和下层出射。
+0–9 秒展示完整纸张、等距圆弧对折和上下两层对齐的跑道孔。
+9–24.65 秒镜头进入纸层之间，看第一条半圆出现，再领先连接前沿逆时针绕孔一周。
+24.65–29.1 秒回到斜上方。29.1 秒起红线在上层沿直线入射，31.4 秒进入孔口，
+在喉部附近逆时针绕行，到 50.9 秒抵达下层孔口，累计一周。随后在下层沿直线继续，到 54 秒收镜。
+红线中心是按曲面内禀度规求出的测地线。柱面段展开为直线；圆端按克莱罗关系积分，
+在接缝处连续匹配切向。线条为半圆端，纸面上的细小边缘起伏只改变宽度。
+相机位置、注视点和视场角以时间三次样条采样。
+该镜头使用 WebGL 2。书桌、灯具、杯子、书架和绿植均为三维网格，与纸张共用相机。
+纸张对折、开孔时会在桌面投下阴影。末段纸张抬离桌面，镜头跟随红线转到底面。
+手稿线图、书封和材料纹理由程序生成。预览、保存当前帧和导出视频使用同一画面。
+examples/embedding-paper-film.json 可重新载入；改变 duration 会将整条时间轴等比例缩放。
+点击“讲稿与小图衔接”或以 #lesson 打开页面可进入讲稿演示。
+
+examples/embedding-lesson.json：内置讲稿演示的可编辑副本。
+根据《讲稿_一行一屏.docx》第 11–54 段安排 16 个章节，止于指定总结句之前。
+包含平面与孔、半圆连接、柱面和环面、弯纸、诱导度规、统一时间、
+几何与能动张量、旋转提升维度，以及 R / a / h。原稿保持不动。
+侧栏显示原稿对应段落，视频画面不自动叠加整段稿件。
+默认章节时长用于预演，可以在 JSON 中调整，不代替最终配音对齐。
+
+examples/embedding-construction-test.json：指定的独立构造测试，40 秒。
+在新页面点击“载入 JSON”选择它。该测试不包含时间轨道，也不匹配讲稿时长。
+0–3 秒：两个完整白色平面。
+3–7 秒：挖出跑道孔。
+8–11 秒：画出连接上下边界点的半圆。
+12–19 秒：半圆沿整个跑道边界扫掠，生成柱面和弧形端部。
+20–25 秒：在空间中标出 R、2a、2h。
+25–33 秒：逐条绘制四条曲面测地线。
+33–37 秒：两个平面及连接面逐渐变为一侧黄橙、一侧蓝。
+37–40 秒：保持完成状态。
+为看清生成曲面，中间阶段降低外侧平面透明度；最后恢复。
+
+空格播放/暂停，左右键逐帧，H 隐藏界面，Esc 恢复界面或取消导出。
+可以选择章节、拖动时间条、编辑 JSON、保存当前帧，或导出选定区间。
+视频为无音频 WebM / VP8，按确定时间逐帧生成，统一 60 fps。
+导出速度不影响视频时长。长视频可按章节导出以控制内存。
+
+二、与原页面衔接
+
+默认讲稿演示最后两秒使用原页面相同的 PortalDiagram 绘制器，
+显示完整曲面、固定视角和相机标记，黑色不透明背景。
+examples/embedding-to-portal.json 在原 portal_realtime_v3_3.html 中载入。
+它开头两秒保持相同画面，然后在第 2–5 秒缩回左上角小地图，露出主场景。
+两边按相同分辨率、60 fps 输出，剪辑时直接连接，不加缩放或转场。
+已对 640×360 和 1920×1080 的新页面末帧、原页面首帧逐像素比较，差异为零。
+该保证针对提供的衔接配置；更换背景、视角或标记后应重新检查。
+
+新页面“保存旧页面接续 JSON”会采样当前分镜的最后一帧生成接续文件。
+最后一段必须为 bridge，diagram 中须有 dim:1 和明确的 marker。
+独立构造测试没有 bridge 结尾，因此不启用此按钮；它用于检查构造过程。
+
+三、JSON 编辑
+
+根字段：version:"portal-embedding-1"、fps:60、width、height、params:{R,a,h}、shots。
+每段：id、kind、title、duration（秒）、keys（该段内秒数）。
+params 可在段内覆盖，keys 中的 R、a、h 可平滑动画。
+支持类型：requirements、construction、regions、paper、metric、time、energy、
+revolve、parameters、bridge、paperFilm。
+
+construction 的动画量（均为 0–1）：
+cut：完整平面 → 完全开孔。
+join：生成半圆的比例，0 为无，1 为完整半圆。
+connectSweep：半圆沿跑道边界扫过的比例，1 为整圈。
+paint：白色 → 黄橙/蓝配色。
+planeOpacity：外侧两层平面的透明度。
+dimensionOpacity：R、2a、2h 标注的不透明度。
+eye、angles、zoom：观察方向、角度、缩放，沿用原小地图约定。
+overlay：标题和说明的不透明度。
+paper 使用 fold 控制等距弯曲；revolve 使用 sweep 控制旋转比例，
+projection4D 控制四维几何投影角度（度）。
+
+geodesicLines 是解析曲面测地线，示例：
+{ "type":"meridian", "u":0.375, "start":25, "drawDuration":3,
+  "color":"#ff759c", "width":5 }
+meridian：固定 u，从下层沿连接半圆到上层。
+cylinder：from:[u,v]、to:[u,v]，位于同一段柱面的展开直线。
+neck：v=0.5 的闭合对称颈线，u 为起点。
+u 沿整个跑道边界循环，v 从 0 到 1 横跨连接曲面。
+线条通过曲面参数映射到空间，随观察角度投影，并按遮挡减弱。
+解析示例要求 a>h，避开退化或自交的颈部。
+这不是任意初值的通用测地线数值求解器。
+
+共享小地图类型可使用 diagram 字段，接受原小地图的布局、相机和 UV 线条格式。
+任意 UV 标注不自动视作测地线。
+四维旋转章节显示三维超曲面的切片族投影，不把它声称为真实的三维嵌入。
+
+四、维护与验证
+
+embedding/model.js：时间采样、验证、几何与解析测地线。
+embedding/render.js：演示绘制；复用 studio/diagram.js 的几何和衔接绘制。
+embedding/app.js、shell.html：控制界面和视频导出。
+embedding/generate.cjs：生成三份示例 JSON；使用只读原稿提取 manuscript.json。
+embedding/build.cjs：将源文件和默认 JSON 打包成根目录的独立 HTML。
+
+运行 node embedding/generate.cjs 后运行 node embedding/build.cjs。
+测试：node tests/embedding.cjs、node tests/embedding-browser.cjs、node tests/embedding-ui.cjs。
+浏览器测试需要 Playwright 和 Edge；检查结果及阶段截图位于 embedding/verification。

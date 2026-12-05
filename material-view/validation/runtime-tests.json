@@ -1,0 +1,12 @@
+{
+  "coverageTests": 6,
+  "sceneValidationTests": 4,
+  "unchangedIntegrationKernels": [
+    "pgStaticRK",
+    "pgStaticStep",
+    "pgMotionRK"
+  ],
+  "atlasUsesSameStaticTransit": true,
+  "ordinaryShaderBytesIdentical": true,
+  "materialDoesNotShortenSteps": true
+}

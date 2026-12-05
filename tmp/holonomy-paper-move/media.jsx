@@ -1,0 +1,1 @@
+(function(){var s=app.project.activeSequence,T=Number(s.timebase),tr=s.videoTracks[0];for(var j=0;j<tr.clips.numItems;j++){var c=tr.clips[j];if(c.end.ticks/T===48683)return [c.projectItem.getMediaPath(),c.inPoint.ticks/T,c.outPoint.ticks/T].join('|');}throw Error('找不到上镜');})()

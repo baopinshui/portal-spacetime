@@ -1,0 +1,27 @@
+{
+  "resolution": [
+    1912,
+    994
+  ],
+  "asset": "rel_center.psolid.gz",
+  "cut": true,
+  "mapped": true,
+  "raster": true,
+  "samplesMS": [
+    138.76259996322915,
+    138.8740999973379,
+    140.3347000014037,
+    137.7630999777466,
+    140.39830002002418
+  ],
+  "medianMS": 138.8740999973379,
+  "cpuCandidateSamplesMS": [
+    15.757000000005064,
+    6.079299999997602,
+    2.93579999999929,
+    5.556499999998778,
+    3.3669000000008964,
+    3.0566000000035274
+  ],
+  "backend": "Native offscreen OpenGL; not a browser FPS measurement"
+}

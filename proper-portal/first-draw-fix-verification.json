@@ -1,0 +1,76 @@
+{
+  "version": "3.8.2",
+  "repro": "finite-startup-repro.json",
+  "shaderSourcesUnchanged": true,
+  "shaderSHA256": {
+    "fragmentShader": "ce3611808321f5b91067fc6aa1853e6f9a0cdaec85994299970a9cb9467c8b2d",
+    "thinFragmentShader": "a6875fd326098ecaef7eb5453bc8b32acbcce0f761649a806a8181f0e18fc434",
+    "mapFiniteFragmentShader": "9b82face03c412c34f224203f25a110f8e33f3c46bc1b79213def6c659506877",
+    "mapThinFragmentShader": "642dce58c82447bd2aebb550b74e107cf683c41d71d53b2f45de4fea1571e147",
+    "resolveFragmentShader": "2222982f06a1fe7e5366baa2a46bf820d69d89115f49007504a222d9ea27c85e",
+    "inertialFragmentShader": "82f9ddbf07310a8c827c778e86aa10afe4b55be0e36a820a3c156ee6f003b14b"
+  },
+  "causalGPUCases": 35,
+  "maximumFourTangentError": 0.0003058107584939791,
+  "schedulingRegression": "PASS one outstanding warmup, state restoration, one automatic frame in flight, and loss during warmup",
+  "contextLossRegression": "PASS pending link and completed link",
+  "softwareTransferRegression": "PASS real finite shaders and full-resolution shading",
+  "hardware": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "resolution": [
+      1912,
+      994
+    ],
+    "transferResolution": [
+      239,
+      125
+    ],
+    "linkMS": {
+      "finite": 476062.5,
+      "mapFinite": 327200.1999999881,
+      "resolve": 218943.70000004768
+    },
+    "warmupHistory": [
+      {
+        "kind": "finite",
+        "phase": "gpu-complete",
+        "start": 1022502.5999999642,
+        "elapsedMS": 37.30000001192093
+      },
+      {
+        "kind": "mapFinite",
+        "phase": "gpu-complete",
+        "start": 1022543.2999999523,
+        "elapsedMS": 323987.90000003576
+      },
+      {
+        "kind": "resolve",
+        "phase": "gpu-complete",
+        "start": 1346533.7999999523,
+        "elapsedMS": 30.600000023841858
+      }
+    ],
+    "frameCompletionMS": [
+      251.10000002384186,
+      43.60000002384186,
+      44.5,
+      44.69999998807907,
+      45,
+      43.799999952316284,
+      44.59999996423721,
+      45.09999996423721,
+      44.60000002384186,
+      43.19999998807907,
+      44.39999997615814,
+      44.30000001192093
+    ],
+    "contextLost": false,
+    "glError": 0
+  },
+  "limits": [
+    "Cold preparation remains about 22.4 minutes in this isolated-profile run, including 324 seconds for the floating-point transfer program first draw.",
+    "Observed frame completion includes polling latency and is not a GPU-only performance benchmark.",
+    "This is one exact-scene D3D11 validation; unrelated driver resets are not excluded."
+  ],
+  "sourceScope": "Hardware test loaded the same six final GLSL programs and production warmup/automatic backpressure path. During the cold run the explicit debug draw API was kept synchronous in submission semantics, a warmup GL-error check was added, and waiting text was improved; these were checked separately with software tests."
+}

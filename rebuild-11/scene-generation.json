@@ -1,0 +1,128 @@
+{
+  "scenes": [
+    {
+      "id": "rel_center",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\rel_center\\simulation.h5",
+      "asset": "rel_center.psolid.gz",
+      "frames": 1621,
+      "vertices": 25993,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "soft_center",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\soft_center\\simulation.h5",
+      "asset": "soft_center.psolid.gz",
+      "frames": 1621,
+      "vertices": 25993,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "hard_center",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\hardflip\\results\\hard_center_p16_dt240\\simulation.h5",
+      "asset": "hard_center.psolid.gz",
+      "frames": 1621,
+      "vertices": 15625,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "rel_roll",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\rel_roll\\simulation.h5",
+      "asset": "rel_roll.psolid.gz",
+      "frames": 1891,
+      "vertices": 25993,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "si_soft_roll",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\si_soft_roll\\simulation.h5",
+      "asset": "si_soft_roll.psolid.gz",
+      "frames": 1891,
+      "vertices": 25993,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "si_hard_roll",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\hardroll\\results\\hard_p16_dt480\\simulation.h5",
+      "asset": "si_hard_roll.psolid.gz",
+      "frames": 1891,
+      "vertices": 4913,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "rel_flip_edge_far",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\rel_flip_edge_far\\simulation.h5",
+      "asset": "rel_flip_edge_far.psolid.gz",
+      "frames": 1621,
+      "vertices": 25993,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "dust_rel_flip",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\dust_rel_flip\\simulation.h5",
+      "asset": "dust_rel_flip.psolid.gz",
+      "frames": 1621,
+      "vertices": 9521,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "dust_si_flip",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\production\\dust_si_flip\\simulation.h5",
+      "asset": "dust_si_flip.psolid.gz",
+      "frames": 1621,
+      "vertices": 9521,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "dust_rel_roll",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\dust-roll\\results\\relativistic\\simulation.h5",
+      "asset": "dust_rel_roll.psolid.gz",
+      "frames": 1531,
+      "vertices": 9521,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    },
+    {
+      "id": "dust_si_roll",
+      "source": "E:\\传送门计算结果\\rebuild-11\\highres\\dust-roll\\results\\si\\simulation.h5",
+      "asset": "dust_si_roll.psolid.gz",
+      "frames": 1531,
+      "vertices": 9521,
+      "metric": "common-motion-flat",
+      "h": 0.1909859317102744,
+      "validated": true
+    }
+  ],
+  "removedOldScenes": [
+    "D:\\传送门\\examples\\extended-results\\dust_rel_flip.scene.json",
+    "D:\\传送门\\examples\\extended-results\\dust_rel_roll.scene.json",
+    "D:\\传送门\\examples\\extended-results\\dust_si_flip.scene.json",
+    "D:\\传送门\\examples\\extended-results\\dust_si_roll.scene.json",
+    "D:\\传送门\\examples\\extended-results\\extended.scenes.json",
+    "D:\\传送门\\examples\\extended-results\\hard_center.scene.json",
+    "D:\\传送门\\examples\\extended-results\\rel_center.scene.json",
+    "D:\\传送门\\examples\\extended-results\\rel_flip_edge_far.scene.json",
+    "D:\\传送门\\examples\\extended-results\\rel_roll.scene.json",
+    "D:\\传送门\\examples\\extended-results\\si_hard_roll.scene.json",
+    "D:\\传送门\\examples\\extended-results\\si_soft_roll.scene.json",
+    "D:\\传送门\\examples\\extended-results\\soft_center.scene.json"
+  ]
+}

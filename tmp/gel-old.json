@@ -1,0 +1,29 @@
+{
+  "start": 0.5,
+  "duration": 0.016666666666666666,
+  "steps": 320,
+  "dt": 5.208333333333334e-05,
+  "wall_s": 23.102993399999832,
+  "max_energy_error": 0.00030508858477310376,
+  "end": {
+    "t": 0.5166666666666515,
+    "steps": 9920,
+    "kinetic_J": 3055.8711337759514,
+    "elastic_J": 3.7348883305730696,
+    "contact_J": 0.0048371449397312215,
+    "heat_J": 13.793513690438617,
+    "fracture_J": 86.18200679365003,
+    "total_J": 3159.586379735553,
+    "angular_momentum_z": 1.089475731852474e-12,
+    "manifold_residual_m": 1.3877787807814457e-17,
+    "normal_velocity_m_s": 2.220446049250313e-16,
+    "max_speed_m_s": 4.326914603387983,
+    "damage_max": 1.0,
+    "failed_elements": 156594,
+    "damaged_elements": 332117,
+    "plastic_strain_max": 0.0,
+    "min_J": 0.7626833876227886,
+    "max_stretch": 1.53351921585555,
+    "max_kirchhoff_vm_Pa": 3956.7669042127336
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "boundaryCases": 3,
+  "atlasRoundTrips": 2000,
+  "maxCoordinateError": 1.3766765505351941e-14,
+  "packetPrismsVerified": 580,
+  "topologyEventTimes": [
+    0.0,
+    0.1,
+    0.2,
+    0.213
+  ],
+  "exactTerminalCutoff": true
+}

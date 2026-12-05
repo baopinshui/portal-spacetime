@@ -1,0 +1,189 @@
+{
+  "schema": "portal-material-atlas-1",
+  "physics": {
+    "metric": "portal-symmetric-new",
+    "c": 299792458.0,
+    "params": {
+      "R": 2.0,
+      "a": 0.09,
+      "h": 0.05729577951308232
+    },
+    "mouths": [
+      {
+        "center": [
+          -6.0,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "clock": 0,
+        "gluing": {
+          "handedness": "preserve",
+          "twist": 0
+        }
+      },
+      {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "clock": 0
+      }
+    ]
+  },
+  "c": 299792458.0,
+  "R": 2.0,
+  "a": 0.09,
+  "h": 0.05729577951308232,
+  "pair": 0,
+  "kind": "慢波速 · 门外径向入射",
+  "matter": "solid",
+  "source": "D:\\传送门\\material-view\\validation\\synthetic\\fixture.h5",
+  "material": {
+    "label": "Slow-wave gel-like surrogate: cL=0.75 m/s, uniformly scaled stiffness and fracture energy",
+    "rho": 1030.0,
+    "mu": 11.213709677419354,
+    "bulk": 556.9475806451612,
+    "muv": 5.606854838709677,
+    "relax": 0.1,
+    "yield": 0.0,
+    "hardening": 0.0,
+    "onset": 0.1,
+    "Gf": 0.011213709677419354,
+    "kind": 0
+  },
+  "samples": [
+    0.0,
+    0.1,
+    0.2,
+    0.213
+  ],
+  "packets": [
+    {
+      "file": "interval-00000.atlas.gz",
+      "bytes": 7600,
+      "sha256": "113443ee38bfd8d495850f146fb941de16387b424e8b2949bd3dc5924c8e3f7b",
+      "start": 0.0,
+      "end": 0.1,
+      "roots": [
+        -1,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "prisms": 192
+    },
+    {
+      "file": "interval-00001.atlas.gz",
+      "bytes": 7844,
+      "sha256": "bc4bb938ef3bfc5eabfb79f37b1ae632b9e16844247e39507c230ce77c6c325a",
+      "start": 0.1,
+      "end": 0.2,
+      "roots": [
+        -1,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "prisms": 194
+    },
+    {
+      "file": "interval-00002.atlas.gz",
+      "bytes": 7807,
+      "sha256": "875bacf845cf4700b97079817660da210e94eea96db0b9eda312654e0e9469c5",
+      "start": 0.2,
+      "end": 0.213,
+      "roots": [
+        -1,
+        0,
+        -1,
+        -1,
+        -1
+      ],
+      "prisms": 194
+    }
+  ],
+  "start": 0.0,
+  "end": 0.213,
+  "topology": "left-sample active tet boundary; all saved damage transitions included",
+  "interpolation": "piecewise-linear surface worldtube in finite atlas; cubic interpolated geodesic intersection",
+  "units": {
+    "length": "m",
+    "time": "s",
+    "stress": "Pa"
+  },
+  "maxStress": 0.0,
+  "maxStrain": 0.0,
+  "stressUnit": "Pa",
+  "termination": "truncated_numerical",
+  "complete": true,
+  "terminalFields": "damage exact; stress/stretch from last stored diagnostics",
+  "worldBounds": [
+    [
+      -3.17,
+      -0.44,
+      -0.44
+    ],
+    [
+      -2.29,
+      0.44,
+      0.44
+    ]
+  ],
+  "maxFreeMassNodes": 0,
+  "maxDisplayedSpheres": 0,
+  "maxSmallClusters": 0,
+  "fragmentModel": "volume-spheres-1",
+  "meanNodeVolume": 0.005451775999999998,
+  "fragmentNodeLimit": 8,
+  "isolatedNodeStride": 1,
+  "particleDisplay": "One volume-equivalent sphere per displayed component; stress and strain display at zero.",
+  "bytes": 23251,
+  "elapsed": 0.05471038818359375
+}

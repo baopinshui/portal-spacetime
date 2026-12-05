@@ -1,0 +1,8 @@
+{
+  "fragmentShader": "ce3611808321f5b91067fc6aa1853e6f9a0cdaec85994299970a9cb9467c8b2d",
+  "thinFragmentShader": "a6875fd326098ecaef7eb5453bc8b32acbcce0f761649a806a8181f0e18fc434",
+  "mapFiniteFragmentShader": "9b82face03c412c34f224203f25a110f8e33f3c46bc1b79213def6c659506877",
+  "mapThinFragmentShader": "642dce58c82447bd2aebb550b74e107cf683c41d71d53b2f45de4fea1571e147",
+  "resolveFragmentShader": "2222982f06a1fe7e5366baa2a46bf820d69d89115f49007504a222d9ea27c85e",
+  "inertialFragmentShader": "82f9ddbf07310a8c827c778e86aa10afe4b55be0e36a820a3c156ee6f003b14b"
+}

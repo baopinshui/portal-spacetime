@@ -1,0 +1,10 @@
+{
+  "viewer": "D:\\传送门\\portal_realtime_v3_3.html",
+  "scene": "D:\\传送门\\examples\\material-results\\slow-rim-exterior\\scene.json",
+  "folder": "D:\\传送门\\examples\\material-results\\slow-rim-exterior",
+  "bytes": 1502366350,
+  "start": 0.0,
+  "end": 30.0,
+  "packets": 326,
+  "termination": "time_limit_unsettled"
+}

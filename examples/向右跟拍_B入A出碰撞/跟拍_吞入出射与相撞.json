@@ -1,0 +1,324 @@
+{
+  "version": "portal-studio-1",
+  "scene": {
+    "version": "disc-portal-proper-time-3.9.3",
+    "units": "metres; internal ct and beta; public controls in seconds",
+    "lightSpeedLocked": true,
+    "params": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.1909859317102744
+    },
+    "settings": {
+      "lightSpeed": 1,
+      "fov": 116,
+      "scale": 1,
+      "timeScale": 1,
+      "keySmoothing": 0.18,
+      "mouseSmoothing": 0.12,
+      "rayMode": 0,
+      "rayMix": 0,
+      "rayTransition": 1,
+      "brakeDuration": 1,
+      "diagramPair": "nearest",
+      "step": 0.1,
+      "budget": 512,
+      "tint": false,
+      "doppler": true,
+      "colorShift": true,
+      "brightnessMin": 0.5,
+      "brightnessMax": 2,
+      "fogDistance": 170,
+      "debug": 0,
+      "exposure": 1.1,
+      "transferEnabled": false,
+      "dynamicScale": 1
+    },
+    "mouths": [
+      {
+        "center": [
+          -1.4,
+          0.0,
+          1.25
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "clock": -15.0,
+        "gluing": {
+          "handedness": "preserve",
+          "twist": 0
+        }
+      },
+      {
+        "center": [
+          -12.6,
+          0.0,
+          1.25
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "velocity": [
+          -0.0,
+          0.0,
+          0.4
+        ],
+        "clock": 0,
+        "motion": {
+          "mode": "loop",
+          "reference": 0,
+          "keys": [
+            {
+              "tau": 0,
+              "a": [
+                0.06349206349206349,
+                0,
+                0
+              ],
+              "omega": [
+                0,
+                0.1587301587301587,
+                0
+              ]
+            },
+            {
+              "tau": 43.18975841337723,
+              "a": [
+                0.06349206349206349,
+                0,
+                0
+              ],
+              "omega": [
+                0,
+                0.1587301587301587,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "objects": [
+      {
+        "id": "ground",
+        "name": "四象限地板",
+        "type": "plane",
+        "chart": 0,
+        "position": [
+          0,
+          -3.5,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.5,
+          1,
+          1
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "style": 0
+      }
+    ],
+    "camera": {
+      "mode": "static",
+      "state": {
+        "chart": 0,
+        "q": [
+          -15.390787766859358,
+          0.867746140630334,
+          3.983561895967521
+        ]
+      },
+      "forward": [
+        0.5845653031794291,
+        -0.10452846326765347,
+        -0.8045851146309164
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "speed": 2.4,
+      "acceleration": 0.7,
+      "coordinateTime": -0.5011253812276557,
+      "properTime": 0
+    },
+    "elasticResult": {
+      "asset": "rel_tracking_delay15.psolid.gz",
+      "color": 1,
+      "lod": true,
+      "section": false,
+      "axis": 1,
+      "side": 1,
+      "cut": 0,
+      "opacity": 1
+    }
+  },
+  "timeline": {
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "shots": [
+      {
+        "id": "B入_A出_首次接触",
+        "kind": "physics",
+        "duration": 19.683333333333334,
+        "timeScale": 1,
+        "camera": {
+          "mode": "static",
+          "chart": 0,
+          "path": [
+            {
+              "t": 0,
+              "position": [
+                -15.390787766859358,
+                0.867746140630334,
+                3.983561895967521
+              ],
+              "ease": "linear",
+              "out": [
+                -15.390787766859358,
+                0.867746140630334,
+                3.983561895967521
+              ]
+            },
+            {
+              "t": 0.6,
+              "position": [
+                -15.180787766859359,
+                0.855446140630334,
+                3.9670618959675212
+              ],
+              "ease": "linear",
+              "in": [
+                -15.32078776685936,
+                0.863646140630334,
+                3.9780618959675214
+              ],
+              "out": [
+                -13.687454433526025,
+                0.7679794739636673,
+                3.849728562634188
+              ]
+            },
+            {
+              "t": 7.0,
+              "ease": "linear",
+              "position": [
+                -11.45078776685936,
+                0.5930461406303339,
+                6.8150618959675215
+              ],
+              "in": [
+                -12.944121100192692,
+                0.6805128072970006,
+                6.932395229300855
+              ],
+              "out": [
+                -8.697454433526026,
+                0.4317794739636672,
+                6.5987285626341885
+              ]
+            },
+            {
+              "t": 18.8,
+              "position": [
+                -2.4407877668593585,
+                0.10924614063033389,
+                2.9660618959675213
+              ],
+              "ease": "linear",
+              "in": [
+                -5.194121100192692,
+                0.27051280729700056,
+                3.182395229300855
+              ]
+            },
+            {
+              "t": 19.693333333333335,
+              "position": [
+                -1.8154544335260248,
+                0.07261947396366719,
+                2.9169285626341876
+              ],
+              "ease": "linear"
+            }
+          ],
+          "orientation": [
+            {
+              "t": 0,
+              "angles": [
+                -36,
+                -6,
+                0
+              ],
+              "ease": "cubic"
+            },
+            {
+              "t": 19.666666666666668,
+              "angles": [
+                -12,
+                -6,
+                0
+              ]
+            }
+          ],
+          "fov": 116
+        },
+        "diagram": {
+          "visible": false
+        }
+      }
+    ]
+  }
+}

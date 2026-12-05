@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>传送门固体 · 低分辨率对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141820;color:#e4e8ef;font:15px/1.65 system-ui,'Microsoft YaHei',sans-serif}main{max-width:1300px;margin:auto;padding:24px}h1{font-size:24px;margin:0 0 8px}p{margin:8px 0;color:#aebacb}button,select{font:inherit;color:inherit;background:#253142;border:1px solid #47576e;border-radius:6px;padding:6px 11px}button{cursor:pointer}label{display:flex;gap:8px;align-items:center}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}input[type=range]{flex:1;min-width:160px;accent-color:#66cfcc}.views{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{position:relative;min-width:0}.panel h2{font-size:15px;margin:5px 0;color:#b2bed0}canvas{width:100%;height:400px;background:#191f2a;border:1px solid #2d394b;border-radius:8px;touch-action:none}#intrinsic{display:none}.values{padding:10px 0;color:#cbd5e2;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid #334052;text-align:right}th:first-child,td:first-child{text-align:left}tr.selected{background:#203d46}tbody tr{cursor:pointer}tbody tr:hover{background:#283b4d}details{margin:22px 0}summary{cursor:pointer}a{color:#7bd8e1}pre{white-space:pre-wrap;color:#c8d4e4}#status{color:#f2cb76}small{color:#aebacb}.tablewrap{overflow:auto}@media(max-width:750px){.views{grid-template-columns:1fr}main{padding:14px}canvas{height:320px}}
+</style>
+<main><h1>传送门中的可变形固体：低分辨率对照</h1>
+<p id="meshinfo">双精度相对论黏弹性计算 · R = 2，a = 0.3，h = 0.12 · 立方体固有半宽 0.44</p>
+<div class="controls"><label>场景 <select id="case"></select></label><button id="play">播放</button><button id="reset">回到开始</button><label>速度 <select id="rate"><option value=".25">¼ 倍</option><option value="1" selected>1 倍</option><option value="3">3 倍</option></select></label><label>视图 <select id="mode"><option value="world">两侧外部空间</option><option value="chart">连续门内坐标</option></select></label></div>
+<div class="controls"><label for="time">门时 τ = <output id="clock">0</output></label><input id="time" type="range" step=".01" min="-3" max="48" value="-3"></div>
+<div class="views" id="world"><div class="panel"><h2>运动门入口 · 相机固定在入射位置附近</h2><canvas id="entry" aria-label="运动门入口固体运动"></canvas></div><div class="panel"><h2>静止门出口 · 相机跟随物体</h2><canvas id="exit" aria-label="静止门出口固体运动"></canvas></div></div>
+<div id="intrinsic"><h2>连续空间坐标 (x, y, s) · 青线与橙线之间是有限厚门内部</h2><canvas id="chart" aria-label="连续门内坐标中的完整固体"></canvas></div>
+<div class="values" id="values"></div><p id="status">正在载入保存的计算结果……</p>
+<small>拖动改变视角，滚轮缩放。颜色标记不同材料面，网格来自实际计算。外部视图在门面裁切；位于门内的材料请切换到连续坐标查看。画面采用等门固有时切片，未追踪光线，不是相机实际看到的相对论光学影像。</small>
+<h2>末态比较</h2><p>δ 是在相遇位形中的有符号径向偏移；对外部轴，负值靠近轴、正值远离轴。正自转与门翻转同向。角速度按物体质心静止系时间计；单位 c = 1。</p>
+<div class="tablewrap"><table><thead><tr><th>场景</th><th>δ</th><th>出射速度 / c</th><th>自转 ω</th><th>周期</th><th>全程主伸长范围</th><th>末态内部速度 RMS / c</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>材料、数值方法与本轮结果的适用范围</summary>
+<p>这是用于筛选下一轮计算的低分辨率预试验。近零自转不能凭这些小数位判断是否严格为零；尚未完成这套材料的空间网格收敛检验。所有组采用相同材料，旧的对数型 neo-Hookean 材料试验不混入此表。</p>
+<p>使用总拉格朗日三线性六面体有限元，每单元 8 个顶点积分点。运动方程由离散相对论弹性作用量求导；材料应力同时进入力和惯性。时间推进采用三阶 SSP Runge–Kutta。全部力、质量矩阵和连接项使用解析导数，CUDA 与 CPU 共用同一套双精度点物理。</p>
+<p>材料为带静质量的 SUREOS 型弹性分支，加一个松弛分支。μ = 0.18，μᵥ = 0.10，松弛固有时间 = 0.4；小形变低频纵波速 0.6c，高频纵波速约 0.7483c。阻尼只耗散内部形变并将能量保存在热变量中，不直接阻尼整体速度或自转。没有断裂、热膨胀或材料自引力；这不是某种真实合金的标定模型。</p>
+<pre>ℓ = √(N² − |v + β|²),  H = I + (v + β)(v + β)ᵀ/ℓ²
+C = Fᵀ H F,  J = √det C,  Jz = √det Z,  Je = J/Jz
+e = 1 + heat + μ/2 (tr C/J + J − 4)
+             + μᵥ/2 (tr(C Z⁻¹)/Je + Je − 4)
+L = −e ℓ
+Ż = ℓ [C − ½(tr(C Z⁻¹) − Je²)Z]/0.4
+耗散产生的热量完整保存在每个积分点的 heat 中。
+
+在任一材料瞬时静止系中，G = μ C + μᵥ Jz √C Z⁻¹√C，
+K = (tr G I − G)/J，d = 1 + heat − 2(μ + μᵥ) > 0。
+惯性矩阵为 d I + K，声学张量 Q(n) 满足 0 ≤ Q(n) ≤ K。
+因此所有方向声速² ≤ kmax/(d + kmax) < 1。
+这给出大形变下的因果性证书，而非事后截断超光速。</pre>
+<p>计算在门正面的完整连续坐标中进行，度规与当前 v3 的固有时、无平动位移记忆模型一致。全程检查材料没有进入需要另一套坐标处理的门框区域。表中的“主伸长”由材料瞬时静止系雷达度规计算，不把洛伦兹收缩算作材料压缩。</p>
+<p>外部轴的方体最初静止，门中心速度分别为 0.5c、0.7c、0.65c 或 0.4c。直径轴的门中心静止，角速度 0.2，方体以 0.5c 正向飞入；将方体最前面首次接触入口设为 τ = 0，此时门正面正对方体。三组偏移均使用同一规则。</p>
+<p>所有数据算到 τ = 48。末态内部速度 RMS 是扣除质心平动和最佳拟合自转后的余量；它含残余振动及离散误差。统计使用质心静止系的能量中心。余量衡量偏离匀速自转的运动，不是数值误差的严格上界。</p>
+<p>方法背景：<a href="https://arxiv.org/abs/2004.03641">Brown：相对论弹性作用量与雷达度规</a>；<a href="https://journals.aps.org/prd/abstract/10.1103/PhysRevD.108.084020">Jadoo、Brown、Evans：相对论弹性有限元</a>；<a href="https://arxiv.org/abs/gr-qc/0401115">Karlovini、Samuelsson：SUREOS 因果弹性模型</a>。本程序的静质量与松弛分支是上述模型思路上的具体构造。</p>
+</details>
+<details><summary>保存与恢复</summary><p>每组 results/causal_*_n12/simulation.h5 保存完整节点轨迹 q、v，初始材料坐标、权重、表面索引，以及周期性和最终完整状态 q、v、Z、heat。config.json 记录参数与求解器源码哈希；diagnostics.json 保存形变、声速、能量与自转诊断。reader.py 可恢复状态并进行三次 Hermite 插值。预览只是这些数据的表面显示，不重新模拟。</p></details>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function initializePreview(){
+'use strict';
+// The source template is also safe to open directly. Split the sentinel so
+// the Python exporters only replace the actual data placeholder above.
+if(document.getElementById('data').textContent.trim()==='__'+'DATA__'){
+ const status=document.getElementById('status');
+ status.textContent='这是生成页面用的模板，正在打开已计算的低分辨率结果。';
+ const link=document.createElement('a');
+ link.href='low-resolution-preview.html';link.textContent='点击打开实际预览';
+ status.append(' ',link);
+ try{window.location.replace(link.href)}catch(error){status.prepend('自动跳转未完成，请点击下面的链接。 ')}
+ return;
+}
+const DATA=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),L=Math.PI*.12/2;
+let current=0,points=null,vels=null,times=null,nv=0,faces=null,playing=false,time=0,last=0,yaw=.65,pitch=.35,zoom=1,requestId=0;
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],sub=(a,b)=>a.map((x,i)=>x-b[i]);
+for(let i=0;i<DATA.length;i++){let d=DATA[i],o=document.createElement('option');o.value=i;o.textContent=d.label+'，δ = '+d.offset;$('case').append(o);let tr=document.createElement('tr');tr.dataset.index=i;let s=d.summary,w=-s.omega_rest_chart[1];tr.innerHTML='<td>'+d.label+'</td><td>'+d.offset+'</td><td>'+Math.hypot(...s.center_velocity).toFixed(5)+'</td><td>'+w.toPrecision(4)+'</td><td>'+(2*Math.PI/Math.abs(w)).toFixed(1)+'</td><td>'+s.peak_min_stretch.toFixed(3)+' – '+s.peak_max_stretch.toFixed(3)+'</td><td>'+s.nonrigid_v_rms.toExponential(2)+'</td>';tr.onclick=()=>{$('case').value=i;choose(i)};$('rows').append(tr)}
+async function choose(i){let id=++requestId;current=+i;playing=false;$('play').textContent='播放';points=null;$('status').textContent='载入此组已计算的表面轨迹……';let d=DATA[i],bytes=Uint8Array.from(atob(d.binary),c=>c.charCodeAt(0)),raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(id!==requestId)return;let a=new Float32Array(raw);nv=d.nv;points=a.subarray(0,d.frames*nv*3);vels=a.subarray(d.frames*nv*3);times=d.times;faces=d.faces;time=times[0];$('time').min=time;$('time').max=times.at(-1);$('time').value=time;document.querySelectorAll('#rows tr').forEach((r,j)=>r.classList.toggle('selected',j===+i));$('status').textContent='已载入低分辨率对照的实际计算结果。';draw()}
+function at(t){let k=Math.max(0,Math.min(times.length-2,Math.floor((t-times[0])/(times[1]-times[0])+1e-6))),h=times[k+1]-times[k],u=(t-times[k])/h,q=new Array(nv);for(let i=0;i<nv;i++){let j=(k*nv+i)*3,j1=j+nv*3;q[i]=[0,1,2].map(c=>(2*u**3-3*u*u+1)*points[j+c]+(u**3-2*u*u+u)*h*vels[j+c]+(-2*u**3+3*u*u)*points[j1+c]+(u**3-u*u)*h*vels[j1+c])}return q}
+function clip(poly,sign){let out=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],da=sign*a[2]-L,db=sign*b[2]-L;if(da>=0)out.push(a);if((da>=0)!==(db>=0)){let u=da/(da-db);out.push(a.map((v,j)=>v+u*(b[j]-v)))}}return out}
+function map(q,type){if(type==='chart')return[q[0],q[1],-q[2]];if(type==='exit')return[q[0],q[1],.3-L-q[2]];let d=DATA[current].geom,g=d.center_gamma,ang=d.axis_distance?g*time*d.lab_omega:time*d.lab_omega,x=d.axis_distance+q[0],z=g*(.3+q[2]-L);return[x*Math.cos(ang)-z*Math.sin(ang),q[1],-x*Math.sin(ang)-z*Math.cos(ang)]}
+function render(id,q){let cv=$(id),dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}let ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let d=DATA[current],mean=[0,1,2].map(k=>q.reduce((a,p)=>a+p[k],0)/nv),center=id==='entry'?[d.geom.axis_distance+d.offset,0,d.geom.axis_distance?0:-.3-.44*Math.sqrt(.75)]:id==='exit'?[mean[0],0,Math.max(.3,.3-L-mean[2])]:[mean[0],0,-mean[2]],scale=Math.min(w,h)/((id==='entry'?5.3:3.2)/zoom);
+ let project=p=>{let a=sub(p,center),rx=Math.cos(yaw)*a[0]-Math.sin(yaw)*a[2],rz=Math.sin(yaw)*a[0]+Math.cos(yaw)*a[2];return[w/2+rx*scale,h/2+(-Math.cos(pitch)*a[1]+Math.sin(pitch)*rz)*scale,Math.sin(pitch)*a[1]+Math.cos(pitch)*rz]};
+ let line=(ps,color,width=1,dash=[])=>{ctx.beginPath();ps.forEach((p,j)=>{let a=project(p);j?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1])});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])};
+ if(id==='entry')line([[0,-3,0],[0,3,0]],'#8e9ab1',1,[5,5]);
+ let gate=(s,color)=>line(Array.from({length:97},(_,i)=>map([2*Math.cos(i*Math.PI/48),2*Math.sin(i*Math.PI/48),s],id)),color,2);
+ if(id==='entry')gate(L,'#69d9d1');else if(id==='exit')gate(-L,'#f5c373');else{gate(L,'#69d9d1');gate(-L,'#f5c373')}
+ let polys=[];for(let f=0;f<faces.length;f++){let p=faces[f].map(i=>q[i]);if(id!=='chart')p=clip(p,id==='entry'?1:-1);if(p.length<3)continue;let wp=p.map(a=>map(a,id)),sp=wp.map(project),depth=sp.reduce((v,a)=>v+a[2],0)/sp.length;polys.push({sp,depth,f})}polys.sort((a,b)=>a.depth-b.depth);
+ let colors=['#ce9270','#72a9c3','#ddb984','#83c6c2','#ad9fc9','#84a4d3'];for(let p of polys){ctx.beginPath();p.sp.forEach((a,j)=>j?ctx.lineTo(a[0],a[1]):ctx.moveTo(a[0],a[1]));ctx.closePath();ctx.fillStyle=colors[Math.floor(p.f/(faces.length/6))];ctx.fill();ctx.strokeStyle='rgba(20,31,44,.35)';ctx.lineWidth=.55;ctx.stroke()}
+ ctx.fillStyle='#9daec1';ctx.font='12px system-ui';ctx.fillText(id==='entry'?'青色：运动门入口':id==='exit'?'橙色：静止门出口':'连续坐标中的完整材料',12,h-14)
+}
+function draw(){if(!points)return;let q=at(time);$('clock').textContent=time.toFixed(2);$('time').value=time;if($('mode').value==='world'){render('entry',q);render('exit',q)}else render('chart',q);let d=DATA[current],idx=Math.min(d.diag.length-1,Math.max(0,Math.round((time-d.diag[0].t)/(d.diag[1].t-d.diag[0].t)))),r=d.diag[idx];$('meshinfo').textContent=(d.physics_n||12)+'³ 个实体单元 · '+d.summary.nodes.toLocaleString()+' 个节点 · 双精度相对论黏弹性 · R = 2，a = 0.3，h = 0.12 · 方体半宽 0.44'+(d.display_n?' · 预览表面每边 '+d.display_n+' 格':'');$('values').textContent='当前主伸长：'+r.min_stretch.toFixed(3)+' – '+r.max_stretch.toFixed(3)+(r.omega_rest_chart?'　质心静止系自转：'+(-r.omega_rest_chart[1]).toPrecision(4)+'　内部速度 RMS：'+r.nonrigid_v_rms.toExponential(2)+' c':'　物体尚未完全离开门')}
+$('case').onchange=()=>choose(+$('case').value);$('play').onclick=()=>{playing=!playing;if(time>=times.at(-1))time=times[0];$('play').textContent=playing?'暂停':'播放'};$('reset').onclick=()=>{time=times[0];draw()};$('time').oninput=()=>{time=+$('time').value;draw()};$('mode').onchange=()=>{$('world').style.display=$('mode').value==='world'?'grid':'none';$('intrinsic').style.display=$('mode').value==='chart'?'block':'none';draw()};
+for(let id of ['entry','exit','chart']){let c=$(id),down=null;c.onpointerdown=e=>{down=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!down)return;yaw+=(e.clientX-down[0])*.007;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-down[1])*.007));down=[e.clientX,e.clientY];draw()};c.onpointerup=()=>down=null;c.onwheel=e=>{e.preventDefault();zoom=Math.max(.4,Math.min(4,zoom*Math.exp(-e.deltaY*.001)));draw()}}
+function tick(now){if(playing&&points){time=Math.min(times.at(-1),time+Math.min(.1,(now-last)/1000)*+$('rate').value);if(time>=times.at(-1)){playing=false;$('play').textContent='播放'}draw()}last=now;requestAnimationFrame(tick)}window.onresize=draw;choose(0);requestAnimationFrame(tick);
+})();
+</script></html>

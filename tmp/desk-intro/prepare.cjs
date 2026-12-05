@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path'),dir=__dirname,h=fs.readFileSync('portal_embedding_studio.html','utf8');
+const patch=`const s=F.animation(g,0),cam=(()=>{const Z=-g.h-.032,sc=desk.scale,co=.08/Math.hypot(.08,1.13),si=-1.13/Math.hypot(.08,1.13);const w=([x,y,z])=>[sc*(co*x-si*y),g.Y+Math.PI*g.h/2+sc*(si*x+co*y),Z+sc*z];const def=window.introCam||{eye:[0,-13,7.4],target:[0,1.2,1.5]};return {eye:w(def.eye),target:w(def.target),fov:37}})();`;
+fs.writeFileSync(path.join(dir,'desk.html'),h.replace('const s=F.animation(g,progress*F.duration),cam=track(progress);',patch).replace('function drawPaper(){','function drawPaper(){return;'));

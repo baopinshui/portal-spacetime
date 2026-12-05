@@ -1,0 +1,1 @@
+﻿(function(){try{var s=app.project.activeSequence,T=Number(s.timebase),a=[];for(var i=0;i<s.videoTracks.numTracks;i++){var v=s.videoTracks[i];for(var j=0;j<v.clips.numItems;j++){var c=v.clips[j];if(c.end.ticks/T>3402&&c.start.ticks/T<4340)a.push([i,c.name,c.start.ticks/T,c.end.ticks/T]);}}return a.join("|");}catch(e){return String(e)}})();

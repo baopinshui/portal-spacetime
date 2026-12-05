@@ -1,0 +1,12 @@
+{
+  "visible": true,
+  "backend": "Vulkan",
+  "sandbox": false,
+  "collectionScenes": 11,
+  "loaded": [
+    "rel_center",
+    "dust_si_flip",
+    "si_hard_roll"
+  ],
+  "errors": []
+}

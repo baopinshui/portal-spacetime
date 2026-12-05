@@ -1,0 +1,26 @@
+[
+  {
+    "c": 1.0,
+    "roll": false,
+    "points": 4096,
+    "maxRelativeDifference": 1.8449667038566986e-07
+  },
+  {
+    "c": 299792458.0,
+    "roll": false,
+    "points": 4096,
+    "maxRelativeDifference": 2.220446049250313e-16
+  },
+  {
+    "c": 1.0,
+    "roll": true,
+    "points": 4096,
+    "maxRelativeDifference": 1.681951715681862e-07
+  },
+  {
+    "c": 299792458.0,
+    "roll": true,
+    "points": 4096,
+    "maxRelativeDifference": 1.7763568394002505e-15
+  }
+]

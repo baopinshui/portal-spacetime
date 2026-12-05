@@ -1,0 +1,57 @@
+;FFMETADATA1
+title=滚转与翻转：连续介质与尘埃
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=10000
+title=01 相对论滚转介质 · 双门全景
+[CHAPTER]
+TIMEBASE=1/1000
+START=10000
+END=20000
+title=02 相对论滚转介质 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=20000
+END=30000
+title=03 国际单位制软介质 · 滚转 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=30000
+END=40000
+title=04 国际单位制硬介质 · 滚转 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=40000
+END=50000
+title=05 相对论尘埃 · 滚转 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=50000
+END=60000
+title=06 低速尘埃 · 滚转 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=60000
+END=70000
+title=07 相对论翻转介质 · 向外偏移 1 m · 双门全景
+[CHAPTER]
+TIMEBASE=1/1000
+START=70000
+END=80000
+title=08 相对论翻转介质 · 向外偏移 1 m · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=80000
+END=90000
+title=09 相对论尘埃 · 翻转扫过 · 双门全景
+[CHAPTER]
+TIMEBASE=1/1000
+START=90000
+END=100000
+title=10 相对论尘埃 · 翻转扫过 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=100000
+END=110000
+title=11 国际单位制尘埃 · 翻转扫过 · 入射 / 出射

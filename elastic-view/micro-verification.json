@@ -1,0 +1,65 @@
+[
+  {
+    "asset": "hard_center.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 1727,
+    "conservativeBoxesChecked": 90,
+    "bytes": 6058066
+  },
+  {
+    "asset": "hard_far.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 1727,
+    "conservativeBoxesChecked": 90,
+    "bytes": 6001673
+  },
+  {
+    "asset": "hard_near.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 1727,
+    "conservativeBoxesChecked": 90,
+    "bytes": 6086372
+  },
+  {
+    "asset": "rel_center.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 6911,
+    "conservativeBoxesChecked": 90,
+    "bytes": 30166332
+  },
+  {
+    "asset": "rel_far.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 6911,
+    "conservativeBoxesChecked": 90,
+    "bytes": 32067375
+  },
+  {
+    "asset": "rel_near.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 6911,
+    "conservativeBoxesChecked": 90,
+    "bytes": 32309027
+  },
+  {
+    "asset": "soft_center.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 6911,
+    "conservativeBoxesChecked": 90,
+    "bytes": 28107216
+  },
+  {
+    "asset": "soft_far.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 6911,
+    "conservativeBoxesChecked": 90,
+    "bytes": 29736669
+  },
+  {
+    "asset": "soft_near.bvh.gz",
+    "trianglesUnchanged": true,
+    "nodes": 6911,
+    "conservativeBoxesChecked": 90,
+    "bytes": 30116072
+  }
+]

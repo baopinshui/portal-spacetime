@@ -1,0 +1,98 @@
+{
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA-572.47.0.0)",
+  "initialGPUPercent": [
+    6,
+    6,
+    6
+  ],
+  "size": [
+    1920,
+    1080
+  ],
+  "source": "interval-00000.atlas.gz",
+  "time": 0.041666666666666664,
+  "eye": [
+    -2.73,
+    0.0,
+    1.12
+  ],
+  "tilePreparation": {
+    "tiles": 2040,
+    "entries": 44320,
+    "movingEyeListBuildMs": [
+      3.219399999999993,
+      3.3212000000000046,
+      3.400599999999997,
+      3.3885999999999967,
+      3.2047000000000025,
+      4.222799999999992,
+      3.4976000000000056
+    ]
+  },
+  "materialPixels": 1996920,
+  "prisms": 50542,
+  "mouths": 2,
+  "reuse": false,
+  "scope": "native EGL/Vulkan framebuffer, draw submission through glFinish, no display or browser, stationary warm frame",
+  "ms": {
+    "before": [
+      325.17890000008265,
+      324.467000000368,
+      322.79349999998885,
+      324.691900000289,
+      324.3016000001262,
+      325.99900000013804,
+      328.1710999999632,
+      325.2317999999832,
+      326.9038000003093,
+      321.3986999999179,
+      325.154300000122,
+      324.62249999980486,
+      323.91540000026,
+      323.7500000000182,
+      327.22999999987223
+    ],
+    "after": [
+      20.39180000019769,
+      19.665100000111124,
+      20.114099999773316,
+      19.581900000048336,
+      19.98870000034003,
+      19.97140000003128,
+      22.43610000004992,
+      20.23860000008426,
+      20.330299999841372,
+      19.809400000212918,
+      22.1147999995992,
+      19.68540000007124,
+      19.630400000096415,
+      19.85659999991185,
+      31.23279999999795
+    ]
+  },
+  "median": {
+    "before": 324.691900000289,
+    "after": 19.98870000034003
+  },
+  "p95": {
+    "before": 327.5123299998995,
+    "after": 25.075110000034318
+  },
+  "meanCodeDifference": 0.0,
+  "pixelsOver2": 0,
+  "maxCodeDifference": 0,
+  "shaderSha256": {
+    "before": "433743a9afe1d8a11cdc567135b10f8cde2dad7abfa55bd5cc0a618e76dac345",
+    "solid": "7ab65077a68b5b72753bbc3effe22b133840f80fa387910682d69c22d033dfdd",
+    "direct": "f23aacf2c5f52ebdc158fadac935ed329ff08901e48b79b24951687e11d32ca8"
+  },
+  "portalEdgeView": {
+    "size": [
+      320,
+      180
+    ],
+    "fullTraversalPixels": 33300,
+    "maxCodeDifference": 0,
+    "changedPixels": 0
+  }
+}

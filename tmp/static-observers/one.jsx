@@ -1,0 +1,1 @@
+﻿(function(){var s=app.project.activeSequence,T=Number(s.timebase);if(s.name!="传送门")throw Error("wrong sequence");app.enableQE();var q=qe.project.getActiveSequence();function time(n){var t=new Time();t.ticks=String(n*T);return t;}return q.exportFramePNG(time(14841).getFormatted(time(1),108),File("D:/传送门/tmp/static-observers/pr14841.png").fsName);})();

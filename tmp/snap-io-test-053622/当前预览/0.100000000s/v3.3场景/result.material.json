@@ -1,0 +1,172 @@
+{
+  "schema": "portal-material-atlas-1",
+  "physics": {
+    "metric": "portal-symmetric-new",
+    "c": 299792458.0,
+    "params": {
+      "R": 2.0,
+      "a": 0.09,
+      "h": 0.05729577951308232
+    },
+    "mouths": [
+      {
+        "center": [
+          -6.0,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "clock": 0,
+        "gluing": {
+          "handedness": "preserve",
+          "twist": 0
+        }
+      },
+      {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "clock": 0
+      }
+    ]
+  },
+  "c": 299792458.0,
+  "R": 2.0,
+  "a": 0.09,
+  "h": 0.05729577951308232,
+  "pair": 0,
+  "kind": "gel · exterior_radial",
+  "matter": "solid",
+  "source": "D:\\传送门\\tmp\\snap-io-test-053622\\gel_normal_face\\gel\\simulation.h5",
+  "material": {
+    "label": "10% ballistic-gelatin-like low-rate surrogate",
+    "rho": 1030.0,
+    "mu": 10000.0,
+    "bulk": 496666.6666666667,
+    "muv": 5000.0,
+    "relax": 0.1,
+    "yield": 0.0,
+    "hardening": 0.0,
+    "onset": 0.1,
+    "Gf": 10.0,
+    "kind": 0
+  },
+  "samples": [
+    0.0,
+    0.08333333333333333,
+    0.1
+  ],
+  "packets": [
+    {
+      "file": "interval-00000.atlas.gz",
+      "bytes": 2761127,
+      "sha256": "220bc3ee0d3bbf833ca4e9837db8ab9f0b5e7c20b1460aa1f3cdc9cc7973cc07",
+      "start": 0.0,
+      "end": 0.08333333333333333,
+      "roots": [
+        -1,
+        0,
+        -1,
+        -1,
+        16383
+      ],
+      "prisms": 50542
+    },
+    {
+      "file": "interval-00001.atlas.gz",
+      "bytes": 3269613,
+      "sha256": "720732901db5d2a0f71704e85692373456325f8d638859a605dd25620316454b",
+      "start": 0.08333333333333333,
+      "end": 0.1,
+      "roots": [
+        -1,
+        0,
+        16383,
+        16446,
+        16509
+      ],
+      "prisms": 50420
+    }
+  ],
+  "start": 0.0,
+  "end": 0.1,
+  "topology": "left-sample active tet boundary; all saved damage transitions included",
+  "interpolation": "piecewise-linear surface worldtube in finite atlas; cubic interpolated geodesic intersection",
+  "units": {
+    "length": "m",
+    "time": "s",
+    "stress": "Pa"
+  },
+  "maxStress": 4474.365234375,
+  "maxStrain": 1.0,
+  "stressUnit": "Pa",
+  "termination": "time_limit_unsettled",
+  "complete": true,
+  "worldBounds": [
+    [
+      -3.17,
+      -0.4400390800254459,
+      -0.44000848539642534
+    ],
+    [
+      -1.989846987159474,
+      0.4400755938878104,
+      0.44000601313393056
+    ]
+  ],
+  "maxFreeMassNodes": 0,
+  "maxDisplayedSpheres": 0,
+  "maxSmallClusters": 0,
+  "fragmentModel": "volume-spheres-1",
+  "meanNodeVolume": 2.4814638142922167e-06,
+  "fragmentNodeLimit": 8,
+  "isolatedNodeStride": 1,
+  "particleDisplay": "One volume-equivalent sphere per displayed component; stress and strain display at zero.",
+  "bytes": 6030740,
+  "elapsed": 2.9053945541381836
+}

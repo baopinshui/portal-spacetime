@@ -1,0 +1,255 @@
+{
+  "resolution": [
+    160,
+    83
+  ],
+  "rows": [
+    {
+      "scale": 0,
+      "resolved": 0,
+      "meanMaxChannelDelta": 0,
+      "badFraction": 0,
+      "maxDelta": 0,
+      "gpu": [
+        2556.1255
+      ],
+      "wall": [
+        0.19999998807907104
+      ],
+      "glError": 0
+    },
+    {
+      "scale": 0.125,
+      "resolved": 0.6191265060240964,
+      "meanMaxChannelDelta": 1.1493975903614457,
+      "badFraction": 0.007454819277108434,
+      "maxDelta": 133,
+      "gpu": [
+        3750.575
+      ],
+      "wall": [
+        0.5999999642372131
+      ],
+      "glError": 0
+    }
+  ],
+  "segments": [
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "loopClock"
+    },
+    {
+      "chart": 1,
+      "pair": 1,
+      "id": "loopClock"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "loopClock"
+    },
+    {
+      "chart": 1,
+      "pair": 1,
+      "id": "loopClock"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "loopClock"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "clock1"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "sphere1"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "sphere2"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "sphere3"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "box1"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "box2"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "platformB"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "ground"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "axisx"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "axisz"
+    },
+    {
+      "chart": 0,
+      "id": "marker0"
+    },
+    {
+      "chart": 0,
+      "id": "marker0"
+    },
+    {
+      "chart": 0,
+      "id": "marker0"
+    },
+    {
+      "chart": 0,
+      "id": "marker1"
+    },
+    {
+      "chart": 0,
+      "id": "marker1"
+    },
+    {
+      "chart": 0,
+      "id": "marker1"
+    },
+    {
+      "chart": 0,
+      "id": "marker2"
+    },
+    {
+      "chart": 0,
+      "id": "marker2"
+    },
+    {
+      "chart": 0,
+      "id": "marker2"
+    },
+    {
+      "chart": 0,
+      "id": "marker3"
+    },
+    {
+      "chart": 0,
+      "id": "marker3"
+    },
+    {
+      "chart": 0,
+      "id": "marker3"
+    }
+  ],
+  "render": {
+    "version": "disc-portal-proper-time-3.8.3",
+    "stage": "rendering",
+    "errors": [],
+    "shaderCompileMS": 1.0999999642372131,
+    "frameCount": 10,
+    "contextLost": false,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "analyticReady": false,
+    "properCompileState": {
+      "kind": "resolve",
+      "phase": "ready",
+      "parallel": false,
+      "ms": 29.299999952316284
+    },
+    "properCompiling": false,
+    "finiteCompileCount": 1,
+    "finiteLinkMS": 88,
+    "properCompileMS": 29.299999952316284,
+    "finiteCompileMS": 88,
+    "mapFiniteCompileCount": 1,
+    "mapFiniteLinkMS": 41.90000003576279,
+    "mapFiniteCompileMS": 41.90000003576279,
+    "resolveCompileCount": 1,
+    "resolveLinkMS": 29.299999952316284,
+    "resolveCompileMS": 29.299999952316284,
+    "properPreparing": false,
+    "properWarmup": {
+      "kind": "resolve",
+      "phase": "gpu-complete",
+      "start": 9991.300000011921,
+      "glError": 0,
+      "elapsedMS": 2789.800000011921
+    },
+    "properWarmupHistory": [
+      {
+        "kind": "finite",
+        "phase": "gpu-complete",
+        "start": 1486.699999988079,
+        "glError": 0,
+        "elapsedMS": 5652.400000035763
+      },
+      {
+        "kind": "mapFinite",
+        "phase": "gpu-complete",
+        "start": 7140.5,
+        "glError": 0,
+        "elapsedMS": 2848.800000011921
+      },
+      {
+        "kind": "resolve",
+        "phase": "gpu-complete",
+        "start": 9991.300000011921,
+        "glError": 0,
+        "elapsedMS": 2789.800000011921
+      }
+    ],
+    "transferBackend": "transform-feedback",
+    "properDrawStage": "finite",
+    "transferBypass": null,
+    "properFirstFrame": {
+      "kind": "finite",
+      "phase": "gpu-complete",
+      "atFrame": 2,
+      "start": 12784.300000011921,
+      "elapsedMS": 7754.599999964237
+    },
+    "properFrameInFlight": 10,
+    "properCompletedFrame": 7,
+    "transferResolution": [
+      20,
+      11
+    ],
+    "paused": true,
+    "stopped": false,
+    "ready": true,
+    "resolution": [
+      160,
+      83
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "protocol": "about:"
+  },
+  "sourceSHA256": "80f7c72681944223953b19a9334c6c2a37a59176223b6e2191bd829a9251f91a"
+}

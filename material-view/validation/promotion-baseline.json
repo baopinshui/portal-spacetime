@@ -1,0 +1,9 @@
+{
+  "original": "3cbcf4f11c4576ebf8efe0fc649c4b174142373e964084e2d2c1982065d99d44",
+  "candidate": "186d22e18bea415ed17d6c69f210285b8563f8705ffc04b28d934be2cd76c005",
+  "ordinaryShaders": {
+    "fragmentShader": "71d87178bde7ab7e305aeed7e0c9e03540c1b63df10bb7633693282d082983a5",
+    "thinFragmentShader": "b0c202403b7c257a0f571125e237ae591081779bd1378f1cab4810fea70b75e9",
+    "singularFragmentShader": "b1974a426f02bbb9efe50d6fa93e11fd580873362e72666d500bac7262f87cbf"
+  }
+}

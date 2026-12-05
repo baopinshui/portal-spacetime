@@ -1,0 +1,4 @@
+const fs=require('fs'),path=require('path'),{createRequire}=require('module'),root=process.cwd(),req=createRequire(path.join(root,'tests/units-elastic.cjs')),src=fs.readFileSync('tests/units-elastic.cjs','utf8').split('let base=D.getState()')[0],{c,D}=Function('require','__dirname',src+';return {c,D}')(req,path.join(root,'tests'));
+const doc=JSON.parse(fs.readFileSync('examples/上下双门_三秒迎面碰撞/三秒_上下双门.json')); D.setScene(doc.scene);const g=D.geometry,t0=1.85,last=179/60*4, endz=1.25+.4*(t0+last-8)+.42;
+for(const t0 of [1.85,2.8,3.7])for(const z of [1.2,2.2,3.2]){const y0=9.30,z1=.399*(t0+last-5.5)+.42;let row=[];
+for(const x of [3.8,4.3,4.8,5.3,5.8]){let m=100;for(let i=0;i<361;i++){const t=i/30,u=t/last,p=[x*(1-u),y0*(1-u),1.25+z*(1-u)+z1*u],q=g.localEvent(1,t0+t,p).q;m=Math.min(m,Math.hypot(Math.max(0,Math.hypot(q[0],q[1])-g.R),q[2])-g.a);}row.push(m.toFixed(2));}console.log(t0,z,row.join(' '));}

@@ -1,0 +1,1 @@
+(function(){var s=app.project.activeSequence;s.setPlayerPosition("161058844800000");app.enableQE();var t=new Time();t.ticks=String(38360*Number(s.timebase));var one=new Time();one.ticks=s.timebase;qe.project.getActiveSequence().exportFramePNG(t.getFormatted(one,108),File("D:/传送门/tmp/line-sync-1130/qa/cue134.png").fsName);return s.getPlayerPosition().ticks;})()

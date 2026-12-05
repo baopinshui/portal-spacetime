@@ -1,0 +1,1 @@
+(function(){var p=app.project;if(p.path!=File("D:/传送门/tmp/desk-insert/viewport.prproj").fsName)throw Error(p.path);p.closeDocument(0,0);var f=File("D:/传送门/剪辑/传送门.prproj");if(app.project.path!=f.fsName)app.openDocument(f.fsName,true,true,true,true);return app.project.path;})();

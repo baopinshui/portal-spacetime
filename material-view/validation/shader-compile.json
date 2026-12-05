@@ -1,0 +1,15 @@
+{
+  "checked": [
+    "atlasFragmentShader",
+    "atlasExteriorShader",
+    "materialExteriorShader",
+    "solidFragmentShader",
+    "singularFragmentShader",
+    "vertexShader",
+    "fragmentShader",
+    "mapFiniteVertexShader",
+    "thinFragmentShader",
+    "resolveFragmentShader"
+  ],
+  "allPassed": true
+}
