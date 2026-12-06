@@ -39,16 +39,23 @@ float pgMotionPlane(float q,float v,float A,float B,float C,float edge,float h){
  return f-F*D/(D*D-F*(A+f*(3.*B+6.*f*C)));
 }
 float pgCircleEvent(vec2 q,vec2 v,vec2 mean,vec2 A,vec2 B,vec2 C,float h){
- float d=(uParams.x-length(q))*(uParams.x+length(q)),b=dot(q,mean),a=dot(mean,mean),root=sqrt(b*b+a*d);
- float f=b<0.?(root-b)/(h*a):d/(h*(root+b));
- vec2 x=q+h*f*(v+f*(A+f*(B+f*C))),dx=v+f*(2.*A+f*(3.*B+4.*f*C));
- float F=dot(x,x)-uParams.x*uParams.x,D=2.*h*dot(x,dx),DD=2.*h*h*dot(dx,dx)+4.*h*dot(x,A+f*(3.*B+6.*f*C));
- return f-2.*F*D/(2.*D*D-F*DD);
+ // Match the initial radial derivative as well as the endpoint. A step
+ // starting on the circle may first enter the disk and then leave it.
+ float r=length(q),gap=(uParams.x-r)*(uParams.x+r)/(2.*h),b=dot(q,v);
+ float a=dot(q,mean-v)+.5*h*dot(mean,mean),root=sqrt(b*b+4.*a*gap);
+ float f=b<0.?(root-b)/(2.*a):2.*gap/(root+b);
+ vec2 chord=v+f*(A+f*(B+f*C)),x=q+h*f*chord,dx=v+f*(2.*A+f*(3.*B+4.*f*C));
+ float F=f*(dot(q,chord)+.5*h*f*dot(chord,chord))-gap,D=dot(x,dx);
+ float halfDD=.5*h*dot(dx,dx)+dot(x,A+f*(3.*B+6.*f*C));
+ return f-F*D/(D*D-F*halfDD);
 }
-void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,int available,bool segmentOnly,out vec4 Z,out vec4 F,out vec4 K,out float distance,out int count){
+void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,float rayScale,int available,bool segmentOnly,out vec4 Z,out vec4 F,out vec4 K,out float distance,out int count){
  int si=chart==3?1:3;float thickness=uParams.z;
- vec4 p=pgMomentum(G,k);if(chart==3)p.z/=thickness;
+ vec3 spatialP=G.sc*frame.yzw;
+ vec4 p=vec4(dot(G.beta,spatialP)-G.N*frame.x,spatialP);if(chart==3)p.z/=thickness;
  Z=z;Z[si]/=thickness;F=frame;K=k;distance=0.;count=0;
+ bool steadyControls=uProperConstant[2*pair]!=0&&uProperConstant[2*pair+1]!=0;
+ float angularRate=max(uProperControlBounds[2*pair].y,uProperControlBounds[2*pair+1].y);
  float quality=pow(uStep/.1,.2);vec4 v0,d0;pgUnitFlow(pair,chart,Z,p,v0,d0);
  for(int j=0;j<available;j++){
   float h=min(.4*quality/(thickness*length(F)),(chart==3?.5:.9)*quality/max(abs(v0[si]),1.e-7));
@@ -59,7 +66,16 @@ void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,int availa
   // Surface queries retain their original chord resolution. Empty charts
   // use the higher-order transport step independently of material sampling.
   if(segmentOnly){float q=sqrt(uStep/.1);h=min(h,min(.055*q/(thickness*length(F)),.065*q/max(abs(v0[si]),1.e-7)));if(chart==3)h=min(h,.06*q/max(max(abs(v0.z),abs(v0.w)),1.e-6));}
-  h=min(h,pmTimeStep(pair,Z.x,v0.x));
+  // Bound the relative change of spatial momentum in the orthonormal frame.
+  // A trapped ray can change frequency quickly even at fixed coordinates.
+  if(uRayMix==0.){
+   float rate=length(d0.yzw/pgUnitGeometry.yzw);
+   if(rate>0.)h=min(h,.35*quality*length(F.yzw)/rate);
+  }
+  // Constant body-frame controls give a stationary throat. In that case
+  // resolve the angular phase, independently of the exterior pose table.
+  if(!steadyControls)h=min(h,pmTimeStep(pair,Z.x,v0.x));
+  else if(angularRate*abs(v0.x)*h>.2*quality)h=.2*quality/(angularRate*abs(v0.x));
   vec4 next,momentum,mean,v1,d1,C,Cp;pgMotionRK(pair,chart,Z,p,h,v0,d0,next,momentum,mean,v1,d1,C,Cp);
   bool turning=v0[si]*v1[si]<0.||(chart==3&&v0.z*v1.z<0.);
   bool boundary=!pgUnitInside(chart,next);
@@ -83,10 +99,10 @@ void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,int availa
    }
   }
   Z=next;p=momentum;distance+=h*thickness;count++;
-  if(boundary){G=pgMetric(pair,chart,pgUnitDecode(chart,Z));vec4 physical=p;if(chart==3)physical.z*=thickness;K=pgRaise(G,physical);F=pgFrame(G,K);}
+  if(boundary){G=pgMetric(pair,chart,pgUnitDecode(chart,Z));vec4 physical=p;if(chart==3)physical.z*=thickness;if(uRayMix==0.){vec3 local=physical.yzw/G.sc;F=vec4(-length(local),local);K=pgCoord(G,F);}else{K=pgRaise(G,physical);F=pgFrame(G,K);}}
   else{K=v1/thickness;K[si]=v1[si];F=vec4(pgUnitGeometry.x*K.x,p.yzw/pgUnitGeometry.yzw);}
   v0=v1;d0=d1;
-  if(boundary||segmentOnly)break;
+  if(boundary||segmentOnly||frequencyLimitColor(-F.x*rayScale)>=0.)break;
  }
  Z=pgUnitDecode(chart,Z);
 }

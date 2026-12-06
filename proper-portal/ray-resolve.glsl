@@ -63,6 +63,7 @@ void main(){
  if(!done)discard;
  if(transferred){float distance=hit<FAR*.5?max(hit,.01):1000.;vec3 endpoint=X.yzw+distance*K.yzw;float footprint=max(length(dFdx(endpoint)),length(dFdy(endpoint))),error=(length(curvatureX)+distance*length(curvatureK)/rayScale)*.125;if(error>uTransferTolerance*max(footprint,1.e-6))discard;}
  vec3 col;float sourceEnergy;if(nearestRow>=0)shadeObjectHit(K,rayScale,pathLength,hit,col,sourceEnergy);else{col=sky(K.yzw);sourceEnergy=max(1.e-8,-K.x*rayScale);}
+ float endpoint=frequencyLimitColor(sourceEnergy);if(uTransferDebug==0&&endpoint>=0.){outColor=vec4(vec3(endpoint),1.);return;}
  if(uRadiometry>0.){vec3 original=col;float D=1./max(sourceEnergy,1.e-8);if(uColorShift)col=shiftRGB(col,D);if(uDoppler)col*=clamp(D*D*D,uBrightnessRange.x,uBrightnessRange.y);col=mix(original,col,uRadiometry);}
  col=vec3(1.)-exp(-max(col,vec3(0.))*uExposure);
  vec3 displayRGB=pow(clamp(col,0.,1.),vec3(1./2.2));

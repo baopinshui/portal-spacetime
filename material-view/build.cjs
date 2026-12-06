@@ -115,6 +115,15 @@ trace=trace.replace(faceBlock,'');
 trace=trace.replace('    solidDirect=events==0&&chart==0;',`    float faceExit=FAR,tr=FAR;
     if((chart==1||chart==2)&&uProperPairs[rayPair]==0){${faceBlock.replace('float faceExit=','faceExit=').replace('float tr=','tr=').replace('float dt=','dt=')}}
     solidDirect=events==0&&chart==0;`);
+// Composite the saturated background behind foreground material layers.
+trace=trace.replace('outColor=vec4(vec3(endpoint),1.);return;',`
+    vec3 bg=vec3(endpoint);
+    if(solidTransmission<1.){
+      float alpha=1.-solidTransmission;
+      vec3 fg=1.-exp(-max(solidAccum/alpha,vec3(0.))*uExposure);
+      bg=mix(displayCurve(pow(fg,vec3(1./2.2))),bg,solidTransmission);
+    }
+    outColor=vec4(bg,1.);return;`);
 trace=trace.replace('void main(){',read('material-view/segment.glsl')+'\nvoid main(){');
 // The ordinary empty-face shortcut only knows ordinary objects. Material
 // queries must see that same analytical face segment on the next iteration.

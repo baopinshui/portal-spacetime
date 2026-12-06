@@ -32,13 +32,13 @@ module.exports=source=>{
  if(oldStart<0||oldEnd<0)throw Error('Regular transport boundary');
  source=source.slice(0,oldStart)+`
         bool segmentOnly=uCurveQuery!=0||(chart!=3&&uObjectHeads[chart+2*rayPair]<uObjectCount);
-        pgMotionTransit(rayPair,chart,z,k0,M,kc,uBudget-iter,segmentOnly,Z,frame,K,dt,pgStepCount);
-        float err=abs(pmDot(frame,frame)-pmDot(k0,k0))/max(dot(k0,k0),1.e-10);maxError=max(maxError,err);
-        if(!finite1(frame.x)||!finite3(frame.yzw)||err>.025){failed=true;break;}
+        pgMotionTransit(rayPair,chart,z,k0,M,kc,rayScale,uBudget-iter,segmentOnly,Z,frame,K,dt,pgStepCount);
+        float err=uRayMix==0.?abs(pmDot(frame,frame))/dot(frame,frame):abs(pmDot(frame,frame)-pmDot(k0,k0))/max(dot(k0,k0),1.e-10);maxError=max(maxError,err);
+        if(!finite1(frame.x)||!finite3(frame.yzw)||!finite1(err)||err>.025){failed=true;break;}
       }
  `+source.slice(oldEnd);
  source=source.replace('float dt=FAR;vec4 Z=', 'int pgStepCount=1;float dt=FAR;vec4 Z=');
- source=source.replace('lengthRay+=dt;rimLength+=dt;rimSteps++;','lengthRay+=dt;rimLength+=dt;rimSteps+=pgStepCount;iter+=pgStepCount-1;totalSteps=iter+1;');
+ source=source.replace('lengthRay+=dt;rimLength+=dt;rimSteps++;','lengthRay+=dt;rimLength+=dt;rimSteps+=pgStepCount;iter+=pgStepCount-1;totalSteps=iter+1;\n      if(frequencyLimitColor(-rayDT*rayScale)>=0.){sourceEnergy=-rayDT*rayScale;nearestRow=-1;done=true;break;}');
  const start=source.indexOf('    }else if(chart>=4&&chart<8){',source.indexOf('void main(){'));
  const end=source.indexOf('    }else{\n      vec3 sc=rimScale(q);',start);
  if(start<0||end<0)throw Error('Regular atlas boundary');

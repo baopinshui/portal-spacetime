@@ -1,6 +1,6 @@
 (function(root){'use strict';const P=root.ProperPortal,{add,sub,mul,dot,norm}=P;
-// A conservative world-tube certificate, not sparse collision samples. Every
-// material point is subluminal, so center separation is 2-Lipschitz in lab time.
+// Bound the whole rotated mouth by a sphere. Only its center velocity
+// enters the separation bound, even for spacelike co-rotating labels.
 function radius(tr,r){return tr.active?r/(1-tr.accelSupport):r;}
 // Bound the actual Hermite center velocity using its quadratic Bezier
 // derivative control points. This remains conservative at SI speeds.

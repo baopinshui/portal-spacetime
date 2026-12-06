@@ -1,7 +1,12 @@
 // Evaluate the original JSON-key quintic. The host stores its endpoints
 // beside each trajectory sample; no persistent per-ray coefficient array.
+uniform vec3 uProperFixedOmega[16];
 PC pgCachedControls(int m,float t){
  PC C;C.a=C.w=C.ad=C.wd=vec3(0.);vec4 info=uProperRanges[m];if(info.y<2.)return C;
+ if(uProperConstant[m]!=0){
+  if(uProperControlBounds[m].x>0.)C.a=pmTex(int(info.x),16).xyz;
+  C.w=uProperFixedOmega[m];return C;
+ }
  float cycle,phase=pmPhase(m,t,cycle),u=(phase-info.z)/info.w;
  if(u<0.||u>info.y-1.)return C;
  int j=min(int(floor(u)),int(info.y)-2),row=int(info.x)+j;

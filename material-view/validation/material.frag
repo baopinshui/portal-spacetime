@@ -35,6 +35,15 @@ float kappa(int m){return m%2==0?-1.:1.;}
 uniform vec3 uVelocities[16];
 uniform float uClocks[16],uCamTime;
 uniform float uRayMix,uRadiometry;
+// Backward photons have unit frequency at the observer.
+float frequencyLimitColor(float frequency){
+  const float limit=64.;
+  if(uRayMix==0.&&frequency>0.&&!isinf(frequency)){
+    if(frequency>=limit)return 0.;
+    if(frequency<=1./limit)return 1.;
+  }
+  return -1.;
+}
 vec3 mouthVelocity(int m){return uVelocities[m];}
 float mouthClock(int m){return uClocks[m];}
 vec4 boost4(vec4 X,vec3 velocity){
@@ -482,10 +491,28 @@ if(h<span){float w=length(frame.w),angle=w*rest.x*h;vec3 axis=w>0.?frame.w/w:vec
 #endif
 return h<span?rigidLo+h:FAR;}
  if(uProperMeta[m].x<.5)for(int side=0;side<uProperPasses;side++){float tau=info.z+float(side)*(info.y-1.)*info.w;PM P=pmAt(m,tau);vec4 p=pmInverse(P,X-P.z),k=pmInverse(P,K);float previousUnresolved=mouthUnresolvedDistance;float h=mouthHitLocal(p.yzw,k.yzw,best);float uncertainTime=tau+p.x+mouthUnresolvedDistance*k.x;if(mouthUnresolvedDistance<previousUnresolved&&((side==0&&uncertainTime>tau)||(side==1&&uncertainTime<tau)))mouthUnresolvedDistance=previousUnresolved;float eventTau=tau+p.x+h*k.x;if(h<best&&(uParams.y>0.||h>2.e-5)&&((side==0&&eventTau<=tau+1.e-5)||(side==1&&eventTau>=tau-1.e-5)))best=h;}
- float lo,hi;if(!pmMouthTube(m,X,K,best,lo,hi))return best<cutoff?best:FAR;float l=lo,tauSeed=0.;
+ float lo,hi;if(!pmMouthTube(m,X,K,best,lo,hi))return best<cutoff?best:FAR;float l=lo,tauSeed=0.,previousL=lo,previousZ=0.;
+ float sweepSpeed=0.;
+ if(uProperMeta[m].y>.5){vec4 rest=mouthLocalFour(m,K);sweepSpeed=length(rest.yzw)+abs(rest.x)*uParams.x*uProperControlBounds[m].y;}
  for(int j=0;j<uProperLimits.y;j++){if(l>hi)break;PM P;vec4 event=pmLocateSeed(m,X+l*K,P,tauSeed,j>0&&uProperMeta[m].y<.5);vec4 localK=pmCoordinateK(P,event.yzw,K);float d=diskF(event.yzw);bool inMotion=uProperMeta[m].x>.5||(event.x>=info.z-1.e-4&&event.x<=info.z+(info.y-1.)*info.w+1.e-4);
-  if(uParams.y==0.){if(l>2.e-5&&inMotion&&abs(event.w)<2.e-5&&length(event.yz)<=uParams.x+2.e-6&&(event.w*localK.w<0.||abs(length(event.yz)-uParams.x)<2.e-6&&dot(event.yz,localK.yz)<0.)){if(l<best){pmHitMouth=m;pmHitFrame=P;pmHitEvent=event;pmHitK=vec4(localK.x*(1.+dot(P.a,event.yzw)),localK.yzw+cross(P.w,event.yzw)*localK.x);}return min(best,l);}}else if(inMotion&&abs(d)<max(epsGeo(),2.e-5)&&dot(diskN(event.yzw),localK.yzw)<-1.e-6){if(l<best){pmHitMouth=m;pmHitFrame=P;pmHitEvent=event;pmHitK=vec4(localK.x*(1.+dot(P.a,event.yzw)),localK.yzw+cross(P.w,event.yzw)*localK.x);}return min(best,l);}
-  float limit=min(hi-l+2.e-6,.5/max(length(K),1.e-5)),step=max(2.e-6,min(limit,abs(d)/max(2.*length(localK.yzw),1.e-6)));step=max(step,pmSupportStep(m,P,event,K,localK,limit));if(uProperSteady[m]!=0)step=max(step,ptPlaneStep(P,event,K,localK,limit));l+=step;tauSeed=event.x+localK.x*step;
+  if(uParams.y==0.){
+   // abs(z) has no interior. A representable step can land exactly on the
+   // sheet or cross it in one go, especially at large laboratory times.
+   bool bracket=j>0&&previousZ*event.w<0.;
+   float rho=length(event.yz);
+   bool transverse=localK.w!=0.&&event.w*localK.w<=0.;
+   bool rim=abs(rho-uParams.x)<2.e-6&&dot(event.yz,localK.yz)<0.;
+   if(inMotion&&(bracket||abs(event.w)<2.e-5&&(transverse||rim))){
+    float hit=bracket?mix(previousL,l,previousZ/(previousZ-event.w)):l;
+    vec2 xy=event.yz+(hit-l)*localK.yz;
+    if(hit>2.e-5&&hit<best&&length(xy)<=uParams.x+2.e-6){
+     pmHitMouth=m;pmHitFrame=P;pmHitEvent=vec4(event.x+(hit-l)*localK.x,xy,0.);pmHitK=pmInverse(P,K);
+     return hit;
+    }
+   }
+   previousL=l;previousZ=event.w;
+  }else if(inMotion&&abs(d)<max(epsGeo(),2.e-5)&&dot(diskN(event.yzw),localK.yzw)<-1.e-6){if(l<best){pmHitMouth=m;pmHitFrame=P;pmHitEvent=event;pmHitK=vec4(localK.x*(1.+dot(P.a,event.yzw)),localK.yzw+cross(P.w,event.yzw)*localK.x);}return min(best,l);}
+  float limit=min(hi-l+2.e-6,.5/max(length(K),1.e-5)),step=max(2.e-6,min(limit,abs(d)/max(sweepSpeed,max(2.*length(localK.yzw),1.e-6))));step=max(step,pmSupportStep(m,P,event,K,localK,limit));if(uProperSteady[m]!=0)step=max(step,ptPlaneStep(P,event,K,localK,limit));l+=step;tauSeed=event.x+localK.x*step;
   if(j==uProperLimits.y-1)mouthUnresolvedDistance=min(mouthUnresolvedDistance,lo);
  }return best<cutoff?best:FAR;
 }
@@ -493,8 +520,13 @@ return h<span?rigidLo+h:FAR;}
 // Common-motion flat metric. Keep the same ADM frame interface and atlas.
 // Evaluate the original JSON-key quintic. The host stores its endpoints
 // beside each trajectory sample; no persistent per-ray coefficient array.
+uniform vec3 uProperFixedOmega[16];
 PC pgCachedControls(int m,float t){
  PC C;C.a=C.w=C.ad=C.wd=vec3(0.);vec4 info=uProperRanges[m];if(info.y<2.)return C;
+ if(uProperConstant[m]!=0){
+  if(uProperControlBounds[m].x>0.)C.a=pmTex(int(info.x),16).xyz;
+  C.w=uProperFixedOmega[m];return C;
+ }
  float cycle,phase=pmPhase(m,t,cycle),u=(phase-info.z)/info.w;
  if(u<0.||u>info.y-1.)return C;
  int j=min(int(floor(u)),int(info.y)-2),row=int(info.x)+j;
@@ -533,7 +565,7 @@ uniform int uProperMotionBits[8];
 // The final flow evaluation already knows lapse and spatial scales. Its
 // consumer uses these four scalars; intermediate stage stores are dead.
 
-vec4 pgMomentum(PG G,vec4 k){vec3 p=G.sc*G.sc*(k.yzw+G.beta*k.x);return vec4(-G.N*G.N*k.x+dot(G.beta,p),p);}
+
 vec4 pgRaise(PG G,vec4 p){float t=(dot(G.beta,p.yzw)-p.x)/(G.N*G.N);return vec4(t,p.yzw/(G.sc*G.sc)-G.beta*t);}
 
 
@@ -638,6 +670,8 @@ void pgStaticTransit(vec3 q,vec3 v,float temporal,int available,out vec3 Q,out v
 vec4 pgUnitGeometry;
 bool pgUnitInside(int chart,vec4 z){return chart==3?(abs(z.y)<=HALFPI&&abs(z.z)<=HALFPI):(abs(z.w)<=HALFPI&&dot(z.yz,z.yz)<=uParams.x*uParams.x);}
 vec4 pgUnitDecode(int chart,vec4 z){z[chart==3?1:3]*=uParams.z;return z;}
+// The past-null mass shell fixes N*k^t = -|p_spatial| in the Eulerian
+// frame at every stage, including in time-dependent fields and at a light surface.
 void pgUnitFlow(int pair,int chart,vec4 z,vec4 p,out vec4 dz,out vec4 dp){
  bool rim=chart==3,accelerated=(uProperMotionBits[pair]&1)!=0,rotating=(uProperMotionBits[pair]&2)!=0;
  float h=uParams.z,sigma=rim?z.y:z.w,s=h*sigma,sg=chart==2?-1.:1.,x=clamp((sigma+HALFPI)/PI,0.,1.);
@@ -646,7 +680,7 @@ void pgUnitFlow(int pair,int chart,vec4 z,vec4 p,out vec4 dz,out vec4 dp){
  vec3 a=mix(A.a,B.a,f),w=mix(A.w,B.w,f),ad=mix(A.ad,B.ad,f),wd=mix(A.wd,B.wd,f),da=(B.a-A.a)*df,dw=(B.w-A.w)*df;
  if(!rim){
   vec3 rho=vec3(z.yz,sg*s),beta=vec3(0.);if(rotating){vec3 W=cross(w,rho);beta=vec3(W.xy,sg*W.z);}
-  float N=accelerated?1.+dot(a,rho):1.,kt=(dot(beta,p.yzw)-p.x)/(N*N);
+  float N=accelerated?1.+dot(a,rho):1.,kt=uRayMix==0.?-length(p.yzw)/N:(dot(beta,p.yzw)-p.x)/(N*N);
   pgUnitGeometry=vec4(N,1.,1.,1.);dz=vec4(h*kt,h*(p.yz-beta.xy*kt),p.w-beta.z*kt);dp=vec4(0.);
   if(rotating){vec3 K=vec3(p.yz,sg*p.w);dp.x=h*kt*dot(K,cross(wd,rho));dp.yzw=kt*vec3(h*dot(K,cross(w,vec3(1.,0.,0.))),h*dot(K,cross(w,vec3(0.,1.,0.))),dot(K,cross(w,vec3(0.,0.,h*sg))+cross(dw,rho)));}
   if(accelerated)dp-=N*kt*kt*vec4(h*dot(ad,rho),h*a.xy,h*sg*a.z+dot(da,rho));return;
@@ -656,7 +690,7 @@ void pgUnitFlow(int pair,int chart,vec4 z,vec4 p,out vec4 dz,out vec4 dp){
  float wr=dot(w.xy,er),wf=dot(w.xy,ef),ar=dot(a.xy,er),T=s*sb,rs=S*cb;
  float F0=rs*T-sb*r,F1=-(sb*T+rs*r)/b,F2=T/r;
  vec3 beta=rotating?vec3(wf*F0,wf*F1,w.z-wr*F2):vec3(0.),K=p.yzw/vec3(1.,b*b,r*r);
- float N=accelerated?1.+ar*r+a.z*T:1.,kt=(dot(beta,p.yzw)-p.x)/(N*N),lapse=N*kt*kt;
+ float N=accelerated?1.+ar*r+a.z*T:1.,kt=uRayMix==0.?-length(p.yzw/vec3(1.,b,r))/N:(dot(beta,p.yzw)-p.x)/(N*N),lapse=N*kt*kt;
  pgUnitGeometry=vec4(N,1.,b,r);
  dz=vec4(h*kt,K.xy-beta.xy*kt,h*(K.z-beta.z*kt));
  dp=vec4(0.,b*S*K.y*K.y+h*r*rs*K.z*K.z,-h*r*b*sb*K.z*K.z,0.);
@@ -714,16 +748,23 @@ float pgMotionPlane(float q,float v,float A,float B,float C,float edge,float h){
  return f-F*D/(D*D-F*(A+f*(3.*B+6.*f*C)));
 }
 float pgCircleEvent(vec2 q,vec2 v,vec2 mean,vec2 A,vec2 B,vec2 C,float h){
- float d=(uParams.x-length(q))*(uParams.x+length(q)),b=dot(q,mean),a=dot(mean,mean),root=sqrt(b*b+a*d);
- float f=b<0.?(root-b)/(h*a):d/(h*(root+b));
- vec2 x=q+h*f*(v+f*(A+f*(B+f*C))),dx=v+f*(2.*A+f*(3.*B+4.*f*C));
- float F=dot(x,x)-uParams.x*uParams.x,D=2.*h*dot(x,dx),DD=2.*h*h*dot(dx,dx)+4.*h*dot(x,A+f*(3.*B+6.*f*C));
- return f-2.*F*D/(2.*D*D-F*DD);
+ // Match the initial radial derivative as well as the endpoint. A step
+ // starting on the circle may first enter the disk and then leave it.
+ float r=length(q),gap=(uParams.x-r)*(uParams.x+r)/(2.*h),b=dot(q,v);
+ float a=dot(q,mean-v)+.5*h*dot(mean,mean),root=sqrt(b*b+4.*a*gap);
+ float f=b<0.?(root-b)/(2.*a):2.*gap/(root+b);
+ vec2 chord=v+f*(A+f*(B+f*C)),x=q+h*f*chord,dx=v+f*(2.*A+f*(3.*B+4.*f*C));
+ float F=f*(dot(q,chord)+.5*h*f*dot(chord,chord))-gap,D=dot(x,dx);
+ float halfDD=.5*h*dot(dx,dx)+dot(x,A+f*(3.*B+6.*f*C));
+ return f-F*D/(D*D-F*halfDD);
 }
-void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,int available,bool segmentOnly,out vec4 Z,out vec4 F,out vec4 K,out float distance,out int count){
+void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,float rayScale,int available,bool segmentOnly,out vec4 Z,out vec4 F,out vec4 K,out float distance,out int count){
  int si=chart==3?1:3;float thickness=uParams.z;
- vec4 p=pgMomentum(G,k);if(chart==3)p.z/=thickness;
+ vec3 spatialP=G.sc*frame.yzw;
+ vec4 p=vec4(dot(G.beta,spatialP)-G.N*frame.x,spatialP);if(chart==3)p.z/=thickness;
  Z=z;Z[si]/=thickness;F=frame;K=k;distance=0.;count=0;
+ bool steadyControls=uProperConstant[2*pair]!=0&&uProperConstant[2*pair+1]!=0;
+ float angularRate=max(uProperControlBounds[2*pair].y,uProperControlBounds[2*pair+1].y);
  float quality=pow(uStep/.1,.2);vec4 v0,d0;pgUnitFlow(pair,chart,Z,p,v0,d0);
  for(int j=0;j<available;j++){
   float h=min(.4*quality/(thickness*length(F)),(chart==3?.5:.9)*quality/max(abs(v0[si]),1.e-7));
@@ -733,7 +774,16 @@ void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,int availa
   if(chart==3)h=min(h,.4*quality/max(max(abs(v0.z),abs(v0.w)),1.e-6));
   // Surface queries retain their original chord resolution. Empty charts
   // use the higher-order transport step independently of material sampling.
-  h=min(h,pmTimeStep(pair,Z.x,v0.x));
+  // Bound the relative change of spatial momentum in the orthonormal frame.
+  // A trapped ray can change frequency quickly even at fixed coordinates.
+  if(uRayMix==0.){
+   float rate=length(d0.yzw/pgUnitGeometry.yzw);
+   if(rate>0.)h=min(h,.35*quality*length(F.yzw)/rate);
+  }
+  // Constant body-frame controls give a stationary throat. In that case
+  // resolve the angular phase, independently of the exterior pose table.
+  if(!steadyControls)h=min(h,pmTimeStep(pair,Z.x,v0.x));
+  else if(angularRate*abs(v0.x)*h>.2*quality)h=.2*quality/(angularRate*abs(v0.x));
   vec4 next,momentum,mean,v1,d1,C,Cp;pgMotionRK(pair,chart,Z,p,h,v0,d0,next,momentum,mean,v1,d1,C,Cp);
   bool turning=v0[si]*v1[si]<0.||(chart==3&&v0.z*v1.z<0.);
   bool boundary=!pgUnitInside(chart,next);
@@ -757,10 +807,10 @@ void pgMotionTransit(int pair,int chart,vec4 z,vec4 frame,PG G,vec4 k,int availa
    }
   }
   Z=next;p=momentum;distance+=h*thickness;count++;
-  if(boundary){G=pgMetric(pair,chart,pgUnitDecode(chart,Z));vec4 physical=p;if(chart==3)physical.z*=thickness;K=pgRaise(G,physical);F=pgFrame(G,K);}
+  if(boundary){G=pgMetric(pair,chart,pgUnitDecode(chart,Z));vec4 physical=p;if(chart==3)physical.z*=thickness;if(uRayMix==0.){vec3 local=physical.yzw/G.sc;F=vec4(-length(local),local);K=pgCoord(G,F);}else{K=pgRaise(G,physical);F=pgFrame(G,K);}}
   else{K=v1/thickness;K[si]=v1[si];F=vec4(pgUnitGeometry.x*K.x,p.yzw/pgUnitGeometry.yzw);}
   v0=v1;d0=d1;
-  if(boundary||segmentOnly)break;
+  if(boundary||segmentOnly||frequencyLimitColor(-F.x*rayScale)>=0.)break;
  }
  Z=pgUnitDecode(chart,Z);
 }
@@ -1726,9 +1776,9 @@ void main(){
       if(chart!=3&&length(q.xy)>=uParams.x-2.e-6&&dot(q.xy,kc.yz)>0.){faceToRim(chart,q,v);events++;continue;}
 
         bool segmentOnly=true;
-        pgMotionTransit(rayPair,chart,z,k0,M,kc,uBudget-iter,segmentOnly,Z,frame,K,dt,pgStepCount);
-        float err=abs(pmDot(frame,frame)-pmDot(k0,k0))/max(dot(k0,k0),1.e-10);maxError=max(maxError,err);
-        if(!finite1(frame.x)||!finite3(frame.yzw)||err>.025){failed=true;break;}
+        pgMotionTransit(rayPair,chart,z,k0,M,kc,rayScale,uBudget-iter,segmentOnly,Z,frame,K,dt,pgStepCount);
+        float err=uRayMix==0.?abs(pmDot(frame,frame))/dot(frame,frame):abs(pmDot(frame,frame)-pmDot(k0,k0))/max(dot(k0,k0),1.e-10);maxError=max(maxError,err);
+        if(!finite1(frame.x)||!finite3(frame.yzw)||!finite1(err)||err>.025){failed=true;break;}
       }
        shadeK=(Z-vec4(rayTime,q))/max(dt,1.e-12);
     }
@@ -1754,6 +1804,7 @@ void main(){
     }else if(chart==3||uProperPairs[rayPair]!=0){
       if(ts<=dt){done=true;break;}
       q=Z.yzw;rayTime=Z.x;float speed=length(frame.yzw);if(!(speed>1.e-10)){failed=true;break;}v=frame.yzw/speed;rayDT=frame.x/speed;rayScale*=speed;lengthRay+=dt;rimLength+=dt;rimSteps+=pgStepCount;iter+=pgStepCount-1;totalSteps=iter+1;
+      if(frequencyLimitColor(-rayDT*rayScale)>=0.){sourceEnergy=-rayDT*rayScale;nearestRow=-1;done=true;break;}
     }else if(chart==1||chart==2){
 
       float bodyHit=ts;
@@ -1798,6 +1849,14 @@ void main(){
   }
   if(!finite3(col))col=vec3(1.,0.,1.);
   if(uDebug==0&&!singular&&!unresolvedMouth&&!failed)col=vec3(1.)-exp(-max(col,vec3(0.))*uExposure);
+  if(uDebug==0&&done&&!singular&&!unresolvedMouth&&!failed){float endpoint=frequencyLimitColor(sourceEnergy);if(endpoint>=0.){
+    vec3 bg=vec3(endpoint);
+    if(solidTransmission<1.){
+      float alpha=1.-solidTransmission;
+      vec3 fg=1.-exp(-max(solidAccum/alpha,vec3(0.))*uExposure);
+      bg=mix(displayCurve(pow(fg,vec3(1./2.2))),bg,solidTransmission);
+    }
+    outColor=vec4(bg,1.);return;}}
   vec3 displayRGB=pow(clamp(col,0.,1.),vec3(1./2.2));
   outColor=vec4(uDebug==0&&done&&!singular&&!unresolvedMouth&&!failed?displayCurve(displayRGB):displayRGB,1.);
 

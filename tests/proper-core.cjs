@@ -18,5 +18,8 @@ for(const chart of [1,2,3]){const st={chart,q:chart===3?[.05,.3,.4]:[.2,.1,.05]}
 // A normal acceleration can be legal even when a spherical radius bound would
 // reject it; the rounded disk support is used instead.
 const narrow=new c.PortalGeometry({...params,mouths:[mouths[0],{...mouths[1],motion:{keys:[{tau:0},{tau:.05,a:[0,0,1]},{tau:.1}]}}]});assert(P.setup(narrow).active);
-assert.throws(()=>P.setup(new c.PortalGeometry({...params,mouths:[mouths[0],{...mouths[1],motion:{keys:[{tau:0},{tau:1,omega:[0,1,0]},{tau:2}]}}]})),/光速/);
-console.log('PASS exact inertial dispatch / no displacement memory / finite-mouth timelike bounds');
+const flip={...mouths[1],motion:{keys:[{tau:0},{tau:1,omega:[0,1,0]},{tau:2}]}};
+assert(P.setup(new c.PortalGeometry({...params,mouths:[mouths[0],flip]})).active);
+const roll={...flip,motion:{keys:[{tau:0},{tau:1,omega:[0,0,1]},{tau:2}]}};
+assert(P.setup(new c.PortalGeometry({...params,mouths:[mouths[0],roll]})).active);
+console.log('PASS exact inertial dispatch / no displacement memory / finite and zero thickness rotation bounds');
