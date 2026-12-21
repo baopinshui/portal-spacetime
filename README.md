@@ -1,6 +1,6 @@
 # 传送门时空 · Portal Spacetime
 
-[在线模拟器](https://baopinsui-portal-v33.brainy-rhino-3764.chatgpt.site) · [原始计算数据](https://github.com/baopinshui/portal-spacetime/releases) · [数据下载说明](计算结果/README.md)
+[在线模拟器](https://baopinsui-portal-v33.brainy-rhino-3764.chatgpt.site) · [已发布的数据分卷](https://github.com/baopinshui/portal-spacetime/releases) · [数据下载说明](计算结果/README.md)
 
 在浏览器中追踪穿过传送门的测地线。可以改变门户的尺寸、运动与拼接方式，观察光路、频移、时钟和物体穿越的过程。
 

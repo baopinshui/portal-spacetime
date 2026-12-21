@@ -2,7 +2,7 @@
 
 [index.json](index.json) 列出 14,306 个文件，合计约 882.72 GiB。每行记录相对路径、起始字节和长度。原始文件按顺序串联，分成 3,531 卷，每卷 256 MiB，尾卷按实际大小保存。每 800 卷组成一组，首组标签是 data-local，后续为 data-2 至 data-5。分组可以跨越数据目录。
 
-[GitHub Releases](https://github.com/baopinshui/portal-spacetime/releases) 中的分卷逐步发布。索引覆盖计划发布的完整数据，已上传范围以各发布页为准。只有涉及的分卷都发布后，才能完整恢复对应文件。
+[GitHub Releases](https://github.com/baopinshui/portal-spacetime/releases) 的原始数据上传已暂停。当前仅发布了第 00000 至 00019 卷，共 5 GiB。索引列出完整数据目录，未发布的分卷暂不可下载。只有涉及的分卷都发布后，才能完整恢复对应文件。
 
 ## 按需还原
 
