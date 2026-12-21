@@ -1,5 +1,11 @@
 # 传送门时空 · Portal Spacetime
 
+这些是动态传送门时空的显式完整解析构造相关的工作，基于广义相对论和weyl几何。
+代码部分，实时渲染的html我自己盯了实现，性能和精度还是可以的。数值相对论我不熟悉，基本上全是vibe的，我不保证会不会有申必bug，算个了吧。
+无论如何，这个时空构造确实一举终结了跨越数年的传送门相关的争论。
+
+视频还在做，暂未发布/
+
 [在线模拟器](https://baopinsui-portal-v33.brainy-rhino-3764.chatgpt.site) · [已发布的数据分卷](https://github.com/baopinshui/portal-spacetime/releases) · [数据下载说明](计算结果/README.md)
 
 在浏览器中追踪穿过传送门的测地线。可以改变门户的尺寸、运动与拼接方式，观察光路、频移、时钟和物体穿越的过程。
