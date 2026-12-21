@@ -1,0 +1,1 @@
+(function(){var ids=app.getProjectViewIDs(),open=[];for(var i=0;ids&&i<ids.length;i++){var p=app.getProjectFromViewID(ids[i]);if(p&&p.path)open.push(p.path);}if(open.length)return JSON.stringify(open);app.setTimeout("app.quit()",600);return 'quit after freeing export engine';})()

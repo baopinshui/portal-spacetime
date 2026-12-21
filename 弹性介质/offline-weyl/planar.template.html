@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维钢材 · Weyl 缩放门</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1119;--pane:#101922;--line:#273642;--ink:#ecf3f8;--dim:#9cafbd;--a:#56dfc7;--b:#ffc37e;--hover:#1d2c39;--accent:#58e2cb;font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);height:100dvh;min-height:550px;display:grid;grid-template-rows:auto 1fr auto}
+header,.row,.seg,.actions,button,.stats,.title,.tools,.tag,.trackbuttons{display:flex;align-items:center}
+.row,.stats,header,.actions,.tools{justify-content:space-between}
+header{gap:28px;background:#111b25;padding:0 24px;border-bottom:1px solid var(--line);height:68px}
+.title{gap:12px;white-space:nowrap}.title strong{display:block;font-size:17px;letter-spacing:.06em}.eyebrow{color:var(--a);font:600 10px/1.55 'Segoe UI',sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+button,select{color:inherit;font:inherit;border:none;border-radius:6px;cursor:pointer;outline-offset:3px;background:none;justify-content:center;white-space:nowrap;gap:6px;transition:background .15s}
+button{height:34px;padding:0 11px}button:hover,select:hover{background:var(--hover)}button:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+button:disabled{opacity:.35;cursor:default}
+.spec{margin-right:auto;font-size:13px;display:flex;align-items:center;gap:16px;color:var(--dim)}
+.spec strong{color:var(--b);font-weight:600}.spec span{border-left:1px solid #364958;padding-left:16px}
+.travel{height:4px;background:#263a48;border-radius:3px;overflow:hidden;margin-top:9px}.travel div{height:100%;background:var(--b)}
+#distance{color:var(--b)}#numbers{font-size:12px;color:var(--dim);margin-top:6px}
+.tiny{font-size:12px;color:var(--dim)}
+.stamp{gap:14px}.stamp span{text-align:right}.stamp button,.square{width:34px;padding:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 260px;min-height:0;min-width:0}
+#stage{position:relative;overflow:hidden;isolation:isolate;min-height:0}
+#plot{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.tools{position:absolute;inset:16px 18px auto;pointer-events:none;gap:8px;flex-wrap:wrap}
+.tools>*{pointer-events:auto}.seg{padding:3px;background:#101923ed;border:1px solid #30404f;border-radius:8px;gap:2px;font-size:13px;color:var(--dim)}
+.seg button{height:29px}.seg [aria-pressed=true]{background:#263b46;color:#fcffff}.seg i{height:17px;width:1px;background:#314150;margin:0 3px}
+#tip{position:absolute;pointer-events:none;padding:11px 14px;background:#0a141df5;border-radius:8px;border:1px solid #4c6779;font-size:12px;line-height:1.8;min-width:175px;box-shadow:0 8px 36px #0004}
+#tip b{font:600 12px Consolas,monospace;color:white}
+#tip .row{gap:16px;color:var(--dim)}
+#hint{position:absolute;left:20px;bottom:12px;color:#94a7b6;font-size:11px;pointer-events:none}
+#wait{position:absolute;top:48%;width:100%;text-align:center;pointer-events:none}
+aside{background:var(--pane);border-left:1px solid var(--line);padding:0 20px;overflow:auto;scrollbar-width:thin}
+section{padding:18px 0;border-bottom:1px solid var(--line)}section:last-child{border-bottom:none}
+h2{font-size:13px;font-weight:600;letter-spacing:.04em;color:#d5e0e9;margin:0 0 13px}p{margin:0}
+.num{font-family:Consolas,"Cascadia Mono",monospace;font-weight:500;font-variant-numeric:tabular-nums}
+.stats{margin-top:10px;font-size:13px;color:var(--dim)}.stats b{font:500 14px Consolas,monospace;color:var(--ink)}.tag{gap:8px} .tag i{width:3px;height:14px;border-radius:4px}
+#clock{font:500 30px/1.15 Consolas,monospace;letter-spacing:-.025em}#clock small{color:var(--dim);font-size:17px}
+#clabel{font-size:12px;margin-bottom:6px;color:var(--dim)}
+#badge{font-size:11px;color:var(--a);background:#193133;border:1px solid #295653;padding:3px 8px;border-radius:4px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#fields button{font-size:13px;padding:0 5px;background:#16212d;border:1px solid #2c3b4b;color:#bbcad6}
+#fields button[aria-pressed=true]{color:var(--a);border-color:#43857f;background:#153232}#fields button:hover{border-color:#688199}
+#legend{margin:12px 0;font:12px Consolas,monospace;color:#b9c8d5;min-height:27px}
+#ramp{height:7px;border-radius:3px;margin-bottom:5px;background:linear-gradient(to right,#243875,#287bc0,#36cfc0,#ffdc66,#ff8c3b,#ff3535)}
+.checks{gap:10px;flex-wrap:wrap}.checks label{display:flex;align-items:center;gap:6px;color:#c6d3de;font-size:12px;cursor:pointer}input{accent-color:var(--a);margin:0}
+.phototext{font-size:12px;line-height:1.6;color:#a6b8c6}.asidefoot{margin-top:13px;color:var(--dim);line-height:1.7}
+footer{background:#101922;border-top:1px solid var(--line);padding:12px 24px 14px}
+#strip{position:relative;margin:0 6px 7px;height:52px}
+#spark{position:absolute;inset:0;width:100%;height:100%;display:block}
+#seek{position:absolute;left:-7px;top:0;width:calc(100% + 14px);height:100%;cursor:ew-resize;opacity:0}
+#position{position:absolute;pointer-events:none;bottom:0;height:calc(100% - 3px);width:1px;background:#ecfff9}
+#position::after{content:"";position:absolute;left:-6px;bottom:0;width:13px;height:13px;background:#f5fffc;box-shadow:0 0 0 3px #5fe9c944;border-radius:50%}
+#strip:focus-within{outline:1px solid #81dec988}
+#play{background:var(--a);color:#0d282b;width:40px;height:38px}.actions{gap:12px}
+.trackbuttons,.trackbuttons .row{gap:4px}.trackbuttons .row{gap:12px}
+select{font:14px Consolas,monospace;padding:6px;background:var(--hover);margin:0 9px}
+#frame{color:#bacbd9;font-size:13px}#statsline{padding:0 6px}
+.jump{gap:7px}.jump button{font-size:12px;border:1px solid #364655;background:#172431;height:30px;color:#d7e3ec}.jump button:hover{background:#274254}
+#barTitle{font-size:12px;color:#b5c8d6}
+dialog{color:var(--ink);background:#15222f;border:1px solid #415567;border-radius:13px;max-width:min(92vw,550px);padding:22px 25px;box-shadow:0px 24px 80px #0009}
+dialog::backdrop{background:#030a1199}dialog p{margin:14px 0;color:#c2d1de;line-height:1.8;font-size:13px}dialog strong{color:var(--ink)}dialog h2{font-size:17px;margin:0}dialog button{background:#2b4052}
+[hidden]{display:none!important}
+@media(max-height:905px){section{padding:13px 0}.stats{margin-top:8px}}
+@media(max-height:839px){section{padding:11px 0}.stats{margin-top:7px}h2{margin-bottom:9px}#fields button{height:30px}header{height:57px}footer{padding:9px 18px}#strip{height:42px}#legend{margin:8px 0}#clock{font-size:26px}}
+@media(max-height:770px) and (min-width:791px){section{padding:7px 0}.stats{margin-top:5px}h2{margin-bottom:6px}#fields button{height:28px}#strip{height:35px}#legend{margin:6px 0}.travel{margin-top:6px}}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr) 222px}aside{padding:0 14px}header{gap:14px;padding:0 14px}.stamp span,.secondary{display:none}.spec{gap:9px;font-size:12px}.spec span{padding-left:9px}#hint{font-size:10px}.jump{gap:4px}.tools{inset:12px 10px auto}.tools button{font-size:12px;padding:0 8px}.trackbuttons{gap:1px}}
+@media(max-width:790px){body{height:auto;display:block}header{flex-wrap:wrap;height:auto;padding:10px 12px 0;gap:8px}.spec{order:3;width:100%;height:30px}.spec span{white-space:nowrap}.stamp span{display:none}.stamp{gap:3px}main{display:flex;flex-direction:column}#stage{height:53dvh;min-height:370px}aside{display:flex;gap:18px;overflow-x:auto;padding:0 14px;border-top:1px solid var(--line)}section{border-bottom:0;min-width:200px;padding:12px 0}.tools{gap:3px}.tools button{font-size:11px;padding:0 6px}#hint{display:none}.tools .square{width:25px}#strip{height:40px}.actions{flex-wrap:wrap;gap:5px}.jump{width:100%}.jump button{flex:1}footer{padding:8px 12px;position:sticky;bottom:0;z-index:4}.trackbuttons{flex:1}.trackbuttons button{width:31px}#duration{font-size:11px}.title strong{font-size:15px}}
+@media(max-width:790px){aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 20px;padding-bottom:10px}section{min-width:0}#stage{height:51dvh}}
+@media(max-width:480px){.spec span:last-child,.secondary{display:none}.jump{gap:3px}.jump button{font-size:11px;padding:0 6px}.trackbuttons{justify-content:center}#frame{font-size:11px}.title strong{font-size:14px}.stamp{gap:0}#statsline{padding:0}} 
+</style></head>
+<body>
+<header>
+<div class="title"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><ellipse cx="14" cy="20" rx="9" ry="16" stroke="#56dfc7" stroke-width="2.1" transform="rotate(19 14 20)"/><ellipse cx="26" cy="20" rx="7" ry="12.5" stroke="#ffc37e" stroke-width="2.1" transform="rotate(19 26 20)"/><path d="M2 20H38" stroke="#e6f5fa" stroke-width="1.5" stroke-dasharray="3 3"/></svg><div><div class="eyebrow">Weyl Geometry</div><strong>缩放门 · 二维钢材</strong></div></div>
+<div class="spec"><strong>S235 钢</strong><span>平面应变</span><span id="grid"></span><span id="step"></span></div>
+<div class="stamp row"><span id="stamp" class="tiny"></span><button id="help" title="坐标、数据和快捷键" aria-label="查看说明"><svg class="icon"><circle cx="9.5" cy="9.5" r="8"/><path d="M7 7a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M9.5 14h.01"/></svg></button><button id="full" title="全屏" aria-label="切换全屏"><svg class="icon"><path d="M3 7V3H7M12 3h4v4M3 12v4h4M12 16h4v-4"/></svg></button></div>
+</header>
+<main>
+<div id="stage">
+<canvas id="plot" aria-label="二维钢材在 x–s 平面内由左向右穿过 A、B 门"></canvas>
+<div class="tools">
+<div class="seg"><button id="physical" aria-pressed="true">外部实尺</button><button id="common" aria-pressed="false">展开坐标</button></div>
+<div class="seg"><button id="follow" aria-pressed="true" title="自动取景，跟随仍在承载的材料">跟随钢块</button><button id="center" aria-pressed="false" title="完整显示两门和终点">全门</button><button id="all" aria-pressed="false" title="把所有游离节点也纳入视野">全景</button><i></i><button class="square" id="less" title="缩小">−</button><button class="square" id="more" title="放大">＋</button><button id="reset" class="square" aria-label="重置视图" title="重置视图"><svg class="icon"><path d="M4 6A7 7 0 1 1 3 12M3 2v5h5"/></svg></button></div>
+</div>
+<div id="hint">沿门法向 →　　滚轮缩放　拖动平移　悬停读数</div>
+<div id="tip" hidden></div><div id="wait">正在载入二维网格…</div>
+</div>
+<aside>
+<section>
+<div class="row"><div id="clabel">B 门钟 / 公共时间</div><span id="badge"></span></div>
+<div id="clock"></div><div class="stats"><span>A 门钟</span><b id="timeA"></b></div>
+<div class="stats"><span class="tag"><i style="background:var(--a)"></i>A 入口直径</span><b id="da"></b></div>
+<div class="stats"><span class="tag"><i style="background:var(--b)"></i>B 出口直径</span><b id="db"></b></div>
+<div class="stats"><span>直径比 B / A</span><b id="ratio"></b></div>
+</section>
+<section><h2>着色方式</h2>
+<div id="fields"><button data-key="paint">材料纹理</button><button data-key="stress">等效应力</button><button data-key="damage">损伤</button><button data-key="scale">自然倍率</button><button data-key="volume">体积比 J</button><button data-key="plastic">塑性应变</button></div>
+<div id="legend"><div id="ramp"></div><div class="row" id="marks"></div><div id="paintnote" class="phototext"></div></div>
+<div class="row checks"><label><input type="checkbox" id="mesh">三角网格</label><label><input type="checkbox" id="debris" checked>游离节点</label></div>
+</section>
+<section><h2>本帧数据</h2>
+<div class="stats"><span>峰值等效应力</span><b id="peak"></b></div>
+<div class="stats"><span>失效单元</span><b id="broken"></b></div>
+<div class="stats"><span>游离节点</span><b id="free"></b></div>
+<div class="stats"><span>原后缘出 B</span><b id="distance"></b></div>
+<div class="travel"><div id="progress"></div></div>
+<div id="numbers"></div></section>
+</aside>
+</main>
+<footer>
+<div class="row" id="statsline"><span id="barTitle">峰值等效应力 <span class="secondary"> · 随 B 门钟变化</span></span><span id="duration" class="tiny"></span></div>
+<div id="strip"><canvas id="spark"></canvas><div id="position"></div><input type="range" min="0" step="1" id="seek" aria-label="按已保存的帧选择时刻"></div>
+<div class="actions">
+<div class="trackbuttons"><button class="square" id="first" title="首帧 · Home"><svg class="icon"><path d="M4 4v11m11-11-8 5.5 8 5.5z"/></svg></button><button class="square" id="prev" title="上一帧 · ←"><svg class="icon"><path d="m12 4-6 5.5 6 5.5"/></svg></button><button id="play" title="播放或暂停 · 空格"></button><button class="square" id="next" title="下一帧 · →"><svg class="icon"><path d="m7 4 6 5.5-6 5.5"/></svg></button>
+<select id="rate" aria-label="速度"><option value=".025">0.025×</option><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+<span id="frame" class="num"></span></div>
+<div class="row jump"><button id="front">前端入 A</button><button id="rear">后缘入 A</button><button id="exit">后缘出 B</button><button id="maxstress">应力峰值</button><button id="last">末帧</button></div>
+</div>
+</footer>
+<dialog id="about"><div class="row"><h2>二维钢材与读数</h2><button id="close">关闭</button></div>
+<p><strong>平面应变</strong>　独立求解 x–s 平面内的运动，垂直纸面的自然伸长比为 1。S235 类钢块初始边长 0.88 m，以 3 m/s 正入射，光速为 299792458 m/s。A 门直径从初值连续缩至一半，B 门不动。</p>
+<p><strong>外部实尺</strong>　两端外部按同一米尺显示。喉道内纵坐标取 f x，横坐标沿轴累积 f ds，原点在喉道中点。该图在喉内仅用于过渡，不能按平面距离推断任意两点的固有距离。展开坐标直接显示 s 和 x，门界位于 ±0.09 m。</p>
+<p><strong>单元场</strong>　等效应力、损伤、体积比 J 和等效塑性应变均取自三角单元，整段共用色标。自然倍率取单元重心处的 f 与节点平均 b 的乘积。损伤达到 1 的单元不再承载，图中留空。灰白点是已脱离所有承载单元的节点，可在全景中查看。</p>
+<p><strong>停止条件</strong>　跟踪初始后缘的所有节点，包括脱离的节点。最靠后的一个也越过 B 门外 0.88 m 的虚线时停止。图中圆环标注该节点。后缘事件按钮定位到事件发生后的首个保存时刻，悬停按钮可读事件时间。</p>
+<p><strong>时间轴</strong>　按 B 门钟回放，保存频率 60 Hz，额外的末次断点单独标出。曲线是逐帧最大等效应力。空格切换播放，左右键逐帧，Home 和 End 跳到首尾。双击画面重置取景。</p>
+<p><strong>更新预览</strong>　这是离线快照。双击同目录的「更新二维钢材预览.cmd」可重新读取已保存的数据并打开新快照。</p>
+<p class="tiny" id="source"></p></dialog>
+__FRAMES__
+<script id="data" type="application/json">__SUMMARY__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),text=(id,t)=>el(id).textContent=t,
+ mat=JSON.parse(el('data').textContent),
+ cv=el('plot'),ctx=cv.getContext('2d',{alpha:false}),buf=document.createElement('canvas'),bc=buf.getContext('2d');
+const tc='#55dfcd',oc='#ffc17d',ink='#e1ecf5',muted='#849baa',
+ paints=['#a97550','#f6d29b'];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),round=(x,d=3)=>x.toFixed(d);
+function pressure(x){return x>=1e9?round(x/1e9,3)+' GPa':x>=1e6?round(x/1e6,2)+' MPa':x>=1e3?round(x/1e3,2)+' kPa':round(x,1)+' Pa'}
+let frame=0,field='stress',at=null,geometry=null,playing=false,sequence=0,mode=0,view=0,zoom=1,panS=0,panX=0;
+let W,H,D,scene,layer,pix,hits,drag=null,position=null,request=0,firstTime=0,clockStart=0,span=1;
+let lastIdx=0,peakIdx=0,highest=0,maxPlastic=0,minVol=1,maxVol=1,topology;
+const cache=new Map();
+function fail(e){console.error(e);el('wait').hidden=false;text('wait','二维数据读取失败，请用新版 Edge 或 Chrome 打开。');stop()}
+async function inflate(id){
+ const base=el(id).textContent;
+ let bytes;
+ if(Uint8Array.fromBase64)bytes=Uint8Array.fromBase64(base);
+ else{
+   const b=atob(base);bytes=new Uint8Array(b.length);
+   for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i)
+ }
+ return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+async function meshData(){
+ const data=await inflate('topology'),n=mat.nt;
+ if(data.byteLength!==13*n)throw Error('bad mesh');
+ return {i:new Uint32Array(data,0,n),j:new Uint32Array(data,4*n,n),k:new Uint32Array(data,8*n,n),paint:new Uint8Array(data,12*n,n)}
+}
+async function unpack(idx){
+ const raw=new Uint8Array(await inflate('f'+idx)),V=mat.nv,T=mat.nt,N=3*V+4*T;
+ if(raw.length!==4*N)throw Error('bad frame '+idx);
+ const bytes=new Uint8Array(raw.length);
+ for(let i=0;i<N;i++){
+   bytes[4*i]=raw[i];bytes[4*i+1]=raw[i+N];bytes[4*i+2]=raw[i+2*N];bytes[4*i+3]=raw[i+3*N]
+ }
+ const a=new Float32Array(bytes.buffer),{i,j,k,paint}=await topology;
+ const s=a.subarray(0,V),x=a.subarray(V,2*V),b=a.subarray(2*V,3*V),val=a.subarray(3*V);
+ const live=new Uint8Array(V),damage=val.subarray(T,2*T);
+ for(let t=0;t<T;t++)if(damage[t]<1)live[i[t]]=live[j[t]]=live[k[t]]=1;
+ return {s,x,b,i,j,k,paint,live,damage,stress:val.subarray(0,T),volume:val.subarray(2*T,3*T),plastic:val.subarray(3*T)}
+}
+function get(i){
+ if(!cache.has(i)){
+  cache.set(i,unpack(i));
+  if(cache.size>10)cache.delete(cache.keys().next().value)
+ }
+ return cache.get(i)
+}
+function nearest(t){
+ const fs=mat.frames;
+ let i=fs.findIndex(f=>f.t>=t);
+ return i<0?lastIdx:i&&t-fs[i-1].t<fs[i].t-t?i-1:i;
+}
+async function jump(i){
+ i=clamp(i,0,lastIdx);
+ const ticket=++sequence;
+ try{
+  const result=await get(i);
+  if(ticket!==sequence)return;
+  frame=i;geometry=result;at=mat.frames[frame];
+  el('wait').hidden=true;
+  updateText();draw();
+  if(i<lastIdx)get(i+1).catch(()=>{});
+ }catch(e){fail(e)}
+}
+function pressed(id,val){el(id).setAttribute('aria-pressed',String(val))}
+function tab(id,val){for(const b of el(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===val))}
+function init(){
+ stop();topology=meshData();
+ const fs=mat.frames;lastIdx=fs.length-1;
+ const end=fs[lastIdx];
+ fs.forEach((f,i)=>{if(f.peak>fs[peakIdx].peak)peakIdx=i});
+ highest=fs[peakIdx].peak;maxPlastic=Math.max(...fs.map(f=>f.plastic));
+ minVol=Math.min(...fs.map(f=>f.jmin));maxVol=Math.max(...fs.map(f=>f.jmax));
+ const phase={running:'计算中快照',complete:'已到停止线',stopped:'已停止',error:'已中断'}[mat.phase]||'离线快照';
+ text('stamp','离线快照  '+mat.stamp);
+ text('grid',mat.n+' × '+mat.n+' 网格');text('step','初始格距 '+mat.dx*1000+' mm');
+ text('paintnote','每格初始边长 '+round(mat.side*100/16,1)+' cm');
+ text('duration',phase+'  ·  至 '+round(end.t,5)+' s');
+ el('seek').max=lastIdx;el('seek').style.cursor=lastIdx?'ew-resize':'default';
+ for(let [id,t] of [['front',mat.front],['rear',end.entry],['exit',end.exit],['maxstress',fs[peakIdx].t]]){
+   const button=el(id);
+   button.disabled=t<0||t>end.t+1e-9;
+   button.title=button.disabled?'尚无数据':'B 门钟 '+round(t,7)+' s'
+ }
+ text('source',mat.nv.toLocaleString()+' 个节点，'+mat.nt.toLocaleString()+' 个三角单元。批次 '+mat.source+'。');
+ legend();resize();jump(nearest(.30))
+}
+function fraction(t){return t/(mat.frames[lastIdx].t||1)}
+function updateText(){
+ const f=at,amt=fraction(f.t);
+ el('clock').innerHTML=round(f.t,5)+'<small> s</small>';
+ text('timeA',round(f.ta,5)+' s');text('da',round(f.ls*mat.radius*2)+' m');text('db',round(mat.radius*2)+' m');
+ text('ratio',round(1/f.ls)+' ×');
+ text('badge',f.rear>=mat.target?'已到终点':f.t<mat.front-1.e-9?'入门前':f.exit>=0?'后缘已出 B':f.entry>=0?'后缘已入 A':'穿越中');
+ text('peak',pressure(f.peak));text('broken',f.broken.toLocaleString()+' / '+mat.nt.toLocaleString());
+ text('free',f.free.toLocaleString());
+ const distance=f.rear-mat.half;
+ text('distance',f.exit<0?'尚未通过':round(distance,4)+' m');
+ el('progress').style.width=clamp(100*distance/mat.side,0,100)+'%';
+ text('numbers',f.exit<0?'目标为出 B 后再前进 '+mat.side+' m':f.rear>=mat.target?'已达到停止条件':'距停止线还差 '+round(mat.target-f.rear,4)+' m');
+ text('frame',f.i===null?'末次断点':('帧 '+String(f.i).padStart(3,'0')+' / '+String(mat.frames[lastIdx].i??(lastIdx-1)).padStart(3,'0')));
+ el('seek').value=lastIdx*amt;el('position').style.left=(amt*100)+'%';
+ el('prev').disabled=el('first').disabled=frame===0;
+ el('next').disabled=el('last').disabled=frame===lastIdx;
+}
+function legend(){
+ tab('fields',field);
+ el('ramp').hidden=el('marks').hidden=field==='paint';
+ el('paintnote').hidden=field!=='paint';
+ span=({paint:1,stress:highest,damage:1,scale:1,volume:maxVol-minVol,plastic:maxPlastic})[field];
+ const ticks=field==='stress'?['0',pressure(span/2),pressure(span)]:field==='damage'?['0%','50%','100%']:field==='scale'?['1.0×','1.5×','2.0×']:
+  field==='plastic'?['0',round(span/2,4),round(span,4)]:[round(minVol,4),round((minVol+maxVol)/2,4),round(maxVol,4)];
+ el('marks').innerHTML=ticks.map(t=>'<span>'+t+'</span>').join('');
+}
+const palette=['243875','287bc0','36cfc0','ffdc66','ff8c3b','ff3535'].map(c=>parseInt(c,16));
+function rgba(r,g,b,a=255){return (a<<24)|(Math.min(255,Math.round(b))<<16)|(Math.min(255,Math.round(g))<<8)|Math.min(255,Math.round(r))}
+function shade(c,f=1){const v=parseInt(c.slice(1),16);return rgba(((v>>16)&255)*f,((v>>8)&255)*f,(v&255)*f)}
+const lut=Uint32Array.from({length:512},(_,i)=>{
+ const x=i/511*5,u=Math.min(4,Math.floor(x)),a=palette[u],b=palette[u+1];
+ const channel=j=>((a>>j)&255)*(1-x+u)+((b>>j)&255)*(x-u);
+ return rgba(channel(16),channel(8),channel(0));
+});
+const checker=Uint32Array.from({length:256},(_,k)=>{
+ const x=k>>4,z=k%16;
+ return shade(paints[(x+z)%2],.91+.09*x/15+.035*z/15)
+});
+const color=v=>lut[clamp(Math.round(511*v/(span||1)),0,511)];
+function projection(){
+ // X(s)=integral_0^s f ds. Keep the exterior ruler exact on both ends.
+ const a=mat.half,l=mode?1:at.ls,N=256,h=2*a/N,w=new Float64Array(N+1),u=new Float64Array(N+1);
+ for(let i=0;i<=N;i++){
+   const x=1-i/N;w[i]=l**(x*x*x*(10+x*(-15+6*x)));
+   if(i)u[i]=u[i-1]+h*(w[i-1]+w[i])/2;
+ }
+ const mid=u[N/2];for(let i=0;i<=N;i++)u[i]-=mid;
+ function interpolate(arr,s){let j=(s+a)/h,i=Math.min(N-1,Math.floor(j));return arr[i]+(j-i)*(arr[i+1]-arr[i])}
+ const S=s=>s<=-a?u[0]+l*(s+a):s>=a?u[N]+s-a:interpolate(u,s);
+ const F=s=>s<=-a?l:s>=a?1:interpolate(w,s);
+ function inv(y){
+    if(y<=u[0])return -a+(y-u[0])/l;
+    if(y>=u[N])return a+y-u[N];
+    let i=0,j=N;
+    while(j-i>1){let k=(i+j)>>1;if(u[k]<y)i=k;else j=k}
+    return -a+h*(i+(y-u[i])/(u[j]-u[i]))
+ }
+ const g=geometry;
+ let min=Infinity,max=-Infinity,r=0;
+ if(view!==1){
+   for(let j=0;j<mat.nv;j++){
+     if(!g.live[j]&&view===0)continue;
+     let s=g.s[j];min=Math.min(min,s);max=Math.max(max,s);r=Math.max(r,F(s)*Math.abs(g.x[j]))
+   }
+ }
+ if(view!==0||!Number.isFinite(min)){
+   min=Math.min(min,-mat.half);max=Math.max(max,mat.target);r=Math.max(r,mat.radius)
+ }
+ const left=S(min),right=S(max),cs=view===1?0:(left+right)/2;
+ const hw=view===1?mat.radius*1.12:Math.max(.75,.59*(right-left));
+ const vh=Math.max(.60,(view===0?1.19:1.12)*r);
+ const L=W<500?44:50,R=W-19,T=el('stage').querySelector('.tools').offsetHeight+(W<=790?21:27),B=H-(W<790?34:53),cx=(R+L)/2,cy=(T+B)/2;
+ const scale=zoom*Math.min((R-L)/(2*hw),(B-T)/(2*vh));
+ const start=cx-(cs+panS)*scale,zero=cy+panX*scale;
+ const X=s=>start+scale*S(s),Y=(x,s)=>zero-x*scale*F(s);
+ return {scale,zero,start,inv,S,F,X,Y,L,R,T,B,cs}
+}
+function unitScale(s){
+ const t=clamp((mat.half-s)/(2*mat.half),0,1);return at.ls**(t*t*t*(10+t*(-15+6*t)))
+}
+function renderTriangles(){
+ const g=geometry,{scale,start,zero,X,inv,F,L,R,T,B}=scene,w=buf.width,h=buf.height,n=mat.nt;
+ if(!layer||layer.width!==w||layer.height!==h){
+  layer=bc.createImageData(w,h);pix=new Uint32Array(layer.data.buffer);hits=new Int32Array(w*h)
+ }
+ pix.fill(0);hits.fill(-1);
+ const px=new Float64Array(mat.nv),sc=new Float64Array(w),xf=new Float64Array(w);
+ const lo=Math.ceil(L*D),hi=Math.floor(R*D),bt=Math.floor(B*D),tp=Math.ceil(T*D);
+ for(let i=0;i<mat.nv;i++)px[i]=X(g.s[i])*D;
+ for(let i=lo;i<hi;i++){let s=inv(((i+.5)/D-start)/scale);sc[i]=s;xf[i]=D*scale*F(s)}
+ const paint=field==='paint',scl=field==='scale',base=field==='volume'?minVol:0;
+ for(let k=0;k<n;k++){
+   if(g.damage[k]>=1)continue;
+   let a=g.i[k],b=g.j[k],c=g.k[k],tmp;
+   if(g.s[a]>g.s[b]){tmp=b;b=a;a=tmp}
+   if(g.s[b]>g.s[c]){tmp=c;c=b;b=tmp}
+   if(g.s[a]>g.s[b]){tmp=b;b=a;a=tmp}
+   let from=Math.max(lo,Math.ceil(px[a]-.5)),to=Math.min(hi,Math.ceil(px[c]-.5));
+   if(from>=to)continue;
+   const x0=g.x[a],x1=g.x[b],x2=g.x[c],s0=g.s[a],s1=g.s[b],s2=g.s[c];
+   const m=(x2-x0)/(s2-s0),m1=s1===s0?0:(x1-x0)/(s1-s0),m2=s2===s1?0:(x2-x1)/(s2-s1);
+   const v=paint?checker[g.paint[k]]:scl?color(unitScale((s0+s1+s2)/3)*(g.b[a]+g.b[b]+g.b[c])/3-1):color(g[field][k]-base);
+   for(let i=from;i<to;i++){
+     const s=sc[i],x=x0+m*(s-s0),y=s<s1?x0+m1*(s-s0):x1+m2*(s-s1);
+     let top=Math.max(tp,Math.ceil(D*zero-Math.max(x,y)*xf[i]-.5)),bottom=Math.min(bt,Math.ceil(D*zero-Math.min(x,y)*xf[i]-.5));
+     for(let p=top*w+i,end=bottom*w+i;p<end;p+=w){
+       pix[p]=v;hits[p]=k
+     }
+   }
+ }
+ // The hit buffer already contains the projected triangle boundaries, including
+ // their bends inside the throat. Draw each visible edge just one pixel wide.
+ if(el('mesh').checked){
+   for(let y=tp;y<bt;y++){
+     for(let p=y*w+lo,end=y*w+hi;p<end;p++){
+       if(hits[p]>=0&&(hits[p]!==hits[p-1]||hits[p]!==hits[p-w])){
+         const c=pix[p];
+         pix[p]=0xff000000|((c&0xfefefe)>>>1)
+       }
+     }
+   }
+ }
+ bc.putImageData(layer,0,0);
+ ctx.drawImage(buf,0,0,W,H);
+ if(el('debris').checked&&at.free){
+   ctx.fillStyle='#d6e8f3ca';
+   for(let i=0;i<mat.nv;i++)if(!g.live[i]){
+     const x=px[i]/D,y=scene.Y(g.x[i],g.s[i]);
+     ctx.fillRect(x-1,y-1,2,2)
+   }
+ }
+ const x=px[at.tail]/D,y=scene.Y(g.x[at.tail],at.rear);
+ ctx.beginPath();ctx.arc(x,y,4.5,0,2*Math.PI);
+ ctx.lineWidth=4;ctx.strokeStyle='#142232';ctx.stroke();
+ ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+}
+function line(x,y,u,v,color,width=1,dash=[]){
+ ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.setLineDash([])
+}
+function label(t,x,y,color=muted,align='center',font='12px Consolas,monospace'){
+ ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=font;ctx.fillText(t,x,y)
+}
+function nice(x){let unit=10**Math.floor(Math.log10(x)),y=x/unit;return (y<1.5?1:y<3.5?2:y<7.5?5:10)*unit}
+function draw(){
+ if(!at||W<130||H<150)return;
+ scene=projection();
+ const {L,R,T,B,scale,zero,start,X,F,Y}=scene;
+ const xa=X(-mat.half),xb=X(mat.half),r=mat.radius,ra=F(-mat.half)*r;
+ ctx.setTransform(D,0,0,D,0,0);
+ ctx.fillStyle='#0b121b';ctx.fillRect(0,0,W,H);
+ const sky=ctx.createRadialGradient((L+R)/2,(T+B)/2,0,(L+R)/2,(T+B)/2,Math.max(W,H)*.68);
+ sky.addColorStop(0,'#142431');sky.addColorStop(1,'#0b121b');
+ ctx.fillStyle=sky;ctx.fillRect(L,T,R-L,B-T);
+ const step=nice(85/scale),unit=step*scale,fmt=n=>Math.abs(n)<1e-8?'0':String(+n.toFixed(5));
+ const ix0=Math.ceil(5*(L-start)/unit),ix1=5*(R-start)/unit;
+ const iy0=Math.ceil(5*(zero-B)/unit),iy1=5*(zero-T)/unit;
+ for(let i=ix0;i<=ix1;i++){
+   let x=start+i*unit/5;line(x,T,x,B,i%5?'#9ad7ff0c':'#9ad7ff21');
+   if(i%5===0&&x<R-56&&x>L+16)label(fmt(i*step/5),x,B+16)
+ }
+ for(let i=iy0;i<=iy1;i++){
+   let y=zero-i*unit/5;line(L,y,R,y,i%5?'#9ad7ff0c':'#9ad7ff21');
+   if(i%5===0&&y>T+27)label(fmt(i*step/5),L-9,y,muted,'right')
+ }
+ label('x / m',L-7,T+9,ink,'right');label(mode?'s / m':'ℓ / m',R,B+16,ink,'right');
+ line(L,T,L,B,'#394b5c');line(L,B,R,B,'#394b5c');
+ ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();
+ const tunnel=ctx.createLinearGradient(xa,0,xb,0);
+ tunnel.addColorStop(0,'#47d3c12c');tunnel.addColorStop(.55,'#8cadc211');tunnel.addColorStop(1,'#ffc27726');
+ ctx.fillStyle=tunnel;ctx.beginPath();
+ for(let dir of [1,-1])for(let i=0;i<=80;i++){
+  let s=mat.half*(i/40-1)*dir;
+  let x=X(s),y=Y(r*dir,s);
+  if(i==0&&dir==1)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+ }
+ ctx.closePath();ctx.fill();
+ line(L,zero,R,zero,'#7397ac88',1,[5,6]);line(start,T,start,B,'#acc2d43b',1,[3,4]);
+ const goal=X(mat.target);
+ if(goal>L&&goal<R){
+   line(goal,T,goal,B,'#d4dfe888',1.3,[5,5]);
+   if(goal>xb+160&&goal<R-10){
+     const align=goal<R-113?'left':'right';
+     label('终点  +0.88 m',goal+(align==='left'?7:-7),T+17,'#c2d0dd',align,'12px "Microsoft YaHei UI",sans-serif')
+   }
+ }
+ renderTriangles();
+ function gate(x,rad,c,name,dir){
+   if(x<L||x>R)return;
+   let t=zero-rad*scale,b=zero+rad*scale;
+   if(b<T||t>B)return;
+   line(x,t,x,b,c+'b0',1.4);
+   for(let y of [t,b]){
+     line(x-6,y,x+6,y,c,2.7);
+     ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI);ctx.fillStyle=c;ctx.fill()
+   }
+   const h=Math.max(T+17,t-18),p=x+dir*13;
+   line(x,h,x+dir*10,h,c+'bc',1);
+   let boxX=clamp(dir===1?p:p-64,L+3,R-67);
+   if(dir<0&&boxX>p-64&&xb-13-boxX<64)return;
+   ctx.fillStyle='#0c1520ef';ctx.strokeStyle=c+'66';ctx.lineWidth=1;
+   ctx.beginPath();ctx.roundRect(boxX,h-12,64,24,5);ctx.fill();ctx.stroke();
+   label(name,boxX+32,h,c,'center','600 12px "Microsoft YaHei UI",sans-serif');
+ }
+ gate(xa,ra,tc,'A  入口',-1);gate(xb,r,oc,'B  出口',1);
+ if(W>=520){
+ const mname='S235 钢';
+ const fname=el('fields').querySelector('[data-key='+field+']').textContent;
+ const tag=mname+'   /   '+fname+'   /   '+round(at.t,4)+' s';
+ ctx.font='12px "Microsoft YaHei UI",sans-serif';
+ const tw=ctx.measureText(tag).width+20;
+ ctx.fillStyle='#0a151eed';ctx.strokeStyle='#37505e';ctx.lineWidth=1;
+ ctx.beginPath();ctx.roundRect(L+10,B-36,tw,26,5);ctx.fill();ctx.stroke();
+ label(tag,L+20,B-23,paints[1],'left','12px "Microsoft YaHei UI",sans-serif');
+ }
+ if(xb<L+5||xa>R-5){
+  const left=xb<L+5;
+  label(left?'←  门心 '+round((L-start)/scale,2)+' m':'门心  '+round((start-R)/scale,2)+' m  →',
+      left?L+12:R-12,T+19,'#abbdcc',left?'left':'right','12px "Microsoft YaHei UI",sans-serif')
+ }
+ ctx.restore();
+ if(position&&!drag&&!playing)hover(...position);
+}
+function spark(){
+ const c=el('spark'),b=c.getBoundingClientRect(),w=b.width,h=b.height;
+ c.width=Math.round(w*D);c.height=Math.round(h*D);
+ const p=c.getContext('2d');p.scale(D,D);p.beginPath();
+ const grad=p.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,'#49dbc35b');grad.addColorStop(1,'#49dbc308');
+ const yy=v=>h-10-(h-15)*v/(highest||1);
+ for(let i=0;i<=lastIdx;i++)p.lineTo(w*fraction(mat.frames[i].t),yy(mat.frames[i].peak));
+ p.strokeStyle='#63ccbcae';p.lineWidth=1.3;p.stroke();
+ p.lineTo(w,h-7);p.lineTo(0,h-7);p.closePath();p.fillStyle=grad;p.fill();
+ p.fillStyle='#43586c';p.fillRect(0,h-8,w,3);
+ for(let [t,col] of [[mat.front,tc],[mat.frames[lastIdx].entry,tc],[mat.frames[lastIdx].exit,oc]]){
+   if(t<0)continue;
+   const x=w*fraction(t);p.fillStyle=col;p.fillRect(x-1,6,2,h-10)
+ }
+}
+function resize(){
+ const size=cv.getBoundingClientRect();W=size.width;H=size.height;
+ D=Math.min(2,window.devicePixelRatio||1);
+ cv.width=buf.width=Math.round(W*D);cv.height=buf.height=Math.round(H*D);
+ spark();draw()
+}
+function hover(x,y){
+ const tip=el('tip');tip.hidden=true;
+ if(!at||playing||!hits||!scene)return;
+ const {L,R,T,B,scale,start,zero,inv,F}=scene;
+ if(x<L||x>=R||y<T||y>B)return;
+ const k=hits[Math.floor(y*D)*buf.width+Math.floor(x*D)];
+ if(!(k>=0))return;
+ const s=inv((x-start)/scale),u=(zero-y)/(scale*F(s)),g=geometry;
+ const make=(a,b)=>'<div class="row">'+a+'<b>'+b+'</b></div>';
+ const b=unitScale((g.s[g.i[k]]+g.s[g.j[k]]+g.s[g.k[k]])/3)*(g.b[g.i[k]]+g.b[g.j[k]]+g.b[g.k[k]])/3;
+ tip.innerHTML='<strong>'+(s<-mat.half?'A 端外部':s>mat.half?'B 端外部':'喉道内')+' · 单元 '+k+'</strong>'+
+  make('s / x',round(s)+' / '+round(u))+
+  make('自然倍率',round(b,4)+' ×')+make('等效应力',pressure(g.stress[k]))+
+  make('损伤',round(g.damage[k]*100,2)+'%')+make('体积比 J',round(g.volume[k],5))+
+  make('塑性应变',round(g.plastic[k],6));
+ tip.hidden=false;
+ tip.style.left=(x+tip.offsetWidth+24>W?Math.max(5,x-tip.offsetWidth-14):x+14)+'px';
+ tip.style.top=Math.min(Math.max(6,y-14),H-tip.offsetHeight-6)+'px'
+}
+function stop(){
+ playing=false;cancelAnimationFrame(request);
+ el('play').innerHTML='<svg class="icon"><path fill="currentColor" d="M5 3l11 6.5L5 16z"/></svg>';el('play').setAttribute('aria-label','播放')
+}
+async function tick(ms){
+ if(!playing)return;
+ const t=clockStart+(ms-firstTime)*.001*Number(el('rate').value);
+ let j=frame;
+ while(j<lastIdx&&mat.frames[j+1].t<=t+.000001)j++;
+ if(j!==frame){
+   await jump(j);
+   if(!playing)return
+ }
+ if(t>=mat.frames[lastIdx].t){stop();return}
+ request=requestAnimationFrame(tick)
+}
+async function play(){
+ if(playing){stop();return}
+ if(!at)return;
+ if(frame===lastIdx)await jump(0);
+ playing=true;el('tip').hidden=true;el('play').setAttribute('aria-label','暂停');
+ el('play').innerHTML='<svg class="icon"><path fill="currentColor" d="M5 3h2v13H5zM12 3h2v13h-2z"/></svg>';
+ firstTime=performance.now();clockStart=at.t;request=requestAnimationFrame(tick)
+}
+function go(i){stop();jump(i)}
+function setProjection(m){
+ mode=m;pressed('physical',m===0);pressed('common',m===1);panS=panX=0;draw()
+}
+function setView(v){
+ view=v;pressed('follow',v===0);pressed('center',v===1);pressed('all',v===2);
+ if(v===2)el('debris').checked=true;
+ panS=panX=0;zoom=1;draw()
+}
+function magnify(k,x,y){
+ if(!scene)return;
+ const old=zoom,newZoom=clamp(zoom*k,.1,25);
+ if(x!==undefined){
+   const {L,R,T,B,scale}=scene;
+   panS+=(x-(L+R)*.5)*(1-old/newZoom)/scale;panX-=(y-(T+B)*.5)*(1-old/newZoom)/scale
+ }
+ zoom=newZoom;draw()
+}
+el('fields').onclick=e=>{const btn=e.target.closest('button');if(btn&&!btn.disabled){field=btn.dataset.key;legend();draw()}};
+el('mesh').onchange=el('debris').onchange=draw;
+el('physical').onclick=()=>setProjection(0);el('common').onclick=()=>setProjection(1);
+el('follow').onclick=()=>setView(0);el('center').onclick=()=>setView(1);el('all').onclick=()=>setView(2);
+el('less').onclick=()=>magnify(1/1.3);el('more').onclick=()=>magnify(1.3);
+el('reset').onclick=()=>setView(0);
+el('help').onclick=()=>{stop();el('about').showModal()};
+el('close').onclick=()=>el('about').close();
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+el('play').onclick=play;el('first').onclick=()=>go(0);el('last').onclick=()=>go(lastIdx);
+el('prev').onclick=()=>go(frame-1);el('next').onclick=()=>go(frame+1);
+el('front').onclick=()=>go(nearest(mat.front));el('rear').onclick=()=>go(mat.frames.findIndex(f=>f.entry>=0));
+el('exit').onclick=()=>go(mat.frames.findIndex(f=>f.exit>=0));
+el('maxstress').onclick=()=>go(peakIdx);
+el('rate').onchange=()=>{if(playing){firstTime=performance.now();clockStart=at.t}el('rate').blur()};
+el('seek').step='any';
+el('seek').oninput=e=>go(nearest(Number(e.target.value)*mat.frames[lastIdx].t/(lastIdx||1)));
+el('seek').onpointerdown=stop;
+window.addEventListener('keydown',e=>{
+ if(el('about').open||(e.target.nodeName==='SELECT'&&e.code!=='Space')||e.ctrlKey||e.altKey||e.metaKey)return;
+ const act={Space:play,ArrowLeft:()=>go(frame-1),ArrowRight:()=>go(frame+1),Home:()=>go(0),End:()=>go(lastIdx)}[e.code];
+ if(act){e.preventDefault();act()}
+});
+cv.onpointermove=e=>{
+ position=[e.offsetX,e.offsetY];
+ if(drag){
+  panS=drag.s-(e.clientX-drag.x)/scene.scale;panX=drag.u+(e.clientY-drag.y)/scene.scale;
+  draw()
+ }else hover(...position)
+};
+cv.onpointerleave=()=>{position=null;el('tip').hidden=true};
+cv.onpointerdown=e=>{
+ cv.setPointerCapture(e.pointerId);drag={s:panS,u:panX,x:e.clientX,y:e.clientY};
+ cv.style.cursor='grabbing';el('tip').hidden=true
+};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null;cv.style.cursor='crosshair'};
+cv.onwheel=e=>{e.preventDefault();magnify(Math.exp(-.0012*e.deltaY),e.offsetX,e.offsetY)};
+cv.ondblclick=()=>setView(0);
+new ResizeObserver(resize).observe(el('stage'));
+new ResizeObserver(spark).observe(el('strip'));
+init();
+</script></body></html>

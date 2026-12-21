@@ -1,0 +1,22 @@
+const path=require('path'),assert=require('assert'),{pathToFileURL}=require('url');
+const {chromium}=require(path.join(path.dirname(process.execPath),'../node_modules/playwright'));
+(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{
+ const page=await browser.newPage({viewport:{width:1280,height:720}});
+ await page.goto(pathToFileURL(path.join(__dirname,'../portal_embedding_studio.html')).href);
+ await page.locator('#file').setInputFiles(path.join(__dirname,'../examples/embedding-construction-test.json'));
+ await page.waitForFunction(()=>portalEmbedding.getStatus().total===40);
+ assert(await page.locator('#handoff').isDisabled());
+ await page.locator('#seek').evaluate(e=>{e.value='23';e.dispatchEvent(new Event('input'))});
+ assert(Math.abs(await page.evaluate(()=>portalEmbedding.getStatus().time)-23)<1e-6);
+ await page.locator('#frameBack').click();
+ assert(Math.abs(await page.evaluate(()=>portalEmbedding.getStatus().time)-(23-1/60))<1e-6);
+ await page.locator('#clean').click();assert(await page.locator('body').evaluate(e=>e.classList.contains('clean')));
+ await page.keyboard.press('Escape');assert(!await page.locator('body').evaluate(e=>e.classList.contains('clean')));
+ await page.locator('#play').click();await page.waitForFunction(()=>portalEmbedding.getStatus().time>23.05);
+ await page.locator('#play').click();assert(!await page.evaluate(()=>portalEmbedding.getStatus().playing));
+ const result=await page.evaluate(async()=>{const timer=setInterval(()=>{if(portalEmbedding.getStatus().exporting){portalEmbedding.cancelExport();clearInterval(timer);}},1);try{await portalEmbedding.exportVideo({start:0,end:40,width:320,height:180,download:false});return 'not cancelled';}catch(e){if(portalEmbedding.getStatus().exporting)throw Error('export state stuck');return e.message;}finally{clearInterval(timer);}});
+ assert.equal(result,'导出已取消');
+ await page.locator('#reset').click();await page.waitForFunction(()=>portalEmbedding.document().shots.length===16);
+ assert(!await page.locator('#handoff').isDisabled());
+ console.log('PASS: file import, seek, frame step, clean mode, playback, export cancellation and restore');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

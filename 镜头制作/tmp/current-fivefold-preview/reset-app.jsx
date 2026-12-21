@@ -1,0 +1,1 @@
+(function(){var p=app.project,s=p.activeSequence;if(!s || s.name!=='传送门')throw Error('wrong sequence');s.setInPoint(0);s.setOutPoint(2240+55/60);s.setPlayerPosition('69947937366993');var v=p.save();if(v!==true&&v!==0)throw Error('save');p.closeDocument(0,0);return 'closed';})()

@@ -1,0 +1,2 @@
+from pathlib import Path
+p=Path('tmp/chapter-six-blue-end/userbuild.py');s=p.read_text('utf-8-sig').replace('rems=[.01,.001,.0001,.00003,.00001,.000003,.000001,.0000003,.0000001,.00000003,.00000001]','rems=[8e-9,6e-9,4e-9,3e-9,2e-9,1e-9,6e-10,3e-10,1e-10,3e-11,1e-11]').replace("write_scene(rows,'compare')","write_scene(rows,'compare2')");exec(compile(s,str(p),'exec'),{'__file__':str(p),'__name__':'__main__'})

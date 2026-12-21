@@ -1,0 +1,11 @@
+{
+  "resolution": [
+    320,
+    240
+  ],
+  "case": "rel_center, t=6, Y section, stress",
+  "maxChannelError": 0.04956245422363281,
+  "meanMaxChannelError": 1.4378315427165944e-05,
+  "pixelsOver2of255": 7,
+  "fractionOver2of255": 9.114583333333334e-05
+}

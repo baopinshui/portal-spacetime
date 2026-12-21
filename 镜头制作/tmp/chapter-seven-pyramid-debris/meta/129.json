@@ -1,0 +1,1 @@
+{"file": "interval-00129.atlas.gz", "bytes": 6532959, "sha256": "559c69cf86b2882ccbf182e956ac571986aa0411831c3624f1eb03bcebf6dd7d", "start": 3.5, "end": 3.6, "roots": [0, 16383, -1, -1, -1], "prisms": 83504, "displayedNodes": 369, "stride": 32}

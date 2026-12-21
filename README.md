@@ -1,31 +1,22 @@
-# 传送门 V3.3 与视频生成程序
+# 传送门时空 · Portal Spacetime
 
-本仓库保存 2026 年 12 月 6 日的 V3.3、四份解析文稿，以及截至第六节 B 门双侧入射镜头的制作程序。
+[在线模拟器](https://baopinsui-portal-v33.brainy-rhino-3764.chatgpt.site) · [原始计算数据](https://github.com/baopinshui/portal-spacetime/releases) · [数据下载说明](计算结果/README.md)
 
-## V3.3 和解析文稿
+在浏览器中追踪穿过传送门的测地线。可以改变门户的尺寸、运动与拼接方式，观察光路、频移、时钟和物体穿越的过程。
 
-主程序是 [portal_realtime_v3_3.html](portal_realtime_v3_3.html)。Windows 本地启动方式见 [START-HERE.txt](START-HERE.txt)。构建入口为 `node proper-portal/build.cjs`。
-
-- [构造解释](构造解释.md)
-- [当前传送门度规的对称形式](当前传送门度规_对称形式.md)
-- [非惯性门性质](非惯性门性质.md)
-- [新度规下的临界入射重算](非惯性门临界入射_新度规重算.md)
-
-## 镜头制作
-
-| 目录 | 内容 |
+| 目录 | 从这里开始 |
 | --- | --- |
-| [tmp](tmp) | 按镜头、修订版本归档的场景、动画、相机轨迹、渲染、合成、编码和 Premiere 剪辑脚本 |
-| [剪辑/分镜](剪辑/分镜) · [剪辑/场景模板](剪辑/场景模板) | 分镜配置、公式动画、绿板桌面和光学材质 |
-| [rebuild-11](rebuild-11) · [视频输出](视频输出) | 离线物理场景的计算程序、镜头配置及导出脚本 |
-| [system-temp](system-temp) | 原制作环境中保存在 Windows 临时目录的项目脚本和配置 |
+| [实时渲染](实时渲染/) | 下载并打开 [v3.3 单文件](实时渲染/portal_realtime_v3_3.html)，在顶栏选择中文或 English。需要支持 WebGL 2 的浏览器。 |
+| [时空构造与性质](时空构造与性质/) | [构造解释](时空构造与性质/构造解释.md) · [度规的对称形式](时空构造与性质/当前传送门度规_对称形式.md) · [非惯性门性质](时空构造与性质/非惯性门性质.md) |
+| [弹性介质](弹性介质/) | [凝胶和钢材](弹性介质/offline-rim/README.txt) · [Weyl 介质模拟](弹性介质/offline-weyl/README.md) · [钢材参考计算](弹性介质/offline-steel/README.txt) |
+| [数值相对论](数值相对论/) | [三维非线性时空与双弹性材料求解器](数值相对论/portal_nr/README.md) |
+| [计算结果](计算结果/) | 分卷索引、校验与按目录下载工具。无需下载全部数据即可运行实时版。 |
+| [镜头制作](镜头制作/) | 讲稿、分镜、场景模板、渲染与剪辑脚本。仓库不包含视频文件。 |
 
-最近的镜头在 [tmp/chapter-six-b-fork](tmp/chapter-six-b-fork)。从仓库根目录运行以下命令，可以用已有场景在本机 Chrome 中渲染几张 1080p 对照帧。输出位于该镜头目录的 `sample` 子目录。
+## 构建与运行
 
-```powershell
-node tmp/chapter-six-b-fork/render.cjs sample --frames=0,440,658,812,1258
-```
+在根目录用 Node.js 和 Python 3 执行 `node 实时渲染/proper-portal/build.cjs`，生成 `实时渲染/portal_realtime_v3_3.html`。正常使用请直接打开 HTML。Windows 的本地 Vulkan 兼容启动器会关闭该浏览器实例的沙箱，仅用于可信的本地页面。
 
-原项目根目录是 `D:\传送门`。复现旧镜头时，查看对应脚本使用的绝对路径、前一镜帧和输入文件。部分镜头还读取外来原片、Premiere 工程或单独存放的离线物理数据。这里保存的是制作源文件，尚未对全片做从零恢复测试。
+[Weyl 3+1D](实时渲染/Weyl-3+1D.html) 也位于实时渲染目录。
 
-第五节缠绕镜头的生成脚本还会读取根目录中的 `portal_realtime_dynamic_v4.html` 和 `dynamic-lab/model.js`。需要将成片接入 Premiere 的 JSX 脚本使用本机 Adobe ExtendScript 调试组件。
+[早期动态构造](实时渲染/portal_realtime_dynamic_legacy.html) 独立于 v3.3。历史镜头脚本中仍有原制作机路径、外置盘路径及对前一镜素材的依赖。离线求解器的 Python、GPU 与编译环境见各模块说明。

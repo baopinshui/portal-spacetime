@@ -1,0 +1,414 @@
+{
+  "stock": [
+    {
+      "id": "loopClock",
+      "name": "循环时钟 · 0.8c",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0.8
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.44,
+        0.44,
+        0.44
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        1,
+        0.807843137254902,
+        0.4
+      ],
+      "style": 0,
+      "loopPair": 1
+    },
+    {
+      "id": "clock1",
+      "name": "时钟 1",
+      "type": "clock",
+      "chart": 0,
+      "position": [
+        0,
+        2.0818523086232723,
+        -4.962
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.04,
+        1.04,
+        1.04
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.8666666666666667,
+        0.8274509803921568,
+        0.16470588235294117
+      ],
+      "style": 0
+    },
+    {
+      "id": "sphere1",
+      "name": "条纹球 · 橙",
+      "type": "sphere",
+      "chart": 0,
+      "position": [
+        13.024948657350173,
+        3.5937046172465448,
+        -16.71477044715574
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.56,
+        1.56,
+        1.56
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.9372549019607843,
+        0.28627450980392155,
+        0.16470588235294117
+      ],
+      "style": 1
+    },
+    {
+      "id": "sphere2",
+      "name": "条纹球 · 蓝",
+      "type": "sphere",
+      "chart": 0,
+      "position": [
+        -13.27,
+        1.6,
+        -7.6899999999999995
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.13333333333333333,
+        0.7490196078431373,
+        0.8784313725490196
+      ],
+      "style": 1
+    },
+    {
+      "id": "sphere3",
+      "name": "球 · 洋红",
+      "type": "sphere",
+      "chart": 0,
+      "position": [
+        12.59990762320316,
+        2.9137046172465446,
+        -23.60457016262579
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.88,
+        0.88,
+        0.88
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.8941176470588236,
+        0.25882352941176473,
+        0.6784313725490196
+      ],
+      "style": 0
+    },
+    {
+      "id": "box1",
+      "name": "立柱 · 绿",
+      "type": "box",
+      "chart": 0,
+      "position": [
+        -3.2699999999999996,
+        -1.0899999999999999,
+        -5.49
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.1,
+        2.2,
+        1.1
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.19607843137254902,
+        0.8470588235294118,
+        0.39215686274509803
+      ],
+      "style": 0
+    },
+    {
+      "id": "box2",
+      "name": "立柱 · 紫",
+      "type": "box",
+      "chart": 0,
+      "position": [
+        20.283621800773403,
+        5.233704617246545,
+        -18.712685409546868
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.2,
+        3.2,
+        1.2
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.4117647058823529,
+        0.32941176470588235,
+        0.9098039215686274
+      ],
+      "style": 0
+    },
+    {
+      "id": "platformB",
+      "name": "门 B 长方体底座",
+      "type": "box",
+      "chart": 0,
+      "position": [
+        13.096114582047552,
+        -0.6281476913767277,
+        -15.94468252284971
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        10.366225163404142,
+        2.6618523086232724,
+        10.928593305582037
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.5529411764705883,
+        0.4745098039215686,
+        0.6784313725490196
+      ],
+      "style": 0,
+      "fixed": true
+    },
+    {
+      "id": "ground",
+      "name": "四象限地板",
+      "type": "plane",
+      "chart": 0,
+      "position": [
+        0,
+        -3.29,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        1.5,
+        1,
+        1
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        1,
+        1,
+        1
+      ],
+      "style": 0
+    },
+    {
+      "id": "axisx",
+      "name": "X 轴箭头",
+      "type": "arrow",
+      "chart": 0,
+      "position": [
+        3,
+        -2.89,
+        0
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        90,
+        0,
+        0
+      ],
+      "size": [
+        0.32,
+        0.32,
+        2.8
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.9372549019607843,
+        0.28627450980392155,
+        0.16470588235294117
+      ],
+      "style": 0
+    },
+    {
+      "id": "axisz",
+      "name": "Z 轴箭头",
+      "type": "arrow",
+      "chart": 0,
+      "position": [
+        0,
+        -2.89,
+        3
+      ],
+      "velocity": [
+        0,
+        0,
+        0
+      ],
+      "angles": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        0.32,
+        0.32,
+        2.8
+      ],
+      "time": 0,
+      "proper": 0,
+      "color": [
+        0.8666666666666667,
+        0.8274509803921568,
+        0.16470588235294117
+      ],
+      "style": 0
+    }
+  ],
+  "stats": {
+    "shiftDisplayLimit": 2,
+    "shiftBWLimit": 64,
+    "shiftTraceLimit": 4096,
+    "shiftCutoff": true,
+    "shiftTraceEnabled": false,
+    "clockShift": true,
+    "transferEnabled": false,
+    "lightSpeed": 299792458,
+    "fov": 84.4,
+    "scale": 1,
+    "timeScale": 1,
+    "keySmoothing": 0.18,
+    "mouseSmoothing": 0.12,
+    "rayMode": 0,
+    "rayMix": 0,
+    "rayTransition": 1,
+    "brakeDuration": 1,
+    "diagramPair": "nearest",
+    "step": 0.08,
+    "budget": 1280,
+    "tint": false,
+    "doppler": true,
+    "colorShift": true,
+    "brightnessMin": 0.25,
+    "brightnessMax": 4,
+    "fogDistance": 0,
+    "debug": 0,
+    "exposure": 1.5,
+    "dynamicScale": 1,
+    "transferScale": 0.125,
+    "transferTolerance": 0.65
+  },
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)"
+}

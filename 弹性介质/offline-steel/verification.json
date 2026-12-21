@@ -1,0 +1,34 @@
+{
+  "stage": "validated_cpu_reference",
+  "production_ready": false,
+  "sources": {
+    "offline-rim\\core.h": "f72d8d36a4fe8d2e4d5e9d6af48aa461aa0346b8dcc5f6b8705543cb045ac4a4",
+    "offline-rim\\initial.py": "23e7e38e1115729a92999207b24b99673032991f18b2004744ff0244c00d7c1d",
+    "offline-rim\\model.py": "8a2b050c840d4dbf9e5925d7384848404c69e372adaeca17966f9ea806e5da9c",
+    "offline-steel\\backend.py": "71ccd3b3c5d11f5dd640b8bf46783db0bd0da3a443552f70e9724ba41ff41a19",
+    "offline-steel\\implicit.py": "4292fc5968d1bb1265b94553f656e2f4f87f1a8c5aec0876651c0aafa037752e",
+    "offline-steel\\native.cpp": "a440b5a90e7babe8f0354b6a796f92dc9b71b379787d3f06076730890e29a9b9",
+    "offline-steel\\pullback.h": "24c7552bf1a85083015f9406d9bff01e21e90a7dc4fb45975ccee784ffc94749",
+    "offline-steel\\run_reference.py": "2f4353d69ec7fd3fd2a5fd569cad009c710b05c489fcd07e5dfbac97f6dc4c3e",
+    "offline-steel\\steel_reference.dll": "450a446997c752347b8b088e31b8b87698ea18a980d1feac8861fa4d5505bc23",
+    "offline-steel\\validate.py": "5e265918892f80865904fd6c8b9cccedddc838fa588fe757789f642ebb318ffe"
+  },
+  "scientific_checks_passed": [
+    "material",
+    "steel_free_translation",
+    "new_metric_free_geodesic",
+    "stiff_oscillator_stability_is_not_accuracy",
+    "failure_rollback",
+    "steel_fem_eigenmode",
+    "curved_material_force_potential_gradient_relative_error",
+    "steel_rim_time_refinement",
+    "other_directions_small_reference",
+    "checkpoint_resume_bitwise_equal",
+    "initial_chart_volume_spatial_refinement",
+    "wall_seconds"
+  ],
+  "cli_resume_steps": 40,
+  "energy_failure_retained_exact_initial_state": true,
+  "original_gel_checkpoint_sources_unchanged": true,
+  "gpu_production_benchmark_performed": false
+}

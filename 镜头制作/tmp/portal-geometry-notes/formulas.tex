@@ -1,0 +1,1247 @@
+\documentclass[UTF8,10pt,fontset=fandol]{ctexart}
+\usepackage[paperwidth=176mm,paperheight=260mm,left=13mm,right=13mm,top=12mm,bottom=15mm]{geometry}
+\usepackage{amsmath,amssymb,bm,mathtools}
+\newsavebox{\checkeq}
+\begin{document}
+\setbox0=\hbox{$\displaystyle \mathsf M_\sigma=\lambda_\sigma\mathsf E_\sigma,\qquad
+\mathsf K_\sigma=\mathsf M_\sigma^{-1}\partial_\tau\mathsf M_\sigma
+=\mathsf E_\sigma^{-1}\partial_\tau\mathsf E_\sigma+
+  (\partial_\tau\ln\lambda_\sigma)I_4 .$}\typeout{EQ-1 WIDTH=\the\wd0}
+\noindent\textbf{1}\[\displaystyle \mathsf M_\sigma=\lambda_\sigma\mathsf E_\sigma,\qquad
+\mathsf K_\sigma=\mathsf M_\sigma^{-1}\partial_\tau\mathsf M_\sigma
+=\mathsf E_\sigma^{-1}\partial_\tau\mathsf E_\sigma+
+  (\partial_\tau\ln\lambda_\sigma)I_4 .\]
+\setbox0=\hbox{$\displaystyle \mathcal Y(l,s)=\big(\mathbf p(l)+b(s)\mathbf n(l),z_4(s)\big),
+\qquad b'(s)^2+z_4'(s)^2=1 .$}\typeout{EQ-2 WIDTH=\the\wd0}
+\noindent\textbf{2}\[\displaystyle \mathcal Y(l,s)=\big(\mathbf p(l)+b(s)\mathbf n(l),z_4(s)\big),
+\qquad b'(s)^2+z_4'(s)^2=1 .\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+d\ell^2&=ds^2+[1-\kappa(l)b(s)]^2dl^2,\\
+K&=-\frac{\partial_s^2(1-\kappa b)}{1-\kappa b}
+  =\frac{\kappa(l)b''(s)}{1-\kappa(l)b(s)} .
+\end{aligned}$}\typeout{EQ-3 WIDTH=\the\wd0}
+\noindent\textbf{3}\[\displaystyle \begin{aligned}
+d\ell^2&=ds^2+[1-\kappa(l)b(s)]^2dl^2,\\
+K&=-\frac{\partial_s^2(1-\kappa b)}{1-\kappa b}
+  =\frac{\kappa(l)b''(s)}{1-\kappa(l)b(s)} .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle L=\frac{\pi h}{2},\qquad -L\le s\le L,\qquad
+b(s)=a-h\cos(s/h),\quad z_4(s)=h\sin(s/h).$}\typeout{EQ-4 WIDTH=\the\wd0}
+\noindent\textbf{4}\[\displaystyle L=\frac{\pi h}{2},\qquad -L\le s\le L,\qquad
+b(s)=a-h\cos(s/h),\quad z_4(s)=h\sin(s/h).\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\text{正面}\quad &(u,v,\varepsilon b(s),z_4(s)),
+             &&u^2+v^2\le R^2,\\
+\text{门框}\quad &(r\mathbf e_r+b\sin\theta\,\mathbf e_z,z_4(s)),
+             &&|\theta|\le\pi/2 .
+\end{aligned}$}\typeout{EQ-5 WIDTH=\the\wd0}
+\noindent\textbf{5}\[\displaystyle \begin{aligned}
+\text{正面}\quad &(u,v,\varepsilon b(s),z_4(s)),
+             &&u^2+v^2\le R^2,\\
+\text{门框}\quad &(r\mathbf e_r+b\sin\theta\,\mathbf e_z,z_4(s)),
+             &&|\theta|\le\pi/2 .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+\gamma_{\rm face}&=du^2+dv^2+ds^2,\\
+\gamma_{\rm rim}&=ds^2+b^2d\theta^2+r^2d\phi^2 .
+\end{aligned}}$}\typeout{EQ-6 WIDTH=\the\wd0}
+\noindent\textbf{6}\[\displaystyle \boxed{\begin{aligned}
+\gamma_{\rm face}&=du^2+dv^2+ds^2,\\
+\gamma_{\rm rim}&=ds^2+b^2d\theta^2+r^2d\phi^2 .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle g_{\rm in}=-d\tau^2+\gamma .$}\typeout{EQ-7 WIDTH=\the\wd0}
+\noindent\textbf{7}\[\displaystyle g_{\rm in}=-d\tau^2+\gamma .\]
+\setbox0=\hbox{$\displaystyle X_\sigma=P_\sigma+E_{\sigma0}\tau+E_\sigma\mathbf y_\sigma,
+\qquad
+\eta(dX_\sigma,dX_\sigma)=-d\tau^2+|d\mathbf y_\sigma|^2 .$}\typeout{EQ-8 WIDTH=\the\wd0}
+\noindent\textbf{8}\[\displaystyle X_\sigma=P_\sigma+E_{\sigma0}\tau+E_\sigma\mathbf y_\sigma,
+\qquad
+\eta(dX_\sigma,dX_\sigma)=-d\tau^2+|d\mathbf y_\sigma|^2 .\]
+\setbox0=\hbox{$\displaystyle \Delta\tau=\frac{2L p^\tau}{|p^s|},\qquad
+(\Delta u,\Delta v)=\frac{2L}{|p^s|}(p^u,p^v).$}\typeout{EQ-9 WIDTH=\the\wd0}
+\noindent\textbf{9}\[\displaystyle \Delta\tau=\frac{2L p^\tau}{|p^s|},\qquad
+(\Delta u,\Delta v)=\frac{2L}{|p^s|}(p^u,p^v).\]
+\setbox0=\hbox{$\displaystyle \mathsf E_\sigma=(E_{\sigma0},\,E_\sigma J_\sigma^{-1}),\qquad
+\Lambda_{BA}=\mathsf E_+\mathsf E_-^{-1}.$}\typeout{EQ-10 WIDTH=\the\wd0}
+\noindent\textbf{10}\[\displaystyle \mathsf E_\sigma=(E_{\sigma0},\,E_\sigma J_\sigma^{-1}),\qquad
+\Lambda_{BA}=\mathsf E_+\mathsf E_-^{-1}.\]
+\setbox0=\hbox{$\displaystyle V_B=\Lambda_{BA}V_A,\qquad
+\Lambda_{BA}^{\mathsf T}\eta\Lambda_{BA}=\eta .$}\typeout{EQ-11 WIDTH=\the\wd0}
+\noindent\textbf{11}\[\displaystyle V_B=\Lambda_{BA}V_A,\qquad
+\Lambda_{BA}^{\mathsf T}\eta\Lambda_{BA}=\eta .\]
+\setbox0=\hbox{$\displaystyle \dot E_0=E\mathbf a,\qquad
+\dot E_i=a^i E_0+E(\boldsymbol\omega\times\mathbf e_i).$}\typeout{EQ-12 WIDTH=\the\wd0}
+\noindent\textbf{12}\[\displaystyle \dot E_0=E\mathbf a,\qquad
+\dot E_i=a^i E_0+E(\boldsymbol\omega\times\mathbf e_i).\]
+\setbox0=\hbox{$\displaystyle dX=E_0(1+\mathbf a\cdot\mathbf y)d\tau
+   +E\big[d\mathbf y+(\boldsymbol\omega\times\mathbf y)d\tau\big].$}\typeout{EQ-13 WIDTH=\the\wd0}
+\noindent\textbf{13}\[\displaystyle dX=E_0(1+\mathbf a\cdot\mathbf y)d\tau
+   +E\big[d\mathbf y+(\boldsymbol\omega\times\mathbf y)d\tau\big].\]
+\setbox0=\hbox{$\displaystyle \boxed{
+g_{\rm ext}=-(1+\mathbf a\cdot\mathbf y)^2d\tau^2
+ +\big|d\mathbf y+(\boldsymbol\omega\times\mathbf y)d\tau\big|^2 .
+}$}\typeout{EQ-14 WIDTH=\the\wd0}
+\noindent\textbf{14}\[\displaystyle \boxed{
+g_{\rm ext}=-(1+\mathbf a\cdot\mathbf y)^2d\tau^2
+ +\big|d\mathbf y+(\boldsymbol\omega\times\mathbf y)d\tau\big|^2 .
+}\]
+\setbox0=\hbox{$\displaystyle \frac{d\tau_{\mathbf y}}{d\tau}
+=\sqrt{(1+\mathbf a\cdot\mathbf y)^2-|\boldsymbol\omega\times\mathbf y|^2}.$}\typeout{EQ-15 WIDTH=\the\wd0}
+\noindent\textbf{15}\[\displaystyle \frac{d\tau_{\mathbf y}}{d\tau}
+=\sqrt{(1+\mathbf a\cdot\mathbf y)^2-|\boldsymbol\omega\times\mathbf y|^2}.\]
+\setbox0=\hbox{$\displaystyle \partial_\tau\mathsf F=\mathsf F G,\qquad
+G=\mathsf F^{-1}\partial_\tau\mathsf F,\qquad
+G^{\mathsf T}\eta+\eta G=0 .$}\typeout{EQ-16 WIDTH=\the\wd0}
+\noindent\textbf{16}\[\displaystyle \partial_\tau\mathsf F=\mathsf F G,\qquad
+G=\mathsf F^{-1}\partial_\tau\mathsf F,\qquad
+G^{\mathsf T}\eta+\eta G=0 .\]
+\setbox0=\hbox{$\displaystyle G(\mathbf a,\boldsymbol\omega)
+\begin{pmatrix}t\\ \mathbf x\end{pmatrix}
+=\begin{pmatrix}
+\mathbf a\cdot\mathbf x\\ t\mathbf a+\boldsymbol\omega\times\mathbf x
+\end{pmatrix}.$}\typeout{EQ-17 WIDTH=\the\wd0}
+\noindent\textbf{17}\[\displaystyle G(\mathbf a,\boldsymbol\omega)
+\begin{pmatrix}t\\ \mathbf x\end{pmatrix}
+=\begin{pmatrix}
+\mathbf a\cdot\mathbf x\\ t\mathbf a+\boldsymbol\omega\times\mathbf x
+\end{pmatrix}.\]
+\setbox0=\hbox{$\displaystyle \mathbf A_\sigma=J_\sigma\mathbf a_\sigma,\qquad
+\boldsymbol\Omega_\sigma=\det(J_\sigma)J_\sigma\boldsymbol\omega_\sigma .$}\typeout{EQ-18 WIDTH=\the\wd0}
+\noindent\textbf{18}\[\displaystyle \mathbf A_\sigma=J_\sigma\mathbf a_\sigma,\qquad
+\boldsymbol\Omega_\sigma=\det(J_\sigma)J_\sigma\boldsymbol\omega_\sigma .\]
+\setbox0=\hbox{$\displaystyle \boxed{
+Q(s)=\underbrace{\frac{Q_++Q_-}{2}}_{\text{共同部分}}
++\underbrace{\chi(s/L)\frac{Q_+-Q_-}{2}}_{\text{差异部分}} .
+}$}\typeout{EQ-19 WIDTH=\the\wd0}
+\noindent\textbf{19}\[\displaystyle \boxed{
+Q(s)=\underbrace{\frac{Q_++Q_-}{2}}_{\text{共同部分}}
++\underbrace{\chi(s/L)\frac{Q_+-Q_-}{2}}_{\text{差异部分}} .
+}\]
+\setbox0=\hbox{$\displaystyle \chi(x)=\frac{15x-10x^3+3x^5}{8},\qquad
+w_\sigma(s)=\frac{1+\sigma\chi(s/L)}2 .$}\typeout{EQ-20 WIDTH=\the\wd0}
+\noindent\textbf{20}\[\displaystyle \chi(x)=\frac{15x-10x^3+3x^5}{8},\qquad
+w_\sigma(s)=\frac{1+\sigma\chi(s/L)}2 .\]
+\setbox0=\hbox{$\displaystyle \boldsymbol\alpha=\sum_\sigma w_\sigma\mathbf A_\sigma,\qquad
+\boldsymbol\Omega=\sum_\sigma w_\sigma\boldsymbol\Omega_\sigma .$}\typeout{EQ-21 WIDTH=\the\wd0}
+\noindent\textbf{21}\[\displaystyle \boldsymbol\alpha=\sum_\sigma w_\sigma\mathbf A_\sigma,\qquad
+\boldsymbol\Omega=\sum_\sigma w_\sigma\boldsymbol\Omega_\sigma .\]
+\setbox0=\hbox{$\displaystyle g=-N(s)^2d\tau^2+du^2+dv^2+ds^2,\qquad
+N=1+A\varepsilon F(s).$}\typeout{EQ-22 WIDTH=\the\wd0}
+\noindent\textbf{22}\[\displaystyle g=-N(s)^2d\tau^2+du^2+dv^2+ds^2,\qquad
+N=1+A\varepsilon F(s).\]
+\setbox0=\hbox{$\displaystyle \mathcal R=-\frac{2N''}{N}
+=-\frac{2A\varepsilon F''}{1+A\varepsilon F}.$}\typeout{EQ-23 WIDTH=\the\wd0}
+\noindent\textbf{23}\[\displaystyle \mathcal R=-\frac{2N''}{N}
+=-\frac{2A\varepsilon F''}{1+A\varepsilon F}.\]
+\setbox0=\hbox{$\displaystyle \boxed{F(s)=s,\qquad L=a,\qquad \pi h=2a.}$}\typeout{EQ-24 WIDTH=\the\wd0}
+\noindent\textbf{24}\[\displaystyle \boxed{F(s)=s,\qquad L=a,\qquad \pi h=2a.}\]
+\setbox0=\hbox{$\displaystyle \boxed{
+g_0=-(1+\boldsymbol\alpha\cdot\boldsymbol\rho)^2d\tau^2
++\big|d\boldsymbol\rho+
+(\boldsymbol\Omega\times\boldsymbol\rho)d\tau\big|^2 .
+}$}\typeout{EQ-25 WIDTH=\the\wd0}
+\noindent\textbf{25}\[\displaystyle \boxed{
+g_0=-(1+\boldsymbol\alpha\cdot\boldsymbol\rho)^2d\tau^2
++\big|d\boldsymbol\rho+
+(\boldsymbol\Omega\times\boldsymbol\rho)d\tau\big|^2 .
+}\]
+\setbox0=\hbox{$\displaystyle g_0=-d\tau^2+(db_\perp-\Omega z\,d\tau)^2
+              +(dz+\Omega b_\perp\,d\tau)^2 .$}\typeout{EQ-26 WIDTH=\the\wd0}
+\noindent\textbf{26}\[\displaystyle g_0=-d\tau^2+(db_\perp-\Omega z\,d\tau)^2
+              +(dz+\Omega b_\perp\,d\tau)^2 .\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+N&=1+\boldsymbol\alpha\cdot\boldsymbol\rho,
+&\mathbf W&=\boldsymbol\Omega\times\boldsymbol\rho,\\
+B_i&=\mathbf W\cdot\boldsymbol\zeta_i,
+&\beta^i&=\gamma^{ij}B_j,\\
+g_0&=-N^2d\tau^2+
+ \gamma_{ij}(dq^i+\beta^i d\tau)(dq^j+\beta^j d\tau).
+\end{aligned}$}\typeout{EQ-27 WIDTH=\the\wd0}
+\noindent\textbf{27}\[\displaystyle \begin{aligned}
+N&=1+\boldsymbol\alpha\cdot\boldsymbol\rho,
+&\mathbf W&=\boldsymbol\Omega\times\boldsymbol\rho,\\
+B_i&=\mathbf W\cdot\boldsymbol\zeta_i,
+&\beta^i&=\gamma^{ij}B_j,\\
+g_0&=-N^2d\tau^2+
+ \gamma_{ij}(dq^i+\beta^i d\tau)(dq^j+\beta^j d\tau).
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \gamma=ds^2+\frac{(dn-\kappa_b n\,ds)^2}{1-n^2/b^2}
+              +(R+n)^2d\phi^2 .$}\typeout{EQ-28 WIDTH=\the\wd0}
+\noindent\textbf{28}\[\displaystyle \gamma=ds^2+\frac{(dn-\kappa_b n\,ds)^2}{1-n^2/b^2}
+              +(R+n)^2d\phi^2 .\]
+\setbox0=\hbox{$\displaystyle s=S+\frac12\kappa_b(S)n^2 .$}\typeout{EQ-29 WIDTH=\the\wd0}
+\noindent\textbf{29}\[\displaystyle s=S+\frac12\kappa_b(S)n^2 .\]
+\setbox0=\hbox{$\displaystyle \rho_z=\varepsilon S
++\frac{\varepsilon}{2b^2}(bb'-S)n^2+O(n^4)$}\typeout{EQ-30 WIDTH=\the\wd0}
+\noindent\textbf{30}\[\displaystyle \rho_z=\varepsilon S
++\frac{\varepsilon}{2b^2}(bb'-S)n^2+O(n^4)\]
+\setbox0=\hbox{$\displaystyle \boxed{
+\boldsymbol\zeta=d\boldsymbol\rho+
+  (bb'-s)\cos\theta\,\mathbf e_z\,d\theta .
+}$}\typeout{EQ-31 WIDTH=\the\wd0}
+\noindent\textbf{31}\[\displaystyle \boxed{
+\boldsymbol\zeta=d\boldsymbol\rho+
+  (bb'-s)\cos\theta\,\mathbf e_z\,d\theta .
+}\]
+\setbox0=\hbox{$\displaystyle (bb'-s)\big|_{\sigma L}=0,\qquad
+(bb'-s)'\big|_{\sigma L}=(b'^2+bb''-1)\big|_{\sigma L}=0 .$}\typeout{EQ-32 WIDTH=\the\wd0}
+\noindent\textbf{32}\[\displaystyle (bb'-s)\big|_{\sigma L}=0,\qquad
+(bb'-s)'\big|_{\sigma L}=(b'^2+bb''-1)\big|_{\sigma L}=0 .\]
+\setbox0=\hbox{$\displaystyle \boxed{Dg=-2\mathcal A\otimes g,\qquad D\ \text{无挠}.}$}\typeout{EQ-33 WIDTH=\the\wd0}
+\noindent\textbf{33}\[\displaystyle \boxed{Dg=-2\mathcal A\otimes g,\qquad D\ \text{无挠}.}\]
+\setbox0=\hbox{$\displaystyle \frac{d\ln |V|_g}{dl}=-\mathcal A(\dot\Gamma),\qquad
+\frac{|V_{\rm out}|_g}{|V_{\rm in}|_g}
+=\exp\!\left(-\int_\Gamma\mathcal A\right).$}\typeout{EQ-34 WIDTH=\the\wd0}
+\noindent\textbf{34}\[\displaystyle \frac{d\ln |V|_g}{dl}=-\mathcal A(\dot\Gamma),\qquad
+\frac{|V_{\rm out}|_g}{|V_{\rm in}|_g}
+=\exp\!\left(-\int_\Gamma\mathcal A\right).\]
+\setbox0=\hbox{$\displaystyle (R_\sigma,a_\sigma,h_\sigma)=\lambda_\sigma(R,a,h),
+\qquad k=\frac{\lambda_+}{\lambda_-}=\frac{R_+}{R_-}.$}\typeout{EQ-35 WIDTH=\the\wd0}
+\noindent\textbf{35}\[\displaystyle (R_\sigma,a_\sigma,h_\sigma)=\lambda_\sigma(R,a,h),
+\qquad k=\frac{\lambda_+}{\lambda_-}=\frac{R_+}{R_-}.\]
+\setbox0=\hbox{$\displaystyle d\tau_\sigma=\lambda_\sigma d\tau,\qquad
+\mathbf y_\sigma=\lambda_\sigma J_\sigma^{-1}\boldsymbol\rho .$}\typeout{EQ-36 WIDTH=\the\wd0}
+\noindent\textbf{36}\[\displaystyle d\tau_\sigma=\lambda_\sigma d\tau,\qquad
+\mathbf y_\sigma=\lambda_\sigma J_\sigma^{-1}\boldsymbol\rho .\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\mathbf A_\sigma&=\lambda_\sigma J_\sigma\mathbf a_\sigma(\tau_\sigma),\\
+\boldsymbol\Omega_\sigma&=
+ \lambda_\sigma\det(J_\sigma)J_\sigma\boldsymbol\omega_\sigma(\tau_\sigma).
+\end{aligned}$}\typeout{EQ-37 WIDTH=\the\wd0}
+\noindent\textbf{37}\[\displaystyle \begin{aligned}
+\mathbf A_\sigma&=\lambda_\sigma J_\sigma\mathbf a_\sigma(\tau_\sigma),\\
+\boldsymbol\Omega_\sigma&=
+ \lambda_\sigma\det(J_\sigma)J_\sigma\boldsymbol\omega_\sigma(\tau_\sigma).
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\ln f
+&=\sum_\sigma w_\sigma\ln\lambda_\sigma\\
+&=\frac{\ln\lambda_++\ln\lambda_-}{2}
+  +\frac{\chi(s/L)}2\ln k,\\
+f&=\lambda_-^{w_-}\lambda_+^{w_+}.
+\end{aligned}$}\typeout{EQ-38 WIDTH=\the\wd0}
+\noindent\textbf{38}\[\displaystyle \begin{aligned}
+\ln f
+&=\sum_\sigma w_\sigma\ln\lambda_\sigma\\
+&=\frac{\ln\lambda_++\ln\lambda_-}{2}
+  +\frac{\chi(s/L)}2\ln k,\\
+f&=\lambda_-^{w_-}\lambda_+^{w_+}.
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle g=f^2g_0,\qquad \mathcal A=-d\ln f=-\ln k\,dw_+ .$}\typeout{EQ-39 WIDTH=\the\wd0}
+\noindent\textbf{39}\[\displaystyle g=f^2g_0,\qquad \mathcal A=-d\ln f=-\ln k\,dw_+ .\]
+\setbox0=\hbox{$\displaystyle \oint\mathcal A=-\ln k .$}\typeout{EQ-40 WIDTH=\the\wd0}
+\noindent\textbf{40}\[\displaystyle \oint\mathcal A=-\ln k .\]
+\setbox0=\hbox{$\displaystyle X_+=P+k\Lambda X_- .$}\typeout{EQ-41 WIDTH=\the\wd0}
+\noindent\textbf{41}\[\displaystyle X_+=P+k\Lambda X_- .\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\Sigma_{\rm cyl}&=\{r_\perp=R,\ a\le z\le\sqrt{T^2+R^2}\},\\
+\Sigma_{\rm cap}&=\{r_\perp\le R,\ z=\sqrt{T^2+R^2}\},\\
+\Sigma_A&=\Sigma_{\rm cyl}\cup\Sigma_{\rm cap},\qquad
+\Sigma_B=F(\Sigma_A).
+\end{aligned}$}\typeout{EQ-42 WIDTH=\the\wd0}
+\noindent\textbf{42}\[\displaystyle \begin{aligned}
+\Sigma_{\rm cyl}&=\{r_\perp=R,\ a\le z\le\sqrt{T^2+R^2}\},\\
+\Sigma_{\rm cap}&=\{r_\perp\le R,\ z=\sqrt{T^2+R^2}\},\\
+\Sigma_A&=\Sigma_{\rm cyl}\cup\Sigma_{\rm cap},\qquad
+\Sigma_B=F(\Sigma_A).
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \tau_\sigma(\tau)=\tau_{\sigma0}+\int_0^\tau\lambda_\sigma(u)\,du,
+\qquad H_\sigma=\frac{d\ln\lambda_\sigma}{d\tau}
+=\frac{d\lambda_\sigma}{d\tau_\sigma}.$}\typeout{EQ-43 WIDTH=\the\wd0}
+\noindent\textbf{43}\[\displaystyle \tau_\sigma(\tau)=\tau_{\sigma0}+\int_0^\tau\lambda_\sigma(u)\,du,
+\qquad H_\sigma=\frac{d\ln\lambda_\sigma}{d\tau}
+=\frac{d\lambda_\sigma}{d\tau_\sigma}.\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\frac{dX_\sigma}{\lambda_\sigma}
+={}&E_{\sigma0}(1+\mathbf A_\sigma\cdot\boldsymbol\rho)\,d\tau\\
+&+E_\sigma J_\sigma^{-1}
+ \left[d\boldsymbol\rho+
+ (\boldsymbol\Omega_\sigma\times\boldsymbol\rho
+       +H_\sigma\boldsymbol\rho)d\tau\right].
+\end{aligned}$}\typeout{EQ-44 WIDTH=\the\wd0}
+\noindent\textbf{44}\[\displaystyle \begin{aligned}
+\frac{dX_\sigma}{\lambda_\sigma}
+={}&E_{\sigma0}(1+\mathbf A_\sigma\cdot\boldsymbol\rho)\,d\tau\\
+&+E_\sigma J_\sigma^{-1}
+ \left[d\boldsymbol\rho+
+ (\boldsymbol\Omega_\sigma\times\boldsymbol\rho
+       +H_\sigma\boldsymbol\rho)d\tau\right].
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle H=\sum_\sigma w_\sigma H_\sigma=\partial_\tau\ln f,\qquad
+\boxed{\mathbf W=\boldsymbol\Omega\times\boldsymbol\rho+H\boldsymbol\rho.}$}\typeout{EQ-45 WIDTH=\the\wd0}
+\noindent\textbf{45}\[\displaystyle H=\sum_\sigma w_\sigma H_\sigma=\partial_\tau\ln f,\qquad
+\boxed{\mathbf W=\boldsymbol\Omega\times\boldsymbol\rho+H\boldsymbol\rho.}\]
+\setbox0=\hbox{$\displaystyle g=-d\bar\tau^2+|d\bar{\mathbf x}|^2,\qquad
+d\bar\tau=\lambda\,d\tau,\quad \bar{\mathbf x}=\lambda\boldsymbol\rho .$}\typeout{EQ-46 WIDTH=\the\wd0}
+\noindent\textbf{46}\[\displaystyle g=-d\bar\tau^2+|d\bar{\mathbf x}|^2,\qquad
+d\bar\tau=\lambda\,d\tau,\quad \bar{\mathbf x}=\lambda\boldsymbol\rho .\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+\mathcal A&=-d_q\ln f=-\ln k(\tau)\,dw_+,\\
+\mathcal F=d\mathcal A
+ &=-\frac{d\ln k}{d\tau}\,d\tau\wedge dw_+ .
+\end{aligned}}$}\typeout{EQ-47 WIDTH=\the\wd0}
+\noindent\textbf{47}\[\displaystyle \boxed{\begin{aligned}
+\mathcal A&=-d_q\ln f=-\ln k(\tau)\,dw_+,\\
+\mathcal F=d\mathcal A
+ &=-\frac{d\ln k}{d\tau}\,d\tau\wedge dw_+ .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle \boxed{\int_\Sigma\mathcal F
+=\ln k_{\rm initial}-\ln k_{\rm final}.}$}\typeout{EQ-48 WIDTH=\the\wd0}
+\noindent\textbf{48}\[\displaystyle \boxed{\int_\Sigma\mathcal F
+=\ln k_{\rm initial}-\ln k_{\rm final}.}\]
+\setbox0=\hbox{$\displaystyle \frac{|V_{\rm out}|_g}{|V_{\rm in}|_g}
+=\exp\!\left(\int_\Gamma\ln k(\tau)\,dw_+\right).$}\typeout{EQ-49 WIDTH=\the\wd0}
+\noindent\textbf{49}\[\displaystyle \frac{|V_{\rm out}|_g}{|V_{\rm in}|_g}
+=\exp\!\left(\int_\Gamma\ln k(\tau)\,dw_+\right).\]
+\setbox0=\hbox{$\displaystyle P(u)=35u^4-84u^5+70u^6-20u^7,\qquad
+\lambda_+(t_B)=1-\tfrac12 P(u).$}\typeout{EQ-50 WIDTH=\the\wd0}
+\noindent\textbf{50}\[\displaystyle P(u)=35u^4-84u^5+70u^6-20u^7,\qquad
+\lambda_+(t_B)=1-\tfrac12 P(u).\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+v_{\max}&=(R+a)\max\left|\frac{d\lambda_+}{dt_B}\right|
+          =2.04\,\mathrm m\,\frac{35}{32T_*}
+          =0.223125\,\mathrm{m/s},\\
+\Delta t_A&=\int_0^{T_*}\frac{dt_B}{\lambda_+(t_B)}
+           \simeq14.34517\,\mathrm s .
+\end{aligned}$}\typeout{EQ-51 WIDTH=\the\wd0}
+\noindent\textbf{51}\[\displaystyle \begin{aligned}
+v_{\max}&=(R+a)\max\left|\frac{d\lambda_+}{dt_B}\right|
+          =2.04\,\mathrm m\,\frac{35}{32T_*}
+          =0.223125\,\mathrm{m/s},\\
+\Delta t_A&=\int_0^{T_*}\frac{dt_B}{\lambda_+(t_B)}
+           \simeq14.34517\,\mathrm s .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\gamma'&=\gamma,&
+\boldsymbol\rho'&=U\boldsymbol\rho,&
+\boldsymbol\zeta'&=U\boldsymbol\zeta,\\
+f'&=f,&
+\boldsymbol\alpha'&=U\boldsymbol\alpha,&
+\boldsymbol\Omega'&=\det(U)U\boldsymbol\Omega,\\
+H'&=H,&
+\mathbf W'&=U\mathbf W,&
+N'&=N .
+\end{aligned}$}\typeout{EQ-52 WIDTH=\the\wd0}
+\noindent\textbf{52}\[\displaystyle \begin{aligned}
+\gamma'&=\gamma,&
+\boldsymbol\rho'&=U\boldsymbol\rho,&
+\boldsymbol\zeta'&=U\boldsymbol\zeta,\\
+f'&=f,&
+\boldsymbol\alpha'&=U\boldsymbol\alpha,&
+\boldsymbol\Omega'&=\det(U)U\boldsymbol\Omega,\\
+H'&=H,&
+\mathbf W'&=U\mathbf W,&
+N'&=N .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \boxed{\iota^*g'=g,\qquad
+       \iota^*\mathcal A'=\mathcal A,\qquad
+       \iota^*D'=D.}$}\typeout{EQ-53 WIDTH=\the\wd0}
+\noindent\textbf{53}\[\displaystyle \boxed{\iota^*g'=g,\qquad
+       \iota^*\mathcal A'=\mathcal A,\qquad
+       \iota^*D'=D.}\]
+\setbox0=\hbox{$\displaystyle \boxed{
+\mathsf M_\sigma^{-1}\dot{\mathsf M}_\sigma
+=G(\mathbf A_\sigma,\boldsymbol\Omega_\sigma)+H_\sigma I_4 .
+}$}\typeout{EQ-54 WIDTH=\the\wd0}
+\noindent\textbf{54}\[\displaystyle \boxed{
+\mathsf M_\sigma^{-1}\dot{\mathsf M}_\sigma
+=G(\mathbf A_\sigma,\boldsymbol\Omega_\sigma)+H_\sigma I_4 .
+}\]
+\setbox0=\hbox{$\displaystyle g'=e^{2\psi}g,\qquad
+\mathcal A'=\mathcal A-d\psi,\qquad D'=D
+\quad\text{（喉内）}.$}\typeout{EQ-55 WIDTH=\the\wd0}
+\noindent\textbf{55}\[\displaystyle g'=e^{2\psi}g,\qquad
+\mathcal A'=\mathcal A-d\psi,\qquad D'=D
+\quad\text{（喉内）}.\]
+\setbox0=\hbox{$\displaystyle g\longmapsto e^{2\psi}g,\qquad
+\mathcal A\longmapsto\mathcal A-d\psi .$}\typeout{EQ-56 WIDTH=\the\wd0}
+\noindent\textbf{56}\[\displaystyle g\longmapsto e^{2\psi}g,\qquad
+\mathcal A\longmapsto\mathcal A-d\psi .\]
+\setbox0=\hbox{$\displaystyle \boxed{
+R[D]\big|_{\rm face}=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+\partial_\tau\ln k=0,\\
+\mathbf A_-=\mathbf A_+,\\
+\boldsymbol\Omega_-=\boldsymbol\Omega_+ .
+\end{cases}}$}\typeout{EQ-57 WIDTH=\the\wd0}
+\noindent\textbf{57}\[\displaystyle \boxed{
+R[D]\big|_{\rm face}=0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+\partial_\tau\ln k=0,\\
+\mathbf A_-=\mathbf A_+,\\
+\boldsymbol\Omega_-=\boldsymbol\Omega_+ .
+\end{cases}}\]
+\setbox0=\hbox{$\displaystyle \bar N=1+\bar{\boldsymbol\alpha}\cdot\mathbf x,\qquad
+\bar{\boldsymbol\beta}=\bar{\boldsymbol\Omega}\times\mathbf x,
+\qquad
+(\bar{\boldsymbol\alpha},\bar{\boldsymbol\Omega})
+=(\boldsymbol\alpha,\boldsymbol\Omega)/\ell .$}\typeout{EQ-58 WIDTH=\the\wd0}
+\noindent\textbf{58}\[\displaystyle \bar N=1+\bar{\boldsymbol\alpha}\cdot\mathbf x,\qquad
+\bar{\boldsymbol\beta}=\bar{\boldsymbol\Omega}\times\mathbf x,
+\qquad
+(\bar{\boldsymbol\alpha},\bar{\boldsymbol\Omega})
+=(\boldsymbol\alpha,\boldsymbol\Omega)/\ell .\]
+\setbox0=\hbox{$\displaystyle K_{ij}=\frac{\partial_i\bar\beta_j+\partial_j\bar\beta_i}{2\bar N}
+      =\frac{\delta_{iz}V_j+\delta_{jz}V_i}{2\bar N}.$}\typeout{EQ-59 WIDTH=\the\wd0}
+\noindent\textbf{59}\[\displaystyle K_{ij}=\frac{\partial_i\bar\beta_j+\partial_j\bar\beta_i}{2\bar N}
+      =\frac{\delta_{iz}V_j+\delta_{jz}V_i}{2\bar N}.\]
+\setbox0=\hbox{$\displaystyle 0=K_{zz}K_{pp}-K_{zp}^2=-\frac{V_p^2}{4\bar N^2}.$}\typeout{EQ-60 WIDTH=\the\wd0}
+\noindent\textbf{60}\[\displaystyle 0=K_{zz}K_{pp}-K_{zp}^2=-\frac{V_p^2}{4\bar N^2}.\]
+\setbox0=\hbox{$\displaystyle \mathcal R(g_0)\big|_{s=0}=-2\,\frac{N''(0)}{N(0)}
+                         =-\frac{15kA}{4a}.$}\typeout{EQ-61 WIDTH=\the\wd0}
+\noindent\textbf{61}\[\displaystyle \mathcal R(g_0)\big|_{s=0}=-2\,\frac{N''(0)}{N(0)}
+                         =-\frac{15kA}{4a}.\]
+\setbox0=\hbox{$\displaystyle R>0,\qquad 0<h<a,\qquad L=\pi h/2,\qquad -L\le s\le L .$}\typeout{EQ-62 WIDTH=\the\wd0}
+\noindent\textbf{62}\[\displaystyle R>0,\qquad 0<h<a,\qquad L=\pi h/2,\qquad -L\le s\le L .\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+(R_\sigma,a_\sigma,h_\sigma)&=\lambda_\sigma(R,a,h),\\
+\tau_\sigma(\tau)&=\tau_{\sigma0}+\int_0^\tau\lambda_\sigma(u)\,du,\\
+k&=\lambda_+/\lambda_-,&
+H_\sigma&=\partial_\tau\ln\lambda_\sigma .
+\end{aligned}}$}\typeout{EQ-63 WIDTH=\the\wd0}
+\noindent\textbf{63}\[\displaystyle \boxed{\begin{aligned}
+(R_\sigma,a_\sigma,h_\sigma)&=\lambda_\sigma(R,a,h),\\
+\tau_\sigma(\tau)&=\tau_{\sigma0}+\int_0^\tau\lambda_\sigma(u)\,du,\\
+k&=\lambda_+/\lambda_-,&
+H_\sigma&=\partial_\tau\ln\lambda_\sigma .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle \boxed{L=a,\qquad h=2a/\pi.}$}\typeout{EQ-64 WIDTH=\the\wd0}
+\noindent\textbf{64}\[\displaystyle \boxed{L=a,\qquad h=2a/\pi.}\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+\frac{dZ_\sigma}{d\tau_\sigma}&=E_{\sigma0},&
+\frac{dE_{\sigma0}}{d\tau_\sigma}&=E_\sigma\mathbf a_\sigma,\\
+\frac{dE_{\sigma i}}{d\tau_\sigma}
+&=a_\sigma^i E_{\sigma0}
+  +E_\sigma(\boldsymbol\omega_\sigma\times\mathbf e_i).
+\end{aligned}$}\typeout{EQ-65 WIDTH=\the\wd0}
+\noindent\textbf{65}\[\displaystyle \begin{aligned}
+\frac{dZ_\sigma}{d\tau_\sigma}&=E_{\sigma0},&
+\frac{dE_{\sigma0}}{d\tau_\sigma}&=E_\sigma\mathbf a_\sigma,\\
+\frac{dE_{\sigma i}}{d\tau_\sigma}
+&=a_\sigma^i E_{\sigma0}
+  +E_\sigma(\boldsymbol\omega_\sigma\times\mathbf e_i).
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle J_\sigma=\operatorname{diag}(1,1,\sigma)\,T_\sigma,\qquad
+T_\sigma=\operatorname{diag}(Q_\sigma,1),\qquad Q_\sigma\in O(2).$}\typeout{EQ-66 WIDTH=\the\wd0}
+\noindent\textbf{66}\[\displaystyle J_\sigma=\operatorname{diag}(1,1,\sigma)\,T_\sigma,\qquad
+T_\sigma=\operatorname{diag}(Q_\sigma,1),\qquad Q_\sigma\in O(2).\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+b(s)&=a-h\cos(s/h),& b'(s)&=\sin(s/h),\\
+\mathbf e_r&=(\cos\phi,\sin\phi,0),&
+\mathbf e_z&=(0,0,1),\qquad r=R+b\cos\theta .
+\end{aligned}$}\typeout{EQ-67 WIDTH=\the\wd0}
+\noindent\textbf{67}\[\displaystyle \begin{aligned}
+b(s)&=a-h\cos(s/h),& b'(s)&=\sin(s/h),\\
+\mathbf e_r&=(\cos\phi,\sin\phi,0),&
+\mathbf e_z&=(0,0,1),\qquad r=R+b\cos\theta .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+\gamma&=du^2+dv^2+ds^2,\\
+\boldsymbol\rho&=(u,v,\varepsilon s),\\
+\boldsymbol\zeta&=d_q\boldsymbol\rho=(du,dv,\varepsilon\,ds).
+\end{aligned}}$}\typeout{EQ-68 WIDTH=\the\wd0}
+\noindent\textbf{68}\[\displaystyle \boxed{\begin{aligned}
+\gamma&=du^2+dv^2+ds^2,\\
+\boldsymbol\rho&=(u,v,\varepsilon s),\\
+\boldsymbol\zeta&=d_q\boldsymbol\rho=(du,dv,\varepsilon\,ds).
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+\gamma&=ds^2+b^2d\theta^2+r^2d\phi^2,\\
+\boldsymbol\rho&=r\mathbf e_r+s\sin\theta\,\mathbf e_z,\\
+\boldsymbol\zeta&=d_q\boldsymbol\rho+
+     (bb'-s)\cos\theta\,\mathbf e_z\,d\theta .
+\end{aligned}}$}\typeout{EQ-69 WIDTH=\the\wd0}
+\noindent\textbf{69}\[\displaystyle \boxed{\begin{aligned}
+\gamma&=ds^2+b^2d\theta^2+r^2d\phi^2,\\
+\boldsymbol\rho&=r\mathbf e_r+s\sin\theta\,\mathbf e_z,\\
+\boldsymbol\zeta&=d_q\boldsymbol\rho+
+     (bb'-s)\cos\theta\,\mathbf e_z\,d\theta .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+x&=s/L,&
+\chi(x)&=\frac{15x-10x^3+3x^5}{8},&
+w_\sigma&=\frac{1+\sigma\chi(x)}2,\\
+w_++w_-&=1,&
+w_\sigma(-s)&=w_{-\sigma}(s),&
+w_\sigma'&=\sigma\frac{15}{16L}(1-x^2)^2 .
+\end{aligned}$}\typeout{EQ-70 WIDTH=\the\wd0}
+\noindent\textbf{70}\[\displaystyle \begin{aligned}
+x&=s/L,&
+\chi(x)&=\frac{15x-10x^3+3x^5}{8},&
+w_\sigma&=\frac{1+\sigma\chi(x)}2,\\
+w_++w_-&=1,&
+w_\sigma(-s)&=w_{-\sigma}(s),&
+w_\sigma'&=\sigma\frac{15}{16L}(1-x^2)^2 .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+\mathbf A_\sigma&=\lambda_\sigma J_\sigma\mathbf a_\sigma(\tau_\sigma),\\
+\boldsymbol\Omega_\sigma&=\lambda_\sigma\det(J_\sigma)
+   J_\sigma\boldsymbol\omega_\sigma(\tau_\sigma),\\
+\boldsymbol\alpha&=\sum_\sigma w_\sigma\mathbf A_\sigma,&
+\boldsymbol\Omega&=\sum_\sigma w_\sigma\boldsymbol\Omega_\sigma,\\
+\ln f&=\sum_\sigma w_\sigma\ln\lambda_\sigma,&
+H&=\sum_\sigma w_\sigma H_\sigma=\partial_\tau\ln f .
+\end{aligned}}$}\typeout{EQ-71 WIDTH=\the\wd0}
+\noindent\textbf{71}\[\displaystyle \boxed{\begin{aligned}
+\mathbf A_\sigma&=\lambda_\sigma J_\sigma\mathbf a_\sigma(\tau_\sigma),\\
+\boldsymbol\Omega_\sigma&=\lambda_\sigma\det(J_\sigma)
+   J_\sigma\boldsymbol\omega_\sigma(\tau_\sigma),\\
+\boldsymbol\alpha&=\sum_\sigma w_\sigma\mathbf A_\sigma,&
+\boldsymbol\Omega&=\sum_\sigma w_\sigma\boldsymbol\Omega_\sigma,\\
+\ln f&=\sum_\sigma w_\sigma\ln\lambda_\sigma,&
+H&=\sum_\sigma w_\sigma H_\sigma=\partial_\tau\ln f .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle \dot{\mathbf A}_\sigma
+=H_\sigma\mathbf A_\sigma+
+  \lambda_\sigma^2 J_\sigma\frac{d\mathbf a_\sigma}{d\tau_\sigma},
+\qquad
+\dot H_\sigma=\frac{\ddot\lambda_\sigma}{\lambda_\sigma}-H_\sigma^2 .$}\typeout{EQ-72 WIDTH=\the\wd0}
+\noindent\textbf{72}\[\displaystyle \dot{\mathbf A}_\sigma
+=H_\sigma\mathbf A_\sigma+
+  \lambda_\sigma^2 J_\sigma\frac{d\mathbf a_\sigma}{d\tau_\sigma},
+\qquad
+\dot H_\sigma=\frac{\ddot\lambda_\sigma}{\lambda_\sigma}-H_\sigma^2 .\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+N&=1+\boldsymbol\alpha\cdot\boldsymbol\rho,&
+\mathbf W&=\boldsymbol\Omega\times\boldsymbol\rho+H\boldsymbol\rho,\\
+B_i&=\mathbf W\cdot\boldsymbol\zeta_i,&
+\beta^i&=\gamma^{ij}B_j .
+\end{aligned}$}\typeout{EQ-73 WIDTH=\the\wd0}
+\noindent\textbf{73}\[\displaystyle \begin{aligned}
+N&=1+\boldsymbol\alpha\cdot\boldsymbol\rho,&
+\mathbf W&=\boldsymbol\Omega\times\boldsymbol\rho+H\boldsymbol\rho,\\
+B_i&=\mathbf W\cdot\boldsymbol\zeta_i,&
+\beta^i&=\gamma^{ij}B_j .
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+g_0&=-N^2d\tau^2+
+ \gamma_{ij}(dq^i+\beta^i d\tau)(dq^j+\beta^j d\tau),\\
+g&=f^2g_0,\\
+\mathcal A&=-d_q\ln f=-\ln k\,w_+'(s)\,ds,\\
+\mathcal F&=d\mathcal A=-(H_+-H_-)\,w_+'(s)\,d\tau\wedge ds .
+\end{aligned}}$}\typeout{EQ-74 WIDTH=\the\wd0}
+\noindent\textbf{74}\[\displaystyle \boxed{\begin{aligned}
+g_0&=-N^2d\tau^2+
+ \gamma_{ij}(dq^i+\beta^i d\tau)(dq^j+\beta^j d\tau),\\
+g&=f^2g_0,\\
+\mathcal A&=-d_q\ln f=-\ln k\,w_+'(s)\,ds,\\
+\mathcal F&=d\mathcal A=-(H_+-H_-)\,w_+'(s)\,d\tau\wedge ds .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle g_{\mu\nu}=f^2
+\begin{pmatrix}
+-N^2+|\boldsymbol\beta|_\gamma^2&B_j\\
+B_i&\gamma_{ij}
+\end{pmatrix},\qquad
+\det g=-f^8 N^2\det\gamma ,$}\typeout{EQ-75 WIDTH=\the\wd0}
+\noindent\textbf{75}\[\displaystyle g_{\mu\nu}=f^2
+\begin{pmatrix}
+-N^2+|\boldsymbol\beta|_\gamma^2&B_j\\
+B_i&\gamma_{ij}
+\end{pmatrix},\qquad
+\det g=-f^8 N^2\det\gamma ,\]
+\setbox0=\hbox{$\displaystyle g^{\mu\nu}=f^{-2}
+\begin{pmatrix}
+-1/N^2&\beta^j/N^2\\
+\beta^i/N^2&\gamma^{ij}-\beta^i\beta^j/N^2
+\end{pmatrix}.$}\typeout{EQ-76 WIDTH=\the\wd0}
+\noindent\textbf{76}\[\displaystyle g^{\mu\nu}=f^{-2}
+\begin{pmatrix}
+-1/N^2&\beta^j/N^2\\
+\beta^i/N^2&\gamma^{ij}-\beta^i\beta^j/N^2
+\end{pmatrix}.\]
+\setbox0=\hbox{$\displaystyle \boxed{
+\Gamma(D)^\mu{}_{\nu\rho}
+=\Gamma(g_0)^\mu{}_{\nu\rho}
+ +\delta^\mu_\nu C_\rho+\delta^\mu_\rho C_\nu
+ -(g_0)_{\nu\rho}(g_0)^{\mu\lambda}C_\lambda .
+}$}\typeout{EQ-77 WIDTH=\the\wd0}
+\noindent\textbf{77}\[\displaystyle \boxed{
+\Gamma(D)^\mu{}_{\nu\rho}
+=\Gamma(g_0)^\mu{}_{\nu\rho}
+ +\delta^\mu_\nu C_\rho+\delta^\mu_\rho C_\nu
+ -(g_0)_{\nu\rho}(g_0)^{\mu\lambda}C_\lambda .
+}\]
+\setbox0=\hbox{$\displaystyle \widehat{\boldsymbol\rho}_\sigma=
+\begin{cases}
+(u,v,\varepsilon\sigma b_{\rm ext}),&\text{正面},\\
+(R+b_{\rm ext}\cos\theta)\mathbf e_r
+ +\sigma b_{\rm ext}\sin\theta\,\mathbf e_z,&\text{门框}.
+\end{cases}$}\typeout{EQ-78 WIDTH=\the\wd0}
+\noindent\textbf{78}\[\displaystyle \widehat{\boldsymbol\rho}_\sigma=
+\begin{cases}
+(u,v,\varepsilon\sigma b_{\rm ext}),&\text{正面},\\
+(R+b_{\rm ext}\cos\theta)\mathbf e_r
+ +\sigma b_{\rm ext}\sin\theta\,\mathbf e_z,&\text{门框}.
+\end{cases}\]
+\setbox0=\hbox{$\displaystyle \boxed{\begin{aligned}
+\mathbf y_\sigma&=\lambda_\sigma J_\sigma^{-1}
+                       \widehat{\boldsymbol\rho}_\sigma,\\
+X_\sigma&=Z_\sigma(\tau_\sigma)+E_\sigma(\tau_\sigma)\mathbf y_\sigma .
+\end{aligned}}$}\typeout{EQ-79 WIDTH=\the\wd0}
+\noindent\textbf{79}\[\displaystyle \boxed{\begin{aligned}
+\mathbf y_\sigma&=\lambda_\sigma J_\sigma^{-1}
+                       \widehat{\boldsymbol\rho}_\sigma,\\
+X_\sigma&=Z_\sigma(\tau_\sigma)+E_\sigma(\tau_\sigma)\mathbf y_\sigma .
+\end{aligned}}\]
+\setbox0=\hbox{$\displaystyle \begin{aligned}
+dX_\sigma={}&\lambda_\sigma E_{\sigma0}
+ (1+\mathbf A_\sigma\cdot\widehat{\boldsymbol\rho}_\sigma)\,d\tau\\
+&+\lambda_\sigma E_\sigma J_\sigma^{-1}
+ \left[d_q\widehat{\boldsymbol\rho}_\sigma+
+  \big(\boldsymbol\Omega_\sigma\times\widehat{\boldsymbol\rho}_\sigma
+     +H_\sigma\widehat{\boldsymbol\rho}_\sigma\big)d\tau\right].
+\end{aligned}$}\typeout{EQ-80 WIDTH=\the\wd0}
+\noindent\textbf{80}\[\displaystyle \begin{aligned}
+dX_\sigma={}&\lambda_\sigma E_{\sigma0}
+ (1+\mathbf A_\sigma\cdot\widehat{\boldsymbol\rho}_\sigma)\,d\tau\\
+&+\lambda_\sigma E_\sigma J_\sigma^{-1}
+ \left[d_q\widehat{\boldsymbol\rho}_\sigma+
+  \big(\boldsymbol\Omega_\sigma\times\widehat{\boldsymbol\rho}_\sigma
+     +H_\sigma\widehat{\boldsymbol\rho}_\sigma\big)d\tau\right].
+\end{aligned}\]
+\setbox0=\hbox{$\displaystyle \frac{dK^\mu}{dl}=-\Gamma(D)^\mu{}_{\nu\rho}K^\nu K^\rho,
+\qquad
+\frac{dV^\mu}{dl}=-\Gamma(D)^\mu{}_{\nu\rho}K^\nu V^\rho .$}\typeout{EQ-81 WIDTH=\the\wd0}
+\noindent\textbf{81}\[\displaystyle \frac{dK^\mu}{dl}=-\Gamma(D)^\mu{}_{\nu\rho}K^\nu K^\rho,
+\qquad
+\frac{dV^\mu}{dl}=-\Gamma(D)^\mu{}_{\nu\rho}K^\nu V^\rho .\]
+\setbox0=\hbox{$\displaystyle \boxed{
+\mathcal H_0(x,p)=\frac12\left[
+\gamma^{ij}p_i p_j-\frac{(p_\tau-\beta^ip_i)^2}{N^2}\right]=0 .
+}$}\typeout{EQ-82 WIDTH=\the\wd0}
+\noindent\textbf{82}\[\displaystyle \boxed{
+\mathcal H_0(x,p)=\frac12\left[
+\gamma^{ij}p_i p_j-\frac{(p_\tau-\beta^ip_i)^2}{N^2}\right]=0 .
+}\]
+\setbox0=\hbox{$\displaystyle |\boldsymbol\beta|_\gamma\le|\mathbf W|
+\le\sum_\sigma w_\sigma|\mathbf W_\sigma|
+<\sum_\sigma w_\sigma(1+\mathbf A_\sigma\cdot\boldsymbol\rho)=N .$}\typeout{EQ-83 WIDTH=\the\wd0}
+\noindent\textbf{83}\[\displaystyle |\boldsymbol\beta|_\gamma\le|\mathbf W|
+\le\sum_\sigma w_\sigma|\mathbf W_\sigma|
+<\sum_\sigma w_\sigma(1+\mathbf A_\sigma\cdot\boldsymbol\rho)=N .\]
+\setbox0=\hbox{$\displaystyle w_\sigma(-s)=w_{-\sigma}(s),\qquad
+k'=k^{-1},\qquad
+\iota^*(g',\mathcal A',D')=(g,\mathcal A,D).$}\typeout{EQ-84 WIDTH=\the\wd0}
+\noindent\textbf{84}\[\displaystyle w_\sigma(-s)=w_{-\sigma}(s),\qquad
+k'=k^{-1},\qquad
+\iota^*(g',\mathcal A',D')=(g,\mathcal A,D).\]
+\setbox0=\hbox{$\displaystyle \boxed{
+H_-=H_+,\qquad
+\mathbf A_-=\mathbf A_+,\qquad
+\boldsymbol\Omega_-=\boldsymbol\Omega_+ .
+}$}\typeout{EQ-85 WIDTH=\the\wd0}
+\noindent\textbf{85}\[\displaystyle \boxed{
+H_-=H_+,\qquad
+\mathbf A_-=\mathbf A_+,\qquad
+\boldsymbol\Omega_-=\boldsymbol\Omega_+ .
+}\]
+\clearpage
+\noindent\textbf{1} $k_i$\quad
+\noindent\textbf{2} $k_f$\quad
+\noindent\textbf{3} $\ln(k_i/k_f)$\quad
+\noindent\textbf{4} $c=1$\quad
+\noindent\textbf{5} $\eta=\operatorname{diag}(-1,1,1,1)$\quad
+\noindent\textbf{6} $\tau$\quad
+\noindent\textbf{7} $s\in[-L,L]$\quad
+\noindent\textbf{8} $s=\sigma L$\quad
+\noindent\textbf{9} $\sigma=-1,+1$\quad
+\noindent\textbf{10} $\varepsilon=\pm1$\quad
+\noindent\textbf{11} $\varepsilon$\quad
+\noindent\textbf{12} $\sigma$\quad
+\noindent\textbf{13} $C^1$\quad
+\noindent\textbf{14} $s\mapsto-s$\quad
+\noindent\textbf{15} $k=R_+/R_-$\quad
+\noindent\textbf{16} $\mathsf E_\sigma$\quad
+\noindent\textbf{17} $\lambda_\sigma>0$\quad
+\noindent\textbf{18} $X_\sigma\mapsto b_\sigma+c_\sigma\Lambda_\sigma X_\sigma$\quad
+\noindent\textbf{19} $\mathsf M_\sigma\mapsto c_\sigma\Lambda_\sigma\mathsf M_\sigma$\quad
+\noindent\textbf{20} $b_\sigma$\quad
+\noindent\textbf{21} $c_\sigma$\quad
+\noindent\textbf{22} $\Lambda_\sigma$\quad
+\noindent\textbf{23} $\mathsf K_\sigma$\quad
+\noindent\textbf{24} $\mathsf E_\sigma^{\mathsf T}\eta\mathsf E_\sigma=\eta$\quad
+\noindent\textbf{25} $\mathfrak{so}(1,3)$\quad
+\noindent\textbf{26} $\mathsf K_\sigma$\quad
+\noindent\textbf{27} $\mathsf K_\sigma=0$\quad
+\noindent\textbf{28} $\ln\lambda_\sigma$\quad
+\noindent\textbf{29} $\mathbf p(l)$\quad
+\noindent\textbf{30} $l$\quad
+\noindent\textbf{31} $\mathbf n(l)$\quad
+\noindent\textbf{32} $\mathbf n'=-\kappa\mathbf p'$\quad
+\noindent\textbf{33} $s$\quad
+\noindent\textbf{34} $1-\kappa b>0$\quad
+\noindent\textbf{35} $b''\ne0$\quad
+\noindent\textbf{36} $K=0$\quad
+\noindent\textbf{37} $\kappa=0$\quad
+\noindent\textbf{38} $R>0$\quad
+\noindent\textbf{39} $a$\quad
+\noindent\textbf{40} $0<h<a$\quad
+\noindent\textbf{41} $b'=\sin(s/h)$\quad
+\noindent\textbf{42} $z_4'=\cos(s/h)$\quad
+\noindent\textbf{43} $\mathbf e_r=(\cos\phi,\sin\phi,0)$\quad
+\noindent\textbf{44} $\mathbf e_z=(0,0,1)$\quad
+\noindent\textbf{45} $r=R+b\cos\theta$\quad
+\noindent\textbf{46} $\mathbb R^4$\quad
+\noindent\textbf{47} $s$\quad
+\noindent\textbf{48} $S^2$\quad
+\noindent\textbf{49} $S^2\times[-L,L]$\quad
+\noindent\textbf{50} $2L=\pi h$\quad
+\noindent\textbf{51} $2a$\quad
+\noindent\textbf{52} $0<h<a$\quad
+\noindent\textbf{53} $\partial_s,\partial_\theta$\quad
+\noindent\textbf{54} $K_{s\theta}=-b''/b$\quad
+\noindent\textbf{55} $s=0$\quad
+\noindent\textbf{56} $-1/[h(a-h)]$\quad
+\noindent\textbf{57} $\gamma$\quad
+\noindent\textbf{58} $\gamma$\quad
+\noindent\textbf{59} $\partial_\tau$\quad
+\noindent\textbf{60} $\ddot\tau=0$\quad
+\noindent\textbf{61} $\gamma$\quad
+\noindent\textbf{62} $s=\pm L$\quad
+\noindent\textbf{63} $\sigma$\quad
+\noindent\textbf{64} $P_\sigma$\quad
+\noindent\textbf{65} $E_{\sigma0}$\quad
+\noindent\textbf{66} $E_\sigma$\quad
+\noindent\textbf{67} $\mathbf y_\sigma$\quad
+\noindent\textbf{68} $\tau=0$\quad
+\noindent\textbf{69} $X_\sigma\mapsto b_\sigma+\Lambda_\sigma X_\sigma$\quad
+\noindent\textbf{70} $dX_\sigma\mapsto\Lambda_\sigma dX_\sigma$\quad
+\noindent\textbf{71} $\Lambda_\sigma^{\mathsf T}\eta\Lambda_\sigma=\eta$\quad
+\noindent\textbf{72} $T_\sigma=P_\sigma^0+E_{\sigma0}^0\tau+\sum_i E_{\sigma i}^0y_\sigma^i$\quad
+\noindent\textbf{73} $E_{\sigma0}^0$\quad
+\noindent\textbf{74} $(p^\tau,p^u,p^v,p^s)$\quad
+\noindent\textbf{75} $p^s\ne0$\quad
+\noindent\textbf{76} $p^\tau=|p^s|$\quad
+\noindent\textbf{77} $\Delta\tau=2L=\pi h$\quad
+\noindent\textbf{78} $J_\sigma\in O(3)$\quad
+\noindent\textbf{79} $\Lambda_{BA}\mapsto\Lambda_+\Lambda_{BA}\Lambda_-^{-1}$\quad
+\noindent\textbf{80} $v$\quad
+\noindent\textbf{81} $-v$\quad
+\noindent\textbf{82} $-v$\quad
+\noindent\textbf{83} $\Lambda_{BA}$\quad
+\noindent\textbf{84} $\lambda_\pm=1$\quad
+\noindent\textbf{85} $Z(\tau)$\quad
+\noindent\textbf{86} $E_0=\dot Z$\quad
+\noindent\textbf{87} $E=(E_1,E_2,E_3)$\quad
+\noindent\textbf{88} $\mathbf a$\quad
+\noindent\textbf{89} $\boldsymbol\omega$\quad
+\noindent\textbf{90} $\mathbf e_i$\quad
+\noindent\textbf{91} $X=Z+E\mathbf y$\quad
+\noindent\textbf{92} $\boldsymbol\omega$\quad
+\noindent\textbf{93} $\mathbf a$\quad
+\noindent\textbf{94} $\boldsymbol\omega$\quad
+\noindent\textbf{95} $\mathbf y$\quad
+\noindent\textbf{96} $\mathbf y=0$\quad
+\noindent\textbf{97} $d\tau_{\mathbf y}=d\tau$\quad
+\noindent\textbf{98} $\gamma$\quad
+\noindent\textbf{99} $\mathsf F=(E_0,E)$\quad
+\noindent\textbf{100} $(\mathbf a,\boldsymbol\omega)\mapsto G$\quad
+\noindent\textbf{101} $\mathbb R^3\oplus\mathbb R^3\to\mathfrak{so}(1,3)$\quad
+\noindent\textbf{102} $J_\sigma=D_\sigma T_\sigma$\quad
+\noindent\textbf{103} $D_\sigma=\operatorname{diag}(1,1,\sigma)$\quad
+\noindent\textbf{104} $T_\sigma=\operatorname{diag}(Q_\sigma,1)$\quad
+\noindent\textbf{105} $Q_\sigma\in O(2)$\quad
+\noindent\textbf{106} $(\det J\,J\boldsymbol\omega)\times(J\mathbf y)=J(\boldsymbol\omega\times\mathbf y)$\quad
+\noindent\textbf{107} $\det J_\sigma=-1$\quad
+\noindent\textbf{108} $\mathsf K_\sigma=G(\mathbf A_\sigma,\boldsymbol\Omega_\sigma)$\quad
+\noindent\textbf{109} $\dot\Phi$\quad
+\noindent\textbf{110} $\Phi\mapsto\Phi+2\pi$\quad
+\noindent\textbf{111} $\phi_{\rm ext}=\phi+w(s)\Phi(\tau)$\quad
+\noindent\textbf{112} $d\tau=0$\quad
+\noindent\textbf{113} $d\phi_{\rm ext}=d\phi+w'(s)\Phi\,ds$\quad
+\noindent\textbf{114} $\gamma_{s\phi}=r^2w'\Phi$\quad
+\noindent\textbf{115} $s/L$\quad
+\noindent\textbf{116} $Q_\pm$\quad
+\noindent\textbf{117} $\chi$\quad
+\noindent\textbf{118} $\chi(\pm1)=\pm1$\quad
+\noindent\textbf{119} $\chi'(\pm1)=\chi''(\pm1)=0$\quad
+\noindent\textbf{120} $\chi'$\quad
+\noindent\textbf{121} $\pm1$\quad
+\noindent\textbf{122} $\chi'(x)\propto(1-x^2)^2$\quad
+\noindent\textbf{123} $\chi'\ge0$\quad
+\noindent\textbf{124} $w_\sigma\ge0$\quad
+\noindent\textbf{125} $w_-+w_+=1$\quad
+\noindent\textbf{126} $w_\sigma(-s)=w_{-\sigma}(s)$\quad
+\noindent\textbf{127} $\sum_\sigma w_\sigma\mathsf K_\sigma$\quad
+\noindent\textbf{128} $G(\boldsymbol\alpha,\boldsymbol\Omega)$\quad
+\noindent\textbf{129} $A$\quad
+\noindent\textbf{130} $\boldsymbol\Omega=0$\quad
+\noindent\textbf{131} $z=\varepsilon F(s)$\quad
+\noindent\textbf{132} $R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}+\cdots$\quad
+\noindent\textbf{133} $N>0$\quad
+\noindent\textbf{134} $F''=0$\quad
+\noindent\textbf{135} $N''$\quad
+\noindent\textbf{136} $b''=\cos(s/h)/h$\quad
+\noindent\textbf{137} $F(\pm L)=\pm a$\quad
+\noindent\textbf{138} $N$\quad
+\noindent\textbf{139} $F'(\pm L)=1$\quad
+\noindent\textbf{140} $L=a$\quad
+\noindent\textbf{141} $F$\quad
+\noindent\textbf{142} $L\ne a$\quad
+\noindent\textbf{143} $\boldsymbol\rho=(u,v,\varepsilon s)$\quad
+\noindent\textbf{144} $\mathbf A_-=\mathbf A_+$\quad
+\noindent\textbf{145} $\boldsymbol\Omega_-=\boldsymbol\Omega_+$\quad
+\noindent\textbf{146} $\boldsymbol\alpha,\boldsymbol\Omega$\quad
+\noindent\textbf{147} $\tau$\quad
+\noindent\textbf{148} $Z(\tau),E(\tau)$\quad
+\noindent\textbf{149} $X=Z+E\boldsymbol\rho$\quad
+\noindent\textbf{150} $X^*\eta=g_0$\quad
+\noindent\textbf{151} $b_\perp$\quad
+\noindent\textbf{152} $z$\quad
+\noindent\textbf{153} $b_\perp>0$\quad
+\noindent\textbf{154} $+z$\quad
+\noindent\textbf{155} $\Omega=\omega(\tau)$\quad
+\noindent\textbf{156} $\int^\tau\omega(t)\,dt$\quad
+\noindent\textbf{157} $\partial_s\Omega$\quad
+\noindent\textbf{158} $\Omega$\quad
+\noindent\textbf{159} $s$\quad
+\noindent\textbf{160} $\partial_\tau g_0=0$\quad
+\noindent\textbf{161} $\gamma=|d\boldsymbol\rho|^2$\quad
+\noindent\textbf{162} $\gamma$\quad
+\noindent\textbf{163} $\boldsymbol\rho$\quad
+\noindent\textbf{164} $\boldsymbol\zeta=\boldsymbol\zeta_i\,dq^i$\quad
+\noindent\textbf{165} $\boldsymbol\rho=r\mathbf e_r+s\sin\theta\,\mathbf e_z$\quad
+\noindent\textbf{166} $\theta=\varepsilon\pi/2$\quad
+\noindent\textbf{167} $\varepsilon s$\quad
+\noindent\textbf{168} $s=\sigma L$\quad
+\noindent\textbf{169} $\sigma L\sin\theta$\quad
+\noindent\textbf{170} $L=a$\quad
+\noindent\textbf{171} $q^i$\quad
+\noindent\textbf{172} $N$\quad
+\noindent\textbf{173} $\boldsymbol\beta$\quad
+\noindent\textbf{174} $\boldsymbol\zeta=d\boldsymbol\rho$\quad
+\noindent\textbf{175} $g_{0,\tau\tau}=-N^2+\gamma^{ij}B_iB_j$\quad
+\noindent\textbf{176} $\boldsymbol\zeta$\quad
+\noindent\textbf{177} $\gamma^{ij}B_iB_j\ne|\mathbf W|^2$\quad
+\noindent\textbf{178} $n$\quad
+\noindent\textbf{179} $n=\sqrt{u^2+v^2}-R\le0$\quad
+\noindent\textbf{180} $n=b\cos\theta\ge0$\quad
+\noindent\textbf{181} $\kappa_b=b'/b$\quad
+\noindent\textbf{182} $n=0$\quad
+\noindent\textbf{183} $\gamma_{sn}=-\kappa_b n+O(n^3)$\quad
+\noindent\textbf{184} $s=S$\quad
+\noindent\textbf{185} $ds=dS+\kappa_b n\,dn+O(n^2)$\quad
+\noindent\textbf{186} $ds^2$\quad
+\noindent\textbf{187} $\gamma_{sn}$\quad
+\noindent\textbf{188} $\gamma$\quad
+\noindent\textbf{189} $(S,n,\phi)$\quad
+\noindent\textbf{190} $\rho_z=\varepsilon s\sqrt{1-n^2/b^2}$\quad
+\noindent\textbf{191} $b,b'$\quad
+\noindent\textbf{192} $S$\quad
+\noindent\textbf{193} $\rho_z$\quad
+\noindent\textbf{194} $d\rho_z$\quad
+\noindent\textbf{195} $dn$\quad
+\noindent\textbf{196} $\varepsilon(bb'-S)n/b^2$\quad
+\noindent\textbf{197} $\mathbf W$\quad
+\noindent\textbf{198} $g_{0,\tau n}$\quad
+\noindent\textbf{199} $\zeta_z$\quad
+\noindent\textbf{200} $C(s)\cos\theta\,d\theta$\quad
+\noindent\textbf{201} $dn$\quad
+\noindent\textbf{202} $-\varepsilon C(S)n/b^2+O(n^3)$\quad
+\noindent\textbf{203} $b$\quad
+\noindent\textbf{204} $bb'-s$\quad
+\noindent\textbf{205} $C(s)$\quad
+\noindent\textbf{206} $s=\sigma L$\quad
+\noindent\textbf{207} $b=a,\ b'=\sigma,\ b''=0$\quad
+\noindent\textbf{208} $L=a$\quad
+\noindent\textbf{209} $b_{\rm ext}=\sigma s$\quad
+\noindent\textbf{210} $b$\quad
+\noindent\textbf{211} $b_{\rm ext}$\quad
+\noindent\textbf{212} $\boldsymbol\zeta$\quad
+\noindent\textbf{213} $d\boldsymbol\rho$\quad
+\noindent\textbf{214} $w_\sigma'(\pm L)=0$\quad
+\noindent\textbf{215} $g_0$\quad
+\noindent\textbf{216} $\mathbf W$\quad
+\noindent\textbf{217} $\gamma$\quad
+\noindent\textbf{218} $R_+\ne R_-$\quad
+\noindent\textbf{219} $k=R_+/R_-$\quad
+\noindent\textbf{220} $D$\quad
+\noindent\textbf{221} $Dg$\quad
+\noindent\textbf{222} $-2\mathcal A$\quad
+\noindent\textbf{223} $\mathcal A$\quad
+\noindent\textbf{224} $\Gamma(l)$\quad
+\noindent\textbf{225} $D_{\dot\Gamma}V=0$\quad
+\noindent\textbf{226} $g(V,V)\ne0$\quad
+\noindent\textbf{227} $|V|_g=\sqrt{|g(V,V)|}$\quad
+\noindent\textbf{228} $\mathcal A=0$\quad
+\noindent\textbf{229} $\lambda_\sigma>0$\quad
+\noindent\textbf{230} $p_\sigma>0$\quad
+\noindent\textbf{231} $\lambda_\sigma$\quad
+\noindent\textbf{232} $-p_\sigma^2d\tau^2+\lambda_\sigma^2|d\boldsymbol\rho|^2$\quad
+\noindent\textbf{233} $|d\boldsymbol\rho|=d\tau>0$\quad
+\noindent\textbf{234} $p_\sigma^2=\lambda_\sigma^2$\quad
+\noindent\textbf{235} $d\tau_-/R_-=d\tau_+/R_+$\quad
+\noindent\textbf{236} $R_-=2\,\mathrm m$\quad
+\noindent\textbf{237} $R_+=1\,\mathrm m$\quad
+\noindent\textbf{238} $\Delta\tau_-=1\,\mathrm s$\quad
+\noindent\textbf{239} $\Delta\tau_+=0.5\,\mathrm s$\quad
+\noindent\textbf{240} $d\tau_\sigma/dT=1$\quad
+\noindent\textbf{241} $-N(s)^2d\tau^2+|d\boldsymbol\rho|^2$\quad
+\noindent\textbf{242} $N(\sigma L)=p_\sigma/\lambda_\sigma$\quad
+\noindent\textbf{243} $N'(\pm L)=0$\quad
+\noindent\textbf{244} $N''=0$\quad
+\noindent\textbf{245} $p_\sigma/\lambda_\sigma$\quad
+\noindent\textbf{246} $\lambda_\sigma^2$\quad
+\noindent\textbf{247} $\mathbf A_-=\mathbf A_+$\quad
+\noindent\textbf{248} $\boldsymbol\Omega_-=\boldsymbol\Omega_+$\quad
+\noindent\textbf{249} $k=1/2$\quad
+\noindent\textbf{250} $f(0)=\sqrt{\lambda_-\lambda_+}$\quad
+\noindent\textbf{251} $s$\quad
+\noindent\textbf{252} $f$\quad
+\noindent\textbf{253} $g_0$\quad
+\noindent\textbf{254} $g_0$\quad
+\noindent\textbf{255} $w_+'(\pm L)=w_+''(\pm L)=0$\quad
+\noindent\textbf{256} $f=\lambda_\sigma$\quad
+\noindent\textbf{257} $\mathcal A=0$\quad
+\noindent\textbf{258} $(\eta,0)$\quad
+\noindent\textbf{259} $Dg_0=0$\quad
+\noindent\textbf{260} $D=\nabla^{g_0}$\quad
+\noindent\textbf{261} $R[D]=0$\quad
+\noindent\textbf{262} $g$\quad
+\noindent\textbf{263} $d\mathcal A=0$\quad
+\noindent\textbf{264} $k\ne1$\quad
+\noindent\textbf{265} $\mathcal A$\quad
+\noindent\textbf{266} $k$\quad
+\noindent\textbf{267} $L=a$\quad
+\noindent\textbf{268} $\lambda_\pm$\quad
+\noindent\textbf{269} $\partial_\tau\mathsf E_\sigma=\mathsf E_\sigma G$\quad
+\noindent\textbf{270} $\partial_\tau(\mathsf E_+\mathsf E_-^{-1})=0$\quad
+\noindent\textbf{271} $\Lambda$\quad
+\noindent\textbf{272} $\partial_\tau Z_\sigma=\lambda_\sigma E_{\sigma0}$\quad
+\noindent\textbf{273} $\partial_\tau(Z_+-k\Lambda Z_-)=0$\quad
+\noindent\textbf{274} $P=Z_+-k\Lambda Z_-$\quad
+\noindent\textbf{275} $k\Lambda$\quad
+\noindent\textbf{276} $k^{-1}\Lambda^{-{\mathsf T}}$\quad
+\noindent\textbf{277} $R=2\,\mathrm m$\quad
+\noindent\textbf{278} $a=0.04\,\mathrm m$\quad
+\noindent\textbf{279} $F(X)=\tfrac12\Lambda_z(v)X$\quad
+\noindent\textbf{280} $\Lambda_z(v)$\quad
+\noindent\textbf{281} $v\mathbf e_z$\quad
+\noindent\textbf{282} $0<v<1$\quad
+\noindent\textbf{283} $(T,x,y,z)$\quad
+\noindent\textbf{284} $z=vT$\quad
+\noindent\textbf{285} $r_\perp=\sqrt{x^2+y^2}$\quad
+\noindent\textbf{286} $F$\quad
+\noindent\textbf{287} $F$\quad
+\noindent\textbf{288} $r_\perp$\quad
+\noindent\textbf{289} $1/2$\quad
+\noindent\textbf{290} $z^2-T^2$\quad
+\noindent\textbf{291} $1/4$\quad
+\noindent\textbf{292} $r_\perp\le(R+a)/2<R$\quad
+\noindent\textbf{293} $z^2-T^2\le R^2/4$\quad
+\noindent\textbf{294} $T=0$\quad
+\noindent\textbf{295} $\lambda_\sigma=\lambda_\sigma(\tau)>0$\quad
+\noindent\textbf{296} $d\tau_\sigma=\lambda_\sigma\,d\tau$\quad
+\noindent\textbf{297} $X_\sigma=Z_\sigma(\tau_\sigma)+\lambda_\sigma E_\sigma(\tau_\sigma)J_\sigma^{-1}\boldsymbol\rho$\quad
+\noindent\textbf{298} $d\lambda_\sigma=\lambda_\sigma H_\sigma d\tau$\quad
+\noindent\textbf{299} $w_\sigma$\quad
+\noindent\textbf{300} $\tau$\quad
+\noindent\textbf{301} $N,B_i,\beta^i$\quad
+\noindent\textbf{302} $g=f^2g_0$\quad
+\noindent\textbf{303} $f^2\gamma$\quad
+\noindent\textbf{304} $\lambda(\tau)$\quad
+\noindent\textbf{305} $d\bar{\mathbf x}=\lambda(d\boldsymbol\rho+H\boldsymbol\rho\,d\tau)$\quad
+\noindent\textbf{306} $(\eta,0)$\quad
+\noindent\textbf{307} $\mathcal A(\partial_\tau)=0$\quad
+\noindent\textbf{308} $\mathcal A=0$\quad
+\noindent\textbf{309} $d\ln f=H\,d\tau+d_q\ln f$\quad
+\noindent\textbf{310} $d_q$\quad
+\noindent\textbf{311} $\mathcal F$\quad
+\noindent\textbf{312} $Dg=-2\mathcal A\otimes g$\quad
+\noindent\textbf{313} $\operatorname{tr}R[D]=4\mathcal F$\quad
+\noindent\textbf{314} $\mathcal F=0$\quad
+\noindent\textbf{315} $\tau_i<\tau_f$\quad
+\noindent\textbf{316} $\Sigma$\quad
+\noindent\textbf{317} $d\tau\wedge ds$\quad
+\noindent\textbf{318} $\mathcal A=0$\quad
+\noindent\textbf{319} $k_{\rm initial}=k(\tau_i)$\quad
+\noindent\textbf{320} $k_{\rm final}=k(\tau_f)$\quad
+\noindent\textbf{321} $\mathcal F$\quad
+\noindent\textbf{322} $k=1/2$\quad
+\noindent\textbf{323} $\ln2$\quad
+\noindent\textbf{324} $\Gamma$\quad
+\noindent\textbf{325} $s$\quad
+\noindent\textbf{326} $dw_+$\quad
+\noindent\textbf{327} $k(\tau)$\quad
+\noindent\textbf{328} $10\,\mathrm m$\quad
+\noindent\textbf{329} $R=2\,\mathrm m$\quad
+\noindent\textbf{330} $a=0.04\,\mathrm m$\quad
+\noindent\textbf{331} $\lambda_-=1$\quad
+\noindent\textbf{332} $t_B$\quad
+\noindent\textbf{333} $[0,T_*]$\quad
+\noindent\textbf{334} $1\,\mathrm m$\quad
+\noindent\textbf{335} $T_*=10\,\mathrm s$\quad
+\noindent\textbf{336} $u=t_B/T_*$\quad
+\noindent\textbf{337} $1$\quad
+\noindent\textbf{338} $1/2$\quad
+\noindent\textbf{339} $P$\quad
+\noindent\textbf{340} $P'=140u^3(1-u)^3$\quad
+\noindent\textbf{341} $c=1\,\mathrm{m/s}$\quad
+\noindent\textbf{342} $v_{\max}<c$\quad
+\noindent\textbf{343} $10\,\mathrm s$\quad
+\noindent\textbf{344} $14.34517\,\mathrm s$\quad
+\noindent\textbf{345} $\iota$\quad
+\noindent\textbf{346} $s$\quad
+\noindent\textbf{347} $s'=-s$\quad
+\noindent\textbf{348} $\tau,\varepsilon,u,v$\quad
+\noindent\textbf{349} $\tau,\theta,\phi$\quad
+\noindent\textbf{350} $U=\operatorname{diag}(1,1,-1)$\quad
+\noindent\textbf{351} $-\sigma$\quad
+\noindent\textbf{352} $\sigma$\quad
+\noindent\textbf{353} $J'_{-\sigma}=UJ_\sigma$\quad
+\noindent\textbf{354} $\iota^*$\quad
+\noindent\textbf{355} $B'_i\,dq^i=B_i\,dq^i$\quad
+\noindent\textbf{356} $k'=1/k$\quad
+\noindent\textbf{357} $w'_+=1-w_+$\quad
+\noindent\textbf{358} $-\ln k\,dw_+$\quad
+\noindent\textbf{359} $(UJ_\sigma)^{-1}U\boldsymbol\rho=J_\sigma^{-1}\boldsymbol\rho$\quad
+\noindent\textbf{360} $\varepsilon\mapsto-\varepsilon$\quad
+\noindent\textbf{361} $\theta\mapsto-\theta$\quad
+\noindent\textbf{362} $s$\quad
+\noindent\textbf{363} $U$\quad
+\noindent\textbf{364} $\boldsymbol\zeta$\quad
+\noindent\textbf{365} $U$\quad
+\noindent\textbf{366} $\det(U)U$\quad
+\noindent\textbf{367} $N$\quad
+\noindent\textbf{368} $\tau'=-\tau$\quad
+\noindent\textbf{369} $N,f$\quad
+\noindent\textbf{370} $\boldsymbol\beta$\quad
+\noindent\textbf{371} $d\tau$\quad
+\noindent\textbf{372} $g$\quad
+\noindent\textbf{373} $\mathcal A$\quad
+\noindent\textbf{374} $d\tau_\sigma/d\tau=\lambda_\sigma$\quad
+\noindent\textbf{375} $\tau$\quad
+\noindent\textbf{376} $\mathsf M_\sigma=\lambda_\sigma(E_{\sigma0},E_\sigma J_\sigma^{-1})$\quad
+\noindent\textbf{377} $\sum_\sigma w_\sigma\mathsf K_\sigma=G(\boldsymbol\alpha,\boldsymbol\Omega)+HI_4$\quad
+\noindent\textbf{378} $\mathfrak{so}(1,3)\oplus\mathbb R I_4$\quad
+\noindent\textbf{379} $X'_\sigma=b_\sigma+c_\sigma\Lambda_\sigma X_\sigma$\quad
+\noindent\textbf{380} $d\tau'_\sigma=c_\sigma d\tau_\sigma$\quad
+\noindent\textbf{381} $\lambda'_\sigma=c_\sigma\lambda_\sigma$\quad
+\noindent\textbf{382} $\mathsf M'_\sigma=c_\sigma\Lambda_\sigma\mathsf M_\sigma$\quad
+\noindent\textbf{383} $\mathsf K'_\sigma=\mathsf K_\sigma$\quad
+\noindent\textbf{384} $g'_0=g_0$\quad
+\noindent\textbf{385} $\psi=\sum_\sigma w_\sigma\ln c_\sigma$\quad
+\noindent\textbf{386} $c_+\ne c_-$\quad
+\noindent\textbf{387} $\psi$\quad
+\noindent\textbf{388} $\mathcal A=0$\quad
+\noindent\textbf{389} $k'=c_+k/c_-$\quad
+\noindent\textbf{390} $R,a,h,s,u,v,\tau$\quad
+\noindent\textbf{391} $c_0>0$\quad
+\noindent\textbf{392} $\lambda'_\sigma=\lambda_\sigma/c_0$\quad
+\noindent\textbf{393} $d\tau_\sigma$\quad
+\noindent\textbf{394} $\mathbf y_\sigma$\quad
+\noindent\textbf{395} $\boldsymbol\alpha,\boldsymbol\Omega,H$\quad
+\noindent\textbf{396} $c_0$\quad
+\noindent\textbf{397} $\boldsymbol\rho,\boldsymbol\zeta$\quad
+\noindent\textbf{398} $c_0$\quad
+\noindent\textbf{399} $g'_0=c_0^2g_0$\quad
+\noindent\textbf{400} $f'=f/c_0$\quad
+\noindent\textbf{401} $g,\mathcal A$\quad
+\noindent\textbf{402} $\psi$\quad
+\noindent\textbf{403} $D$\quad
+\noindent\textbf{404} $\psi=-\ln f$\quad
+\noindent\textbf{405} $(g_0,H\,d\tau)$\quad
+\noindent\textbf{406} $D=\nabla^{g_0}$\quad
+\noindent\textbf{407} $H=0$\quad
+\noindent\textbf{408} $I$\quad
+\noindent\textbf{409} $I$\quad
+\noindent\textbf{410} $R[D]$\quad
+\noindent\textbf{411} $I$\quad
+\noindent\textbf{412} $R[D]=0$\quad
+\noindent\textbf{413} $\mathcal F=0$\quad
+\noindent\textbf{414} $w_+'(s)>0$\quad
+\noindent\textbf{415} $|s|<L$\quad
+\noindent\textbf{416} $\partial_\tau\ln k=0$\quad
+\noindent\textbf{417} $k$\quad
+\noindent\textbf{418} $\ell(\tau)=\lambda_-(\tau)$\quad
+\noindent\textbf{419} $H_-=H_+=d\ln\ell/d\tau$\quad
+\noindent\textbf{420} $(g_0,H\,d\tau)$\quad
+\noindent\textbf{421} $\psi=\ln\ell$\quad
+\noindent\textbf{422} $D=\nabla^{\bar g}$\quad
+\noindent\textbf{423} $\bar g=\ell^2g_0$\quad
+\noindent\textbf{424} $dt=\ell\,d\tau$\quad
+\noindent\textbf{425} $\mathbf x=\ell\boldsymbol\rho$\quad
+\noindent\textbf{426} $d\mathbf x$\quad
+\noindent\textbf{427} $\bar g$\quad
+\noindent\textbf{428} $\mathbf A_-=\mathbf A_+$\quad
+\noindent\textbf{429} $\boldsymbol\Omega_-=\boldsymbol\Omega_+$\quad
+\noindent\textbf{430} $\bar{\boldsymbol\alpha}$\quad
+\noindent\textbf{431} $\bar{\boldsymbol\Omega}$\quad
+\noindent\textbf{432} $t$\quad
+\noindent\textbf{433} $\bar g$\quad
+\noindent\textbf{434} $R[D]=0$\quad
+\noindent\textbf{435} $R[D]=0$\quad
+\noindent\textbf{436} $z=x^3$\quad
+\noindent\textbf{437} $s=\varepsilon z/\ell$\quad
+\noindent\textbf{438} $t$\quad
+\noindent\textbf{439} $z$\quad
+\noindent\textbf{440} $\mathbf V=(\partial_z\bar{\boldsymbol\Omega})\times\mathbf x$\quad
+\noindent\textbf{441} $p=1,2$\quad
+\noindent\textbf{442} $t,z$\quad
+\noindent\textbf{443} $\mathbf d=\partial_z\bar{\boldsymbol\Omega}$\quad
+\noindent\textbf{444} $V_1=d_2z-d_3x^2$\quad
+\noindent\textbf{445} $V_2=d_3x^1-d_1z$\quad
+\noindent\textbf{446} $d_3=0$\quad
+\noindent\textbf{447} $z\ne0$\quad
+\noindent\textbf{448} $d_1=d_2=0$\quad
+\noindent\textbf{449} $\partial_z\bar{\boldsymbol\Omega}$\quad
+\noindent\textbf{450} $\boldsymbol\Omega_-=\boldsymbol\Omega_+$\quad
+\noindent\textbf{451} $K_{ij}$\quad
+\noindent\textbf{452} $I$\quad
+\noindent\textbf{453} $\nu$\quad
+\noindent\textbf{454} $R_{\nu i\nu j}=\partial_i\partial_j\bar N/\bar N$\quad
+\noindent\textbf{455} $\bar N$\quad
+\noindent\textbf{456} $w_\sigma'(\pm L)=0$\quad
+\noindent\textbf{457} $\mathbf A_-/\ell$\quad
+\noindent\textbf{458} $\mathbf A_+/\ell$\quad
+\noindent\textbf{459} $\mathbf A_-=\mathbf A_+$\quad
+\noindent\textbf{460} $A$\quad
+\noindent\textbf{461} $\lambda_-=1,\ \lambda_+=k$\quad
+\noindent\textbf{462} $\varepsilon=+1$\quad
+\noindent\textbf{463} $N=1+kAsw_+$\quad
+\noindent\textbf{464} $A\ne0$\quad
+\noindent\textbf{465} $D=\nabla^{g_0}$\quad
+\noindent\textbf{466} $\mathcal F=0$\quad
+\noindent\textbf{467} $g$\quad
+\noindent\textbf{468} $D$\quad
+\noindent\textbf{469} $c=1$\quad
+\noindent\textbf{470} $\eta=\operatorname{diag}(-1,1,1,1)$\quad
+\noindent\textbf{471} $X=(T,\mathbf X)$\quad
+\noindent\textbf{472} $T=ct$\quad
+\noindent\textbf{473} $v/c,\ \mathbf a_{\rm SI}/c^2,\ \boldsymbol\omega_{\rm SI}/c$\quad
+\noindent\textbf{474} $\sigma=\pm1$\quad
+\noindent\textbf{475} $\varepsilon=\pm1$\quad
+\noindent\textbf{476} $\lambda_\sigma(\tau)$\quad
+\noindent\textbf{477} $\lambda_\pm=1$\quad
+\noindent\textbf{478} $\lambda_\pm=1$\quad
+\noindent\textbf{479} $\lambda_\pm>0$\quad
+\noindent\textbf{480} $\lambda_\pm$\quad
+\noindent\textbf{481} $L\ne a$\quad
+\noindent\textbf{482} $\lambda_\sigma\in C^3$\quad
+\noindent\textbf{483} $\mathbf a_\sigma,\boldsymbol\omega_\sigma\in C^2$\quad
+\noindent\textbf{484} $g_{\rm ext}=\eta,\ \mathcal A_{\rm ext}=0$\quad
+\noindent\textbf{485} $(E_{\sigma0},E_\sigma)$\quad
+\noindent\textbf{486} $E_{\sigma0}$\quad
+\noindent\textbf{487} $E_\sigma$\quad
+\noindent\textbf{488} $E_{\sigma i}$\quad
+\noindent\textbf{489} $\mathbf a_\sigma(\tau_\sigma),\boldsymbol\omega_\sigma(\tau_\sigma)$\quad
+\noindent\textbf{490} $\mathbf e_i$\quad
+\noindent\textbf{491} $J_\sigma$\quad
+\noindent\textbf{492} $Q_\sigma$\quad
+\noindent\textbf{493} $J_-=\operatorname{diag}(1,1,-1)$\quad
+\noindent\textbf{494} $J_+=\operatorname{diag}(-1,1,1)$\quad
+\noindent\textbf{495} $d_q$\quad
+\noindent\textbf{496} $\boldsymbol\zeta=\boldsymbol\zeta_i\,dq^i$\quad
+\noindent\textbf{497} $q=(u,v,s)$\quad
+\noindent\textbf{498} $u^2+v^2\le R^2$\quad
+\noindent\textbf{499} $q=(s,\theta,\phi)$\quad
+\noindent\textbf{500} $-\pi/2\le\theta\le\pi/2$\quad
+\noindent\textbf{501} $\phi\in\mathbb R/(2\pi\mathbb Z)$\quad
+\noindent\textbf{502} $\theta=\varepsilon\pi/2$\quad
+\noindent\textbf{503} $(u,v)=(R\cos\phi,R\sin\phi)$\quad
+\noindent\textbf{504} $\tau,s,\phi$\quad
+\noindent\textbf{505} $(\tau,S,n,\phi)$\quad
+\noindent\textbf{506} $n=\sqrt{u^2+v^2}-R,\ s=S$\quad
+\noindent\textbf{507} $n=b(s)\cos\theta,\ s=S+b'(S)n^2/[2b(S)]$\quad
+\noindent\textbf{508} $ds=dS,\ dn=-\varepsilon b\,d\theta$\quad
+\noindent\textbf{509} $\mathbf a_\sigma,\boldsymbol\omega_\sigma$\quad
+\noindent\textbf{510} $\tau_\sigma(\tau)$\quad
+\noindent\textbf{511} $\lambda_\sigma$\quad
+\noindent\textbf{512} $H_\sigma$\quad
+\noindent\textbf{513} $\tau$\quad
+\noindent\textbf{514} $\tau$\quad
+\noindent\textbf{515} $\dot{\mathbf A}_\sigma$\quad
+\noindent\textbf{516} $(\mathbf a_\sigma,J_\sigma)\mapsto(\boldsymbol\omega_\sigma,\det(J_\sigma)J_\sigma)$\quad
+\noindent\textbf{517} $\dot{\boldsymbol\Omega}_\sigma$\quad
+\noindent\textbf{518} $\dot{\mathbf W}=\dot{\boldsymbol\Omega}\times\boldsymbol\rho+\dot H\boldsymbol\rho$\quad
+\noindent\textbf{519} $\gamma_{ij}$\quad
+\noindent\textbf{520} $\gamma^{ij}$\quad
+\noindent\textbf{521} $(\tau,q^i)$\quad
+\noindent\textbf{522} $|\boldsymbol\beta|_\gamma^2=B_i\beta^i$\quad
+\noindent\textbf{523} $Dg=-2\mathcal A\otimes g$\quad
+\noindent\textbf{524} $C=\mathcal A+d\ln f=H\,d\tau$\quad
+\noindent\textbf{525} $\Gamma(g_0)$\quad
+\noindent\textbf{526} $g_0$\quad
+\noindent\textbf{527} $(g_0,C)$\quad
+\noindent\textbf{528} $(g,\mathcal A)$\quad
+\noindent\textbf{529} $C=0$\quad
+\noindent\textbf{530} $D=\nabla^{g_0}$\quad
+\noindent\textbf{531} $s=\sigma L$\quad
+\noindent\textbf{532} $b_{\rm ext}=a+\sigma(s-\sigma L)$\quad
+\noindent\textbf{533} $b_{\rm ext}=a$\quad
+\noindent\textbf{534} $L=a$\quad
+\noindent\textbf{535} $\widehat{\boldsymbol\rho}_\sigma=\boldsymbol\rho$\quad
+\noindent\textbf{536} $L\ne a$\quad
+\noindent\textbf{537} $\widehat{\boldsymbol\rho}_\sigma$\quad
+\noindent\textbf{538} $2L$\quad
+\noindent\textbf{539} $\mathsf{Jac}_\sigma=\partial X_\sigma/\partial(\tau,q)$\quad
+\noindent\textbf{540} $V_{\rm ext}=\mathsf{Jac}_\sigma V_{\rm in}$\quad
+\noindent\textbf{541} $p_{\rm ext}=\mathsf{Jac}_\sigma^{-{\mathsf T}}p_{\rm in}$\quad
+\noindent\textbf{542} $x^\mu=(\tau,q^i)$\quad
+\noindent\textbf{543} $K=dx/dl$\quad
+\noindent\textbf{544} $D$\quad
+\noindent\textbf{545} $V$\quad
+\noindent\textbf{546} $D_KK=0$\quad
+\noindent\textbf{547} $d[g(K,K)]/dl=-2\mathcal A(K)\,g(K,K)$\quad
+\noindent\textbf{548} $D$\quad
+\noindent\textbf{549} $\nabla^{g_0}$\quad
+\noindent\textbf{550} $2C(K)K$\quad
+\noindent\textbf{551} $p_\mu$\quad
+\noindent\textbf{552} $dx^\mu/dl_0=\partial\mathcal H_0/\partial p_\mu$\quad
+\noindent\textbf{553} $dp_\mu/dl_0=-\partial\mathcal H_0/\partial x^\mu$\quad
+\noindent\textbf{554} $l_0$\quad
+\noindent\textbf{555} $g_0$\quad
+\noindent\textbf{556} $C=0$\quad
+\noindent\textbf{557} $C\ne0$\quad
+\noindent\textbf{558} $D$\quad
+\noindent\textbf{559} $\Gamma$\quad
+\noindent\textbf{560} $\exp(-\int_\Gamma\mathcal A)$\quad
+\noindent\textbf{561} $k$\quad
+\noindent\textbf{562} $k$\quad
+\noindent\textbf{563} $1/k$\quad
+\noindent\textbf{564} $k$\quad
+\noindent\textbf{565} $g_0$\quad
+\noindent\textbf{566} $\tau$\quad
+\noindent\textbf{567} $p_\tau$\quad
+\noindent\textbf{568} $p_\phi$\quad
+\noindent\textbf{569} $\partial_\tau N$\quad
+\noindent\textbf{570} $\partial_\tau\beta^i$\quad
+\noindent\textbf{571} $dp_\tau/dl_0$\quad
+\noindent\textbf{572} $b,r,f>0$\quad
+\noindent\textbf{573} $N>0$\quad
+\noindent\textbf{574} $R_\sigma\sqrt{(a_\sigma^1)^2+(a_\sigma^2)^2}+a_\sigma|\mathbf a_\sigma|<1$\quad
+\noindent\textbf{575} $N>0$\quad
+\noindent\textbf{576} $a_\sigma$\quad
+\noindent\textbf{577} $a_\sigma^i$\quad
+\noindent\textbf{578} $L=a$\quad
+\noindent\textbf{579} $|s|\le b\le a$\quad
+\noindent\textbf{580} $\boldsymbol\rho$\quad
+\noindent\textbf{581} $R$\quad
+\noindent\textbf{582} $a$\quad
+\noindent\textbf{583} $\mathbf A_\sigma$\quad
+\noindent\textbf{584} $q$\quad
+\noindent\textbf{585} $|\boldsymbol\beta|_\gamma<N$\quad
+\noindent\textbf{586} $g_{\tau\tau}=0$\quad
+\noindent\textbf{587} $g^{ss}=f^{-2}[1-(\beta^s/N)^2]$\quad
+\noindent\textbf{588} $s=\mathrm{const}$\quad
+\noindent\textbf{589} $\mathbf W_\sigma=\boldsymbol\Omega_\sigma\times\boldsymbol\rho+H_\sigma\boldsymbol\rho$\quad
+\noindent\textbf{590} $\boldsymbol\zeta$\quad
+\noindent\textbf{591} $m,m,1$\quad
+\noindent\textbf{592} $m^2=\sin^2\theta+b'^2\cos^2\theta\le1$\quad
+\noindent\textbf{593} $1+\mathbf A_\sigma\cdot\boldsymbol\rho>|\mathbf W_\sigma|$\quad
+\noindent\textbf{594} $b,r,N,f$\quad
+\noindent\textbf{595} $g$\quad
+\noindent\textbf{596} $\mathcal A$\quad
+\noindent\textbf{597} $w_+'=w_+''=0$\quad
+\noindent\textbf{598} $D$\quad
+\noindent\textbf{599} $0<h<a$\quad
+\noindent\textbf{600} $a=L\to0^+$\quad
+\noindent\textbf{601} $w_+'(0)=15/(16a)$\quad
+\noindent\textbf{602} $\iota$\quad
+\noindent\textbf{603} $s\mapsto-s$\quad
+\noindent\textbf{604} $U=\operatorname{diag}(1,1,-1)$\quad
+\noindent\textbf{605} $J'_{-\sigma}=UJ_\sigma$\quad
+\noindent\textbf{606} $R[D]=0$\quad
+\end{document}

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>传送门 v6 · 赤道切片</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090f16;--panel:#101a25;--line:#263746;--muted:#9cafc0;--light:#e9f2f9;--a:#64dfca}
+body{margin:0;background:var(--bg);color:var(--light);font:14px/1.45 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;padding:15px clamp(12px,2.4vw,42px)}
+header,nav,.row,.meta,.tools,.controls,.title,.buttons,.check{display:flex;align-items:center;gap:10px}
+header,.row,.title,.tools{justify-content:space-between}
+header,.tools,.buttons,nav,.meta{flex-wrap:wrap}
+h1{font-weight:600;font-size:21px;margin:0}
+small,.muted,.note,summary,.loc{font-size:12px;color:var(--muted)}
+.tag{background:#133331;color:var(--a);border-radius:5px;letter-spacing:1px;font-weight:600;padding:3px 8px}
+.meta{gap:18px;font-size:13px;color:var(--muted)}
+.meta strong{font:600 20px/1.3 Consolas,monospace;color:var(--light)}
+.meta strong:first-child{color:var(--a)}
+nav,.buttons{gap:3px}
+button,select,input{font:inherit;accent-color:var(--a);cursor:pointer}
+button,select{background:transparent;border:1px solid transparent;color:#bbcedf;padding:5px 10px;border-radius:6px;white-space:nowrap}
+button:hover,select:hover{background:#203342;color:white}
+button[aria-pressed=true]{background:#1a393d;color:#99f4df}
+button:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+select{background-color:var(--panel);border-color:var(--line);max-width:100%}
+option,optgroup{background:#152330;color:#eef6ff}
+.controls{gap:8px;margin:12px 0 8px;padding:10px 0;border-block:1px solid var(--line)}
+.controls button{border:1px solid var(--line);font-size:13px;min-width:34px;height:33px;padding:4px 8px}
+#play{min-width:80px;background:var(--a);border-color:transparent;color:#062c2b;font-weight:600}
+#time{min-width:80px;flex:1;margin-inline:6px}
+#rate{font-size:13px;padding:5px}
+#mark{font:13px Consolas,monospace;min-width:80px;color:#c9d7e4;text-align:center}
+.check{font-size:13px;gap:3px;white-space:nowrap}
+.tools{margin:9px 0}
+.tools .buttons{gap:9px}
+#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+article{background:var(--panel);border:1px solid #223242;min-width:0;border-radius:9px;padding:8px 13px 9px}
+.title{margin-bottom:6px}
+.title select{margin-left:-6px;padding:2px 4px;max-width:67%;text-overflow:ellipsis;color:#f0f6ff;font-size:14px;font-weight:600;border:1px solid transparent}
+.title select:hover{border-color:#394f60}
+.read{font:13px Consolas,monospace;color:var(--a);text-align:right;white-space:nowrap}
+.plot{position:relative;margin:0 auto;padding:0 0 18px 36px}
+.graph{position:relative;min-width:0;height:clamp(140px,calc(50svh - 216px),360px);cursor:crosshair;background:#060b11}
+.cut .graph{height:clamp(186px,calc(50svh - 216px),430px);max-height:none;aspect-ratio:1;margin:auto}
+.cut .plot{width:fit-content;max-width:100%;padding-right:12px}
+canvas{width:100%;height:100%;display:block;position:absolute;inset:0;pointer-events:none}
+.ticks span{position:absolute;font:11px/1.1 Consolas,monospace;white-space:nowrap;color:#aabdd0}
+.x span{top:calc(100% + 5px);transform:translateX(-50%)}
+.y span{right:calc(100% + 6px);transform:translateY(-50%)}
+.x span:first-child{transform:none}
+.x span:last-child{transform:translateX(-100%)}
+.bar{position:relative;width:100%;height:6px;border-radius:2px;margin:7px 0 4px}
+.scale{display:flex;justify-content:space-between;color:#aebfd0;font:11px/1.15 Consolas,monospace}
+.scale span{width:0;flex:none;white-space:nowrap;display:flex;justify-content:center}
+.scale span:first-child{justify-content:flex-start}
+.scale span:last-child{justify-content:flex-end}
+.scale span:first-child{text-align:left}
+.scale span:last-child{text-align:right}
+.key{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px;flex-wrap:wrap}
+.note{line-height:1.8}
+.note b{font-weight:500;color:#e5ecf2}
+summary{cursor:pointer;margin-top:6px}
+details p{margin:5px 0;max-width:100ch}
+#err{color:#ff9898;white-space:pre-wrap}
+@media(max-width:850px){.title select{font-size:13px}.read{font-size:12px}article{padding-inline:9px}.meta{gap:12px}.title{gap:3px}}
+@media(max-width:710px){#views{grid-template-columns:1fr}.controls{flex-wrap:wrap;gap:6px}#time{order:-1;flex-basis:100%}.meta strong{font-size:17px}main{padding:10px}.graph{height:47vw}.cut .graph{height:min(74vw,380px)}nav button{padding:4px 7px}#mark{flex:1}.title select{max-width:68%}.tools{gap:6px}header{gap:8px}.muted{font-size:11px}.check{font-size:12px}.tools .buttons{gap:4px}.meta{gap:8px}.note{font-size:11px}}
+</style>
+<main>
+<header>
+<div class="row"><span class="tag">V6</span><h1>门框演化</h1><span class="muted">R = 2　a = 0.30　c = 1</span></div>
+<div class="meta"><strong id="tau">τ = 0.0000</strong><strong id="t">t = 0.0000</strong><span id="step">第 0 步</span></div>
+</header>
+<div class="controls">
+<button id="play" aria-label="播放或暂停">▶ 播放</button>
+<button id="prev" aria-label="上一个断点" title="上一个断点">◀</button>
+<button id="next" aria-label="下一个断点" title="下一个断点">▶</button>
+<input id="time" type="range" min="0" step="any" value="0" aria-label="无量纲坐标时间">
+<span id="mark"></span>
+<select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<label class="check"><input id="smooth" type="checkbox" checked>帧间插值</label>
+</div>
+<div class="tools">
+<nav id="sets" aria-label="物理量组合"></nav>
+<div class="buttons">
+<select id="plane" aria-label="切片"><option value="eq">赤道　θ = 0</option><option value="mid">喉道中面　x = 0</option><option value="cut">横截面　φ = 236.25°</option></select>
+<select id="norm" aria-label="色标范围"><option value="local">逐帧色标</option><option value="global">全程色标</option></select>
+<label class="check"><input id="sign" type="checkbox">区分正负</label>
+</div></div>
+<div id="err" role="alert"></div>
+<section id="views"></section>
+<div class="key"><span class="note" id="hint"></span><span class="loc" id="loc"></span></div>
+<details class="note"><summary>切片、色标与数据说明</summary>
+<p>赤道图横轴是环向角 φ，纵轴是 x = s/h。喉道中面纵轴是极角 θ。横截面横轴是 x，纵轴是 θ。坐标展开图的横纵比例不表示固有距离。虚线标示初始门框边缘和 φ = 236.25°。黑色区域在所选材料之外。</p>
+<p>取 h = 0.6/π，t = hτ，z = (R/h)φ。所有场按求解器无量纲单位显示。δg 为相对静态背景的度规扰动。K 是按 Kᵢⱼ = −αΓ⁰ᵢⱼ 定义的外曲率迹。ρ、‖j‖ 和 S/3 相对于等时切片的单位法向观者计算，包含正负两相。‖𝓡‖ 和 ‖C‖ 为四个坐标分量的平方和开根号。</p>
+<p>两相按当前形状分别剖分成四面体，切取与指定平面相交的部分。‖B−I‖ 取节点相邻求积点中的最大 Frobenius 范数，J 为材料坐标映射行列式的局部最小值，dσ/dτ 为材料固有时速率，cₘₐₓ 为局部体波声速上界。</p>
+<p id="source"></p>
+<p>颜色按双曲反正弦拉伸。默认按绝对值着色。启用区分正负后，负值经紫色过渡到玫红，正值经金黄过渡到朱红。全程色标在同一切片和同一物理量内固定。面板右上显示带符号极值或指针读数。正负相同类量同时显示时共用范围。</p>
+<p>空格控制播放，左右方向键逐个查看实际断点。末段界面约束残差显著增大，预览仅用于辨认演化趋势。</p>
+</details>
+</main>
+<script id="payload" type="application/json">[__DATA__]</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),fields=__FIELDS__,groups=__GROUPS__;
+const frames=JSON.parse($('#payload').textContent);
+$('#payload').remove();
+const last=frames.length-1,end=frames[last].tau,range=$('#time'),views=$('#views');
+const presets={'总览':[6,16,24,28],'引力':[0,1,2,3],'空间度规':[10,13,15,4],'物质源':[16,17,18,19],'两相形变':[20,24,21,25],'材料时钟与声速':[22,26,23,27],'约束':[6,3,28,29]};
+const amber=['#0b1833','#1a4591','#0e829d','#46c8ad','#ffdb65','#ff862f','#ff3926'];
+const violet=['#0b1833','#382878','#6742bd','#ab54e1','#e060b7','#f34776','#fc2649'];
+const panels=[],cache=new Map(),signed=$('#sign'),norm=$('#norm'),smooth=$('#smooth');
+let plane='eq',time=0,playing=false,prevTick=0,stamp=0,mouse=null,rendered=null;
+const PI=Math.PI,L=PI/2,extent=13*PI/16,rootHi=Math.asinh(20);
+const num=x=>!Number.isFinite(x)?'—':x===0?'0':Math.abs(x)<.001||Math.abs(x)>=1000?x.toExponential(2).replace('e+','e'):String(+x.toPrecision(4));
+const axis=x=>x===0?'0':Math.abs(x)<.001?x.toExponential(1):String(+x.toPrecision(3));
+const dataFail=err=>{stop();$('#err').textContent='加载失败　'+String(err);console.error(err)};
+window.addEventListener('unhandledrejection',e=>dataFail(e.reason));
+range.max=end;
+$('#source').textContent='来源为 v6 的 full_05 与 full_06 共 '+frames.length+' 个无损断点，范围 τ = 0 至 '+end.toFixed(5)+'。仅含通过检查的时间层。空间显示在原网格采样后做双线性插值，预览数据经 16 位非线性量化。帧间插值按实际 τ 对两帧场值做线性混合，材料边缘按较近帧显示。';
+function lut(stops){
+ const C=stops.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)));
+ return Uint32Array.from({length:4097},(_,i)=>{
+ const a=Math.asinh(20*i/4096)/rootHi*(C.length-1),k=Math.min(C.length-2,Math.floor(a));
+ const v=C[k].map((z,j)=>Math.round(z+(a-k)*(C[k+1][j]-z)));
+ return (255<<24)|(v[2]<<16)|(v[1]<<8)|v[0]})
+}
+const HOT=lut(amber),NEG=lut(violet);
+const decodeTable=Float32Array.from({length:65536},(_,i)=>i===32768?NaN:Math.sinh((i>32767?i-65536:i)*Math.asinh(1000)/32767)/1000);
+function change(){
+ document.querySelectorAll('#sets button').forEach(b=>b.setAttribute('aria-pressed',presets[b.textContent].every((k,i)=>panels[i].sel.value==k)));
+ draw()
+}
+function set(key){presets[key].forEach((v,i)=>panels[i].sel.value=v);change()}
+for(const label of Object.keys(presets)){
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>set(label);$('#sets').append(b)
+}
+for(let i=0;i<4;i++){
+ const el=document.createElement('article');el.innerHTML='<div class="title"><select aria-label="面板 '+(i+1)+' 的物理量"></select><span class="read"></span></div><div class="plot"><div class="graph"><canvas></canvas><canvas></canvas><div class="ticks x"></div><div class="ticks y"></div></div></div><div class="bar"></div><div class="scale"></div>';
+ views.append(el);
+ const sel=el.querySelector('select');
+ groups.forEach((g,n)=>{const opt=document.createElement('optgroup');opt.label=g;fields.forEach(([k,name,j],a)=>{if(j===n)opt.append(new Option(k+'　'+name,a))});sel.append(opt)});
+ sel.onchange=change;
+ const graph=el.querySelector('.graph'),[c,cross]=el.querySelectorAll('canvas');
+ const p={el,sel,graph,c,cross,read:el.querySelector('.read'),bar:el.querySelector('.bar'),scale:el.querySelector('.scale')};
+ panels.push(p);
+ graph.addEventListener('pointermove',e=>{const b=graph.getBoundingClientRect();mouse=[(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height];inspect()});
+ graph.addEventListener('pointerleave',()=>{mouse=null;inspect()});
+ graph.addEventListener('click',()=>{if(playing)stop()})
+}
+function setup(){
+ views.classList.toggle('cut',plane==='cut');
+ const cut=plane==='cut',xTicks=cut?['−2.55','−1.28','0','1.28','2.55']:['0°','90°','180°','270°','360°'];
+ for(const p of panels){
+  p.w=p.c.width=cut?209:257;p.h=p.c.height=209;
+  p.ctx=p.c.getContext('2d',{alpha:false});p.image=p.ctx.createImageData(p.w,p.h);p.rgba=new Uint32Array(p.image.data.buffer);
+  p.val=new Float32Array(p.w*p.h);
+  p.graph.querySelector('.x').innerHTML=xTicks.map((x,i)=>'<span style="left:'+i*25+'%">'+x+'</span>').join('');
+  p.graph.querySelector('.y').innerHTML=['2.55','1.28','0','−1.28','−2.55'].map((x,i)=>'<span style="top:'+i*25+'%">'+x+'</span>').join('');
+ }
+ $('#hint').textContent=(cut?'横轴 x　纵轴 θ':plane==='eq'?'横轴 φ　纵轴 x':'横轴 φ　纵轴 θ')+'　·　虚线为初始边缘'+(cut?'':'与 236.25°')+'　·　红色表示绝对值最大';
+ rendered=null;mouse=null;
+}
+function grid(axis,n,period,flip){
+ const out=[];
+ for(let j=0;j<n;j++){
+  let f=flip?1-j/(n-1):j/(n-1);
+  if(period){const z=f*axis.length;out.push([Math.floor(z)%axis.length,(Math.floor(z)+1)%axis.length,z%1]);continue}
+  const x=(2*f-1)*extent;
+  let i=0;while(i+2<axis.length&&axis[i+1]<x)i++;
+  out.push([i,i+1,(x-axis[i])/(axis[i+1]-axis[i])])
+ }
+ return out
+}
+async function decode(i,s){
+ const d=frames[i][s],str=atob(d.data),bytes=new Uint8Array(str.length);
+ for(let k=0;k<str.length;k++)bytes[k]=str.charCodeAt(k);
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const src=new Uint16Array(await new Response(stream).arrayBuffer());
+ const m=d.u.length,n=d.v.length;
+ if(src.length!==m*n*fields.length)throw Error('断点长度异常 '+i);
+ for(let k=0;k<src.length;k+=m)for(let j=k+1;j<k+m;j++)src[j]+=src[j-1];
+ return {src,m,n,d,cols:grid(d.u,s==='cut'?209:257,s!=='cut',false),rows:grid(d.v,209,false,true),images:new Map()}
+}
+function get(i,s){
+ const key=s+i;
+ if(!cache.has(key)){cache.set(key,decode(i,s));if(cache.size>16)cache.delete(cache.keys().next().value)}
+ return cache.get(key)
+}
+function imageAt(o,k){
+ if(o.images.has(k))return o.images.get(k);
+ const {src,m,n,d,cols,rows}=o,off=k*m*n,z=Math.max(Math.abs(d.lo[k]),Math.abs(d.hi[k]));
+ const out=new Float32Array(cols.length*rows.length);
+ let l=0;
+ for(const [j,h,y] of rows){
+  const a=off+j*m,b=off+h*m;
+  for(const [i,g,x] of cols){
+   const u=decodeTable[src[a+i]],v=decodeTable[src[a+g]],w=decodeTable[src[b+i]],t=decodeTable[src[b+g]];
+   const r=(u+(v-u)*x)*(1-y)+(w+(t-w)*x)*y;
+   out[l++]=z*(Number.isNaN(r)?decodeTable[src[(y<.5?a:b)+(x<.5?i:g)]]:r)
+  }
+ }
+ if(o.images.size>=10)o.images.delete(o.images.keys().next().value);
+ o.images.set(k,out);return out
+}
+function bounds(k,a,b,f){
+ const mix=(x,y)=>(1-f)*x+f*y;
+ const lo=mix(a.lo[k],b.lo[k]),hi=mix(a.hi[k],b.hi[k]);
+ let max=Math.max(-lo,hi);
+ if(norm.value==='global')for(const row of frames){const q=row[plane];max=Math.max(max,-q.lo[k],q.hi[k])}
+ return {max,lo,hi}
+}
+function paint(p,ia,ib,f,top,dual){
+ const {rgba,val}=p;
+ let peak=0;
+ for(let i=0;i<val.length;i++){
+   const u=ia[i],v=ib[i],z=Number.isFinite(u+v)?u+(v-u)*f:f<.5?u:v;
+   val[i]=z;
+   if(Math.abs(z)>Math.abs(peak))peak=z;
+   rgba[i]=!Number.isFinite(z)?0xff110b06:(dual&&z<0?NEG:HOT)[top?Math.min(4096,Math.round(Math.abs(z)*4096/top)):0]
+ }
+ p.peak=peak;p.ctx.putImageData(p.image,0,0);
+ if(p.dual!==dual){
+  p.bar.style.background='linear-gradient(to right,'+(dual?[...violet.slice(1).reverse(),...amber]:amber).join(',')+')';p.dual=dual
+ }
+ const ticks=dual?[-1,-.5,0,.5,1]:[0,.25,.5,.75,1];
+ p.scale.innerHTML=ticks.map(t=>'<span>'+axis(Math.sinh(t*rootHi)/20*top)+'</span>').join('');
+}
+function inspect(){
+ if(!rendered)return;
+ const cut=plane==='cut',xx=mouse?mouse[0]:0,yy=mouse?mouse[1]:0;
+ $('#loc').textContent=mouse?(cut?'x = '+((2*xx-1)*extent).toFixed(3):'φ = '+(xx*360).toFixed(1)+'°')+'　'+(plane==='eq'?'x':'θ')+' = '+((1-2*yy)*extent).toFixed(3):'移入图内联动读数　·　点击图像暂停';
+ for(const p of panels){
+  let v=mouse?p.val[Math.round(yy*(p.h-1))*p.w+Math.round(xx*(p.w-1))]:p.peak;
+  p.read.textContent=(mouse?'': '峰值 ')+num(v);
+  const d=window.devicePixelRatio||1,c=p.cross,w=p.graph.clientWidth,h=p.graph.clientHeight;
+  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  function line(x,y,a,b){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+  g.strokeStyle='rgba(240,250,255,.44)';g.setLineDash([4,5]);
+  for(const k of [-L,L]){
+   const t=.5+k/(2*extent);line(0,t*h,w,t*h);if(cut)line(t*w,0,t*w,h)
+  }
+  if(!cut){g.strokeStyle='rgba(255,246,212,.64)';line(84/128*w,0,84/128*w,h)}
+  if(mouse){g.setLineDash([]);g.strokeStyle='rgba(255,255,255,.8)';line(xx*w,0,xx*w,h);line(0,yy*h,w,yy*h)}
+ }
+}
+async function draw(){
+ const ticket=++stamp,s=plane,t=time;
+ let a=0;while(a<last&&frames[a+1].tau<=t+1e-10)a++;
+ const b=smooth.checked?Math.min(a+1,last):a;
+ const f=a===b?0:Math.max(0,(t-frames[a].tau)/(frames[b].tau-frames[a].tau));
+ const [A,B]=await Promise.all([get(a,s),get(b,s)]);
+ if(ticket!==stamp)return;
+ const keys=panels.map(p=>+p.sel.value),stats=keys.map(k=>bounds(k,A.d,B.d,f));
+ keys.forEach((k,j)=>{
+  const mate=keys.indexOf(k<24?k+4:k-4);
+  const top=k>=20&&k<28&&mate!==-1?Math.max(stats[j].max,stats[mate].max):stats[j].max;
+  const dual=signed.checked&&![1,2,17,20,21,22,23,24,25,26,27,28,29].includes(k);
+  paint(panels[j],imageAt(A,k),imageAt(B,k),f,top,dual)
+ });
+ const shown=f>0?t:frames[a].tau;
+ range.value=t;
+ $('#tau').textContent='τ = '+shown.toFixed(4);$('#t').textContent='t = '+(shown*.6/PI).toFixed(5);
+ $('#step').textContent=f>1e-8?'第 '+frames[a].step+' – '+frames[b].step+' 步':'第 '+frames[a].step+' 步';
+ $('#mark').textContent=f>1e-8?'插值预览':(a+1)+' / '+frames.length;
+ rendered={a,b,f};inspect();
+ if(playing&&b<last)get(b+1,s)
+}
+function stop(){playing=false;$('#play').textContent=time>=end?'↻ 重播':'▶ 播放'}
+let loop=0;
+async function tick(now,id){
+ if(!playing||loop!==id)return;
+ if(now-prevTick>=30){
+   const diff=Math.min(now-prevTick,150);prevTick=now;
+   time=Math.min(end,time+diff*end*Number($('#rate').value)/18000);
+   await draw();
+   if(id!==loop)return;
+   if(time>=end){stop();return}
+ }
+ if(playing)requestAnimationFrame(n=>tick(n,id))
+}
+function play(){
+ if(playing){stop();return}
+ if(time>=end)time=0;
+ playing=true;$('#play').textContent='Ⅱ 暂停';prevTick=performance.now();
+ const id=++loop;requestAnimationFrame(t=>tick(t,id))
+}
+function jump(dir){
+ stop();
+ if(dir<0)time=frames.filter(m=>m.tau<time-1e-9).at(-1)?.tau||0;
+ else time=frames.find(m=>m.tau>time+1e-9)?.tau??end;
+ stop();draw()
+}
+$('#play').onclick=play;$('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);
+range.oninput=()=>{time=range.valueAsNumber;stop();draw()};
+$('#plane').onchange=e=>{plane=e.target.value;setup();draw()};
+for(const el of [smooth,norm,signed])el.onchange=draw;
+window.addEventListener('resize',inspect);
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,button,input[type=checkbox]'))return;
+ if(e.code==='Space'){e.preventDefault();play()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(e.key==='ArrowLeft'?-1:1)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+setup();set('总览');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play();
+</script>
+</html>

@@ -1,0 +1,1 @@
+(function(){var s=app.project.activeSequence,a=[],t=Number(s.timebase);for(var i=0;i<s.audioTracks.numTracks;i++){var c=s.audioTracks[i].clips;for(var j=0;j<c.numItems;j++){if(Number(c[j].start.ticks)/t<118654 && Number(c[j].end.ticks)/t>117438)a.push([i,c[j].name]);}}return JSON.stringify(a);})()

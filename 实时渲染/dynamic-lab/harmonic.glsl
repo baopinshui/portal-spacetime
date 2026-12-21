@@ -1,0 +1,9 @@
+float properClock(float T){float beta=uMotion.y*uMotion.z,b2=beta*beta;if(b2==0.)return T;float theta=uMotion.z*T,cycles=floor(theta/TAU),x=theta-cycles*TAU,s=sin(x),co=cos(x),I=x,mean=1.,total=x,rate=1.,power=co,coefficient=1.,bpower=1.;for(int n=1;n<=18;n++){float N=float(n);I=s*power/(2.*N)+(2.*N-1.)/(2.*N)*I;mean*=(2.*N-1.)/(2.*N);coefficient*=(N-1.5)/N;bpower*=b2;total+=coefficient*bpower*I;rate+=coefficient*bpower*mean;power*=co*co;}return (total+cycles*TAU*rate)/uMotion.z;}
+// x=T, y=displacement, z=velocity, w=gamma.
+vec4 harmonic(float T){float d=uMotion.y*sin(uMotion.z*T),v=uMotion.y*uMotion.z*cos(uMotion.z*T);return vec4(T,d,v,inversesqrt(1.-v*v));}
+vec4 harmonicAtTau(float tau){if(uMotion.z==0.||uMotion.y==0.)return harmonic(tau);float T=tau/(properClock(TAU/uMotion.z)*uMotion.z/TAU);for(int j=0;j<5;j++){vec4 h=harmonic(T);float delta=(properClock(T)-tau)*h.w;T-=delta;if(abs(delta)<1.e-5)break;}return harmonic(T);}
+vec2 properAcceleration(float tau){vec4 h=harmonicAtTau(tau);float ac=-uMotion.z*uMotion.z*h.y,j=-uMotion.z*uMotion.z*h.z;return vec2(h.w*h.w*h.w*ac,pow(h.w,4.)*j+3.*pow(h.w,6.)*h.z*ac*ac);}
+vec4 properLocal(vec4 X){float t=X.x;for(int j=0;j<8;j++){vec4 h=harmonic(t);float dz=X.w+13.-h.y,res=t-X.x+h.z*dz,der=1.-h.z*h.z-uMotion.z*uMotion.z*h.y*dz,dt=res/max(der,.05);t-=clamp(dt,-10.,10.);if(abs(dt)<1.e-5)break;}vec4 h=harmonic(t);return vec4(properClock(t),X.y-12.,X.z,h.w*(X.w+13.-h.y-h.z*(X.x-t)));}
+vec4 properWorld(vec4 X){vec4 h=harmonicAtTau(X.x);return vec4(h.x+h.w*h.z*X.w,12.+X.y,X.z,-13.+h.y+h.w*X.w);}
+vec4 properLocalK(vec4 X,vec4 K){vec4 h=harmonicAtTau(X.x);float a=-pow(h.w,3.)*uMotion.z*uMotion.z*h.y;return vec4(h.w*(K.x-h.z*K.w)/(1.+a*X.w),K.y,K.z,h.w*(K.w-h.z*K.x));}
+vec4 properWorldK(vec4 X,vec4 K){vec4 h=harmonicAtTau(X.x);float a=-pow(h.w,3.)*uMotion.z*uMotion.z*h.y,t=(1.+a*X.w)*K.x;return vec4(h.w*(t+h.z*K.w),K.y,K.z,h.w*(h.z*t+K.w));}

@@ -1,0 +1,18 @@
+{
+  "frames": 3,
+  "seconds": 0.6495818,
+  "drawSeconds": [
+    0.1944410000000003,
+    0.09534359999999964,
+    0.09767070000000011
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "preview": false,
+  "statusAudit": [],
+  "backend": "native OpenGL; application GLSL and physical camera integration",
+  "retainedCentralPixelsOnly": false
+}

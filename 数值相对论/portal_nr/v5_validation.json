@@ -1,0 +1,540 @@
+{
+  "steps": [
+    {
+      "step": 1317,
+      "tau": 6.445600000000001,
+      "step_dt": 0.0014,
+      "next_dt": 0.001484,
+      "subcycle_midpoint": false,
+      "gravity_courant": 0.12781597506532122,
+      "material_courant": 0.42439665912988145,
+      "material_acoustic_courant": 0.3276779112446128,
+      "guard_peak": 5.030718815287548e-14,
+      "strain_frob": 43.7120790856204,
+      "face_impedance_min": -67.76915205961745,
+      "min_det_map": 0.0983535397175878,
+      "face_signed_rms": 0.04484895250924712,
+      "constraint_rms": 1.0684473787766247,
+      "gauge_rms": 0.039280516581397494
+    },
+    {
+      "step": 1318,
+      "tau": 6.447084,
+      "step_dt": 0.001484,
+      "next_dt": 0.001484,
+      "subcycle_midpoint": true,
+      "gravity_courant": 0.13563215404798848,
+      "material_courant": 0.45153445396112063,
+      "material_acoustic_courant": 0.3485780511185975,
+      "guard_peak": 5.1467678082981095e-14
+    },
+    {
+      "step": 1319,
+      "tau": 6.448568,
+      "step_dt": 0.001484,
+      "next_dt": 0.0015730400000000002,
+      "subcycle_midpoint": false,
+      "gravity_courant": 0.13577892575501915,
+      "material_courant": 0.45320687536846754,
+      "material_acoustic_courant": 0.3498189986588055,
+      "guard_peak": 5.2654271277536415e-14,
+      "strain_frob": 44.09186156367958,
+      "face_impedance_min": -68.26495521001051,
+      "min_det_map": 0.09770224881457636,
+      "face_signed_rms": 0.04653139424655046,
+      "constraint_rms": 1.0859852746897276,
+      "gauge_rms": 0.03964559203599623
+    },
+    {
+      "step": 1319,
+      "tau": 6.448568,
+      "step_dt": 0.0015730400000000002,
+      "next_dt": 0.0016674224000000004,
+      "subcycle_midpoint": false,
+      "gravity_courant": 0.1439256613003203,
+      "material_courant": 0.4645859058249459,
+      "material_acoustic_courant": 0.35932795481511787,
+      "guard_peak": 0.0,
+      "overlap_peak": 5.2654271277536415e-14,
+      "exterior_bytes": 3294891,
+      "strain_frob": 43.950276550943585,
+      "face_impedance_min": -68.26412582607121,
+      "min_det_map": 0.09789691790971711,
+      "face_signed_rms": 0.04741066707551901,
+      "constraint_rms": 1.059257627120593,
+      "gauge_rms": 0.03964559203599623
+    },
+    {
+      "step": 1320,
+      "tau": 6.4502354224,
+      "step_dt": 0.0016674224000000004,
+      "next_dt": 0.0016674224000000004,
+      "subcycle_midpoint": true,
+      "gravity_courant": 0.15274824420969008,
+      "material_courant": 0.49457420021394155,
+      "material_acoustic_courant": 0.3823344581141827,
+      "guard_peak": 1.9929630844463583e-30,
+      "overlap_peak": 0.00041186676430529136,
+      "exterior_bytes": 3300154,
+      "strain_frob": 44.1622809861506,
+      "face_impedance_min": -68.54037242026112,
+      "min_det_map": 0.09753414868745941,
+      "face_signed_rms": 0.048237493723531324,
+      "constraint_rms": 1.0680278890698136,
+      "gauge_rms": 0.039658998144190494
+    },
+    {
+      "step": 1321,
+      "tau": 6.451902844799999,
+      "step_dt": 0.0016674224000000004,
+      "next_dt": 0.0017674677440000005,
+      "subcycle_midpoint": false,
+      "gravity_courant": 0.15293955834234352,
+      "material_courant": 0.4967234055165279,
+      "material_acoustic_courant": 0.38380847157760656,
+      "guard_peak": 4.012557219309891e-30,
+      "overlap_peak": 0.0004139738003291685,
+      "edge_metric_defect": 0.00015017262692250432,
+      "exterior_gauge": 0.0016506248043030804,
+      "exterior_bytes": 3304880
+    },
+    {
+      "step": 1322,
+      "tau": 6.453670312543999,
+      "step_dt": 0.0017674677440000005,
+      "next_dt": 0.0017674677440000005,
+      "subcycle_midpoint": true,
+      "gravity_courant": 0.16233645456006063,
+      "material_courant": 0.5294068578815864,
+      "material_acoustic_courant": 0.40852611390375065,
+      "guard_peak": 6.18263988558832e-30,
+      "overlap_peak": 0.0004162045770616054,
+      "exterior_bytes": 3311764
+    },
+    {
+      "step": 1323,
+      "tau": 6.455437780287999,
+      "step_dt": 0.0017674677440000005,
+      "next_dt": 0.0018586611942922528,
+      "subcycle_midpoint": false,
+      "gravity_courant": 0.16256327953379987,
+      "material_courant": 0.5325241306374252,
+      "material_acoustic_courant": 0.4102458403119125,
+      "guard_peak": 8.383173488898249e-30,
+      "overlap_peak": 0.0004184324913191646,
+      "edge_metric_defect": 0.00015017262692250432,
+      "exterior_gauge": 0.001632589769524849,
+      "exterior_bytes": 3317746
+    },
+    {
+      "step": 1324,
+      "tau": 6.457296441482292,
+      "step_dt": 0.0018586611942922528,
+      "next_dt": 0.0018586611942922528,
+      "subcycle_midpoint": true,
+      "gravity_courant": 0.17120939008792035,
+      "material_courant": 0.5635208619499601,
+      "material_acoustic_courant": 0.43334051463101936,
+      "guard_peak": 1.0730426197515415e-29,
+      "overlap_peak": 0.00042077230458914425,
+      "exterior_bytes": 3325198
+    },
+    {
+      "step": 1325,
+      "tau": 6.4591551026765845,
+      "step_dt": 0.0018586611942922528,
+      "next_dt": 0.0018354259845780802,
+      "subcycle_midpoint": false,
+      "gravity_courant": 0.17147639042422821,
+      "material_courant": 0.5670892084721836,
+      "material_acoustic_courant": 0.4352824273807004,
+      "guard_peak": 1.3112086655321095e-29,
+      "overlap_peak": 0.0004231088611526633,
+      "edge_metric_defect": 0.00015017262692250437,
+      "exterior_gauge": 0.0016133298726565511,
+      "exterior_bytes": 3330943,
+      "strain_frob": 45.29017714618873,
+      "face_impedance_min": -70.19524576600672,
+      "min_det_map": 0.09568586018968804,
+      "face_signed_rms": 0.05231219649002145,
+      "constraint_rms": 1.114566305464607,
+      "gauge_rms": 0.03966332634996342
+    }
+  ],
+  "first": 1317,
+  "last": 1325,
+  "knots": [
+    6.445600000000001,
+    6.447084,
+    6.448568,
+    6.4502354224,
+    6.451902844799999,
+    6.453670312543999,
+    6.455437780287999,
+    6.457296441482292,
+    6.4591551026765845
+  ],
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "shape": [
+    20,
+    281,
+    293,
+    128
+  ],
+  "ale": {
+    "accepted": true,
+    "strength": 0.5,
+    "old": {
+      "grid_light_courant": 0.4803992878905753,
+      "min_det_map": 0.09770224881457634,
+      "min_clock_sq": 0.1649142140454952,
+      "min_det_by_location": {
+        "x_face": 1.001804590044846,
+        "y_face": 0.09770224881457634,
+        "interior": 0.1877989768797709
+      }
+    },
+    "fixed_tangents": [
+      "x"
+    ],
+    "max_cell_fraction": 0.08,
+    "new": {
+      "grid_light_courant": 0.4645859058249454,
+      "min_det_map": 0.0978969179097171,
+      "min_clock_sq": 0.16491421643893744
+    },
+    "projection": [
+      {
+        "before": 2.160550433198284e-05,
+        "after": 1.9356475562051593e-16,
+        "velocity_correction_c": 0.0002368995420344401,
+        "coefficients": [
+          -2.328186791825642e-08,
+          1.3503992657017972e-07,
+          3.300815860142116e-11,
+          0.00039645773764678866
+        ]
+      },
+      {
+        "before": 7.724876911851612e-06,
+        "after": 8.599181124830365e-20,
+        "velocity_correction_c": 0.00013581114144242153,
+        "coefficients": [
+          -5.2209417640444204e-08,
+          -7.574555097717263e-08,
+          -3.2831504163796532e-12,
+          -0.00028731695847238346
+        ]
+      }
+    ],
+    "max_label_motion": 0.003926990816987219,
+    "min_det_ratio": 1.0019924730239342,
+    "reason": "redistributed material labels"
+  },
+  "cut": 6.25,
+  "base": 1248,
+  "fine": 192,
+  "front": 24.091488369770367,
+  "collar_max_error_at_last": [
+    2.3595598799435565e-10,
+    2.499999994833024e-07
+  ],
+  "exterior_max_error_at_last": [
+    4.999993942532768e-09,
+    4.999999892489465e-07
+  ],
+  "overlap_g_dt_dx_dy_dz": {
+    "6.3": {
+      "samples": 48,
+      "max_abs": [
+        0.00018544552305188589,
+        0.0007319289992612334,
+        0.001596684077980242,
+        0.0014421869421782402,
+        0.000764659880165198
+      ]
+    },
+    "7.4": {
+      "samples": 48,
+      "max_abs": [
+        3.858205548357141e-05,
+        6.018274505500151e-05,
+        0.0003015309880864988,
+        0.0002734239230350179,
+        0.0003931190618865328
+      ]
+    },
+    "8.2": {
+      "samples": 48,
+      "max_abs": [
+        3.401406709158117e-05,
+        4.041326118211174e-05,
+        0.0001445192644103233,
+        0.00013139068332291553,
+        7.500094054429541e-05
+      ]
+    }
+  },
+  "rays": [
+    {
+      "start": [
+        41.90658503988659,
+        0,
+        0
+      ],
+      "sheet": 0,
+      "end_sheet": 0,
+      "max_null": 6.832810996323665e-13,
+      "endpoint_difference": 3.125329127478997e-14,
+      "sample_count": 17
+    },
+    {
+      "start": [
+        0.0,
+        0.0,
+        0.001
+      ],
+      "sheet": 1,
+      "end_sheet": 0,
+      "max_null": 0.0,
+      "endpoint_difference": 0.0,
+      "sample_count": 17
+    },
+    {
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sheet": null,
+      "end_sheet": -1,
+      "max_null": 2.801095952206117e-13,
+      "endpoint_difference": 3.122504873482944e-13,
+      "sample_count": 17
+    }
+  ],
+  "files_bytes": 5086775933,
+  "checkpoints_bytes": 3572455654,
+  "run": {
+    "model": "two-elastic-causal-gh-cut-v4",
+    "first": 1317,
+    "last": 1325,
+    "tau": 6.4591551026765845,
+    "elapsed_s": 96.36709239999618,
+    "seconds": {
+      "grid": 14.124097799991432,
+      "evolution": 19.910119100000884,
+      "copy": 2.6643378999942797,
+      "diagnostics": 28.048727200010035,
+      "archive": 31.614974799995252
+    },
+    "first_surface_warning": {
+      "reason": "negative projected surface impedance",
+      "code": 15,
+      "step": 1317,
+      "where": "completed state",
+      "axis": 1,
+      "side": 1,
+      "phase": -1,
+      "tangent": 32,
+      "z": 84,
+      "slot": 2,
+      "B": [
+        [
+          42.01321708130645,
+          6.760810854515596,
+          -0.0002705255111102202
+        ],
+        [
+          6.760810854515596,
+          3.306545970988147,
+          0.00010180626100195825
+        ],
+        [
+          -0.0002705255111102202,
+          0.00010180626100195825,
+          0.8313785823692745
+        ]
+      ],
+      "C": [
+        [
+          3.8759691969420547,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.8759691969420547,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.0
+        ]
+      ],
+      "eta": 0.023548019378406084,
+      "impedance": -67.76915205961745,
+      "traction": 120.86195507218153,
+      "small_axis_weight": 0.10737771398958028,
+      "s": 2.4941357127488555,
+      "t": 109.26185948021359,
+      "p": 5.838989067342453,
+      "m": 105.91700612561999,
+      "attempted_step": 1317
+    },
+    "site_steps": 84308992,
+    "archive_bytes": 5086775933,
+    "max_guard": 5.2654271277536415e-14,
+    "stop": "step limit",
+    "event": null
+  },
+  "resume_run": {
+    "model": "two-elastic-causal-gh-cut-v4",
+    "first": 1325,
+    "last": 1327,
+    "tau": 6.462825954645741,
+    "elapsed_s": 32.7987753999987,
+    "seconds": {
+      "grid": 2.3726880999965942,
+      "evolution": 5.510789499996463,
+      "copy": 0.5734518000026583,
+      "diagnostics": 11.322507800003223,
+      "archive": 13.01565500000288
+    },
+    "first_surface_warning": {
+      "reason": "negative projected surface impedance",
+      "code": 15,
+      "step": 1325,
+      "where": "completed state",
+      "axis": 1,
+      "side": 1,
+      "phase": -1,
+      "tangent": 32,
+      "z": 84,
+      "slot": 2,
+      "B": [
+        [
+          43.370165453770525,
+          6.985784716109964,
+          -0.0002694584347786805
+        ],
+        [
+          6.985784716109964,
+          3.3801831886766456,
+          0.00012042616762814982
+        ],
+        [
+          -0.0002694584347786805,
+          0.00012042616762814982,
+          0.8329461731336013
+        ]
+      ],
+      "C": [
+        [
+          3.8759691969420547,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          3.8759691969420547,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.0
+        ]
+      ],
+      "eta": 0.02296559576727943,
+      "impedance": -70.19524576600672,
+      "traction": 127.10545590608986,
+      "small_axis_weight": 0.10609596409604917,
+      "s": 2.4988384780356503,
+      "t": 112.14235711504634,
+      "p": 5.833285562900788,
+      "m": 108.80791003018119,
+      "attempted_step": 1325
+    },
+    "site_steps": 21077248,
+    "archive_bytes": 4236202511,
+    "max_guard": 1.791861298807667e-29,
+    "stop": "step limit",
+    "event": null
+  },
+  "joined_rays": [
+    {
+      "sheet": 0,
+      "start": [
+        41.90658503988659,
+        0,
+        0
+      ],
+      "initial": 0,
+      "final": 0,
+      "max_null": 6.840500640862047e-13,
+      "endpoint_difference": 3.0877016778253e-14
+    },
+    {
+      "sheet": 0,
+      "start": [
+        41.16058503988659,
+        0,
+        0
+      ],
+      "initial": 0,
+      "final": 0,
+      "max_null": 1.1776178946385697e-13,
+      "endpoint_difference": 7.116902742064026e-15
+    },
+    {
+      "sheet": null,
+      "start": [
+        5.748,
+        0,
+        0
+      ],
+      "initial": -1,
+      "final": 0,
+      "max_null": 1.4727928358530893e-14,
+      "endpoint_difference": 1.4437800902413654e-14
+    },
+    {
+      "sheet": 1,
+      "start": [
+        0.0,
+        0.0,
+        0.001
+      ],
+      "initial": 1,
+      "final": 0,
+      "max_null": 0.0,
+      "endpoint_difference": 0.0
+    }
+  ],
+  "joined_knots": [
+    6.445600000000001,
+    6.447084,
+    6.448568,
+    6.4502354224,
+    6.451902844799999,
+    6.453670312543999,
+    6.455437780287999,
+    6.457296441482292,
+    6.4591551026765845,
+    6.460990528661163,
+    6.462825954645741
+  ],
+  "source_join": {
+    "first": 1192,
+    "last": 1327,
+    "first_tau": 6.270600000000001,
+    "last_tau": 6.462825954645741,
+    "transition_steps": [
+      1317,
+      1325
+    ],
+    "crossing_null": 3.8578244924628155e-13
+  }
+}

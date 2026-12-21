@@ -1,0 +1,3 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+for(const f of ['model.js','body.js'])vm.runInThisContext(fs.readFileSync(path.join(__dirname,'../dynamic-lab',f),'utf8'));
+for(let pair=0;pair<4;pair++){const b=new ElasticCube(pair,0,{half:.1,speed:.5,distance:.7});const start=performance.now();for(let t=.1;t<=8.01;t+=.1)b.advance(t,10000);console.log({pair,time:b.t,error:b.error,strain:b.maxStrain,s:b.q.map(x=>x[2]),tidal:b.tidalMax,spin:b.spin,ms:performance.now()-start});assert(!b.error,b.error);assert(b.q.every(q=>q[2]<-Math.PI*DynamicPortal.cfg.h/2),'must exit static mouth');assert(b.history.length>100);}

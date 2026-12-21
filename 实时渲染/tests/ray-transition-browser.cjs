@@ -1,0 +1,37 @@
+const fs=require('fs'),path=require('path'),assert=require('assert'),{pathToFileURL}=require('url');
+const {chromium}=require(path.join(path.dirname(process.execPath),'../node_modules/playwright'));
+(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
+ const page=await browser.newPage({viewport:{width:128,height:72}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.addInitScript(()=>{const raf=requestAnimationFrame.bind(window);window.requestAnimationFrame=cb=>raf(t=>{if(!window.portalDebug?.getState().render.ready&&!window.portalDebug?.getState().render.stopped)cb(t);else window.testTick=cb;});});
+ await page.goto(pathToFileURL(path.join(__dirname,'../portal_realtime_v3_3.html')).href,{waitUntil:'commit'});await page.waitForFunction(()=>window.testTick,null,{timeout:120000});
+ const results=await page.evaluate(()=>{
+  const d=portalDebug,check=(v,m)=>{if(!v)throw Error(m)},near=(a,b)=>check(Math.abs(a-b)<1e-8,`${a} != ${b}`),I=[[1,0,0],[0,1,0],[0,0,1]];
+  d.setScene({params:{R:2,a:.16,h:1.2},mouths:[{center:[100,100,0],basis:I,velocity:[0,0,0]},{center:[200,200,0],basis:I,velocity:[0,0,0]}],objects:[{id:'moving',type:'sphere',chart:0,position:[0,0,-8],velocity:[.35,0,0],angles:[0,0,0],size:[.6,.6,.6],color:[1,.1,.05],time:0,proper:0}],camera:{state:{chart:0,q:[0,0,0]},mode:'static',coordinateTime:0,properTime:0},settings:{rayMode:0,fov:66,rayTransition:1}});
+  check(d.getState().params.a===.16,'fixture loaded');
+  check(!document.querySelector('#thinPreset,#thickPreset,#homeA,#homeB,#insideFace,#insideRim'),'Crossed controls not removed');
+  check(document.querySelector('#quickView').contains(document.querySelector('#fov')),'FOV not in front');
+  d.setSettings({timeScale:1});d.camera.mode='free';d.camera._boost([0,0,1],Math.atanh(.6));d.setPaused(false);testTick(100);
+  const duration=document.querySelector('#brakeDuration');duration.value='2';duration.dispatchEvent(new Event('change'));near(d.getState().settings.brakeDuration,2);
+  const brakeSaved=d.getState();d.setScene(brakeSaved);near(Number(duration.value),2);
+  duration.value='1';duration.dispatchEvent(new Event('change'));
+  document.querySelector('#smoothBrake').click();const tau=d.camera.properTime;
+  for(let i=1;i<=6;i++)testTick(100+50*i);
+  near(Math.asinh(Math.hypot(...d.camera.U.slice(1))),Math.atanh(.6)*(1-(3*.3**2-2*.3**3)));near(d.camera.properTime-tau,.3);
+  for(let i=7;i<=20;i++)testTick(100+50*i);near(d.camera.U[0],1);check(document.querySelector('#smoothBrake').textContent==='平滑刹停','Brake must finish at one second');document.querySelector('#selectRest').click();near(d.camera.U[0],1);
+  d.camera.reset({chart:0,q:[0,0,0]},[0,0,-1],[0,1,0]);d.camera.coordinateTime=0;d.camera.properTime=0;d.setPaused(true);
+  const sample=()=>{d.renderOnce();const gl=d.gl,p=new Uint8Array(128*72*4);gl.readPixels(0,0,128,72,gl.RGBA,gl.UNSIGNED_BYTE,p);check(gl.getError()===0,'GL error');let sx=0,count=0,hash=2166136261;for(let i=0;i<p.length;i+=4){hash=Math.imul(hash^p[i],16777619);if(p[i]>p[i+2]+35){sx+=(i/4)%128;count++;}}check(count>5,'Moving sphere not visible');return {x:sx/count,hash,progress:d.getState().settings.rayMix};};
+  const selectMode=value=>document.querySelector(value?'#raySpace':'#rayNull').click();testTick(2000);const start=sample();selectMode(1);near(d.getState().settings.rayMix,0);
+  testTick(2050);const early=sample();near(early.progress,3*.05**2-2*.05**3);check(PortalStudioCore.rayVisual(early.progress).blend>0,"Transition has a leading dead zone");testTick(2500);const mid=sample();near(mid.progress,.5);testTick(3000);const end=sample();near(end.progress,1);
+  check(start.x<mid.x&&mid.x<end.x,'Ray family must move the image continuously, not just switch endpoints');
+  selectMode(0);testTick(3500);near(d.getState().settings.rayMix,.5);selectMode(1);near(d.getState().settings.rayMix,.5);testTick(4500);near(d.getState().settings.rayMix,1);
+  const scene=d.getState();scene.settings.rayMode=0;scene.settings.rayMix=0;
+  const doc={scene,timeline:{fps:60,width:128,height:72,shots:[{duration:2,timeScale:0,rayModeKeys:[{t:0,value:0},{t:2,value:1}]},{duration:1,timeScale:0,scene:{settings:{rayMode:0,rayTransition:1}}},{duration:2,timeScale:0,rayModeKeys:[{t:0,value:0},{t:1,value:1}],diagram:{keys:[{t:0,expand:0},{t:.2,expand:1},{t:.8,expand:0}]}}]}};
+  portalStudio.load(doc);portalStudio.seek(.5);near(d.getState().settings.rayMix,.15625);portalStudio.seek(1);const saved=sample();near(saved.progress,.5);portalStudio.seek(2);near(d.getState().settings.rayMix,1);portalStudio.seek(2.5);near(d.getState().settings.rayMix,.5);portalStudio.seek(3.4);near(d.getState().settings.rayMix,0);portalStudio.seek(4.3);near(d.getState().settings.rayMix,.5);portalStudio.seek(1);check(sample().hash===saved.hash,'Seek is not deterministic');
+  check(portalStudio.document().timeline.shots[0].rayModeKeys.length===2,'Keys not saved');
+  portalStudio.clear();d.setScene({settings:{rayMode:1}});near(d.getState().settings.rayMix,1);
+  return {start,mid,end};
+ });
+ const example=JSON.parse(fs.readFileSync(path.join(__dirname,'../examples/geodesic-transition.json'),'utf8'));
+ await page.evaluate(doc=>{portalStudio.load(doc);for(const t of [0,3.5,5,8.5,10]){portalStudio.seek(t);if(portalDebug.gl.getError())throw Error('Example GL error');}if(portalDebug.getState().settings.rayMix!==0)throw Error('Example did not return to null');},example);
+ assert.deepStrictEqual(errors,[]);console.log(results);console.log('PASS: continuous rendered ray family, UI timing/reversal, JSON keys/automatic scene switches, frozen background, independent time scale, seek, legacy settings and loadable example');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

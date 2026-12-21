@@ -1,0 +1,141 @@
+{
+  "scenePath": "C:/Users/bcy00/Downloads/portal_scene (1).json",
+  "resolution": [
+    1912,
+    994
+  ],
+  "versions": [
+    {
+      "version": "old",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "rows": [
+        {
+          "name": "common",
+          "segments": 16,
+          "mouths": 2,
+          "rendering": {
+            "gpuMS": {
+              "median": 6.85056,
+              "mean": 6.780791466666668,
+              "min": 6.243328,
+              "max": 7.447552
+            },
+            "syncWallMS": {
+              "median": 7.4000000059604645,
+              "mean": 7.353333334128062,
+              "min": 6.800000011920929,
+              "max": 8
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.04000000009934108,
+              "min": 0,
+              "max": 0.800000011920929
+            },
+            "100": {
+              "median": 1,
+              "mean": 1.0816666667660078,
+              "min": 0.7999999821186066,
+              "max": 1.699999988079071
+            }
+          },
+          "overlay": {
+            "median": 6.4000000059604645,
+            "mean": 6.692000000476837,
+            "min": 5.9000000059604645,
+            "max": 9.099999994039536
+          }
+        }
+      ]
+    },
+    {
+      "version": "multipair",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "rows": [
+        {
+          "name": "common",
+          "segments": 16,
+          "mouths": 2,
+          "rendering": {
+            "gpuMS": {
+              "median": 12.199936,
+              "mean": 12.159180799999998,
+              "min": 11.121664,
+              "max": 13.743104
+            },
+            "syncWallMS": {
+              "median": 13,
+              "mean": 12.919999998807906,
+              "min": 11.800000011920929,
+              "max": 14.599999994039536
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.03166666676600774,
+              "min": 0,
+              "max": 0.3999999761581421
+            },
+            "100": {
+              "median": 1,
+              "mean": 1.1350000003973644,
+              "min": 0.800000011920929,
+              "max": 2
+            }
+          },
+          "overlay": {
+            "median": 6.799999982118607,
+            "mean": 7.316000000238419,
+            "min": 6.0999999940395355,
+            "max": 10.599999994039536
+          }
+        },
+        {
+          "name": "full-common-glue",
+          "segments": 27,
+          "mouths": 4,
+          "rendering": {
+            "gpuMS": {
+              "median": 16.760832,
+              "mean": 16.693179733333338,
+              "min": 16.121856,
+              "max": 17.477632
+            },
+            "syncWallMS": {
+              "median": 17.5,
+              "mean": 17.466666662693022,
+              "min": 17,
+              "max": 18
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.016666666666666666,
+              "min": 0,
+              "max": 0.10000002384185791
+            },
+            "100": {
+              "median": 1.300000011920929,
+              "mean": 1.3850000003973644,
+              "min": 1.199999988079071,
+              "max": 2.199999988079071
+            }
+          },
+          "overlay": {
+            "median": 6.199999988079071,
+            "mean": 6.4160000002384185,
+            "min": 5.4000000059604645,
+            "max": 10.599999994039536
+          }
+        }
+      ]
+    }
+  ]
+}

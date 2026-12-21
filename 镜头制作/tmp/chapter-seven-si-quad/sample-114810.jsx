@@ -1,0 +1,1 @@
+(function(){app.enableQE();var s=app.project.activeSequence,q=qe.project.getActiveSequence(),T=Number(s.timebase);function time(n){var t=new Time();t.ticks=String(n*T);return t;}return q.exportFramePNG(time(114810).getFormatted(time(1),108),File('D:/传送门/tmp/chapter-seven-si-quad/PR-114810.png').fsName);})()

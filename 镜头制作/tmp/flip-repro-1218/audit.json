@@ -1,0 +1,154 @@
+[
+  {
+    "shot": "local-choice",
+    "index": 2973,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-local-choice\\full\\f2973.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\local-choice\\repro\\f2973.jpg"
+  },
+  {
+    "shot": "local-choice",
+    "index": 3132,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-local-choice\\full\\f3132.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\local-choice\\repro\\f3132.jpg"
+  },
+  {
+    "shot": "local-choice",
+    "index": 3289,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-local-choice\\full\\f3289.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\local-choice\\repro\\f3289.jpg"
+  },
+  {
+    "shot": "rim-speed/axial",
+    "index": 0,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-rim-speed\\axial\\master\\f0000.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\rim-speed\\axial\\repro\\f0000.jpg"
+  },
+  {
+    "shot": "rim-speed/axial",
+    "index": 275,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-rim-speed\\axial\\master\\f0275.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\rim-speed\\axial\\repro\\f0275.jpg"
+  },
+  {
+    "shot": "rim-speed/axial",
+    "index": 549,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-rim-speed\\axial\\master\\f0549.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\rim-speed\\axial\\repro\\f0549.jpg"
+  },
+  {
+    "shot": "rim-split",
+    "index": 0,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-rim-split\\full\\f0000.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\repro\\f0000.jpg"
+  },
+  {
+    "shot": "rim-split",
+    "index": 576,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-rim-split\\full\\f0576.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\repro\\f0576.jpg"
+  },
+  {
+    "shot": "rim-split",
+    "index": 656,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-rim-split\\full\\f0656.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\repro\\f0656.jpg"
+  },
+  {
+    "shot": "horizon-flight",
+    "index": 0,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-horizon-flight\\full\\f0000.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\horizon-flight\\repro\\f0000.jpg"
+  },
+  {
+    "shot": "horizon-flight",
+    "index": 351,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-horizon-flight\\full\\f0351.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\horizon-flight\\repro\\f0351.jpg"
+  },
+  {
+    "shot": "horizon-flight",
+    "index": 701,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-horizon-flight\\full\\f0701.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\horizon-flight\\repro\\f0701.jpg"
+  },
+  {
+    "shot": "horizon-blur",
+    "index": 0,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-horizon-blur\\full\\f0000.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\horizon-blur\\repro\\f0000.jpg"
+  },
+  {
+    "shot": "horizon-blur",
+    "index": 441,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-horizon-blur\\full\\f0441.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\horizon-blur\\repro\\f0441.jpg"
+  },
+  {
+    "shot": "horizon-blur",
+    "index": 882,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-horizon-blur\\full\\f0882.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\horizon-blur\\repro\\f0882.jpg"
+  },
+  {
+    "shot": "blue-end",
+    "index": 0,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-blue-end\\final-frames\\f0000.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\blue-end\\repro\\f0000.jpg"
+  },
+  {
+    "shot": "blue-end",
+    "index": 686,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-blue-end\\final-frames\\f0686.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\blue-end\\repro\\f0686.jpg"
+  },
+  {
+    "shot": "blue-end",
+    "index": 1277,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-blue-end\\final-frames\\f1277.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\blue-end\\repro\\f1277.jpg"
+  },
+  {
+    "shot": "blue-end",
+    "index": 1371,
+    "identical": true,
+    "avg_abs": 0.0,
+    "cached": "D:\\传送门\\tmp\\chapter-six-blue-end\\final-frames\\f1371.jpg",
+    "render": "D:\\传送门\\tmp\\flip-repro-1218\\blue-end\\repro\\f1371.jpg"
+  }
+]

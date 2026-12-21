@@ -1,0 +1,299 @@
+materials
+translation
+geodesic
+oscillator
+rollback
+vibration
+curved_force
+rim
+other_directions_and_restart
+spatial_reference
+{
+  "material": {
+    "potential_gradient_relative_error": 4.6486078218716955e-10,
+    "yield_relative_error": 1.521820717669548e-15,
+    "plastic_det_error": 2.220446049250313e-16,
+    "objectivity": true,
+    "damage_monotone_and_complete": true,
+    "trial_does_not_mutate_committed_state": true,
+    "post_initiation_softening_work_J_m2": 49999.999999999694
+  },
+  "steel_free_translation": {
+    "position_error_m": 5.551115123125783e-17,
+    "velocity_error_m_s": 1.5010215292932116e-13,
+    "implicit_dt_over_explicit_cfl": 7072.222554718254,
+    "steps": [
+      {
+        "time_s": 0.001,
+        "dt_s": 0.001,
+        "newton_iterations": 0,
+        "residual_evaluations": 2,
+        "residual_m": 0.0,
+        "constraint_m": 0.0,
+        "normal_velocity_m_s": 0.0,
+        "total_J": 0.2826000000000006,
+        "numerical_energy_defect_J": 0.0,
+        "step_energy_defect_J": 0.0,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.011855399992782623
+      },
+      {
+        "time_s": 0.002,
+        "dt_s": 0.001,
+        "newton_iterations": 1,
+        "residual_evaluations": 6,
+        "residual_m": 1.3162496768500765e-11,
+        "constraint_m": 0.0,
+        "normal_velocity_m_s": 0.0,
+        "total_J": 0.2826000000000006,
+        "numerical_energy_defect_J": 0.0,
+        "step_energy_defect_J": 0.0,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.010338099993532524
+      },
+      {
+        "time_s": 0.003,
+        "dt_s": 0.001,
+        "newton_iterations": 1,
+        "residual_evaluations": 6,
+        "residual_m": 1.3867630523956018e-11,
+        "constraint_m": 0.0,
+        "normal_velocity_m_s": 0.0,
+        "total_J": 0.2826000000000006,
+        "numerical_energy_defect_J": 0.0,
+        "step_energy_defect_J": 0.0,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.010569999998551793
+      },
+      {
+        "time_s": 0.004,
+        "dt_s": 0.001,
+        "newton_iterations": 1,
+        "residual_evaluations": 7,
+        "residual_m": 3.8213486041800505e-11,
+        "constraint_m": 0.0,
+        "normal_velocity_m_s": 0.0,
+        "total_J": 0.28260000000000035,
+        "numerical_energy_defect_J": 2.220446049250313e-16,
+        "step_energy_defect_J": 2.220446049250313e-16,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.011159200003021397
+      },
+      {
+        "time_s": 0.005,
+        "dt_s": 0.001,
+        "newton_iterations": 1,
+        "residual_evaluations": 6,
+        "residual_m": 3.157809252692108e-11,
+        "constraint_m": 0.0,
+        "normal_velocity_m_s": 0.0,
+        "total_J": 0.2826,
+        "numerical_energy_defect_J": 5.551115123125783e-16,
+        "step_energy_defect_J": 3.3306690738754696e-16,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.010744299986981787
+      }
+    ]
+  },
+  "new_metric_free_geodesic": [
+    {
+      "dt": 0.001,
+      "position_error_m": 1.5217595129762897e-05,
+      "speed_error_m_s": 5.0880652385121294e-05,
+      "normal_velocity_m_s": 1.004497033663121e-06,
+      "constraint_m": 6.938893903907228e-18,
+      "energy_defect_J": 0.00015264066273612542
+    },
+    {
+      "dt": 0.0005,
+      "position_error_m": 3.806570603963855e-06,
+      "speed_error_m_s": 1.2763983196606432e-05,
+      "normal_velocity_m_s": 2.1094646474040246e-08,
+      "constraint_m": 0.0,
+      "energy_defect_J": 3.829186813142371e-05
+    },
+    {
+      "dt": 0.00025,
+      "position_error_m": 9.518179478463879e-07,
+      "speed_error_m_s": 3.182485454722439e-06,
+      "normal_velocity_m_s": 2.307022684000515e-09,
+      "constraint_m": 0.0,
+      "energy_defect_J": 9.547451300662146e-06
+    }
+  ],
+  "stiff_oscillator_stability_is_not_accuracy": [
+    {
+      "dt": 0.0005,
+      "omega_dt": 3.0,
+      "phase_space_error": 1.6562321495455399,
+      "final_energy_ratio": 0.9029285383697254,
+      "maximum_energy_ratio": 1.0
+    },
+    {
+      "dt": 5e-05,
+      "omega_dt": 0.3,
+      "phase_space_error": 0.09354281785452442,
+      "final_energy_ratio": 0.9994580516017187,
+      "maximum_energy_ratio": 1.0
+    },
+    {
+      "dt": 2.5e-05,
+      "omega_dt": 0.15,
+      "phase_space_error": 0.023646370622914147,
+      "final_energy_ratio": 0.9999225034242322,
+      "maximum_energy_ratio": 1.0
+    },
+    {
+      "dt": 1.25e-05,
+      "omega_dt": 0.075,
+      "phase_space_error": 0.0059278983985659815,
+      "final_energy_ratio": 0.9999878593862316,
+      "maximum_energy_ratio": 1.0
+    }
+  ],
+  "failure_rollback": true,
+  "steel_fem_eigenmode": {
+    "omega_rad_s": 500284.4162895453,
+    "force_jacobian_asymmetry": 5.893823078666032e-11,
+    "refinement": [
+      {
+        "steps": 10,
+        "dt": 1.998862981614919e-07,
+        "amplitude_error": 0.0007378961950879059,
+        "energy_defect_J": 6.592376088584583e-14
+      },
+      {
+        "steps": 20,
+        "dt": 9.994314908074595e-08,
+        "amplitude_error": 0.00018482400845853952,
+        "energy_defect_J": 1.7222663874146647e-14
+      },
+      {
+        "steps": 40,
+        "dt": 4.9971574540372976e-08,
+        "amplitude_error": 4.6205937596965896e-05,
+        "energy_defect_J": 4.2492040261308335e-16
+      }
+    ]
+  },
+  "curved_material_force_potential_gradient_relative_error": 2.475199378035711e-07,
+  "steel_rim_time_refinement": {
+    "geometry": {
+      "R": 2.0,
+      "a": 0.09,
+      "h": 0.05729577951308232,
+      "static": true,
+      "gluing": "preserve",
+      "twist": 0.0
+    },
+    "side_m": 0.02,
+    "n": 2,
+    "speed_m_s": 3,
+    "duration_s": 0.004,
+    "runs": [
+      {
+        "dt": 2e-05,
+        "steps": 200,
+        "cfl_ratio": 141.4444510943651,
+        "maximum_relative_energy_defect": 4.6376640755208716e-05,
+        "maximum_normal_velocity_m_s": 0.000758992288551395,
+        "final_damage": 0.0,
+        "final_max_plastic_strain": 0.0,
+        "newton_iterations_mean": 2.0,
+        "residual_evaluations_mean": 13.645,
+        "cpu_wall_seconds": 3.209928699900047,
+        "mass_error_relative": 0.0008574110648227329
+      },
+      {
+        "dt": 1e-05,
+        "steps": 400,
+        "cfl_ratio": 70.72222554718255,
+        "maximum_relative_energy_defect": 1.6632834335270054e-05,
+        "maximum_normal_velocity_m_s": 0.000397157819007062,
+        "final_damage": 0.0,
+        "final_max_plastic_strain": 0.0,
+        "newton_iterations_mean": 1.0525,
+        "residual_evaluations_mean": 6.28,
+        "cpu_wall_seconds": 4.563131999908364,
+        "mass_error_relative": 0.0008574110648227329
+      },
+      {
+        "dt": 5e-06,
+        "steps": 800,
+        "cfl_ratio": 35.36111277359127,
+        "maximum_relative_energy_defect": 9.874094937583728e-06,
+        "maximum_normal_velocity_m_s": 0.000202963939821629,
+        "final_damage": 0.0,
+        "final_max_plastic_strain": 0.0,
+        "newton_iterations_mean": 1.0025,
+        "residual_evaluations_mean": 5.28875,
+        "cpu_wall_seconds": 8.806239199955598,
+        "mass_error_relative": 0.0008574110648227329
+      }
+    ],
+    "successive_position_differences_l2_m": [
+      1.4128810883852506e-05,
+      3.462399628583053e-06
+    ],
+    "note": "Small reference body; no claim of full cube fracture convergence or production speedup."
+  },
+  "other_directions_small_reference": [
+    {
+      "mode": "normal_face",
+      "final": {
+        "time_s": 0.001,
+        "dt_s": 1e-05,
+        "newton_iterations": 1,
+        "residual_evaluations": 5,
+        "residual_m": 4.360365707871437e-12,
+        "constraint_m": 6.938893903907228e-18,
+        "normal_velocity_m_s": 3.713359171767655e-06,
+        "total_J": 0.2829366174070821,
+        "numerical_energy_defect_J": 4.573976018551473e-06,
+        "step_energy_defect_J": -5.816399029079378e-10,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.010341399989556521
+      }
+    },
+    {
+      "mode": "interior_radial",
+      "final": {
+        "time_s": 0.001,
+        "dt_s": 1e-05,
+        "newton_iterations": 2,
+        "residual_evaluations": 37,
+        "residual_m": 9.402353599845682e-15,
+        "constraint_m": 6.938893903907228e-18,
+        "normal_velocity_m_s": 1.532994301134058e-05,
+        "total_J": 0.28139645705722155,
+        "numerical_energy_defect_J": 7.934985254975935e-06,
+        "step_energy_defect_J": -7.388366635163734e-08,
+        "max_plastic_strain": 0.0,
+        "max_damage": 0.0,
+        "wall_s": 0.03413340001134202
+      }
+    }
+  ],
+  "checkpoint_resume_bitwise_equal": true,
+  "initial_chart_volume_spatial_refinement": [
+    {
+      "n": 2,
+      "mass_relative_error": 0.0008574110648227329
+    },
+    {
+      "n": 4,
+      "mass_relative_error": 0.0002141159722348629
+    },
+    {
+      "n": 8,
+      "mass_relative_error": 5.351430268984991e-05
+    }
+  ],
+  "wall_seconds": 21.982582299999194
+}

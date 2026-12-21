@@ -1,0 +1,114 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "metric": {
+    "samples": 98,
+    "max_metric_error": 9.048317650695026e-13
+  },
+  "curved_work": {
+    "normal_face": 5.610664003272963e-09,
+    "interior_radial": 3.0401087381679213e-08
+  },
+  "material": {
+    "force_relative_errors": [
+      2.5321366640781057e-10,
+      1.1695946098303729e-11,
+      1.252649688240207e-11,
+      0.0,
+      0.0
+    ],
+    "damage": [
+      0.0,
+      0.0,
+      0.4987565351157559,
+      1.0,
+      1.0
+    ]
+  },
+  "restart": {
+    "time": 0.005333333333333332,
+    "max_position_difference_m": 0.0,
+    "alpha": 0.001262186513367545
+  },
+  "fragment_contact": {
+    "failed_tetrahedra": 384,
+    "peak_contact_J": 1.900634654897037,
+    "final_vx_m_s": [
+      -0.577890996139149,
+      1.0287170022198835
+    ],
+    "max_relative_energy_error": 0.001131539086939649
+  },
+  "refinement": {
+    "exterior_radial": {
+      "time_s": 0.005999999999999995,
+      "max_position_difference_m": 1.9757540005821553e-07,
+      "max_von_mises_MPa": [
+        236.94491696256813,
+        236.94494535780916
+      ],
+      "max_plastic_strain": [
+        0.001944916962568152,
+        0.0019449453578091504
+      ]
+    },
+    "interior_radial": {
+      "time_s": 0.0059999999999999715,
+      "max_position_difference_m": 1.6409018121755e-06,
+      "max_von_mises_MPa": [
+        200.28471889164575,
+        197.4747771274925
+      ],
+      "max_plastic_strain": [
+        0.017037248269639222,
+        0.017020996002436024
+      ]
+    },
+    "normal_face": {
+      "time_s": 0.005999999999999995,
+      "max_position_difference_m": 1.0168037017937336e-07,
+      "max_von_mises_MPa": [
+        237.16537908550964,
+        237.16547265865947
+      ],
+      "max_plastic_strain": [
+        0.0021653790855096335,
+        0.0021654726586594797
+      ]
+    }
+  },
+  "export": {
+    "n": 64,
+    "end": 0.03333333333333333,
+    "html_bytes": 224244,
+    "packet_count": 1
+  },
+  "benchmark": {
+    "exterior_radial": {
+      "implicit_window_s": 0.003,
+      "implicit_nominal_step_s": 4.1666666666666665e-05,
+      "implicit_wall_s": 14.854718099988531,
+      "explicit_step_s": 1.9442240990465524e-07,
+      "explicit_wall_per_step_s": 0.04863886458315392,
+      "throughput_ratio": 50.52356025223468,
+      "peak_final_plastic_strain": 0.0
+    },
+    "interior_radial": {
+      "implicit_window_s": 0.003,
+      "implicit_nominal_step_s": 1.388888888888889e-05,
+      "implicit_wall_s": 25.57343819999369,
+      "explicit_step_s": 1.9442240990465524e-07,
+      "explicit_wall_per_step_s": 0.05214893749992674,
+      "throughput_ratio": 31.4652565287083,
+      "peak_final_plastic_strain": 0.008635618894347502
+    },
+    "normal_face": {
+      "implicit_window_s": 0.003,
+      "implicit_nominal_step_s": 4.1666666666666665e-05,
+      "implicit_wall_s": 16.6397852999944,
+      "explicit_step_s": 1.9442240990465524e-07,
+      "explicit_wall_per_step_s": 0.05009016875010275,
+      "throughput_ratio": 46.449357292389195,
+      "peak_final_plastic_strain": 0.0
+    }
+  }
+}

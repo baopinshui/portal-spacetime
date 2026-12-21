@@ -1,0 +1,57 @@
+{
+  "raw": {
+    "first": 0,
+    "last": 200,
+    "tau": 4.4799999999999995,
+    "elapsed_s": 7.257176199998867,
+    "seconds": {
+      "grid": 0.8275575000006938,
+      "evolution": 2.8933153999878414,
+      "copy": 0.19553159999486525,
+      "diagnostics": 1.161651200016422,
+      "archive": 2.172320999996373
+    },
+    "site_steps": 8672928,
+    "archive_bytes": 1478752439,
+    "max_guard": 3.49255351750944e-12,
+    "stop": "step limit",
+    "event": null
+  },
+  "packed": {
+    "first": 64,
+    "last": 200,
+    "tau": 4.4799999999999995,
+    "elapsed_s": 5.381334399999105,
+    "seconds": {
+      "grid": 0.40518469999915396,
+      "evolution": 1.7386877999979333,
+      "copy": 0.1417647999842302,
+      "diagnostics": 0.8866500000076485,
+      "archive": 2.2027836999986903
+    },
+    "site_steps": 6595488,
+    "archive_bytes": 56457061,
+    "max_guard": 3.49255351750944e-12,
+    "stop": "step limit",
+    "event": null
+  },
+  "verify": {
+    "last": 200,
+    "crc_matches": 141,
+    "end_bitwise_equal": true,
+    "max_errors": [
+      8.949876054700446e-09,
+      4.596999621520048e-07
+    ],
+    "ray_endpoint": [
+      -2.7307418997056843,
+      0.13489692650928667,
+      -0.03412129456452982
+    ],
+    "max_null": 4.529170782835136e-07,
+    "raw_max_null": 4.529168100154263e-07,
+    "raw_half_step_max_null": 6.419422833536489e-08,
+    "direction_error": 4.897544102852692e-09,
+    "frequency_relative": 5.515743306538923e-09
+  }
+}

@@ -1,0 +1,78 @@
+const fs=require('fs'),path=require('path'),R=require('../chapter-seven-gravity-compare/rapier.cjs.js');
+const work=process.argv[2] ? path.join(__dirname,process.argv[2]) : __dirname;
+const input=JSON.parse(fs.readFileSync(path.join(work,'scene.json'),'utf8'));
+const {hz,start,centers,half,poses,title,focal}=input;
+const unit=100, s=1/unit, xyz=(x,y,z)=>({x:x*s,y:y*s,z:z*s});
+const pt=p=>xyz(...p), quat=p=>({x:p[3],y:p[4],z:p[5],w:p[6]});
+const run=async()=>{
+ await R.init();
+ const G=0;
+ const world=new R.World(xyz(0,G,0));
+ world.timestep=1/hz;
+ world.numSolverIterations=9;
+ world.numInternalPgsIterations=2;
+ const frames=new Float32Array(poses.length*400*7);
+ let count=0;
+ const txt=world.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(...poses[0].slice(0,3).map(x=>x*s)).setRotation(quat(poses[0])));
+ const sym=new Set();
+ for(const vertices of title){
+    const solid=R.ColliderDesc.convexHull(Float32Array.from(vertices,v=>v*s));
+    if(!solid)throw Error('degenerate title prism');
+    const c=world.createCollider(solid.setRestitution(.44).setFriction(.35),txt);
+    sym.add(c.handle);
+ }
+ const map=new Map();
+ const bricks=centers.map((p,i)=>{
+    const block=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(...p.map(x=>x*s))
+        .setLinvel(0,0,input.drift*s).setCanSleep(false).setCcdEnabled(true).setAngularDamping(0));
+    const c=world.createCollider(R.ColliderDesc.cuboid(...half[i].map(x=>x*s)).setFriction(.52).setRestitution(.29).setDensity(1),block);
+    map.set(c.handle,i);
+    return {block,c};
+ });
+ let seen=new Set(),hits=new Set(),contacts=new Set(),direct=new Set(),maxDepth=0,peak=0,last=0;
+ const first=Array(400).fill(null);
+ for(let i=0;i<poses.length;i++){
+   const f=start+i*60/hz;
+   if(i>0){
+      txt.setNextKinematicTranslation(pt(poses[i]));
+      txt.setNextKinematicRotation(quat(poses[i]));
+      world.step();
+   }
+   let visible=0,staticCount=0;
+   for(let j=0;j<400;j++){
+      const {block,c}=bricks[j],p=block.translation(),q=block.rotation();
+      const x=p.x*unit,y=p.y*unit,z=p.z*unit;
+      const v=block.linvel();
+      peak=Math.max(peak,unit*Math.hypot(v.x,v.y,v.z));
+      frames[count++]=x;frames[count++]=y;frames[count++]=z;
+      frames[count++]=q.x;frames[count++]=q.y;frames[count++]=q.z;frames[count++]=q.w;
+      const radius=64;
+      if(z<focal+radius && Math.abs(x)<(1-z/focal)*960+radius*1.25 && Math.abs(y)<(1-z/focal)*540+radius*1.25){
+        visible++;
+        if(Math.abs(x-centers[j][0])<.1&&Math.abs(z-centers[j][2])<.1)staticCount++;
+      }
+      world.contactPairsWith(c,other=>{
+        const j2=map.get(other.handle);
+        if(j2!==undefined&&j2<j)return;
+        world.contactPair(c,other,m=>{
+          for(let t=0;t<m.numContacts();t++){
+            if(m.contactImpulse(t)<=1e-6)continue;
+            maxDepth=Math.max(maxDepth,-m.contactDist(t)*unit);
+            if(first[j]===null)first[j]=f;
+            seen.add(j);
+            if(sym.has(other.handle)){direct.add(j);hits.add(j+'-'+other.handle)}
+            else if(j2!==undefined){seen.add(j2);contacts.add(j*400+j2);if(first[j2]===null)first[j2]=f;}
+          }
+        });
+      });
+   }
+   if(visible>0)last=f;
+   if(i%(hz/6)===0)console.log(f,'visible',visible,'unmoved in xz',staticCount,'direct',direct.size,'all',seen.size,'brick pairs',contacts.size);
+ }
+ const meta={direct:direct.size,total:seen.size,pairs:contacts.size,maxDepth,peak,last,first,drift:input.drift,gravity:G,hz};
+ console.log('max overlap',maxDepth,'maximum speed',peak,'last visible',last);
+ fs.writeFileSync(path.join(work,'track.bin'),Buffer.from(frames.buffer));
+ fs.writeFileSync(path.join(work,'impact.json'),JSON.stringify(meta));
+ world.free();
+};
+run().catch(e=>{console.error(e);process.exitCode=1});

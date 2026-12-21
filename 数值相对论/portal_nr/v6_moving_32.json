@@ -1,0 +1,865 @@
+[
+  {
+    "cap": null,
+    "n": 32,
+    "nz": 24,
+    "dt": 0.009,
+    "epoch": 64,
+    "trace": [
+      {
+        "samples": 32856,
+        "gauge_rms": 0.000109773876709147,
+        "constraint_max": 0.0013283198336631052,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0003413055717363331,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 6.863299534377786e-05,
+        "constraint_rms": 0.0002534431311369189,
+        "source_rms": 0.9123563650055522,
+        "constraint_over_source": 0.0002777896235046012,
+        "weak_constraint_rms": 0.00023351473596475533,
+        "weak_source_rms": 0.9505005221164023,
+        "weak_constraint_over_source": 0.00024567554728408464,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.00026046649951591983,
+            "source_rms": 0.937699597366821,
+            "gauge_rms": 0.00011280063670683773,
+            "constraint_over_source": 0.0002777717941303832
+          },
+          "original": {
+            "constraint_rms": 0.00026046649951591983,
+            "source_rms": 0.937699597366821,
+            "gauge_rms": 0.00011280063670683773,
+            "constraint_over_source": 0.0002777717941303832
+          },
+          "inserted": null
+        },
+        "t": 0.03300236899953543,
+        "step": 64,
+        "guard": 1.2938983218191427e-15,
+        "min_det": 0.9978094585793219,
+        "peak": 0.0038504764927546732,
+        "rim": null,
+        "ale": null
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.00021102979458931126,
+        "constraint_max": 0.0036442581430308207,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.00031807726696474035,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0005263100313808284,
+        "constraint_rms": 0.0004282199077344867,
+        "source_rms": 0.9124761912178188,
+        "constraint_over_source": 0.0004692943354094218,
+        "weak_constraint_rms": 0.0003007873434764882,
+        "weak_source_rms": 0.951157989136621,
+        "weak_constraint_over_source": 0.0003162327887815114,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.00043072563935408017,
+            "source_rms": 0.9378227520849802,
+            "gauge_rms": 0.00021186693419131635,
+            "constraint_over_source": 0.00045928256527844426
+          },
+          "original": {
+            "constraint_rms": 0.00043072563935408017,
+            "source_rms": 0.9378227520849802,
+            "gauge_rms": 0.00021186693419131635,
+            "constraint_over_source": 0.00045928256527844426
+          },
+          "inserted": null
+        },
+        "t": 0.06600473799907078,
+        "step": 128,
+        "guard": 1.296029950026422e-15,
+        "min_det": 0.997905779594781,
+        "peak": 0.0037568126386082743,
+        "rim": null,
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.00015121067055100408,
+        "constraint_max": 0.0019053421755986788,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0003004025016372603,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0004014212286641998,
+        "constraint_rms": 0.0003512631221092171,
+        "source_rms": 0.9115515015269804,
+        "constraint_over_source": 0.00038534643574257804,
+        "weak_constraint_rms": 0.00028517632076232306,
+        "weak_source_rms": 0.9502500676422008,
+        "weak_constraint_over_source": 0.00030010660401205144,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.00035196864800553647,
+            "source_rms": 0.9368723765693938,
+            "gauge_rms": 0.000154014440248308,
+            "constraint_over_source": 0.00037568473231579616
+          },
+          "original": {
+            "constraint_rms": 0.00035196864800553647,
+            "source_rms": 0.9368723765693938,
+            "gauge_rms": 0.000154014440248308,
+            "constraint_over_source": 0.00037568473231579616
+          },
+          "inserted": null
+        },
+        "t": 0.0990071069986058,
+        "step": 192,
+        "guard": 3.107913926214678e-15,
+        "min_det": 0.9978845060593315,
+        "peak": 0.0077125205583504245,
+        "rim": null,
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.0003780281318334014,
+        "constraint_max": 0.005855465849939567,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0003096321732266603,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0005939502689299811,
+        "constraint_rms": 0.0004647296930611773,
+        "source_rms": 0.9100992038412828,
+        "constraint_over_source": 0.0005106363032729606,
+        "weak_constraint_rms": 0.0003205210260555129,
+        "weak_source_rms": 0.9492369840385809,
+        "weak_constraint_over_source": 0.00033766175512024254,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.00047015636794126513,
+            "source_rms": 0.9353797372813251,
+            "gauge_rms": 0.0003840550545390844,
+            "constraint_over_source": 0.0005026368962275915
+          },
+          "original": {
+            "constraint_rms": 0.00047015636794126513,
+            "source_rms": 0.9353797372813251,
+            "gauge_rms": 0.0003840550545390844,
+            "constraint_over_source": 0.0005026368962275915
+          },
+          "inserted": null
+        },
+        "t": 0.13200947599814086,
+        "step": 256,
+        "guard": 3.4617642086232087e-15,
+        "min_det": 0.993169263590733,
+        "peak": 0.01700740916118974,
+        "rim": null,
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.0008426773888757406,
+        "constraint_max": 0.013704827861613533,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.00034236687150642446,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.001204783563511497,
+        "constraint_rms": 0.0008608063506188412,
+        "source_rms": 0.9080490423599279,
+        "constraint_over_source": 0.0009479734138386318,
+        "weak_constraint_rms": 0.0005221350038943746,
+        "weak_source_rms": 0.9480733220743426,
+        "weak_constraint_over_source": 0.0005507327247137027,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.0008810718414412584,
+            "source_rms": 0.9332726268699243,
+            "gauge_rms": 0.0008561928543690474,
+            "constraint_over_source": 0.0009440669490074508
+          },
+          "original": {
+            "constraint_rms": 0.0008810718414412584,
+            "source_rms": 0.9332726268699243,
+            "gauge_rms": 0.0008561928543690474,
+            "constraint_over_source": 0.0009440669490074508
+          },
+          "inserted": null
+        },
+        "t": 0.1650118449976759,
+        "step": 320,
+        "guard": 3.0269120543380247e-15,
+        "min_det": 0.9838007982799822,
+        "peak": 0.03740994254817188,
+        "rim": null,
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.0018754255091493325,
+        "constraint_max": 0.03156998898540464,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0006499752494518265,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0027906308795499954,
+        "constraint_rms": 0.0019661221851996397,
+        "source_rms": 0.9058440891711397,
+        "constraint_over_source": 0.00217048629968836,
+        "weak_constraint_rms": 0.001160425188321696,
+        "weak_source_rms": 0.9468116132594083,
+        "weak_constraint_over_source": 0.0012256135983872449,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.002014559741691552,
+            "source_rms": 0.9310064249814461,
+            "gauge_rms": 0.0019048953198107373,
+            "constraint_over_source": 0.0021638515993396066
+          },
+          "original": {
+            "constraint_rms": 0.002014559741691552,
+            "source_rms": 0.9310064249814461,
+            "gauge_rms": 0.0019048953198107373,
+            "constraint_over_source": 0.0021638515993396066
+          },
+          "inserted": null
+        },
+        "t": 0.19801421399721095,
+        "step": 384,
+        "guard": 3.205968823749573e-15,
+        "min_det": 0.9623930453055228,
+        "peak": 0.08354366504033944,
+        "rim": null,
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.00415185624030796,
+        "constraint_max": 0.07031212160091815,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0014289808552250492,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0064624027487404905,
+        "constraint_rms": 0.004539953593426442,
+        "source_rms": 0.9116182814585289,
+        "constraint_over_source": 0.0049801037185902165,
+        "weak_constraint_rms": 0.0025777395615202287,
+        "weak_source_rms": 0.9498406982242709,
+        "weak_constraint_over_source": 0.0027138651421647,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.004649357080887085,
+            "source_rms": 0.9369410114990435,
+            "gauge_rms": 0.004212353314724948,
+            "constraint_over_source": 0.004962272996726253
+          },
+          "original": {
+            "constraint_rms": 0.004649357080887085,
+            "source_rms": 0.9369410114990435,
+            "gauge_rms": 0.004212353314724948,
+            "constraint_over_source": 0.004962272996726253
+          },
+          "inserted": null
+        },
+        "t": 0.23101658299674607,
+        "step": 448,
+        "guard": 2.6550669232657395e-15,
+        "min_det": 0.9146732807947088,
+        "peak": 0.17791989560299887,
+        "rim": null,
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.008442606414925419,
+        "constraint_max": 0.15499348505643962,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0033305104729901085,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.016500267781129122,
+        "constraint_rms": 0.01154063365653732,
+        "source_rms": 0.9670993534360014,
+        "constraint_over_source": 0.01193324513715646,
+        "weak_constraint_rms": 0.005919631188470763,
+        "weak_source_rms": 0.9835411014611202,
+        "weak_constraint_over_source": 0.00601869223327498,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.01182432225529668,
+            "source_rms": 0.993963224364779,
+            "gauge_rms": 0.008553892478106437,
+            "constraint_over_source": 0.011896136562651354
+          },
+          "original": {
+            "constraint_rms": 0.01182432225529668,
+            "source_rms": 0.993963224364779,
+            "gauge_rms": 0.008553892478106437,
+            "constraint_over_source": 0.011896136562651354
+          },
+          "inserted": null
+        },
+        "t": 0.2640189519962827,
+        "step": 512,
+        "guard": 1.2292154879870891e-14,
+        "min_det": 0.8178437043043921,
+        "peak": 0.3525256011055341,
+        "rim": null,
+        "ale": true
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.015567643844114045,
+        "constraint_max": 0.35855134224015295,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.01519683300645398,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.04297190592197572,
+        "constraint_rms": 0.031404570263242976,
+        "source_rms": 1.1963051602364296,
+        "constraint_over_source": 0.026251303853806324,
+        "weak_constraint_rms": 0.01570604240134699,
+        "weak_source_rms": 1.1509310010989886,
+        "weak_constraint_over_source": 0.013646380527025315,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.03224023177482711,
+            "source_rms": 1.2295358591318888,
+            "gauge_rms": 0.015755995327152595,
+            "constraint_over_source": 0.0262214652263906
+          },
+          "original": {
+            "constraint_rms": 0.03224023177482711,
+            "source_rms": 1.2295358591318888,
+            "gauge_rms": 0.015755995327152595,
+            "constraint_over_source": 0.0262214652263906
+          },
+          "inserted": null
+        },
+        "t": 0.2970213209958194,
+        "step": 576,
+        "guard": 3.525874621948598e-14,
+        "min_det": 0.6433171598892348,
+        "peak": 0.5995027570897459,
+        "rim": null,
+        "ale": true
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.02713624692442453,
+        "constraint_max": 0.7784434428977516,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.09067952655039996,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.1322993375151403,
+        "constraint_rms": 0.11207713321065103,
+        "source_rms": 1.9627399777394343,
+        "constraint_over_source": 0.05710238466724193,
+        "weak_constraint_rms": 0.06021484754570425,
+        "weak_source_rms": 1.7132267965814696,
+        "weak_constraint_over_source": 0.03514703813053559,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.11203209676166086,
+            "source_rms": 2.0101701833908074,
+            "gauge_rms": 0.027580967193724267,
+            "constraint_over_source": 0.0557326427818575
+          },
+          "original": {
+            "constraint_rms": 0.11203209676166086,
+            "source_rms": 2.0101701833908074,
+            "gauge_rms": 0.027580967193724267,
+            "constraint_over_source": 0.0557326427818575
+          },
+          "inserted": null
+        },
+        "t": 0.3300236899953561,
+        "step": 640,
+        "guard": 7.342033647717014e-14,
+        "min_det": 0.41418233739368404,
+        "peak": 1.4643830446621926,
+        "rim": null,
+        "ale": true
+      }
+    ]
+  },
+  {
+    "cap": 12,
+    "n": 32,
+    "nz": 24,
+    "dt": 0.009,
+    "epoch": 64,
+    "trace": [
+      {
+        "samples": 32856,
+        "gauge_rms": 9.346322677498053e-05,
+        "constraint_max": 0.0014219603651992596,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0003154112072181338,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.00010836358235689225,
+        "constraint_rms": 0.00024179646258118656,
+        "source_rms": 0.9123432091107224,
+        "constraint_over_source": 0.0002650279633438276,
+        "weak_constraint_rms": 0.0002261557583668976,
+        "weak_source_rms": 0.9504882167512356,
+        "weak_constraint_over_source": 0.00023793641455114187,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.0002483842757915645,
+            "source_rms": 0.9376860760304675,
+            "gauge_rms": 9.603482222432885e-05,
+            "constraint_over_source": 0.0002648906517232895
+          },
+          "original": {
+            "constraint_rms": 0.0002483842757915645,
+            "source_rms": 0.9376860760304675,
+            "gauge_rms": 9.603482222432885e-05,
+            "constraint_over_source": 0.0002648906517232895
+          },
+          "inserted": null
+        },
+        "t": 0.03300236899953543,
+        "step": 64,
+        "guard": 1.2938983218191427e-15,
+        "min_det": 0.9977867686631805,
+        "peak": 0.003825869872671589,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": null
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.00020620810434005565,
+        "constraint_max": 0.004564298153403645,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0001937603993388965,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0005410825358003366,
+        "constraint_rms": 0.0003960560801310275,
+        "source_rms": 0.9123741567120581,
+        "constraint_over_source": 0.00043409392650741347,
+        "weak_constraint_rms": 0.0002699513938567725,
+        "weak_source_rms": 0.9510784621278097,
+        "weak_constraint_over_source": 0.00028383714341803206,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.00040193422638166163,
+            "source_rms": 0.9377178832873926,
+            "gauge_rms": 0.00020958864863964062,
+            "constraint_over_source": 0.00042863022402066795
+          },
+          "original": {
+            "constraint_rms": 0.00040193422638166163,
+            "source_rms": 0.9377178832873926,
+            "gauge_rms": 0.00020958864863964062,
+            "constraint_over_source": 0.00042863022402066795
+          },
+          "inserted": null
+        },
+        "t": 0.06600473799907078,
+        "step": 128,
+        "guard": 1.296029950026422e-15,
+        "min_det": 0.9978981238760044,
+        "peak": 0.0037562446396158093,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.00015552473619892036,
+        "constraint_max": 0.0018159706116032126,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0002430810612618475,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0003596494381548348,
+        "constraint_rms": 0.00030320660888527454,
+        "source_rms": 0.9115282500821844,
+        "constraint_over_source": 0.0003326354491568825,
+        "weak_constraint_rms": 0.00024856818626562387,
+        "weak_source_rms": 0.950231438058583,
+        "weak_constraint_over_source": 0.0002615869948204127,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.0003073036607612152,
+            "source_rms": 0.9368484792511325,
+            "gauge_rms": 0.00015896212986910184,
+            "constraint_over_source": 0.00032801852974865013
+          },
+          "original": {
+            "constraint_rms": 0.0003073036607612152,
+            "source_rms": 0.9368484792511325,
+            "gauge_rms": 0.00015896212986910184,
+            "constraint_over_source": 0.00032801852974865013
+          },
+          "inserted": null
+        },
+        "t": 0.0990071069986058,
+        "step": 192,
+        "guard": 3.107913926214678e-15,
+        "min_det": 0.9979234767272199,
+        "peak": 0.007710697778891349,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.00038558938097684923,
+        "constraint_max": 0.00578813316176896,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.00026648585066278317,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0006135943511572888,
+        "constraint_rms": 0.0004624137614077817,
+        "source_rms": 0.910051823082921,
+        "constraint_over_source": 0.0005081180540260816,
+        "weak_constraint_rms": 0.00030528109602896074,
+        "weak_source_rms": 0.9492075206409074,
+        "weak_constraint_over_source": 0.00032161681127730016,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.00047129708973021113,
+            "source_rms": 0.935331040390784,
+            "gauge_rms": 0.0003929552646052046,
+            "constraint_over_source": 0.0005038826569182414
+          },
+          "original": {
+            "constraint_rms": 0.00047129708973021113,
+            "source_rms": 0.935331040390784,
+            "gauge_rms": 0.0003929552646052046,
+            "constraint_over_source": 0.0005038826569182414
+          },
+          "inserted": null
+        },
+        "t": 0.13200947599814086,
+        "step": 256,
+        "guard": 3.4617642086232087e-15,
+        "min_det": 0.9932572434157341,
+        "peak": 0.017088059664464497,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.0008544821162062404,
+        "constraint_max": 0.01362310475279016,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.00037249646011736055,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.0013267459992664656,
+        "constraint_rms": 0.0009469934545818988,
+        "source_rms": 0.9079613564039305,
+        "constraint_over_source": 0.0010429887218246366,
+        "weak_constraint_rms": 0.0005708827721263175,
+        "weak_source_rms": 0.9480156860137091,
+        "weak_constraint_over_source": 0.0006021870529661911,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.0009704449443021663,
+            "source_rms": 0.9331825051929272,
+            "gauge_rms": 0.0008706580795245949,
+            "constraint_over_source": 0.0010399304947337556
+          },
+          "original": {
+            "constraint_rms": 0.0009704449443021663,
+            "source_rms": 0.9331825051929272,
+            "gauge_rms": 0.0008706580795245949,
+            "constraint_over_source": 0.0010399304947337556
+          },
+          "inserted": null
+        },
+        "t": 0.1650118449976759,
+        "step": 320,
+        "guard": 3.0269120543380247e-15,
+        "min_det": 0.9839454159442697,
+        "peak": 0.03769581359913817,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.0019055257152035402,
+        "constraint_max": 0.031639371981254216,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0007787629297776747,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.003111920278539167,
+        "constraint_rms": 0.0022023144202080315,
+        "source_rms": 0.9058072738774485,
+        "constraint_over_source": 0.002431327815221314,
+        "weak_constraint_rms": 0.001282363949231484,
+        "weak_source_rms": 0.9467787074766956,
+        "weak_constraint_over_source": 0.0013544495024071384,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.002258702436063805,
+            "source_rms": 0.9309685870407096,
+            "gauge_rms": 0.0019410233695298061,
+            "constraint_over_source": 0.0024261854454655576
+          },
+          "original": {
+            "constraint_rms": 0.002258702436063805,
+            "source_rms": 0.9309685870407096,
+            "gauge_rms": 0.0019410233695298061,
+            "constraint_over_source": 0.0024261854454655576
+          },
+          "inserted": null
+        },
+        "t": 0.19801421399721095,
+        "step": 384,
+        "guard": 3.205968823749573e-15,
+        "min_det": 0.9625176319621663,
+        "peak": 0.08434493203656412,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.004208611431762462,
+        "constraint_max": 0.0712886467243794,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.0018236205267890167,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.007494670170623943,
+        "constraint_rms": 0.005294346134608462,
+        "source_rms": 0.9119123818983549,
+        "constraint_over_source": 0.005805761868905722,
+        "weak_constraint_rms": 0.0029623523619782075,
+        "weak_source_rms": 0.9499664690195564,
+        "weak_constraint_over_source": 0.003118375709655941,
+        "weighted": {
+          "samples": 32856,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.005429729272498518,
+            "source_rms": 0.937243281395533,
+            "gauge_rms": 0.004283283745607043,
+            "constraint_over_source": 0.005793297621097673
+          },
+          "original": {
+            "constraint_rms": 0.005429729272498518,
+            "source_rms": 0.937243281395533,
+            "gauge_rms": 0.004283283745607043,
+            "constraint_over_source": 0.005793297621097673
+          },
+          "inserted": null
+        },
+        "t": 0.23101658299674607,
+        "step": 448,
+        "guard": 2.6620865021574266e-15,
+        "min_det": 0.914898575838753,
+        "peak": 0.17988812575999913,
+        "rim": [
+          0,
+          0
+        ],
+        "ale": false
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.015090399818424262,
+        "constraint_max": 0.16721524721724101,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.01276898647448657,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.02674323277383625,
+        "constraint_rms": 0.020522566706609655,
+        "source_rms": 0.9682141320698558,
+        "constraint_over_source": 0.021196309810864202,
+        "weak_constraint_rms": 0.015131876516655995,
+        "weak_source_rms": 0.9834774724585554,
+        "weak_constraint_over_source": 0.015386093673125456,
+        "weighted": {
+          "samples": 34632,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.020150991004600362,
+            "source_rms": 1.0191759983568494,
+            "gauge_rms": 0.015438646932779621,
+            "constraint_over_source": 0.019771846115968668
+          },
+          "original": {
+            "constraint_rms": 0.01995825254699766,
+            "source_rms": 1.005036163247511,
+            "gauge_rms": 0.01561373302707685,
+            "constraint_over_source": 0.0198582431924716
+          },
+          "inserted": {
+            "constraint_rms": 0.02601217444368307,
+            "source_rms": 1.4284574310513323,
+            "gauge_rms": 0.006932706665643513,
+            "constraint_over_source": 0.01820997523499061
+          }
+        },
+        "t": 0.2640189519962827,
+        "step": 512,
+        "guard": 1.2314420751019722e-14,
+        "min_det": 0.8270083307712981,
+        "peak": 0.3563918095826793,
+        "rim": [
+          0,
+          2
+        ],
+        "ale": true
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.011093556471047258,
+        "constraint_max": 0.38912771813991875,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.01760148045341673,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.057612354856400094,
+        "constraint_rms": 0.04143279761973605,
+        "source_rms": 1.1905071920088086,
+        "constraint_over_source": 0.034802643694931565,
+        "weak_constraint_rms": 0.019708098298727557,
+        "weak_source_rms": 1.141417425127338,
+        "weak_constraint_over_source": 0.017266337331873917,
+        "weighted": {
+          "samples": 36408,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.042499018606937215,
+            "source_rms": 1.4261984697899228,
+            "gauge_rms": 0.010980303123228135,
+            "constraint_over_source": 0.029798810969974793
+          },
+          "original": {
+            "constraint_rms": 0.03629900846015788,
+            "source_rms": 1.2019830443358879,
+            "gauge_rms": 0.010861582407197574,
+            "constraint_over_source": 0.03019926831015622
+          },
+          "inserted": {
+            "constraint_rms": 0.10055591592596573,
+            "source_rms": 3.471567699664466,
+            "gauge_rms": 0.012831581726415438,
+            "constraint_over_source": 0.028965563867783612
+          }
+        },
+        "t": 0.2970213209958194,
+        "step": 576,
+        "guard": 3.5298278178784e-14,
+        "min_det": 0.649701712582458,
+        "peak": 0.6045710620287202,
+        "rim": [
+          0,
+          4
+        ],
+        "ale": true
+      },
+      {
+        "samples": 32856,
+        "gauge_rms": 0.016763039934197557,
+        "constraint_max": 0.6690158393066898,
+        "core_samples": 17496,
+        "constraint_core_rms": 0.026028081252918285,
+        "interface_samples": 15360,
+        "constraint_interface_rms": 0.11600513010301092,
+        "constraint_rms": 0.0815592692460545,
+        "source_rms": 2.024822935163349,
+        "constraint_over_source": 0.040279704377941004,
+        "weak_constraint_rms": 0.04536109566874322,
+        "weak_source_rms": 1.7178011070245938,
+        "weak_constraint_over_source": 0.026406488785720512,
+        "weighted": {
+          "samples": 38184,
+          "padding": 2,
+          "zstride": 1,
+          "all": {
+            "constraint_rms": 0.07374147893281384,
+            "source_rms": 2.139268766920009,
+            "gauge_rms": 0.017216843542874186,
+            "constraint_over_source": 0.03447041347636857
+          },
+          "original": {
+            "constraint_rms": 0.06957780006382229,
+            "source_rms": 1.9662787109924138,
+            "gauge_rms": 0.01594448885314403,
+            "constraint_over_source": 0.03538552275160687
+          },
+          "inserted": {
+            "constraint_rms": 0.10955316382218276,
+            "source_rms": 3.519783888694244,
+            "gauge_rms": 0.027577934046794105,
+            "constraint_over_source": 0.03112496882949947
+          }
+        },
+        "t": 0.3300236899953561,
+        "step": 640,
+        "guard": 7.629803455699856e-14,
+        "min_det": 0.4183369419669071,
+        "peak": 1.471110457872993,
+        "rim": [
+          0,
+          6
+        ],
+        "ale": true
+      }
+    ]
+  }
+]

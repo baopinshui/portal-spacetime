@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>动态传送门 · 四种早期构造</title><style>/* ORIGINAL_STYLE */
+#view{width:calc(100% - 324px)}#panel{right:14px;top:99px;bottom:66px;width:296px;padding:16px}#subtitle{max-width:760px}#hud{gap:18px;max-width:calc(100% - 350px)}#topbar{right:17px}.pair{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border-left:3px solid var(--tone)}.pair strong{font-size:12px;display:block}.pair span{font-size:10px;color:#b0c4d1}.pair.active{background:#16333b}.caption{font-size:11px;color:#a6bdca;line-height:1.6;margin-top:6px}.value{font:11px ui-monospace,monospace;color:var(--cyan)}#bodyCard{position:absolute;left:22px;bottom:112px;width:266px;padding:12px;background:#081521e8;border:1px solid var(--line);border-radius:10px;z-index:2;pointer-events:none}#bodyCard canvas{width:240px;height:160px;display:block}#bodyStats{font:11px/1.7 ui-monospace,monospace;white-space:pre-line}#bodyCard h3{font-size:12px;margin:0;color:var(--cyan)}#notice{color:#ffbc85;min-height:18px;margin:8px 0;font-size:11px}#phase{font:12px/1.7 ui-monospace,monospace;white-space:pre-line}#progress{width:100%}.formula{font-size:10px}#help{max-height:360px;overflow:auto}.hidePanels #bodyCard{display:none}#footer{right:15px}#liveBadge{font-size:10px}.rangeEnds{margin-bottom:6px}#startupLog:empty{display:none}#modeDescription{min-height:32px}select{max-width:170px}.row select{width:146px}#bodyToggle{width:auto}.smallprint{font-size:10px;color:#8fa7b9}#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.gateLabel{position:absolute;transform:translate(-50%,-100%);font:10px ui-monospace,monospace;background:#081521c0;border:1px solid #abc4d344;padding:3px 7px;border-radius:4px;white-space:nowrap}.hidePanels #labels{display:none}.hidePanels #view{width:100%}
+@media(max-width:850px){#view{width:calc(100% - 274px)}#panel{width:254px;padding:12px}#bodyCard{width:215px;left:12px}#bodyCard canvas{width:190px;height:127px}#hud{max-width:calc(100% - 290px);gap:9px}.optionalHud{display:none}#liveBadge{display:none}#subtitle{max-width:500px}}@media(max-width:600px){#view{width:100%}#panel{right:8px;top:110px;bottom:90px;width:222px;background:#0c1620e8}#topbar{left:12px}#bodyCard{display:none}#hud{max-width:95%;bottom:10px}#footer{bottom:65px}#subtitle{max-width:300px}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="含时传送门过去光锥渲染"></canvas><div id="labels"></div>
+<div id="topbar"><div><div id="eyebrow">DYNAMIC PORTALS / SPACETIME GEODESICS</div><div id="title">动态传送门 · 四种早期构造</div><div id="subtitle">原版圆盘几何与场景画风 · 四对门共享闵氏外部空间 · c = 1</div></div><div id="liveBadge"><i id="liveDot"></i><span id="liveText">编译中</span></div></div>
+<aside id="panel">
+<div class="section"><h2>01 / 选择门对</h2>
+<button class="pair active" data-pair="0" style="--tone:#45cdeb"><strong>Ⅰ　累计角度缠绕</strong><span>嵌入旋转角 f(s) θ(t)</span></button>
+<button class="pair" data-pair="1" style="--tone:#cd7df3"><strong>Ⅱ　每两圈解缠绕</strong><span>连续四元数 · 4π 周期</span></button>
+<button class="pair" data-pair="2" style="--tone:#ffb153"><strong>Ⅲ　角度平权</strong><span>内禀度规只依赖角速度</span></button>
+<button class="pair" data-pair="3" style="--tone:#65eab2"><strong>Ⅳ　固有时简谐平动</strong><span>外部简谐运动 · 固有时配对 · 无位移记忆</span></button>
+<div class="buttonRow"><button id="overview">四对总览</button><button id="focusB">看运动端 B</button><button id="focusA">看静止端 A</button><button id="inside">通道内部</button></div><div class="caption" id="modeDescription">拖动转头；WASD 移动，R/F 升降，滚轮调视角。相机为当地静止观者。</div></div>
+<div class="section"><h2>02 / 运动与时间</h2><div id="phase"></div><div class="row"><label for="timeScale">播放倍率</label><input type="number" id="timeScale" min="0.1" max="64" step="0.5" value="1"></div>
+<div class="buttonRow"><button id="zero">零缠绕时刻</button><button id="turnaround">最大缠绕时刻</button></div><label class="caption" for="progress">周期位置（拖动后暂停，并清除物体）</label><input type="range" id="progress" min="0" max="1" step="0.0001" value="0">
+<div class="paramhead"><label for="omega">匀速角速度 ω</label><output id="omegaValue" class="value"></output></div><input id="omega" type="range" min="0.02" max="0.25" step="0.005" value="0.14">
+<div class="paramhead"><label for="amplitude">平动振幅 D</label><output id="amplitudeValue" class="value"></output></div><input id="amplitude" type="range" min="0.1" max="2" step="0.05" value="1.5">
+<div class="paramhead"><label for="frequency">平动角频率 Ω</label><output id="frequencyValue" class="value"></output></div><input id="frequency" type="range" min="0.03" max="0.3" step="0.005" value="0.16">
+<div class="caption">四圈匀速 → 两圈减速 → 反向两圈加速 → 四圈反向匀速 → 两圈减速 → 正向两圈加速。零缠绕在正向匀速段中点。</div></div>
+<div class="section"><h2>03 / 几何 · 无自交区间</h2>
+<div class="paramhead"><label for="R">R　圆盘半径</label><output id="RValue" class="value"></output></div><input id="R" type="range" min="1" max="2.6" step="0.05" value="2">
+<div class="paramhead"><label for="a">a　外部半厚度</label><output id="aValue" class="value"></output></div><input id="a" type="range" min="0.15" max="0.5" step="0.01" value="0.3">
+<div class="paramhead"><label for="h">h　连接半径</label><output id="hValue" class="value"></output></div><input id="h" type="range" min="0.03" max="0.285" step="0.001" value="0.12"><div class="caption">限制 0.03 ≤ h ≤ 0.95a，门口全周期互不相交，边缘速度 &lt; c。改参数会重置时间和物体。</div><button class="mini wide" id="defaults">恢复原版 R / a / h 与默认运动</button></div>
+<div class="section"><h2>04 / 弹性立方体</h2>
+<div class="row"><label for="cubeSize">边长</label><input id="cubeSize" type="number" min="0.1" max="0.6" step="0.05" value="0.2"></div><div class="row"><label for="cubeSpeed">入射速度 / c</label><input id="cubeSpeed" type="number" min="0.1" max="0.75" step="0.05" value="0.5"></div><div class="row"><label for="cubeOffset">偏轴距离</label><input id="cubeOffset" type="number" min="-0.5" max="0.5" step="0.05" value="0.2"></div><div class="row"><label for="stiffness">弹性刚度</label><input id="stiffness" type="number" min="0" max="40" step="1" value="18"></div>
+<div class="buttonRow"><button id="launch">向 B 发射立方体</button><button id="clearBody">清除物体</button></div><div class="switches"><label><input id="skin" type="checkbox" checked>显示表面</label><label><input id="arrows" type="checkbox" checked>潮汐箭头</label></div><div class="paramhead"><label for="tidalScale">潮汐颜色 / 箭头增益</label><output id="tidalScaleValue" class="value">2</output></div><input id="tidalScale" type="range" min="-2" max="3" step="0.1" value="0.3">
+<div id="notice" role="status"></div><div class="caption">八个材料点、28 条弹性连接；蓝 → 红表示局部潮汐张量强度。主画面使用物体历史，发射后须等光传播到相机。近距离观察可用“看运动端”。</div></div>
+<div class="section"><h2>05 / 光线与性能</h2><div class="paramhead"><label for="resolution">渲染分辨率</label><output id="resolutionValue" class="value">35%</output></div><input id="resolution" type="range" min="0.15" max="1" step="0.05" value="0.35">
+<div class="row"><label for="step">最大积分步长</label><select id="step"><option value="0.12">快速 0.12</option><option value="0.06" selected>标准 0.06</option><option value="0.03">精细 0.03</option><option value="0.015">高精度 0.015</option></select></div><div class="row"><label for="budget">每条光线预算</label><select id="budget"><option value="512">512 步</option><option value="1024" selected>1024 步</option><option value="2048">2048 步</option><option value="4096">4096 步</option><option value="8192">8192 步</option></select></div><div class="row"><label for="lookback">最大回溯时间</label><input id="lookback" type="number" min="30" max="150" value="120" step="10"></div>
+<div class="switches"><label><input id="doppler" type="checkbox">D³ 亮度</label><label><input id="colorShift" type="checkbox">红蓝移示意</label></div><div class="row"><select id="debug" aria-label="诊断显示"><option value="0">正常画面</option><option value="1">步数 / 换片 / 误差</option><option value="2">零测地线约束误差</option></select><button id="diagnostics" class="mini">导出诊断</button></div>
+<div class="caption">紫色斜纹：预算耗尽；灰色斜纹：回溯时间耗尽；亮粉色：数值失败。提高预算或减小步长可检查收敛；降低分辨率只减少光线数。</div></div>
+<details id="help"><summary>数学定义、近似范围与操作说明</summary>
+<p>外部严格使用闵氏度规。所有门共享外部时间 t；门口的时间同步和内部插值是本实验明确定义的一部分。门的运动本身不能唯一确定时空。这里的几何是指定背景，不求解支撑它的物质与爱因斯坦方程。</p>
+<div class="formula">L = πh/2, b = a − h cos(s/h)
+正 / 反门面：y = (u,v,±b)
+门框：y = ((R+b cosβ)cosφ,
+           (R+b cosβ)sinφ,b sinβ)
+w = h sin(s/h), |s| ≤ L
+f = 10x³−15x⁴+6x⁵, x=(s+L)/(2L)
+Ⅰ：Y = (Rᵧ(fθ)y,w)
+Ⅱ：Y = (R(q)y,w)
+ A=sin²(πf/2), C=sin(πf)/2, z=θ/2
+ q=(1−A(1−cos z), C(1−cos z),
+    A sin z, C sin z)　[w,x,y,z]
+Ⅰ、Ⅱ：gμν = ∂μY·∂νY − δμ0δν0
+Ⅲ：dℓ² = −dt² + |dy+f θ̇ Jᵧy dt|²+dw²
+Ⅳ：z_B(T)=D sin(ΩT), dτ=√(1−v_B²)dT
+ a_B(τ)=γ_B³ d²z_B/dT²
+ dℓ²=−(1+f a_B y_z)²dτ²+|dy|²+dw²</div>
+<p>Ⅲ 是角度平权的内禀洛伦兹度规，不能将其非完整共标架当作一个嵌入的全微分。Ⅳ 使用两端中心固有钟配对，门口按瞬时洛伦兹标架接合；内部没有 D sin(ΩT) 或位移的导数项。加速度为零时恢复静态内部度规；外部钟差仍按实际固有时保留。Ⅱ 的解缠绕是连续同伦，无角度取模跳变；每 4π 复原。Ⅰ 在运动周期反向时连续退绕。</p>
+<p>光线沿过去方向积分完整四维仿射测地线，同时演化事件时间、四切向量及频率。运动门的求交、出入口速度映射和钟面读数全部使用命中时刻。门面与门框切换保持切向量。边界保守推进，接缝二分定位；内部 RK4 按缠绕变化率缩短步长。每个接受步保持三个空间正则动量，将 pₜ 投影回过去指向的零锥以抑制舍入漂移；保留投影前误差用于诊断，不重置频率。D³ 是辐射亮度显示，红蓝移仅为 RGB 颜色示意，非光谱计算。</p>
+<p>立方体是无自引力的八点弹性试验物体。材料点采用完整类时测地线加正交于四速度的弹性四力；28 条边与对角线按局部静止空间长度连接，阻尼使用协变速度差，避免旋转坐标造成虚假力矩。弹性连接、同一坐标时刻的耦合和表面插值属于小物体近似，并非严格的相对论连续介质。接触门框或失去类时性时停止，给出原因。光可正常通过整个门框。</p>
+<p>潮汐张量 Eᵢⱼ=R(eᵢ,U,eⱼ,U)，相对加速度为 −Eξ；使用每个材料点的正交静止标架，连接导数以中心差分计算。色值为张量 Frobenius 范数，不是弹簧应力。小图显示同时刻的局部材料示意；主图显示过去光锥。出门后的 Ω 为外部位置和速度拟合的角速度，适合判断是否转动，并非完整相对论自旋张量。</p>
+<p>拖动转头，WASD 前后左右，R/F 升降，Shift 加速，滚轮调视角，空格暂停，H 隐藏界面，Home 总览。相机移动是视点选择，并非自由落体探测器；通道内部提供当地正交标架视图。页面不需要网络或第三方库。</p></details>
+<div class="caption">WebGL 2 · 单文件 · 固有时平动版本</div></aside>
+<div id="bodyCard" hidden><h3>立方体 · 同时刻材料示意</h3><div class="smallprint">箭头：−Eξ；颜色：局部潮汐强度</div><canvas id="bodyViz" width="480" height="320"></canvas><div id="bodyStats"></div></div>
+<div id="hud"><div><div class="hudLabel">外部时间</div><div id="hudTime" class="hudValue">0.000</div><div class="hudSmall">c = 1</div></div><div><div class="hudLabel">翻转角 / 圈</div><div id="hudAngle" class="hudValue">0.000</div><div id="hudPhase" class="hudSmall"></div></div><div class="optionalHud"><div class="hudLabel">物体</div><div id="hudBody" class="hudValue">未发射</div><div id="hudTidal" class="hudSmall"></div></div><div><div class="hudLabel">渲染</div><div id="hudFps" class="hudValue">—</div><div id="hudRes" class="hudSmall"></div></div></div>
+<div id="footer"><button id="btnPause" class="mini">暂停</button><button id="btnFullscreen" class="mini">全屏</button><button id="btnHide" class="mini">隐藏 · H</button></div><div id="toast"></div>
+<div id="startup"><div class="startCard"><h1 id="startupTitle">正在编译含时测地线</h1><p id="startupText">首次编译较慢，随后在 GPU 上逐像素追踪。</p><pre id="startupLog"></pre></div></div>
+<script id="vertexShader" type="x-shader/x-vertex">#version 300 es
+void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}</script>
+<script id="fragmentShader" type="x-shader/x-fragment">/* FRAGMENT_SHADER */</script>
+<script>/* MODEL_JS */</script><script>/* BODY_JS */</script><script>/* APP_JS */</script>
+</body></html>

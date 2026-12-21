@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双门碰撞 · 第 17 版数值回放</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#e6eff4;--dim:#94abba;--line:#263741;--blue:#68d8ed;--gold:#ffbd71}
+body{margin:0 auto;padding:20px 3.1vw 32px;max-width:1720px;background:#090f15;color:var(--ink);font:14px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:2px}h2{font-size:15px;font-weight:600;letter-spacing:.6px}
+header,.bar,.row,.seg,.status{display:flex;align-items:center;gap:12px}
+header,.bar,.status{justify-content:space-between}
+header{margin-bottom:14px}header span,.mono,output,strong{font:14px Consolas,monospace}
+header span{display:inline-block;color:var(--blue);border-left:1px solid #386270;padding-left:15px;letter-spacing:1.6px}
+header p,small,footer,.note,.key{color:var(--dim);font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,28%);gap:12px}
+article,aside,section{background:#101922;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+article{position:relative;background:radial-gradient(ellipse at 52% 50%,#192b39 0,#0b141d 78%)}
+.bar{padding:14px 18px}.seg{gap:2px;padding:3px;background:#081018;border:1px solid var(--line);border-radius:8px}
+button,select{background:#182631;border:1px solid #354955;border-radius:6px;color:var(--ink);padding:5px 12px;cursor:pointer;font:13px/1.6 inherit;font-family:inherit}
+.seg button{border:0;background:none;color:var(--dim);min-width:51px}
+button:hover,.seg button:hover{background:#274455;color:white}
+.seg button[aria-pressed=true],#play{background:#b1edfb;color:#0b222d;font-weight:600}
+button:disabled{opacity:.34;cursor:default}canvas{display:block;width:100%}
+#model{height:clamp(300px,39vh,515px);cursor:grab;touch-action:none}
+#model:active{cursor:grabbing}
+.note{padding:10px 18px 14px}.tip{position:absolute;top:67px;left:18px;color:#99b1c1;font-size:12px;pointer-events:none}
+#reset{position:absolute;right:16px;top:65px;font-size:12px}
+aside{padding:14px 17px;display:flex;flex-direction:column;gap:8px}
+aside .bar{padding:0}
+#heat{height:clamp(150px,18vh,250px);cursor:crosshair}
+#lookup{min-height:21px;color:#ccdae3;font:13px Consolas,"Microsoft YaHei",sans-serif}
+.key{display:flex;justify-content:space-between}
+#legend{height:8px;border-radius:3px}
+hr{width:100%;border:none;border-top:1px solid var(--line);margin:5px 0}
+.warn{color:#efbd83;font-size:12px}
+.status{padding:12px 17px;border:1px solid var(--line);background:#101922;border-radius:11px;margin:12px 0;gap:22px}
+.status .row{gap:6px;white-space:nowrap}
+#track{display:grid;grid-template-columns:repeat(16,1fr);width:100%;gap:4px}
+#track button{font:12px Consolas,monospace;padding:10px 0 3px;border:0;border-top:3px solid #3c5264;color:#88a4b6;background:none;border-radius:2px}
+#track button.danger{color:#ff8c80;border-color:#883939}
+#track button.now,#track button:hover{color:white;background:#203645;border-color:#79daf2}
+#time{font:22px Consolas,monospace;color:#e7f5ff}
+section{padding:13px 16px}.plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plot{height:119px;cursor:pointer;margin-top:6px}.plots .bar{padding:0}
+strong{font-size:17px}
+.plus{color:var(--blue)}.minus{color:var(--gold)}
+footer{margin:13px 0 0}b{font-weight:500}
+.fault{color:#ff8d80!important}
+@media(max-width:1050px){#track{grid-template-columns:repeat(8,1fr)}.status{gap:10px}.bar{gap:6px}.plots h2{font-size:13px}strong{font-size:14px}}
+@media(max-width:860px){main,.plots{grid-template-columns:1fr}.status,header,.bar{flex-wrap:wrap}#model{height:310px}aside{display:block}aside>*{margin:7px 0}#heat{height:218px}.plots section{padding:14px}}
+</style>
+<header><div class="row"><h1>双门碰撞</h1><span>V17 / 数值回放</span></div><p id="source"></p></header>
+<main>
+<article>
+<div class="bar"><h2>共同外域 · 门框表面</h2><div class="row"><div class="seg" id="phase"><button>正相</button><button>负相</button><button>叠加</button></div><div class="seg" id="mode"><button>分相</button><button>内能</button></div></div></div>
+<div class="tip">拖动旋转　滚轮缩放</div><button id="reset">重置视角</button>
+<canvas id="model" aria-label="共同外域坐标中的门框网格"></canvas>
+<div class="note"><span class="plus">● 正相</span>　<span class="minus">● 负相</span>　<span id="valid"></span><br>外域坐标 (X, Y, w)，非欧氏嵌入。跨口、越过切面及无效顶点处留空，缺口不代表材料断裂。</div>
+</article>
+<aside>
+<div class="bar"><h2>材料内能截面</h2><select id="angle" aria-label="初始周向标签"></select></div>
+<small>固定初始方位 φ₀，横轴 x₀、纵轴 y₀，各从 −0.30 到 +0.30 m。两相共用标签和色标。</small>
+<canvas id="heat" aria-label="正负两相材料标签的热力图"></canvas>
+<div id="lookup"></div>
+<div id="legend"></div><div class="key" id="ticks"></div>
+<small>每参考体积固有内能 e，按 log(1+e) 着色。全程固定范围，红色为最大值。</small>
+<hr>
+<h2 id="quality"></h2>
+<p class="warn" id="caution"></p>
+</aside></main>
+<div class="status">
+<div style="white-space:nowrap"><div id="time"></div><small id="index"></small></div>
+<div id="track" aria-label="逐存档选择"></div>
+<div class="row"><button id="prev" title="上一个存档">◀</button><button id="play">播放</button><button id="next" title="下一个存档">▶</button></div></div>
+<div class="plots">
+<section><div class="bar"><h2>累计轴向冲量</h2><strong id="j"></strong></div><canvas class="plot"></canvas><small>异口接触，负侧收到的两相有符号冲量之和。</small></section>
+<section><div class="bar"><h2>两相总储热</h2><strong id="e"></strong></div><canvas class="plot"></canvas><small>两相各自按参考体积积分后相加，均取正值。</small></section>
+<section><div class="bar"><h2>约束残差峰值</h2><strong id="c"></strong></div><canvas class="plot"></canvas><small>各图及子阶段的最大约束误差，对数纵轴。</small></section>
+</div>
+<footer>横轴为共同时间 s（m，c = 1）。点击曲线跳至最近存档，方向键逐帧切换。播放按存档等时切换，帧间不插值。<br>初态来自解析标签网格，后续为实算存档。<span id="history"></span></footer>
+<script>
+'use strict'
+const {frames:F,rows:R,perimeter:P,n,nz,first,defaultStep,branch28,branch31,standalone,manual}=/*ARCHIVE*/;
+const $=id=>document.getElementById(id), tau=Math.PI*2, end=F.length-1, span=F[end].t;
+const heatMax=Math.max(...F.map(f=>f.heat.reduce((a,b)=>Math.max(a,b),0))), pal=[[27,49,81],[34,137,166],[87,209,185],[253,202,91],[250,56,50]];
+let index=F.findIndex(f=>f.step===defaultStep),phase=2,mode=0,angle=1,timer,yaw=-.34,pitch=.72,zoom=1;
+if(standalone){
+ document.querySelector('header span').textContent='V17 / 整环存档'
+ }else if(branch31){
+ document.title='双门碰撞 · 外域改进 pilot31'
+ document.querySelector('header span').textContent='V17 / 外域改进'
+}else if(branch28){
+ document.title='双门碰撞 · 改进分支 pilot28'
+ document.querySelector('header span').textContent='V17 / 改进分支'
+}
+$('history').textContent=(standalone?'从首次接触开始': 'pilot17 至第 144 步 → pilot27'+((branch28||branch31)?' 至第 192 步 → pilot28':'')+(branch31?' 至第 240 步 → pilot31':''))+'。最后存档为第 '+F[end].step+' 步，s = '+span.toFixed(6)+' m。'+(manual?'手动指定第 '+first+' 步起仅供诊断。':'约束峰值首次超过 500 起标红，仅供诊断。该阈值不代表精度达标。')
+function color(v){
+ let p=heatMax?4*Math.log1p(v)/Math.log1p(heatMax):0,i=Math.min(3,Math.floor(p));
+ return 'rgb('+pal[i].map((x,k)=>Math.round(x+(p-i)*(pal[i+1][k]-x))).join(',')+')'
+}
+$('legend').style.background='linear-gradient(90deg,'+pal.map(c=>'rgb('+c+')').join(',')+')'
+$('ticks').innerHTML=pal.map((c,i)=>'<span>'+Number(Math.expm1(i/4*Math.log1p(heatMax)).toFixed(2))+'</span>').join('')
+for(let i=0;i<nz;i++)$('angle').add(new Option('φ₀ = '+Number((i*360/nz).toFixed(3))+'°',i))
+$('angle').value=angle
+function canvas(el){
+ let d=window.devicePixelRatio||1,w=el.clientWidth,h=el.clientHeight;
+ el.width=Math.round(w*d);el.height=Math.round(h*d);
+ let c=el.getContext('2d');c.scale(d,d);c.font='12px Consolas, Microsoft YaHei';return [c,w,h]
+}
+function line(c,p,q,col,width=1){
+ c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.strokeStyle=col;c.lineWidth=width;c.stroke()
+}
+function model(){
+ let [c,w,h]=canvas($('model')),f=F[index],C=Math.cos(yaw),S=Math.sin(yaw),B=Math.cos(pitch),A=Math.sin(pitch)
+ let scale=Math.min(w/7.25,h/(.4+4.8*Math.abs(A)+2*Math.abs(A*S)+.95*Math.abs(B)))*zoom
+ function proj(x,y,z,s=scale,u=w*.5,v=h*.53){let d=x*S+y*C;return [u+s*(x*C-y*S),v-s*(A*d+B*z),B*d-A*z]}
+ for(let t=-7;t<=7;t++){
+  line(c,proj(-7,t,-.66),proj(7,t,-.66),'#82bed112')
+  line(c,proj(t,-7,-.66),proj(t,7,-.66),'#82bed112')
+ }
+ let size=P.length*nz,points=f.side.map((b,k)=>proj(...f.xyz.slice(3*k,3*k+3))),faces=[],dots=[],count=0;
+ for(let a=0;a<2;a++)if(phase===2||phase===a){
+  for(let i=0;i<P.length;i++)for(let k=0;k<nz;k++){
+   let ix=(i,k)=>a*size+(i%P.length)*nz+(k%nz),id=ix(i,k),bank=f.side[id];
+   if(!bank)continue
+   let p=points[id],val=f.heat[a*n*n*nz+P[i]*nz+k],col=mode?color(val):a?'#ffba6d':'#5ae1ff';
+   dots.push([p,col]);count++
+   let chain=[id,ix(i+1,k),ix(i+1,k+1),ix(i,k+1)]
+   if(!chain.every(t=>f.side[t]===bank))continue
+   let q=chain.map(t=>points[t])
+   faces.push([q,q.reduce((z,p)=>z+p[2],0),col,k===angle])
+  }
+ }
+ faces.sort((a,b)=>b[1]-a[1])
+ for(let [q,z,col,mark] of faces){
+  c.beginPath();q.forEach(([x,y])=>c.lineTo(x,y));c.closePath()
+  c.fillStyle=c.strokeStyle=col;c.globalAlpha=mode?.64:.22;c.fill()
+  c.globalAlpha=.6;c.lineWidth=.7;c.stroke()
+  if(mark){c.globalAlpha=.98;line(c,q[0],q[1],'#fff',2)}
+ }
+ c.globalAlpha=.94
+ for(let [p,col] of dots){c.fillStyle=col;c.beginPath();c.arc(p[0],p[1],mode?2.35:1.35,0,tau);c.fill()}
+ c.globalAlpha=1
+ for(let i=0;i<3;i++){
+  let v=[0,0,0];v[i]=1
+  let q=proj(...v,26,48,h-40),p=proj(...v,37,48,h-40)
+  line(c,[48,h-40],q,'#95afbe',1.3);c.fillStyle='#b6cad4';c.textAlign='center';c.fillText('XYw'[i],p[0],p[1]+4)
+ }
+ $('valid').textContent=count+' / '+(phase===2?size*2:size)+' 个外域顶点　白线为所选截面'
+}
+function heat(){
+ let [c,w,h]=canvas($('heat')),s=Math.min((h-27)/n,(w-26)/2/n),Y=(h-n*s-24)/2;
+ const f=F[index],boxes=[];c.textAlign='center'
+ for(let a=0;a<2;a++){
+  let left=w*(a?.75:.25)-s*n/2
+  for(let x=0;x<n;x++)for(let y=0;y<n;y++){
+   let v=f.heat[((a*n+x)*n+y)*nz+angle],X=left+x*s,H=Y+(n-y-1)*s;
+   c.fillStyle=color(v);c.fillRect(X,H,s-1,s-1);boxes.push({X,H,v,x,y,a})
+  }
+  c.fillStyle=a?'#ffba6d':'#65dbff';c.fillText(a?'负相':'正相',left+s*n/2,h-4)
+ }
+ const peak=()=>{$('lookup').textContent='截面峰值　'+Math.max(...boxes.map(b=>b.v)).toPrecision(5)+'　·　悬停读数'}
+ peak();$('heat').onmouseleave=peak
+ $('heat').onmousemove=e=>{
+  let b=boxes.find(q=>q.X<=e.offsetX&&e.offsetX<q.X+s&&q.H<=e.offsetY&&e.offsetY<q.H+s)
+  if(!b)return peak()
+  $('lookup').textContent=(b.a?'负':'正')+'  ('+((b.x-4)*.075).toFixed(3)+', '+((b.y-4)*.075).toFixed(3)+')  e='+b.v.toPrecision(5)
+ }
+}
+
+function plot(el,i){
+ let [c,w,h]=canvas(el),x=t=>45+t/span*(w-57)
+ let v=R.map(r=>i===0?r[1]+r[2]:i===1?r[3]+r[4]:r[5]?Math.log10(r[5]):null)
+ let hi=Math.max(...v),lo=Math.min(...v.filter(x=>x!==null))
+ if(i===2){hi=Math.ceil(hi);lo=Math.floor(lo)}
+ let y=z=>9+(hi-z)/(hi-lo)*(h-33)
+ c.textAlign='right';c.fillStyle='#90a8b8'
+ for(let z of [lo,(lo+hi)/2,hi]){
+  line(c,[45,y(z)],[w-12,y(z)],'#263847')
+  c.fillText(i===2?'10^'+z.toFixed(1):z.toFixed(2),40,y(z)+4)
+ }
+ c.textAlign='center'
+ for(let t of [0,span/3,2*span/3,span])c.fillText(t.toFixed(2),x(t),h-5)
+ if(first<R.length){c.fillStyle='#ff685438';c.fillRect(x(R[first][0]),9,w-11-x(R[first][0]),h-33)}
+ let col=['#74daed','#ffbd72','#ef8d87'][i],k=F[index].step
+ c.beginPath();R.forEach((r,j)=>{if(v[j]!==null)c.lineTo(x(r[0]),y(v[j]))})
+ c.strokeStyle=col;c.lineWidth=1.9;c.stroke()
+ line(c,[x(R[k][0]),5],[x(R[k][0]),h-19],'#e5f2ff88')
+ if(v[k]!==null){c.beginPath();c.arc(x(R[k][0]),y(v[k]),3.7,0,tau);c.fillStyle='white';c.fill()}
+ let out=$('jec'[i]);out.style.color=col;out.textContent=v[k]===null?'—':i===2?R[k][5].toPrecision(4):v[k].toFixed(4)
+ el.onclick=e=>{let t=(e.offsetX-45)/(w-57)*span;pick(F.reduce((a,f,i)=>Math.abs(f.t-t)<Math.abs(F[a].t-t)?i:a,0))}
+}
+function draw(){
+ let f=F[index],alarm=f.step>=first
+ $('index').textContent='第 '+f.step+' 步　·　存档 '+(index+1)+' / '+F.length
+ $('time').textContent='s = '+f.t.toFixed(6)
+ $('source').textContent=(f.step===0?'解析初态':standalone?'整环存档':'pilot'+f.run)+'　·　'+n+' × '+n+' × '+nz+' 标签 / 相　·　共同时间切片'
+ $('quality').textContent=alarm?'警示存档 · 仅供诊断':'试算数据 · 精度未验证'
+ $('quality').className=alarm?'fault':''
+ $('caution').textContent=first<R.length?('第 '+first+' 步起（s ≈ '+R[first][0].toFixed(5)+' m）'+(manual?'已手动标为诊断区。':'约束峰值越过 500。')+(alarm?'此帧形状与物理量均不可靠。':'红色步号仅供诊断。')):'约束仍有漂移，当前未进入诊断区间。画面仅供观察演化趋势，不能据此判断最终结局。'
+ $('time').className=alarm?'fault':''
+ ;[...$('track').children].forEach((b,i)=>b.classList.toggle('now',i===index))
+ $('prev').disabled=!index;$('next').disabled=index===end
+ model();heat();document.querySelectorAll('.plot').forEach(plot)
+}
+function pick(i){stop();index=Math.max(0,Math.min(i,end));draw()}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('play').onclick=()=>{if(timer)return stop();if(index===end)pick(0);$('play').textContent='暂停';timer=setInterval(()=>{index++;draw();if(index===end)stop()},860)}
+F.forEach((f,i)=>{let b=document.createElement('button');b.textContent=f.step;b.title='s = '+f.t.toFixed(7);b.onclick=()=>pick(i);if(f.step>=first)b.className='danger';$('track').appendChild(b)})
+$('track').style.gridTemplateColumns='repeat(auto-fit, minmax(40px, 1fr))'
+$('prev').onclick=()=>pick(index-1);$('next').onclick=()=>pick(index+1)
+window.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')pick(index-1);if(e.key==='ArrowRight')pick(index+1)}
+$('angle').onchange=e=>{angle=+e.target.value;draw()}
+for(let k of ['phase','mode']){
+ let list=[...$(k).children]
+ list.forEach((b,i)=>{b.setAttribute('aria-pressed',(k==='phase'?phase:mode)===i)
+ b.onclick=()=>{if(k==='phase')phase=i;else mode=i;list.forEach(p=>p.setAttribute('aria-pressed',p===b));model()}})
+}
+let view=$('model'),drag=null
+view.onpointerdown=e=>{drag=[e.clientX,e.clientY];view.setPointerCapture(e.pointerId)}
+view.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch-=(e.clientY-drag[1])*.009;drag=[e.clientX,e.clientY];model()}
+view.onlostpointercapture=()=>drag=null
+view.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));model()}
+$('reset').onclick=()=>{yaw=-.34;pitch=.72;zoom=1;model()}
+window.onresize=draw;draw()
+</script></html>

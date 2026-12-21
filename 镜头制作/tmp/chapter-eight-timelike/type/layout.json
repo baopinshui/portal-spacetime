@@ -1,0 +1,86 @@
+{
+ "warmup": {
+  "name": "g1.png",
+  "depth": 110,
+  "height": 3,
+  "width": 129
+ },
+ "def": {
+  "name": "g2.png",
+  "depth": 39,
+  "height": 243,
+  "width": 916
+ },
+ "metric": {
+  "name": "g3.png",
+  "depth": 63,
+  "height": 187,
+  "width": 1161
+ },
+ "field": {
+  "name": "g4.png",
+  "depth": 174,
+  "height": 341,
+  "width": 1472
+ },
+ "rest": {
+  "name": "g5.png",
+  "depth": 40,
+  "height": 166,
+  "width": 672
+ },
+ "acc": {
+  "name": "g6.png",
+  "depth": 174,
+  "height": 375,
+  "width": 1527
+ },
+ "c2": {
+  "name": "g7.png",
+  "depth": 3,
+  "height": 219,
+  "width": 186
+ },
+ "v2": {
+  "name": "g8.png",
+  "depth": 75,
+  "height": 219,
+  "width": 855
+ },
+ "speed": {
+  "name": "g9.png",
+  "depth": 162,
+  "height": 286,
+  "width": 2499
+ },
+ "a0": {
+  "name": "g10.png",
+  "depth": 176,
+  "height": 341,
+  "width": 1494
+ },
+ "light": {
+  "name": "g11.png",
+  "depth": 63,
+  "height": 219,
+  "width": 1460
+ },
+ "approx": {
+  "name": "g12.png",
+  "depth": -14,
+  "height": 120,
+  "width": 167
+ },
+ "value": {
+  "name": "g13.png",
+  "depth": 5,
+  "height": 220,
+  "width": 1170
+ },
+ "unit": {
+  "name": "g14.png",
+  "depth": 63,
+  "height": 219,
+  "width": 510
+ }
+}

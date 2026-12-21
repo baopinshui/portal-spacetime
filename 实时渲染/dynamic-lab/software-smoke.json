@@ -1,0 +1,146 @@
+{
+  "kind": "small software functionality check; no performance measurement",
+  "scenes": [
+    {
+      "pair": 0,
+      "t": 0,
+      "counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": 21,
+      "glError": 0,
+      "lost": false,
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "pair": 0,
+      "t": 269.2793703076965,
+      "budget": 8192,
+      "counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": 484,
+      "glError": 0,
+      "lost": false,
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "pair": 1,
+      "t": 269.2793703076965,
+      "counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": 33,
+      "glError": 0,
+      "lost": false,
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "pair": 2,
+      "t": 448.79895051282756,
+      "counts": [
+        63,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": 43,
+      "glError": 0,
+      "lost": false,
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "pair": 3,
+      "t": 3,
+      "counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": 21,
+      "glError": 0,
+      "lost": false,
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "pair": 0,
+      "t": 0,
+      "inside": true,
+      "counts": [
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "events": 64,
+      "glError": 0,
+      "lost": false,
+      "size": [
+        8,
+        8
+      ]
+    }
+  ],
+  "controls": {
+    "safe": true,
+    "config": {
+      "R": 2,
+      "a": 0.3,
+      "h": 0.12,
+      "omega": 0.14,
+      "amplitude": 1.5,
+      "frequency": 0.16,
+      "rampTurns": 2,
+      "step": 0.08,
+      "budget": 768
+    },
+    "stats": "最大弹性应变 0.00%\n潮汐 ‖E‖ 2.023e-12\n外部拟合 Ω 0.000e+0\n[0.0000, 0.0000, 0.0000]",
+    "card": true,
+    "cleared": true,
+    "glError": 0
+  },
+  "errors": []
+}

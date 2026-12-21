@@ -1,0 +1,94 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+  "browser": "158.0.4370.45",
+  "visible": true,
+  "sandbox": false,
+  "lightPathReuse": false,
+  "gpuTimer": "EXT_disjoint_timer_query_webgl2",
+  "beforeSHA256": "373e80c472150d756e2d6034d13d075c2fb31d5492f2cb9a7ab4137d59e2b5b5",
+  "afterSHA256": "dd783e57a2eb18ede977eef14a2d2287c9d036ab257b4e9a2050e4fb2165c62d",
+  "firstHit": {
+    "fourth": {
+      "missedBefore": 15819,
+      "missedAfter": 0,
+      "extraBefore": 1,
+      "extraAfter": 1
+    },
+    "fifth": {
+      "missedBefore": 6001,
+      "missedAfter": 0,
+      "extraBefore": 0,
+      "extraAfter": 0
+    }
+  },
+  "scenes": {
+    "fourth": {
+      "before": {
+        "frames": 2048,
+        "medianGpuMs": 2.018304,
+        "p95GpuMs": 2.320384,
+        "medianGpuEquivalentFPS": 495.46549974632165,
+        "batchCompletedFPS": 467.51586540481594
+      },
+      "after": {
+        "frames": 2048,
+        "medianGpuMs": 2.006016,
+        "p95GpuMs": 2.3097856,
+        "medianGpuEquivalentFPS": 498.5005104645228,
+        "batchCompletedFPS": 470.55579808248297
+      }
+    },
+    "fifth": {
+      "before": {
+        "frames": 2048,
+        "medianGpuMs": 1.30048,
+        "p95GpuMs": 1.616896,
+        "medianGpuEquivalentFPS": 768.9468503937007,
+        "batchCompletedFPS": 705.8174800016042
+      },
+      "after": {
+        "frames": 2048,
+        "medianGpuMs": 1.311744,
+        "p95GpuMs": 1.594368,
+        "medianGpuEquivalentFPS": 762.3438719750195,
+        "batchCompletedFPS": 707.2311623683611
+      }
+    },
+    "accelerating": {
+      "before": {
+        "frames": 2048,
+        "medianGpuMs": 2.966528,
+        "p95GpuMs": 3.332096,
+        "medianGpuEquivalentFPS": 337.09440800828446,
+        "batchCompletedFPS": 328.2893049516339
+      },
+      "after": {
+        "frames": 2048,
+        "medianGpuMs": 2.994176,
+        "p95GpuMs": 3.371008,
+        "medianGpuEquivalentFPS": 333.98170314637485,
+        "batchCompletedFPS": 322.63654552178804
+      }
+    },
+    "singular": {
+      "before": {
+        "frames": 2048,
+        "medianGpuMs": 1.689088,
+        "p95GpuMs": 2.0370432,
+        "medianGpuEquivalentFPS": 592.0354652925129,
+        "batchCompletedFPS": 555.0586768556279
+      },
+      "after": {
+        "frames": 2048,
+        "medianGpuMs": 1.701888,
+        "p95GpuMs": 2.0455936,
+        "medianGpuEquivalentFPS": 587.5827316486161,
+        "batchCompletedFPS": 551.8876822325341
+      }
+    }
+  }
+}

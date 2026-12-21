@@ -1,0 +1,1 @@
+const m=JSON.parse(fs.readFileSync('examples/weyl-v33/equal.json')).mouths[1];console.log(await ev(m=>{const t=new ProperPortal.Track(m,2.09,{R:2,a:.09});return {n:t.samples.length,drift:t.drift,delta:t.cycleDelta,en:ProperPortal.envelopes(t,2.09)}},m));

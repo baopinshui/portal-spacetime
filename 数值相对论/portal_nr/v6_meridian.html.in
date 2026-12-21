@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v6 · 门心纵剖面</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0f16;--p:#111a25;--line:#273543;--fg:#eaf2fa;--sub:#99aec0;--on:#7ce4d5;--gold:#ffce54}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}
+main{max-width:1480px;margin:auto;padding:14px clamp(10px,2.5vw,36px) 18px}
+header,.bar,.group,.time,.tools,.keys,.msg{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.bar,.tools,.keys,.msg{justify-content:space-between}
+header{margin-bottom:11px}h1{font-size:21px;font-weight:600;margin:0}
+.tag{color:var(--on);padding:3px 8px;background:#143838;border-radius:6px;font:bold 14px/1.6 Consolas,monospace}
+.sub,small,.msg,summary,details{font-size:12px;color:var(--sub)}
+#tau,#tt{font:600 19px/1.4 Consolas,monospace}#tau{color:var(--on)}
+#step{min-width:106px;text-align:right}
+button,input,select{cursor:pointer;font:inherit;accent-color:var(--on)}
+button,select{border:1px solid var(--line);border-radius:6px;padding:6px 11px;background:var(--p);color:var(--fg)}
+button:hover,select:hover{background:#203244}button:focus-visible,select:focus-visible{outline:2px solid var(--on)}
+button[aria-pressed=true]{color:#acfff2;background:#164048;border-color:#2a6263}
+button#play{font-weight:600;color:#042824;background:var(--on);min-width:83px}
+.bar{border-block:1px solid var(--line);padding:9px 0;gap:8px}
+.bar button:not(#play){padding:6px 10px}.bar #slider{flex:1;min-width:116px}
+#state{min-width:76px;text-align:center;font-size:12px;color:var(--sub)}
+label{display:flex;gap:4px;align-items:center;font-size:13px;white-space:nowrap}
+.tools{margin:11px 0}.group{gap:6px}.group.tight{gap:3px}
+#field{max-width:270px;font-weight:600}#field option{font-weight:400}
+#presets{gap:5px}#presets button{font-size:12px;padding:4px 8px;background:transparent;border:1px solid transparent;color:var(--sub)}
+#presets button:hover,#presets button[aria-pressed=true]{background:#1c303d;color:#b1faef}
+#plot{display:grid;grid-template-columns:1fr;align-items:start;gap:12px;justify-content:center}
+article{background:var(--p);border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:9px 15px 6px;min-width:0}
+article[hidden]{display:none}
+.canvasBox{width:min(100%,calc((100svh - 360px)*2.134));min-width:min(785px,100%);margin:auto;position:relative;aspect-ratio:32/15;cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#plot.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+#plot.both .canvasBox{width:100%}
+.label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.label b{font-size:14px;font-weight:600}.label span{color:var(--sub);font-size:12px}output{color:var(--on);font:14px Consolas,monospace}
+.axis{height:20px;position:relative;color:var(--sub);font:11px/20px Consolas,monospace;margin:auto}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.keys{gap:18px;margin:11px auto 7px;max-width:1160px}
+#legend{flex:1;min-width:230px}#colors{height:9px;border-radius:2px}#ticks{display:flex;justify-content:space-between;color:#c6d4e2;font:12px/21px Consolas,monospace}
+#ticks span{display:flex;justify-content:center;width:0;white-space:nowrap}#ticks span:first-child{justify-content:start}#ticks span:last-child{justify-content:end}
+.msg{margin-block:8px}.msg b{color:var(--gold);font-weight:400}
+#cursor{font:13px/1.4 Consolas,"Microsoft YaHei UI",monospace;color:var(--fg)}summary{cursor:pointer}details p{max-width:100ch;margin:5px 0}
+#err{color:#ffa584}#err:empty{display:none}
+@media(max-width:980px){#plot.both{grid-template-columns:1fr}.tools{justify-content:flex-start}#plot .canvasBox{min-width:100%}#field{max-width:230px}}
+@media(max-width:660px){main{padding:10px}h1{font-size:18px}.bar #slider{flex-basis:100%;order:-1}.bar{gap:5px}.keys{gap:8px}#legend{flex-basis:100%;margin:0 9px}.tools{margin:7px 0}.bar button,select,button{font-size:12px;padding:6px 7px}#field{max-width:100%}#tau,#tt{font-size:16px}.label{gap:4px}.label span{font-size:10px}output{font-size:12px}article{padding:7px}#step{min-width:65px}#state{min-width:45px}.sub{font-size:11px}.group{gap:4px}.msg{gap:6px}#ticks{font-size:10px}}
+</style>
+<main>
+<header>
+<div class="group"><span class="tag">V6</span><h1>门心纵剖面</h1><span class="sub">　R = 2　a = 0.30　c = 1</span></div>
+<div class="time"><span id="tau">τ = 0</span><span id="tt">t = 0</span><span class="sub" id="step">第 0 步</span></div>
+</header>
+<div class="bar">
+<button id="play">▶ 播放</button><button id="prev" aria-label="上一断点">◀</button><button id="next" aria-label="下一断点">▶</button>
+<input id="slider" type="range" min="0" value="0" step="any" aria-label="时间">
+<span id="state">读取中</span>
+<select id="rate" aria-label="播放速率"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<label><input type="checkbox" checked id="smooth">帧间插值</label>
+</div>
+<div class="tools">
+<div class="group tight" id="ends"><button data-side="0">A 端</button><button data-side="1">B 端</button><button data-side="2">两端对照</button></div>
+<div class="group"><select id="field" aria-label="物理量"></select><div id="presets" class="group"></div></div>
+<div class="group">
+<select id="crop" aria-label="范围"><option value="0">完整纵剖面</option><option value="-1">放大左门框</option><option value="1">放大右门框</option><option value="2">门心附近</option></select>
+<select id="projection" aria-label="喉道画法"><option value="flat">喉道展开</option><option value="ref">参考嵌入</option></select>
+<label><input id="line" type="checkbox" checked>轮廓</label>
+</div>
+</div>
+<div id="err" role="alert"></div>
+<div id="plot"></div>
+<div class="keys">
+<div class="group"><select id="norm" aria-label="量程"><option value="frame">逐帧色标</option><option value="all">全程色标</option></select>
+<select id="gain" aria-label="颜色映射"><option value="1">线性</option><option value="20">常规</option><option value="500" selected>增强弱场</option><option value="100000">极弱场</option></select></div>
+<div id="legend"><div id="colors"></div><div id="ticks"></div></div>
+<label><input id="sign" type="checkbox">区分正负</label>
+</div>
+<div class="msg"><span><b>━ 初始门口</b>　水平 u 沿直径，竖直 v 沿门轴　·　左 56.25°　右 236.25°</span><span id="cursor">悬停读数　·　点击图像暂停</span></div>
+<details>
+<summary>喉道如何展开 · 坐标、物理量与数据来源</summary>
+<p>过门心和门轴的同一纵剖面。黄色轮廓的两端半径为 0.30，圆心在 u = ±2，上下直段为门面。轮廓外是本端外域。A 端取 s ≤ 0，B 端取 s ≥ 0。两端的同名门面对齐，A 端的轴向相对外域坐标 Z 反向。黄色轮廓固定在初始位置，不代表演化后的固有形状。</p>
+<p>喉道展开按穿门坐标把每端画到中面，圆头内的展开半径为 |s|，直段内 |v| 为离中面的穿门距离。上下门面在中线有各自的极限，圆头内的中面压缩到圆心。参考嵌入使用初始轮廓 b(s) = a − h cos(s/h)，保留中面的圆弧，中央留黑的区域不属于该投影。两种画法的外域完全相同。</p>
+<p>门框内外采用原始非均匀网格，越过距环心线 4h 的交接带后读取对应宇宙的笛卡尔分块。早期外域尚未启用时，因果覆盖以外沿用初始平直背景。两侧按各自的环向位置独立采样。材料按变形后的网格与剖面相交，材料场外留黑。色标默认映射绝对值，正负模式中负值走紫色到玫红，正值走黄色到朱红。</p>
+<p>h = 0.6/π，t = hτ，物理量使用求解器无量纲单位。度规扰动分量取静态参考正交架，u 沿直径向右，v 沿轴向上，w 垂直于图面。K 为外曲率迹，能量、应力和动量按时间切片法向观者计算。约束图显示时间分量和空间参考正交分量的平方和开根号。‖B−I‖、J 和 cₘₐₓ 取邻接求积点的最大应变、最小材料映射行列式和最大体波声速。</p>
+<p id="source"></p><p>空格播放或暂停，左右方向键查看相邻断点。画面峰值取当前视野内显示采样值中绝对值最大的一项，保留符号。局部窄峰可能低于原网格上的峰值。末段界面附近约束残差较大，不能用来精确判定物理临界时刻。</p>
+</details>
+</main>
+<script id="samples" type="application/json">[__ROWS__]</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const rows=JSON.parse($('#samples').textContent),fields=__FIELDS__,groups=__GROUPS__;
+$('#samples').remove();
+const count=rows.length,end=rows[count-1].tau,slider=$('#slider'),sel=$('#field');
+const PI=Math.PI,L=PI/2,h=.6/PI,R=2,a=.3,D=R/h;
+const W=1024,H=480,N=W*H,panels=[],decoded=new Map(),maps=new Map();
+const hot=['#091933','#173783','#016d9a','#17a996','#90d773','#ffda62','#ff8c35','#ff3425'];
+const cold=['#091933','#2f2b6c','#493191','#803ac1','#bc47d7','#f059a4','#ff4573','#fc2447'];
+let side=0,field=6,center=0,width=6.4,height=3,now=0,playing=false,token=0,loop=0,mouse=null,prev=0,geom;
+const val=x=>!Number.isFinite(x)?'—':x===0?'0':Math.abs(x)<.001||Math.abs(x)>=10000?x.toExponential(3):String(+x.toPrecision(5));
+const tick=x=>x===0?'0':Math.abs(x)<.001?x.toExponential(1):String(+x.toPrecision(3));
+const fail=e=>{stop();$('#err').textContent='读取预览失败　'+String(e);console.error(e)};
+window.addEventListener('unhandledrejection',e=>fail(e.reason));
+slider.max=end;
+$('#source').textContent='v6 · full_05 和 full_06，共 '+count+' 个无损断点，τ = 0 至 '+end.toFixed(5)+'。场值经过空间采样和 16 位预览量化。帧间插值按实际 τ 混合相邻断点，移动材料边缘采用较近断点。关闭插值可逐帧核对。';
+groups.forEach((g,i)=>{
+ const opt=document.createElement('optgroup');opt.label=g;
+ fields.forEach(([s,desc,k],j)=>{if(k===i)opt.append(new Option(s+'　'+desc,j))});sel.append(opt)
+});
+sel.value=field;
+for(const [idx,name] of [[6,'度规'],[16,'能量'],[24,'应变'],[28,'约束']]){
+ const b=document.createElement('button');b.textContent=name;b.dataset.id=idx;b.onclick=()=>{sel.value=idx;sel.onchange()};$('#presets').append(b)
+}
+for(let t=0;t<2;t++){
+ const art=document.createElement('article');
+ art.innerHTML='<div class="label"><b>'+(t?'B 端':'A 端')+'</b><span>'+(t?'中面 → B　s ≥ 0':'A → 中面　s ≤ 0')+'</span><output></output></div><div class="canvasBox"><canvas></canvas><canvas></canvas></div><div class="axis"></div>';
+ $('#plot').append(art);
+ const box=art.querySelector('.canvasBox'),[c,overlay]=box.querySelectorAll('canvas');
+ c.width=W;c.height=H;
+ const ctx=c.getContext('2d',{alpha:false}),image=ctx.createImageData(W,H);
+ const p={t,art,box,c,overlay,ctx,image,rgba:new Uint32Array(image.data.buffer),axis:art.querySelector('.axis'),read:art.querySelector('output'),values:new Float32Array(N)};
+ panels.push(p);
+ box.onpointermove=e=>{const r=box.getBoundingClientRect();mouse=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];guides()};
+ box.onpointerleave=()=>{mouse=null;guides()};
+ box.onclick=()=>{if(playing)stop()};
+}
+function visible(){return panels.filter(p=>side===2||p.t===side)}
+function layout(){
+ $('#plot').classList.toggle('both',side===2);
+ for(const p of panels)p.art.hidden=side!==2&&side!==p.t;
+ $$('#ends button').forEach(b=>b.setAttribute('aria-pressed',side===+b.dataset.side));
+ $$('#presets button').forEach(b=>b.setAttribute('aria-pressed',field===+b.dataset.id));
+ for(const p of visible()){
+   const step=width>4?1:.25;
+   p.axis.style.width=p.box.clientWidth+'px';p.axis.replaceChildren();
+   for(let i=Math.ceil((center-width/2)/step);i<=(center+width/2)/step;i++){
+    const node=document.createElement('span');node.textContent=String(i*step);
+    node.style.left=(.5+(i*step-center)/width)*100+'%';p.axis.append(node)
+   }
+ }
+ guides()
+}
+function guides(){
+ const m=mouse;
+ $('#cursor').textContent=m?'u = '+(center+(m[0]-.5)*width).toFixed(4)+'　v = '+((.5-m[1])*height).toFixed(4):'悬停读数　·　点击图像暂停';
+ for(const p of visible()){
+  const w=p.box.clientWidth,z=p.box.clientHeight,s=w/width;
+  const c=p.overlay,dpr=window.devicePixelRatio||1;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(z*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(z*dpr)}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,z);
+  if($('#line').checked){
+    const x=w/2-center*s,r=a*s,v=z/2;
+    g.beginPath();g.moveTo(x-R*s,v-r);g.lineTo(x+R*s,v-r);g.arc(x+R*s,v,r,-L,L);g.lineTo(x-R*s,v+r);g.arc(x-R*s,v,r,L,3*L);g.closePath();
+    g.strokeStyle='rgba(25,16,8,.68)';g.lineWidth=3;g.stroke();g.strokeStyle='#ffce54';g.lineWidth=1.4;g.stroke()
+  }
+  const inc=height>2?.5:.2;
+  g.font='11px Consolas, monospace';g.textBaseline='middle';g.fillStyle='#c9dae9';
+  for(let k=-2;k<=2;k++){
+   const pos=z/2-k*inc*s;g.fillRect(0,pos,4,1);
+   const txt=String(+(k*inc).toFixed(2));
+   g.lineWidth=2.5;g.strokeStyle='rgba(4,11,18,.72)';g.strokeText(txt,8,pos);g.fillText(txt,8,pos)
+  }
+  if(m){
+    g.beginPath();g.moveTo(0,m[1]*z);g.lineTo(w,m[1]*z);g.moveTo(m[0]*w,0);g.lineTo(m[0]*w,z);
+    g.strokeStyle='rgba(255,255,255,.76)';g.lineWidth=1;g.stroke()
+  }
+  const idx=m?Math.min(H-1,Math.floor(m[1]*H))*W+Math.min(W-1,Math.floor(m[0]*W)):0;
+  p.read.textContent=fields[field][0]+(m?' = ':'　画面峰值 ')+val(m?p.values[idx]:p.peak);
+ }
+}
+// Inverse of the solver's vacuum face chart, restricted to the bounded overlap.
+function inverseFace(A,B){
+ const delta=Math.max(A-L,0);
+ let u=B>1.5*(A-delta+2*delta/(1+Math.sqrt(1+.25*L*delta)))?A-delta+2*delta/(1+Math.sqrt(1+.25*L*delta)):A;
+ let b=u>L?u:L-Math.cos(u),t=b>1?Math.max(B/b,B-.5*(b-1)):B;
+ for(let j=0;j<7;j++){
+  const e=u>L,c=e?0:Math.cos(u),bx=e?1:Math.sin(u),p=u-L;
+  b=e?u:L-c;
+  const f=t*t/(p*p+t*t),r=1-f;
+  const H=e?u-.5*L*p*p*f:b*bx,Hx=e?1-L*p*f*f:bx*bx+b*c,Ht=e?-L*t*r*r:0;
+  const q=1/Math.sqrt(1+4*t*t),g=t*q,gt=q*q*q;
+  const ax=1-.5*Hx*g*g,at=-.5*Ht*g*g-H*g*gt,m=bx*g,n=1+(b-1)*gt;
+  const da=A-u+.5*H*g*g,db=B-t-(b-1)*g,J=ax*n-at*m;
+  u+=(n*da-at*db)/J;t+=(ax*db-m*da)/J;
+ }
+ return [u,L+t]
+}
+function makeGeom(){
+ const mode=+$('#crop').value,embed=$('#projection').value==='ref';
+ center=Math.abs(mode)===1?2*mode:0;
+ width=mode===0?6.4:mode===2?2:1.76;height=width*H/W;
+ const X=new Float64Array(N),Y=new Float64Array(N),outer=new Uint8Array(N);
+ const earlyX=new Float64Array(N),earlyY=new Float64Array(N),bank=new Uint8Array(N);
+ for(let j=0;j<H/2;j++){
+  const v=(.5-(j+.5)/H)*height/h;
+  for(let i=0;i<W;i++){
+   const u=(center+((i+.5)/W-.5)*width)/h,r=Math.abs(u)-D;
+   const k=j*W+i,k2=(H-1-j)*W+i;
+   const dist=Math.hypot(Math.max(r,0),v);
+   if(embed&&dist<L-1){outer[k]=outer[k2]=3;continue}
+   const arc=embed&&dist<L?Math.acos(L-dist):dist;
+   const vv=r<0?arc:v;
+   const d=r<0?Math.hypot(r,vv):arc;
+   const [x,y]=r>=0?[d,Math.atan2(v,r)]:inverseFace(vv,-r);
+   earlyX[k]=earlyX[k2]=x;earlyY[k]=y;earlyY[k2]=-y;
+   bank[k]=bank[k2]=u>=0?2:0;
+   if(d>=4.08){outer[k]=outer[k2]=1;X[k]=X[k2]=u;Y[k]=vv;Y[k2]=-vv}
+   else{X[k]=X[k2]=x;Y[k]=y;Y[k2]=-y;outer[k]=outer[k2]=bank[k]}
+  }
+ }
+ geom={X,Y,outer,earlyX,earlyY,bank};maps.clear();decoded.clear();layout()
+}
+function lower(ax,x){
+ let i=0,j=ax.length-1;
+ if(x<ax[0]||x>ax[j])return -1;
+ while(j>i+1){const m=(i+j)>>1;if(ax[m]<=x)i=m;else j=m}
+ return i
+}
+function mapping(o){
+ const key=[o.atlas,o.x.length,o.y.length,o.x.join(','),o.y.join(',')].join(':');
+ if(maps.has(key))return maps.get(key);
+ const {X,Y,outer}=geom,ny=o.y.length,len=o.x.length*ny;
+ const at=new Int32Array(N),frac=new Float32Array(N),cross=new Float32Array(N);
+ for(let k=0;k<N;k++){
+   const x=o.atlas?X[k]:geom.earlyX[k],y=o.atlas?Y[k]:geom.earlyY[k];
+   if(outer[k]===3){at[k]=-2;continue}
+   if(o.atlas&&outer[k]===1){
+     const u=(x-o.u0)/o.du,v=(y-o.v0)/o.du+(y>=0?1:0);
+     const i=Math.floor(u),j=Math.floor(v);
+     if(i<0||j<0||i+1>=o.nx||j+1>=o.ny)throw Error('超出外域采样窗口');
+     at[k]=4*len+j*o.nx+i;frac[k]=u-i;cross[k]=v-j
+   }else{
+     const i=lower(o.x,x),j=lower(o.y,y);
+     if(i<0||j<0){if(o.atlas)throw Error('坐标图交接不足');at[k]=-1;continue}
+     at[k]=geom.bank[k]*len+i*ny+j;frac[k]=(y-o.y[j])/(o.y[j+1]-o.y[j]);cross[k]=(x-o.x[i])/(o.x[i+1]-o.x[i])
+   }
+ }
+ const m={at,frac,cross,len,ny};
+ if(maps.size>2)maps.delete(maps.keys().next().value);
+ maps.set(key,m);return m
+}
+const table=Float32Array.from({length:65536},(_,n)=>n===32768?NaN:Math.sinh((n>32767?n-65536:n)*Math.asinh(1e5)/32767)/1e5);
+async function decode(i,f){
+ const o=rows[i],[lo,hi,base,scales,b64]=o.fields[f];
+ const src=atob(b64),b=new Uint8Array(src.length);
+ for(let j=0;j<src.length;j++)b[j]=src.charCodeAt(j);
+ const stream=new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const packed=new Uint16Array(await new Response(stream).arrayBuffer());
+ const native=4*o.x.length*o.y.length;
+ if(packed.length!==native+(scales.length>1?o.nx*o.ny*2:0))throw Error('数据长度异常');
+ const v=new Float32Array(packed.length);
+ for(let k=0;k<v.length;){
+  const g=k<native?0:1,n=g?o.nx:o.y.length;
+  let sum=0;for(let j=0;j<n;j++,k++){sum=(sum+packed[k])&65535;v[k]=base+table[sum]*scales[g]}
+ }
+ return {v,o,f,images:[]}
+}
+function get(i,f){
+ const key=i+':'+f;
+ if(!decoded.has(key)){
+   if(decoded.size>=6)decoded.delete(decoded.keys().next().value);
+   decoded.set(key,decode(i,f))
+ }
+ return decoded.get(key)
+}
+function picture(d,s){
+ if(d.images[s])return d.images[s];
+ const {o,v,f}=d,{at,frac,cross,len,ny}=mapping(o),out=new Float32Array(N);
+ const mat=f>=20&&f<28,staticValue=mat?NaN:f===0?-1:f===1?1:0;
+ for(let k=0;k<N;k++){
+  let start=at[k],far=o.atlas&&geom.outer[k]===1;
+  if(start<0||far&&mat){out[k]=start===-2?NaN:staticValue;continue}
+  const n=far?o.nx:ny;
+  start+=s*(far?o.nx*o.ny:len);
+  const u=frac[k],t=cross[k],a=v[start],b=v[start+1],c=v[start+n],e=v[start+n+1];
+  const z=(1-t)*(a+u*(b-a))+t*(c+u*(e-c));
+  out[k]=Number.isFinite(z)?z:mat?v[start+(t<.5?0:n)+(u<.5?0:1)]:NaN
+ }
+ d.images[s]=out;return out
+}
+const palette=colors=>{
+ const rgb=colors.map(x=>[1,3,5].map(n=>parseInt(x.slice(n,n+2),16)));
+ return Uint32Array.from({length:65537},(_,i)=>{
+  const g=+$('#gain').value;
+  const a=(g===1?i/65536:Math.asinh(g*i/65536)/Math.asinh(g))*(colors.length-1);
+  const j=Math.min(colors.length-2,Math.floor(a)),v=rgb[j].map((c,k)=>Math.round(c+(a-j)*(rgb[j+1][k]-c)));
+  return (255<<24)|(v[2]<<16)|(v[1]<<8)|v[0]
+ })
+};
+let warm,cool;
+function color(){warm=palette(hot);cool=palette(cold)}
+function scale(max,dual){
+ const g=+$('#gain').value;
+ $('#colors').style.background='linear-gradient(to right,'+(dual?[...cold.slice(1).reverse(),...hot]:hot).join(',')+')';
+ $('#ticks').innerHTML=(dual?[-1,-.5,0,.5,1]:[0,.25,.5,.75,1]).map(t=>'<span>'+tick(max*(g===1?t:Math.sinh(t*Math.asinh(g))/g))+'</span>').join('')
+}
+async function draw(){
+ const id=++token,t=now,f=field;
+ let i=0;while(i+1<count&&rows[i+1].tau<=t+1e-10)i++;
+ const j=$('#smooth').checked?Math.min(i+1,count-1):i;
+ const b=j===i?0:Math.max(0,(t-rows[i].tau)/(rows[j].tau-rows[i].tau));
+ const [a,z]=await Promise.all([get(i,f),get(j,f)]);
+ if(id!==token)return;
+ let top=0;
+ const dual=$('#sign').checked&&![1,2,17,20,21,22,23,24,25,26,27,28,29].includes(f);
+ const panels=visible();
+ for(const p of panels){
+  const u=picture(a,p.t),v=picture(z,p.t);
+  let peak=0;
+  for(let k=0;k<N;k++){
+    const w=Number.isFinite(u[k]+v[k])?u[k]+(v[k]-u[k])*b:b<.5?u[k]:v[k];
+    p.values[k]=w;
+    if(Math.abs(w)>Math.abs(peak))peak=w
+  }
+  p.peak=peak;top=Math.max(top,Math.abs(peak))
+ }
+ if($('#norm').value==='all')for(const o of rows){const m=o.fields[f];top=Math.max(top,-m[0],m[1])}
+ for(const p of panels){
+  const ratio=top?65536/top:0;
+  for(let k=0;k<N;k++){
+    const v=p.values[k];
+    p.rgba[k]=Number.isFinite(v)?(dual&&v<0?cool:warm)[Math.min(65536,Math.round(Math.abs(v)*ratio))]:0xff100a06
+  }
+  p.ctx.putImageData(p.image,0,0)
+ }
+ scale(top,dual);
+ slider.value=t;
+ const tt=b>0?t:rows[i].tau;
+ $('#tau').textContent='τ = '+tt.toFixed(4);$('#tt').textContent='t = '+(tt*h).toFixed(5);
+ $('#step').textContent=b>1e-7?'第 '+rows[i].step+' – '+rows[j].step+' 步':'第 '+rows[i].step+' 步';
+ $('#state').textContent=b>1e-7?'插值预览':(i+1)+' / '+count;
+ guides();if(playing&&j+1<count)get(j+1,f)
+}
+function stop(){playing=false;$('#play').textContent=now>=end?'↻ 重播':'▶ 播放'}
+async function advance(t,n){
+ if(!playing||n!==loop)return;
+ if(t-prev>30){
+  now=Math.min(end,now+Math.min(t-prev,180)*+$('#rate').value*end/20000);
+  prev=t;await draw();
+  if(n!==loop)return;if(now>=end){stop();return}
+ }
+ if(playing)requestAnimationFrame(ms=>advance(ms,n))
+}
+function play(){
+ if(playing){stop();return}
+ if(now>=end)now=0;
+ playing=true;$('#play').textContent='Ⅱ 暂停';prev=performance.now();const n=++loop;
+ requestAnimationFrame(t=>advance(t,n))
+}
+function jump(k){
+ now=k<0?rows.filter(r=>r.tau<now-1e-9).at(-1)?.tau||0:rows.find(r=>r.tau>now+1e-9)?.tau??end;
+ stop();draw()
+}
+$('#prev').onclick=()=>jump(-1);$('#next').onclick=()=>jump(1);$('#play').onclick=play;
+slider.oninput=()=>{now=slider.valueAsNumber;stop();draw()};
+sel.onchange=()=>{field=+sel.value;layout();draw()};
+$$('#ends button').forEach(b=>b.onclick=()=>{side=+b.dataset.side;layout();draw()});
+$('#crop').onchange=$('#projection').onchange=()=>{makeGeom();draw()};$('#line').onchange=guides;
+$('#gain').onchange=()=>{color();draw()};
+for(const e of ['#norm','#smooth','#sign'])$(e).onchange=draw;
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input[type=checkbox]'))return;
+ if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(e.key==='ArrowLeft'?-1:1)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.addEventListener('resize',layout);
+makeGeom();color();draw().then(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()});
+</script>
+</html>

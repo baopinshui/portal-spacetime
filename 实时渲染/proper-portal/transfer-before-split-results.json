@@ -1,0 +1,264 @@
+{
+  "resolution": [
+    1912,
+    994
+  ],
+  "rows": [
+    {
+      "scale": 0,
+      "resolved": 0,
+      "meanMaxChannelDelta": 0,
+      "badFraction": 0,
+      "maxDelta": 0,
+      "gpu": [
+        138.631168,
+        139.408384,
+        138.185728,
+        135.861248,
+        136.160256,
+        136.72448,
+        136.121344,
+        138.171392
+      ],
+      "wall": [
+        0.19999998807907104,
+        0.2999999523162842,
+        0.30000001192092896,
+        0.30000001192092896,
+        0.3999999761581421,
+        0.19999998807907104,
+        0.30000001192092896,
+        0.40000003576278687
+      ],
+      "glError": 0
+    },
+    {
+      "scale": 0.125,
+      "resolved": 0.916843635031949,
+      "meanMaxChannelDelta": 0.1386156899556334,
+      "badFraction": 0.001092328026737833,
+      "maxDelta": 160,
+      "gpu": [
+        63.731712,
+        64.467968,
+        59.763712,
+        57.45664,
+        58.136576,
+        59.491328,
+        58.595328,
+        58.13248
+      ],
+      "wall": [
+        0.19999998807907104,
+        1,
+        0.5,
+        0.6000000238418579,
+        0.5,
+        0.3999999761581421,
+        0.6000000238418579,
+        0.6000000238418579
+      ],
+      "glError": 0
+    },
+    {
+      "scale": 0.25,
+      "resolved": 0.9560406371282086,
+      "meanMaxChannelDelta": 0.06338975274239579,
+      "badFraction": 0.00046460773006238264,
+      "maxDelta": 173,
+      "gpu": [
+        70.185984,
+        70.227968,
+        71.666688,
+        70.597632,
+        70.657024,
+        69.23776,
+        71.057408,
+        68.016128
+      ],
+      "wall": [
+        0.20000004768371582,
+        0.40000003576278687,
+        0.30000001192092896,
+        0.3999999761581421,
+        0.6000000238418579,
+        0.3999999761581421,
+        0.5999999642372131,
+        0.5
+      ],
+      "glError": 0
+    }
+  ],
+  "segments": [
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "loopClock"
+    },
+    {
+      "chart": 1,
+      "pair": 1,
+      "id": "loopClock"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "loopClock"
+    },
+    {
+      "chart": 1,
+      "pair": 1,
+      "id": "loopClock"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "loopClock"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "clock1"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "sphere1"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "sphere2"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "sphere3"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "box1"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "box2"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "platformB"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "ground"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "axisx"
+    },
+    {
+      "chart": 0,
+      "pair": 0,
+      "id": "axisz"
+    },
+    {
+      "chart": 0,
+      "id": "marker0"
+    },
+    {
+      "chart": 0,
+      "id": "marker0"
+    },
+    {
+      "chart": 0,
+      "id": "marker0"
+    },
+    {
+      "chart": 0,
+      "id": "marker1"
+    },
+    {
+      "chart": 0,
+      "id": "marker1"
+    },
+    {
+      "chart": 0,
+      "id": "marker1"
+    },
+    {
+      "chart": 0,
+      "id": "marker2"
+    },
+    {
+      "chart": 0,
+      "id": "marker2"
+    },
+    {
+      "chart": 0,
+      "id": "marker2"
+    },
+    {
+      "chart": 0,
+      "id": "marker3"
+    },
+    {
+      "chart": 0,
+      "id": "marker3"
+    },
+    {
+      "chart": 0,
+      "id": "marker3"
+    }
+  ],
+  "render": {
+    "version": "disc-portal-proper-time-3.8.0",
+    "stage": "rendering",
+    "errors": [],
+    "shaderCompileMS": 139,
+    "frameCount": 35,
+    "contextLost": false,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "analyticReady": false,
+    "properCompileState": {
+      "kind": "resolve",
+      "phase": "ready",
+      "parallel": true,
+      "ms": 232839.80000001192
+    },
+    "properCompiling": false,
+    "finiteCompileCount": 1,
+    "finiteLinkMS": 556152.8000000119,
+    "properCompileMS": 232839.80000001192,
+    "finiteCompileMS": 556152.8000000119,
+    "resolveCompileCount": 1,
+    "resolveLinkMS": 232839.80000001192,
+    "resolveCompileMS": 232839.80000001192,
+    "transferResolution": [
+      239,
+      125
+    ],
+    "paused": true,
+    "stopped": false,
+    "ready": true,
+    "resolution": [
+      1912,
+      994
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "protocol": "about:"
+  }
+}

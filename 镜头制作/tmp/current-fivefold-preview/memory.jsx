@@ -1,0 +1,1 @@
+(function(){app.enableQE();var a=[],oo=[app,app.project,qe,qe.project,qe.source];for(var j=0;j<oo.length;j++)if(oo[j])try{a.push(oo[j].reflect.methods.toString().split(',').filter(function(x){return /cache|memory|flush|close|purge|refresh/i.test(x);}).join(','));}catch(e){a.push(''+e);}return a.join(';');})()

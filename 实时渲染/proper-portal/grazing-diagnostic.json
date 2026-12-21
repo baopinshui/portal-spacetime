@@ -1,0 +1,764 @@
+{
+  "counts": {
+    "0": 21600
+  },
+  "pixels": [],
+  "state": {
+    "version": "disc-portal-proper-time-3.7.0",
+    "params": {
+      "R": 2,
+      "a": 0,
+      "h": 0
+    },
+    "settings": {
+      "fov": 110,
+      "scale": 1,
+      "timeScale": 1,
+      "keySmoothing": 0.18,
+      "mouseSmoothing": 0.12,
+      "rayMode": 0,
+      "rayMix": 0,
+      "rayTransition": 1,
+      "brakeDuration": 1,
+      "diagramPair": "nearest",
+      "step": 0.1,
+      "budget": 512,
+      "tint": false,
+      "doppler": false,
+      "colorShift": false,
+      "brightnessMin": 0.5,
+      "brightnessMax": 2,
+      "fogDistance": 170,
+      "debug": 5,
+      "exposure": 1.5,
+      "dynamicScale": 0.5
+    },
+    "camera": {
+      "mode": "free",
+      "state": {
+        "pair": 0,
+        "chart": 0,
+        "q": [
+          -7.869886362304431,
+          0.7550686034831366,
+          0.1842926928909872
+        ]
+      },
+      "U": [
+        1.002598454306575,
+        0.06146950344787647,
+        0,
+        -0.03775130095512767
+      ],
+      "E": [
+        [
+          0.06793539090396697,
+          0.7462986882946214,
+          -0.3172957128980124,
+          -0.5890474647798294
+        ],
+        [
+          -0.0042429809352549225,
+          -0.5649842674146527,
+          0.1706878155005742,
+          -0.8072647955291912
+        ],
+        [
+          -0.02388389318016195,
+          -0.35722478256384194,
+          -0.9328392681572664,
+          0.05264783812725143
+        ]
+      ],
+      "beta": 0.07194944523935569,
+      "gamma": 1.002598454306575,
+      "frameError": 4.440892098500626e-16,
+      "speed": 2.4,
+      "acceleration": 0.7,
+      "coordinateTime": 63.299680110383896,
+      "properTime": 63.39916041968629,
+      "transitions": 1,
+      "lastError": "",
+      "frozen": false,
+      "lastAdvance": {
+        "state": {
+          "chart": 0,
+          "q": [
+            -7.869886362304431,
+            0.7550686034831366,
+            0.1842926928909872
+          ]
+        },
+        "time": 63.299680110383896,
+        "k": [
+          1.002598454306575,
+          0.06146950344787647,
+          0,
+          -0.03775130095512767
+        ],
+        "vectors": [
+          [
+            0.06793539090396697,
+            0.7462986882946214,
+            -0.3172957128980124,
+            -0.5890474647798294
+          ],
+          [
+            -0.0042429809352549225,
+            -0.5649842674146527,
+            0.1706878155005742,
+            -0.8072647955291912
+          ],
+          [
+            -0.02388389318016195,
+            -0.35722478256384194,
+            -0.9328392681572664,
+            0.05264783812725143
+          ]
+        ],
+        "travelled": 0.01,
+        "remaining": 0,
+        "transitions": 0,
+        "iterations": 1,
+        "maxEnergyError": 0,
+        "ok": true,
+        "reason": ""
+      }
+    },
+    "mouths": [
+      {
+        "center": [
+          -8,
+          0,
+          0
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "clock": 0,
+        "gluing": {
+          "twist": 0,
+          "handedness": "preserve"
+        },
+        "motion": {
+          "reference": 30.2045,
+          "keys": [
+            {
+              "tau": 30.2045,
+              "omega": [
+                0,
+                0.16,
+                0
+              ]
+            },
+            {
+              "tau": 69.47440816987242,
+              "omega": [
+                0,
+                0.16,
+                0
+              ]
+            }
+          ],
+          "mode": "loop"
+        }
+      },
+      {
+        "center": [
+          8,
+          4.132368226432144,
+          -9.6
+        ],
+        "basis": [
+          [
+            -0.8191520442889916,
+            0,
+            -0.5735764363510464
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0.5735764363510464,
+            0,
+            -0.8191520442889916
+          ]
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "clock": 0
+      },
+      {
+        "center": [
+          0,
+          0,
+          3.6
+        ],
+        "basis": [
+          [
+            -1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1
+          ]
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "clock": 0,
+        "gluing": {
+          "twist": 0,
+          "handedness": "preserve"
+        }
+      },
+      {
+        "center": [
+          0,
+          0,
+          -3.6
+        ],
+        "basis": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "clock": 0
+      }
+    ],
+    "objects": [
+      {
+        "id": "loopClock",
+        "name": "循环时钟 · 0.8c",
+        "type": "clock",
+        "chart": 0,
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0.8
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.44,
+          0.44,
+          0.44
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          1,
+          0.807843137254902,
+          0.4
+        ],
+        "style": 0,
+        "loopPair": 1
+      },
+      {
+        "id": "clock1",
+        "name": "时钟 1",
+        "type": "clock",
+        "chart": 0,
+        "position": [
+          0,
+          2.066184113216072,
+          -4.8
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.04,
+          1.04,
+          1.04
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.8666666666666667,
+          0.8274509803921568,
+          0.16470588235294117
+        ],
+        "style": 0
+      },
+      {
+        "id": "sphere1",
+        "name": "条纹球 · 橙",
+        "type": "sphere",
+        "chart": 0,
+        "position": [
+          12.70332677807858,
+          3.6523682264321438,
+          -16.317046763169728
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.56,
+          1.56,
+          1.56
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.9372549019607843,
+          0.28627450980392155,
+          0.16470588235294117
+        ],
+        "style": 1
+      },
+      {
+        "id": "sphere2",
+        "name": "条纹球 · 蓝",
+        "type": "sphere",
+        "chart": 0,
+        "position": [
+          -13,
+          1.6,
+          -7.6
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.4,
+          1.4,
+          1.4
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.13333333333333333,
+          0.7490196078431373,
+          0.8784313725490196
+        ],
+        "style": 1
+      },
+      {
+        "id": "sphere3",
+        "name": "球 · 洋红",
+        "type": "sphere",
+        "chart": 0,
+        "position": [
+          12.278285743931567,
+          2.9723682264321436,
+          -23.206846478639783
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.88,
+          0.88,
+          0.88
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.8941176470588236,
+          0.25882352941176473,
+          0.6784313725490196
+        ],
+        "style": 0
+      },
+      {
+        "id": "box1",
+        "name": "立柱 · 绿",
+        "type": "box",
+        "chart": 0,
+        "position": [
+          -3,
+          -1,
+          -5.4
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.1,
+          2.2,
+          1.1
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.19607843137254902,
+          0.8470588235294118,
+          0.39215686274509803
+        ],
+        "style": 0
+      },
+      {
+        "id": "box2",
+        "name": "立柱 · 紫",
+        "type": "box",
+        "chart": 0,
+        "position": [
+          19.96199992150181,
+          5.292368226432144,
+          -18.314961725560856
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.2,
+          3.2,
+          1.2
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.4117647058823529,
+          0.32941176470588235,
+          0.9098039215686274
+        ],
+        "style": 0
+      },
+      {
+        "id": "platformB",
+        "name": "门 B 长方体底座",
+        "type": "box",
+        "chart": 0,
+        "position": [
+          12.826114582047552,
+          -0.5538158867839282,
+          -15.620682522849712
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          10.314603284132549,
+          2.646184113216072,
+          10.854869621596027
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.5529411764705883,
+          0.4745098039215686,
+          0.6784313725490196
+        ],
+        "style": 0,
+        "fixed": true
+      },
+      {
+        "id": "ground",
+        "name": "四象限地板",
+        "type": "plane",
+        "chart": 0,
+        "position": [
+          0,
+          -3.2,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          1.5,
+          1,
+          1
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          1,
+          1,
+          1
+        ],
+        "style": 0
+      },
+      {
+        "id": "axisx",
+        "name": "X 轴箭头",
+        "type": "arrow",
+        "chart": 0,
+        "position": [
+          3,
+          -2.8000000000000003,
+          0
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "size": [
+          0.32,
+          0.32,
+          2.8
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.9372549019607843,
+          0.28627450980392155,
+          0.16470588235294117
+        ],
+        "style": 0
+      },
+      {
+        "id": "axisz",
+        "name": "Z 轴箭头",
+        "type": "arrow",
+        "chart": 0,
+        "position": [
+          0,
+          -2.8000000000000003,
+          3
+        ],
+        "velocity": [
+          0,
+          0,
+          0
+        ],
+        "angles": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.32,
+          0.32,
+          2.8
+        ],
+        "time": 0,
+        "proper": 0,
+        "color": [
+          0.8666666666666667,
+          0.8274509803921568,
+          0.16470588235294117
+        ],
+        "style": 0
+      }
+    ],
+    "sceneSummary": [
+      {
+        "id": "loopClock",
+        "name": "循环时钟 · 0.8c",
+        "segments": 5,
+        "crossings": 4
+      },
+      {
+        "id": "clock1",
+        "name": "时钟 1",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "sphere1",
+        "name": "条纹球 · 橙",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "sphere2",
+        "name": "条纹球 · 蓝",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "sphere3",
+        "name": "球 · 洋红",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "box1",
+        "name": "立柱 · 绿",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "box2",
+        "name": "立柱 · 紫",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "platformB",
+        "name": "门 B 长方体底座",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "ground",
+        "name": "四象限地板",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "axisx",
+        "name": "X 轴箭头",
+        "segments": 1,
+        "crossings": 0
+      },
+      {
+        "id": "axisz",
+        "name": "Z 轴箭头",
+        "segments": 1,
+        "crossings": 0
+      }
+    ],
+    "render": {
+      "version": "disc-portal-proper-time-3.7.0",
+      "stage": "rendering",
+      "errors": [],
+      "shaderCompileMS": 35.60000002384186,
+      "frameCount": 2,
+      "contextLost": false,
+      "precision": {
+        "rangeMin": 127,
+        "rangeMax": 127,
+        "precision": 23
+      },
+      "floatULP": 1.1920928955078125e-7,
+      "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "analyticCompileMS": 19.69999998807907,
+      "analyticReady": true,
+      "properCompiling": false,
+      "thinWarmupMS": 1537.8999999761581,
+      "thinWarmupFallback": false,
+      "thinCompileCount": 1,
+      "thinLinkMS": 3052.800000011921,
+      "properCompileMS": 4954.600000023842,
+      "thinCompileMS": 4954.600000023842,
+      "paused": true,
+      "stopped": false,
+      "ready": true,
+      "resolution": [
+        180,
+        120
+      ],
+      "fps": 0,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "protocol": "file:"
+    }
+  }
+}

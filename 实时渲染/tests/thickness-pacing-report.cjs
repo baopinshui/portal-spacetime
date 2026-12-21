@@ -1,0 +1,14 @@
+const fs=require('fs'),assert=require('assert'),crypto=require('crypto');
+const read=name=>JSON.parse(fs.readFileSync('tests/artifacts/'+name+'.json','utf8'));
+const before=read('thickness-pacing-matched-before'),after=read('thickness-pacing-delivered');
+const audit=read('metric-workload-normalized-final'),compile=read('unified-vulkan'),clean=read('runtime-cleanliness'),desktop=read('vulkan-desktop-delivered-final');
+const sha256=crypto.createHash('sha256').update(fs.readFileSync('portal_realtime_v3_3.html')).digest('hex');assert.equal(clean.sha256,sha256);
+const cadence=live=>({submittedFPS:live.fps,gpuMedianFPS:1000/live.gpu.p50,p95IntervalFPS:1000/live.submissionCadence.p95,p99IntervalFPS:1000/live.submissionCadence.p99});
+const rows=before.rows.map(b=>{const a=after.rows.find(a=>a.name===b.name);assert(a&&a.glError===0&&!a.disjoint);return {case:b.name,params:a.params,beforeGPUFPS:b.gpuFPS,afterGPUFPS:a.gpuFPS,speedup:a.gpuFPS/b.gpuFPS};});
+const rays=['normalized-final','normalized-thin-final','normalized-dual-final','normalized-inertial-final'].map(tag=>{const r=read('realtime-rays-'+tag);return {tag,rays:r.rows.reduce((n,r)=>n+r.rows.length,0),maxError:Math.max(...r.rows.map(r=>r.maxError)),failed:r.rows.reduce((n,r)=>n+r.failed,0)};});
+assert(rays.every(r=>r.failed===0&&r.maxError<.0005));
+assert(audit.rows.every(r=>Object.keys(r.status).length===1&&r.status[0]===956*497));
+const result={sha256,conditions:{viewport:after.viewport,renderer:after.renderer,headless:false,sandbox:false,lightReuse:false,liveSeconds:42,motion:'1A: local Y 0.16 rad/s; 1B: local Z 0.16 rad/s; default camera and all objects',GPUFPS:'1000 / median asynchronous GPU query duration',submittedFPS:'counted submitted frames / wall time; not measured display presentations',intervalFPS:'reciprocal of the indicated percentile of submitted scene-time intervals'},live:{before:cadence(before.live),after:cadence(after.live)},thickness:rows,accuracy:rays,pixelAudit:{pixels:audit.rows.length*956*497,failed:0,rows:audit.rows.map(r=>({case:r.case,totalSteps:r.stats[0],integratorSteps:r.stats[1]}))},runtimeCleanliness:clean,compileCounts:{initial:compile.initial,final:compile.final,switches:compile.rows.length}};
+result.desktopColdStart=desktop.runs.map(r=>({ready:r.initial.render.ready,contextLost:r.initial.render.contextLost,samples:r.samples.map(s=>({paused:s.paused,submittedFPS:s.animationFPS,glError:s.glError}))}));
+fs.writeFileSync('tests/artifacts/thickness-pacing-delivery-report.json',JSON.stringify(result,null,2));
+console.log(JSON.stringify({live:result.live,thickness:rows,accuracy:rays,pixelAudit:result.pixelAudit.pixels,compile:result.compileCounts},null,2));

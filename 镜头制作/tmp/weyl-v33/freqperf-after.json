@@ -1,0 +1,15 @@
+{
+  "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+  "size": [
+    1920,
+    1080
+  ],
+  "submitted": 164.3517772550031,
+  "completed": 163.70726048145406,
+  "raf": 164.02951886822856,
+  "med": 6.099999999999909,
+  "q95": 6.200000000000273,
+  "gpuMS": 3.0727713001998396,
+  "errors": 0,
+  "t": 8668.606464982893
+}

@@ -1,0 +1,219 @@
+{
+  "description": "Rigid translation of two sharp rectangles. Projected errors use integrated hats. Point errors compare to nodal steps.",
+  "levels": [
+    {
+      "intervals": [
+        8,
+        10
+      ],
+      "shift_cells": [
+        [
+          0.3333333333333333,
+          -0.6666666666666666,
+          8.13
+        ],
+        [
+          -0.3333333333333333,
+          0.6666666666666666,
+          -1.28
+        ]
+      ],
+      "conservation": {
+        "total": 4.745757661101501e-17,
+        "moment_x": 2.6007400545397483e-16,
+        "moment_y": 3.3055042112775934e-17
+      },
+      "signed_adjoint": 3.45180064336137e-21,
+      "signed_superposition": 4.163336342344337e-16,
+      "phases": [
+        {
+          "projected_peak": 6.661338147750939e-16,
+          "old_projected_peak": 0.20905671296296302,
+          "edge_projected_peak": 5.551115123125783e-16,
+          "old_edge_projected_peak": 0.11805555555555561,
+          "edge_point_peak": 0.22222222222222243,
+          "relative_total": 0.0,
+          "adjoint": 1.6046192152785466e-17,
+          "point_peak": 0.3950617283950618,
+          "point_relative_L1": 0.123070987654321
+        },
+        {
+          "projected_peak": 4.718447854656915e-16,
+          "old_projected_peak": 0.2090567129629629,
+          "edge_projected_peak": 4.440892098500626e-16,
+          "old_edge_projected_peak": 0.11805555555555558,
+          "edge_point_peak": 0.22222222222222227,
+          "relative_total": 0.0,
+          "adjoint": 8.673617379884035e-18,
+          "point_peak": 0.3950617283950616,
+          "point_relative_L1": 0.12307098765432108
+        }
+      ]
+    },
+    {
+      "intervals": [
+        16,
+        20
+      ],
+      "shift_cells": [
+        [
+          0.6666666666666666,
+          -1.3333333333333333,
+          8.13
+        ],
+        [
+          -0.6666666666666666,
+          1.3333333333333333,
+          -1.28
+        ]
+      ],
+      "conservation": {
+        "total": 1.3297773962968227e-16,
+        "moment_x": 3.6785054774783747e-16,
+        "moment_y": 3.684373938583685e-17
+      },
+      "signed_adjoint": 1.5460248307960715e-21,
+      "signed_superposition": 5.551115123125783e-16,
+      "phases": [
+        {
+          "projected_peak": 9.992007221626409e-16,
+          "old_projected_peak": 0.2090567129629629,
+          "edge_projected_peak": 8.604228440844963e-16,
+          "old_edge_projected_peak": 0.11805555555555554,
+          "edge_point_peak": 0.2222222222222222,
+          "relative_total": 0.0,
+          "adjoint": 1.734723475976807e-17,
+          "point_peak": 0.3950617283950618,
+          "point_relative_L1": 0.06201774691358043
+        },
+        {
+          "projected_peak": 1.2212453270876722e-15,
+          "old_projected_peak": 0.2090567129629629,
+          "edge_projected_peak": 7.771561172376096e-16,
+          "old_edge_projected_peak": 0.11805555555555547,
+          "edge_point_peak": 0.22222222222222232,
+          "relative_total": 0.0,
+          "adjoint": 3.8163916471489756e-17,
+          "point_peak": 0.3950617283950617,
+          "point_relative_L1": 0.06201774691358045
+        }
+      ]
+    },
+    {
+      "intervals": [
+        32,
+        40
+      ],
+      "shift_cells": [
+        [
+          1.3333333333333333,
+          -2.6666666666666665,
+          8.13
+        ],
+        [
+          -1.3333333333333333,
+          2.6666666666666665,
+          -1.28
+        ]
+      ],
+      "conservation": {
+        "total": 1.5056137331272195e-16,
+        "moment_x": 4.983703652329792e-17,
+        "moment_y": 8.732192540436625e-17
+      },
+      "signed_adjoint": 8.3541244957786945e-22,
+      "signed_superposition": 4.718447854656915e-16,
+      "phases": [
+        {
+          "projected_peak": 2.55351295663786e-15,
+          "old_projected_peak": 0.2090567129629629,
+          "edge_projected_peak": 1.7763568394002505e-15,
+          "old_edge_projected_peak": 0.11805555555555576,
+          "edge_point_peak": 0.22222222222222243,
+          "relative_total": 0.0,
+          "adjoint": 1.3877787807814457e-17,
+          "point_peak": 0.3950617283950618,
+          "point_relative_L1": 0.031129436728395056
+        },
+        {
+          "projected_peak": 1.7763568394002505e-15,
+          "old_projected_peak": 0.20905671296296302,
+          "edge_projected_peak": 1.609823385706477e-15,
+          "old_edge_projected_peak": 0.11805555555555569,
+          "edge_point_peak": 0.22222222222222227,
+          "relative_total": 0.0,
+          "adjoint": 1.0408340855860843e-16,
+          "point_peak": 0.3950617283950615,
+          "point_relative_L1": 0.031129436728395143
+        }
+      ]
+    }
+  ],
+  "weights": {
+    "weight": 2.220446049250313e-16,
+    "derivative": 2.220446049250313e-16,
+    "partition": 2.220446049250313e-16,
+    "gradient_sum": 2.220446049250313e-16,
+    "moment": 2.220446049250313e-16,
+    "moment_derivative": 2.220446049250313e-16
+  },
+  "crossing": {
+    "intervals": [
+      8,
+      10
+    ],
+    "shift_cells": [
+      [
+        0.5,
+        -0.5,
+        0.0
+      ],
+      [
+        -1.5,
+        1.5,
+        -0.5
+      ]
+    ],
+    "conservation": {
+      "total": 1.3829763646183485e-16,
+      "moment_x": 2.396838895615181e-16,
+      "moment_y": 5.3543039708289823e-17
+    },
+    "signed_adjoint": 5.6293775154634465e-22,
+    "signed_superposition": 0.0,
+    "phases": [
+      {
+        "projected_peak": 0.0,
+        "old_projected_peak": 0.203125,
+        "edge_projected_peak": 0.0,
+        "old_edge_projected_peak": 0.125,
+        "edge_point_peak": 0.125,
+        "relative_total": 0.0,
+        "adjoint": 3.469446951953614e-18,
+        "point_peak": 0.234375,
+        "point_relative_L1": 0.1109375
+      },
+      {
+        "projected_peak": 0.0,
+        "old_projected_peak": 0.203125,
+        "edge_projected_peak": 0.0,
+        "old_edge_projected_peak": 0.125,
+        "edge_point_peak": 0.125,
+        "relative_total": 0.0,
+        "adjoint": 4.336808689942018e-18,
+        "point_peak": 0.234375,
+        "point_relative_L1": 0.1109375
+      }
+    ]
+  },
+  "point_L1_orders": [
+    [
+      0.988737686436918,
+      0.9887376864369183
+    ],
+    [
+      0.9944016420207612,
+      0.9944016420207578
+    ]
+  ]
+}

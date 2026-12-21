@@ -1,0 +1,124 @@
+{
+  "generated": "2026-11-13T12:00:46.260Z",
+  "artifact": "portal_realtime_v3_3.html",
+  "inertialShaderByteIdentical": true,
+  "shaderHashes": {
+    "vertexShader": "f02a3f37002fb7d5ee7a59fdc446b580978fe4d79a62023183ff8e9b0d6bf88b",
+    "inertialFragmentShader": "d5b3e8d7d79bb74dec61d5c5efc673d283c7593f7f303a2e054ab182f3265a75",
+    "fragmentShader": "99101449f0fbdf6b4e361ffe3889c2dce440dfcbd7dfd615abe5620b9e9c1739",
+    "thinFragmentShader": "bbfe8e1c5b67b6c4926e0905235d71a47c7838d31e74fd1b8d6f53bde4d20346"
+  },
+  "gpu": {
+    "hardware": {
+      "cases": 35,
+      "maxFourTangentError": 0.000035646994168881554,
+      "allPassed": true
+    },
+    "software": {
+      "cases": 35,
+      "maxFourTangentError": 0.00030593063814247137,
+      "allPassed": true
+    }
+  },
+  "inertialPerformance": [
+    {
+      "name": "default",
+      "changePercent": 0.9881422924901129,
+      "pass": true
+    },
+    {
+      "name": "loop",
+      "changePercent": 0.11254924029262536,
+      "pass": true
+    },
+    {
+      "name": "curved-interior",
+      "changePercent": -0.08839127872716235,
+      "pass": true
+    },
+    {
+      "name": "inertial-translation",
+      "changePercent": -0.13812154696133394,
+      "pass": true
+    }
+  ],
+  "coldPreparationMS": {
+    "finite": 196753.89999997616,
+    "thin": 318439.10000002384
+  },
+  "cache": [
+    {
+      "name": "first-open",
+      "rows": [
+        {
+          "kind": "finite",
+          "ms": 217.0999999642372,
+          "warmupMS": 65.80000001192093,
+          "linkMS": 93,
+          "fallback": false,
+          "ticks": 1,
+          "gap": 111.30000001192093
+        },
+        {
+          "kind": "thin",
+          "ms": 185.19999998807907,
+          "warmupMS": 71.30000001192093,
+          "linkMS": 92.29999995231628,
+          "fallback": false,
+          "ticks": 1,
+          "gap": 115
+        }
+      ]
+    },
+    {
+      "name": "reload",
+      "rows": [
+        {
+          "kind": "finite",
+          "ms": 215.5,
+          "warmupMS": 66.30000001192093,
+          "linkMS": 92.60000002384186,
+          "fallback": false,
+          "ticks": 1,
+          "gap": 101
+        },
+        {
+          "kind": "thin",
+          "ms": 171.10000002384186,
+          "warmupMS": 69.39999997615814,
+          "linkMS": 91.80000001192093,
+          "fallback": false,
+          "ticks": 1,
+          "gap": 110.10000002384186
+        }
+      ]
+    },
+    {
+      "name": "browser-restart",
+      "rows": [
+        {
+          "kind": "finite",
+          "ms": 249.0999999642372,
+          "warmupMS": 67.59999996423721,
+          "linkMS": 93.60000002384186,
+          "fallback": false,
+          "ticks": 2,
+          "gap": 112.5
+        },
+        {
+          "kind": "thin",
+          "ms": 186.9000000357628,
+          "warmupMS": 68.79999995231628,
+          "linkMS": 92.89999997615814,
+          "fallback": false,
+          "ticks": 1,
+          "gap": 114.70000004768372
+        }
+      ]
+    }
+  ],
+  "grazingPixelStatuses": {
+    "0": 21600
+  },
+  "scope": "Fixed exterior data, a/h=2.5; see thin-limit-notes.txt section 6 for unresolved degenerate families."
+}

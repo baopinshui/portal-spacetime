@@ -1,0 +1,34 @@
+{
+  "artifact": "portal_realtime_dynamic_v4.html",
+  "original": "portal_realtime_v3_3.html",
+  "originalSHA256": "F7F930018E21EB1CE46656D9830B61EB850D224563D5AAC337141007F156EEBA",
+  "originalUnchanged": true,
+  "defaultGeometry": { "R": 2, "a": 0.3, "h": 0.12 },
+  "checks": {
+    "javascriptSyntax": "passed",
+    "motionTurns": [4, 2, -2, -4, -2, 2],
+    "motionVelocityContinuity": "passed",
+    "quaternionUnitNormAnd4PiPeriod": "passed",
+    "analyticConnectionVsMetricDerivativesMaxAbsoluteError": 0.000011908264694566741,
+    "flatExteriorTidalMax": 1.282446253701927e-12,
+    "nullProjectionSamples": 480,
+    "nullProjectionMaxRelativeResidual": 1.0538649571415e-15,
+    "spatialMomentumProjectionMaxRelativeError": 1.6380568122288338e-15,
+    "initialInertialCubeSpuriousForce": "less than 1e-10 in all four models",
+    "bodyStepHalving": "dt 0.012 vs 0.006 at t=7; maximum position difference below 0.000312, spin difference below 0.000222",
+    "stationaryNullAndEnergyConservation": "passed at tolerance 1e-8",
+    "softwareBrowserSmoke": "passed; see software-smoke.json",
+    "softwareSmokeRayCountPerScene": 64,
+    "softwareSmokeNumericalFailures": 0,
+    "bodyControlsAndTidalDiagram": "passed",
+    "geometrySliderLimitsAndDefaults": "passed",
+    "opensPaused": true
+  },
+  "performanceMeasurements": "Deferred at user request while laptop is on battery. No FPS benchmark was run after that request.",
+  "limits": [
+    "The final browser smoke test is deliberately tiny and does not establish full-frame accuracy or performance.",
+    "Strong winding can exhaust the default ray budget. Budgets up to 8192 are available; exhausted rays remain explicitly marked.",
+    "The angle-symmetric model is an intrinsic Lorentzian metric, not the same embedding as the other two rotational models.",
+    "The body is an approximate elastic test body with eight material points, 28 connections, sampled history and an interpolated surface; rim contact terminates this body approximation."
+  ]
+}

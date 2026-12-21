@@ -1,0 +1,15 @@
+<div id="clockSettings">
+ <div class="row"><label for="clockShift"><input type="checkbox" id="clockShift" checked><span id="clockLabel">频移计入随身钟</span></label><output id="clockReading" title="相机当前随身钟尺倍率">× 1</output></div>
+ <button id="normalizeClock" title="将当前钟尺倍率设为 1，保留累计读数和四速度">归一随身钟</button>
+</div>
+<details id="shiftRange">
+ <summary>频移范围 <output id="shiftSummary"></output></summary>
+ <div class="row"><label for="shiftTraceLimit">计算截断</label><input id="shiftTraceLimit" type="number" min="1" step="any" value="4096" placeholder="∞"></div>
+ <label class="toggle"><input type="checkbox" id="unlimitedShift" checked>不限中途频移</label>
+ <div class="row"><label for="shiftBWLimit">黑白边界</label><input id="shiftBWLimit" type="number" min="1" step="any" value="64"></div>
+ <div class="row"><label for="shiftDisplayLimit">光谱边界</label><input id="shiftDisplayLimit" type="number" min="1" step="any" value="2"></div>
+ <div id="shiftStrip" role="img" aria-label="频移色标，左侧红移，中央无频移，右侧蓝移"></div>
+ <div id="shiftTicks"></div>
+ <label class="toggle"><input type="checkbox" id="shiftCutoff" checked>渐变至纯黑白</label>
+ <div class="hint">D = 观测频率 / 发射频率。色移保留光谱映射至边界。<span id="shiftInfo"></span></div>
+</details>

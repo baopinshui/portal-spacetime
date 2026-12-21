@@ -1,0 +1,80 @@
+{
+ "metric": {
+  "name": "g1.png",
+  "depth": 270,
+  "height": 4,
+  "width": 3720
+ },
+ "A": {
+  "name": "g2.png",
+  "depth": 75,
+  "height": 178,
+  "width": 292
+ },
+ "field": {
+  "name": "g3.png",
+  "depth": 75,
+  "height": 178,
+  "width": 561
+ },
+ "zero": {
+  "name": "g4.png",
+  "depth": 5,
+  "height": 166,
+  "width": 106
+ },
+ "values": {
+  "name": "g5.png",
+  "depth": 236,
+  "height": 361,
+  "width": 1721
+ },
+ "left": {
+  "name": "g6.png",
+  "depth": 39,
+  "height": 243,
+  "width": 446
+ },
+ "right": {
+  "name": "g7.png",
+  "depth": 63,
+  "height": 187,
+  "width": 679
+ },
+ "rel": {
+  "name": "g8.png",
+  "depth": 5,
+  "height": 166,
+  "width": 365
+ },
+ "mid": {
+  "name": "g9.png",
+  "depth": 63,
+  "height": 187,
+  "width": 1833
+ },
+ "add": {
+  "name": "g10.png",
+  "depth": 21,
+  "height": 145,
+  "width": 167
+ },
+ "raised": {
+  "name": "g11.png",
+  "depth": 0,
+  "height": 228,
+  "width": 246
+ },
+ "then": {
+  "name": "g12.png",
+  "depth": 63,
+  "height": 187,
+  "width": 2317
+ },
+ "parallel": {
+  "name": "g13.png",
+  "depth": 63,
+  "height": 187,
+  "width": 289
+ }
+}

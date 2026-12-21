@@ -1,0 +1,140 @@
+{
+  "description": "Post-evaluation at frozen OLD states only. No evolution under the new law.",
+  "old_events": [
+    {
+      "sx": 16,
+      "nz": 12,
+      "tau_checked": "RK stage at tau=4.2504",
+      "density": 0.9862663250284986,
+      "old_witness": 1.0024959296789662,
+      "min_speed": 0.37928996223251804,
+      "max_speed": 0.7074167985882144
+    },
+    {
+      "sx": 32,
+      "nz": 24,
+      "tau_checked": "RK stage at tau=4.22613333333",
+      "density": 0.9875861741801658,
+      "old_witness": 1.000641088901063,
+      "min_speed": 0.37965112695340075,
+      "max_speed": 0.7074069330236475
+    },
+    {
+      "sx": 48,
+      "nz": 36,
+      "tau_checked": "completed state",
+      "density": 0.9878446382325539,
+      "old_witness": 1.0003402456847397,
+      "min_speed": 0.37971699974660067,
+      "max_speed": 0.7074019310810599
+    },
+    {
+      "sx": 32,
+      "nz": 128,
+      "tau_checked": "RK stage at tau=4.2196",
+      "density": 0.9875091927406597,
+      "old_witness": 1.0011595461998557,
+      "min_speed": 0.3795583950305391,
+      "max_speed": 0.707408841001526
+    },
+    {
+      "sx": 24,
+      "nz": 24,
+      "tau_checked": "RK stage at tau=4.236",
+      "density": 0.9871743287945479,
+      "old_witness": 1.001806122021014,
+      "min_speed": 0.3794325471208941,
+      "max_speed": 0.7074138151971199
+    }
+  ],
+  "initial": {
+    "inside": 228480,
+    "max_q": 0.04448812614347793,
+    "peak_speed": 0.0019224191818053835,
+    "energy_error": 2.6187294113787576e-15,
+    "momentum_error": 2.42861286636753e-17,
+    "old_speed_change": 5.130010999332413e-15
+  },
+  "hessian_scaled_error": 1.0509470716654347e-11,
+  "surface_examples": {
+    "exact_energy": "-172/119",
+    "equibiaxial_threshold": [
+      0.5443047372,
+      0.5443047374
+    ],
+    "volume_preserving_B": [
+      100.0,
+      0.00010100999794929611,
+      99.00010100999795
+    ],
+    "volume_preserving_impedance": -1.2915561051729791
+  },
+  "old_checkpoints": [
+    {
+      "step": 0,
+      "tau": 0.0,
+      "local_gradients": 221184,
+      "noncorner_face_gradients": 17664,
+      "peak_strain": 3.5846726204751693e-06,
+      "min_speed": 0.435791726551607,
+      "max_speed": 0.7311122742962006,
+      "min_projected_face_ratio": 0.7080102676859816,
+      "max_unprojected_traction_over_w": 8.881784197001252e-16
+    },
+    {
+      "step": 56,
+      "tau": 0.896,
+      "local_gradients": 221184,
+      "noncorner_face_gradients": 17664,
+      "peak_strain": 0.006759858380129357,
+      "min_speed": 0.43600861250477096,
+      "max_speed": 0.7314626761674409,
+      "min_projected_face_ratio": 0.7078950981653346,
+      "max_unprojected_traction_over_w": 0.00307050276213433
+    },
+    {
+      "step": 112,
+      "tau": 1.792,
+      "local_gradients": 221184,
+      "noncorner_face_gradients": 17664,
+      "peak_strain": 0.016974165184619455,
+      "min_speed": 0.436385659685429,
+      "max_speed": 0.7320879902182668,
+      "min_projected_face_ratio": 0.7062649096649546,
+      "max_unprojected_traction_over_w": 0.006718076857505907
+    },
+    {
+      "step": 168,
+      "tau": 2.688,
+      "local_gradients": 221184,
+      "noncorner_face_gradients": 17664,
+      "peak_strain": 0.06433841771245427,
+      "min_speed": 0.43127211940079596,
+      "max_speed": 0.7346462466060766,
+      "min_projected_face_ratio": 0.7005405207364579,
+      "max_unprojected_traction_over_w": 0.010036538114612782
+    },
+    {
+      "step": 224,
+      "tau": 3.584,
+      "local_gradients": 221184,
+      "noncorner_face_gradients": 17664,
+      "peak_strain": 0.20913338775924908,
+      "min_speed": 0.4138076345581411,
+      "max_speed": 0.7434887129410792,
+      "min_projected_face_ratio": 0.6804590110398057,
+      "max_unprojected_traction_over_w": 0.03565660524995817
+    },
+    {
+      "step": 264,
+      "tau": 4.224,
+      "local_gradients": 221184,
+      "noncorner_face_gradients": 17664,
+      "peak_strain": 0.5025464133420366,
+      "min_speed": 0.38033130034276913,
+      "max_speed": 0.7608822188794164,
+      "min_projected_face_ratio": 0.6470645839774684,
+      "max_unprojected_traction_over_w": 0.08144156361156965
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+(function(){var s=app.project.activeSequence,T=Number(s.timebase),a=[],d='D:/传送门/tmp/side-label-current/',o=new File(d+'live.json');for(var j=0;j<s.videoTracks.numTracks;j++){var tr=s.videoTracks[j];for(var i=0;i<tr.clips.numItems;i++){var c=tr.clips[i];a.push([j,Math.round(c.start.ticks/T),Math.round(c.end.ticks/T),c.name,Math.round(c.inPoint.ticks/T),c.projectItem.getMediaPath(),!!c.disabled]);}}o.encoding='UTF-8';o.open('w');o.write(JSON.stringify(a));o.close();return [a.length,s.name,app.project.path].join('|');})()
+

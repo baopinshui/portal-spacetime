@@ -1,0 +1,4330 @@
+[
+  {
+    "t": -6.0,
+    "max_displacement_m": 0.0,
+    "max_strain": 0.0,
+    "nonrigid_v_rms": 0.0,
+    "nonrigid_v_max": 0.0,
+    "heat_specific": 0.0
+  },
+  {
+    "t": -5.9,
+    "max_displacement_m": 2.304991838600327e-26,
+    "max_strain": 6.895227957741968e-26,
+    "nonrigid_v_rms": 3.543451815674682e-23,
+    "nonrigid_v_max": 9.046065672581913e-23,
+    "heat_specific": 5.718887036891944e-46
+  },
+  {
+    "t": -5.8,
+    "max_displacement_m": 2.551449536522695e-26,
+    "max_strain": 7.563974476964395e-26,
+    "nonrigid_v_rms": 3.727746687171574e-23,
+    "nonrigid_v_max": 1.132501567856799e-22,
+    "heat_specific": 1.2109903306514416e-45
+  },
+  {
+    "t": -5.7,
+    "max_displacement_m": 1.1666395221513024e-26,
+    "max_strain": 3.830660427993786e-26,
+    "nonrigid_v_rms": 2.85242170646617e-23,
+    "nonrigid_v_max": 1.9987708536036038e-22,
+    "heat_specific": 1.813009989045871e-45
+  },
+  {
+    "t": -5.6,
+    "max_displacement_m": 1.7267948955363338e-26,
+    "max_strain": 5.63301353215568e-26,
+    "nonrigid_v_rms": 2.759627298008429e-23,
+    "nonrigid_v_max": 1.5321136937186e-22,
+    "heat_specific": 2.2993867225077302e-45
+  },
+  {
+    "t": -5.5,
+    "max_displacement_m": 1.7120746564023065e-26,
+    "max_strain": 5.212288523516117e-26,
+    "nonrigid_v_rms": 3.5911199597965435e-23,
+    "nonrigid_v_max": 8.358059963512638e-23,
+    "heat_specific": 2.7816648147062426e-45
+  },
+  {
+    "t": -5.4,
+    "max_displacement_m": 1.6866014502812094e-26,
+    "max_strain": 5.424032440763738e-26,
+    "nonrigid_v_rms": 2.886618089844744e-23,
+    "nonrigid_v_max": 8.920132046021279e-23,
+    "heat_specific": 3.272234972371927e-45
+  },
+  {
+    "t": -5.3,
+    "max_displacement_m": 2.234055483032058e-26,
+    "max_strain": 7.987540226992262e-26,
+    "nonrigid_v_rms": 2.3807321961395136e-23,
+    "nonrigid_v_max": 1.3688474561755583e-22,
+    "heat_specific": 3.805751447331602e-45
+  },
+  {
+    "t": -5.2,
+    "max_displacement_m": 1.817339734938527e-26,
+    "max_strain": 4.6089625730482514e-26,
+    "nonrigid_v_rms": 3.147124142927285e-23,
+    "nonrigid_v_max": 1.381590462487479e-22,
+    "heat_specific": 4.3133801563927984e-45
+  },
+  {
+    "t": -5.1,
+    "max_displacement_m": 5.942090235312894e-27,
+    "max_strain": 4.4998410318317205e-26,
+    "nonrigid_v_rms": 2.8915279827799965e-23,
+    "nonrigid_v_max": 1.0125413013716097e-22,
+    "heat_specific": 4.798681714075965e-45
+  },
+  {
+    "t": -5.0,
+    "max_displacement_m": 1.437803736548976e-26,
+    "max_strain": 5.196330603690512e-26,
+    "nonrigid_v_rms": 1.754087186277545e-23,
+    "nonrigid_v_max": 7.520231142968127e-23,
+    "heat_specific": 5.259339573170525e-45
+  },
+  {
+    "t": -4.9,
+    "max_displacement_m": 1.7019513716076044e-26,
+    "max_strain": 6.525802990639225e-26,
+    "nonrigid_v_rms": 2.3716022539794236e-23,
+    "nonrigid_v_max": 9.870222457077551e-23,
+    "heat_specific": 5.888885672753223e-45
+  },
+  {
+    "t": -4.8,
+    "max_displacement_m": 1.979399918344346e-26,
+    "max_strain": 6.304949801541868e-26,
+    "nonrigid_v_rms": 2.694970080238557e-23,
+    "nonrigid_v_max": 7.270402363311484e-23,
+    "heat_specific": 6.440165875937947e-45
+  },
+  {
+    "t": -4.7,
+    "max_displacement_m": 1.756692649657095e-26,
+    "max_strain": 6.143427330867603e-26,
+    "nonrigid_v_rms": 2.226353115615318e-23,
+    "nonrigid_v_max": 5.811014367598432e-23,
+    "heat_specific": 7.185083102407536e-45
+  },
+  {
+    "t": -4.6,
+    "max_displacement_m": 2.6613997239885343e-26,
+    "max_strain": 7.967462268857757e-26,
+    "nonrigid_v_rms": 2.3316964770146218e-23,
+    "nonrigid_v_max": 8.01519242250923e-23,
+    "heat_specific": 7.779399951500396e-45
+  },
+  {
+    "t": -4.5,
+    "max_displacement_m": 2.3488989351451256e-26,
+    "max_strain": 5.32395285810661e-26,
+    "nonrigid_v_rms": 2.66999013162812e-23,
+    "nonrigid_v_max": 7.549208997320747e-23,
+    "heat_specific": 8.158041854586491e-45
+  },
+  {
+    "t": -4.4,
+    "max_displacement_m": 1.5927538257578443e-26,
+    "max_strain": 4.9304947903915775e-26,
+    "nonrigid_v_rms": 2.315076500654699e-23,
+    "nonrigid_v_max": 9.089409614481984e-23,
+    "heat_specific": 8.492110892217769e-45
+  },
+  {
+    "t": -4.3,
+    "max_displacement_m": 1.843316161660941e-26,
+    "max_strain": 5.604280361895546e-26,
+    "nonrigid_v_rms": 2.0159868488145236e-23,
+    "nonrigid_v_max": 7.467111962778059e-23,
+    "heat_specific": 9.067969195392987e-45
+  },
+  {
+    "t": -4.2,
+    "max_displacement_m": 1.7769408435742342e-26,
+    "max_strain": 6.04427985441296e-26,
+    "nonrigid_v_rms": 2.179246245709345e-23,
+    "nonrigid_v_max": 8.893550272029735e-23,
+    "heat_specific": 9.664442113629874e-45
+  },
+  {
+    "t": -4.1,
+    "max_displacement_m": 1.229552468351586e-26,
+    "max_strain": 3.8043627155629284e-26,
+    "nonrigid_v_rms": 2.1015175468555202e-23,
+    "nonrigid_v_max": 6.946853995310316e-23,
+    "heat_specific": 1.0119880270924975e-44
+  },
+  {
+    "t": -4.0,
+    "max_displacement_m": 1.1038298113305372e-26,
+    "max_strain": 3.4869201422534316e-26,
+    "nonrigid_v_rms": 1.797459928419647e-23,
+    "nonrigid_v_max": 5.089481741140112e-23,
+    "heat_specific": 1.0607414728998117e-44
+  },
+  {
+    "t": -3.9,
+    "max_displacement_m": 1.0163177831105633e-26,
+    "max_strain": 3.7284114899336264e-26,
+    "nonrigid_v_rms": 1.854905955339921e-23,
+    "nonrigid_v_max": 7.608784849189596e-23,
+    "heat_specific": 1.105849174856345e-44
+  },
+  {
+    "t": -3.8,
+    "max_displacement_m": 2.0091808814504605e-26,
+    "max_strain": 5.401990104012202e-26,
+    "nonrigid_v_rms": 2.0294741943171688e-23,
+    "nonrigid_v_max": 4.9138476905983093e-23,
+    "heat_specific": 1.1582048849948887e-44
+  },
+  {
+    "t": -3.7,
+    "max_displacement_m": 1.0770837740848285e-26,
+    "max_strain": 6.485131208913348e-26,
+    "nonrigid_v_rms": 2.0524510571911963e-23,
+    "nonrigid_v_max": 8.619967245944224e-23,
+    "heat_specific": 1.2010951983387126e-44
+  },
+  {
+    "t": -3.6,
+    "max_displacement_m": 1.5821130816396433e-26,
+    "max_strain": 4.5983656140907315e-26,
+    "nonrigid_v_rms": 1.8451947479122506e-23,
+    "nonrigid_v_max": 4.215036104348106e-23,
+    "heat_specific": 1.2487805372079721e-44
+  },
+  {
+    "t": -3.5,
+    "max_displacement_m": 1.3076834336733942e-26,
+    "max_strain": 4.206322568249239e-26,
+    "nonrigid_v_rms": 1.9154281825731484e-23,
+    "nonrigid_v_max": 4.2837745176509166e-23,
+    "heat_specific": 1.288864049737746e-44
+  },
+  {
+    "t": -3.4,
+    "max_displacement_m": 1.5929907521680785e-26,
+    "max_strain": 6.346368190038785e-26,
+    "nonrigid_v_rms": 1.783398845629912e-23,
+    "nonrigid_v_max": 4.159098370511686e-23,
+    "heat_specific": 1.3247603966084265e-44
+  },
+  {
+    "t": -3.3,
+    "max_displacement_m": 1.7937063538969636e-26,
+    "max_strain": 5.1011485426557646e-26,
+    "nonrigid_v_rms": 1.5579276094512242e-23,
+    "nonrigid_v_max": 3.5376528969543975e-23,
+    "heat_specific": 1.3620616830834058e-44
+  },
+  {
+    "t": -3.2,
+    "max_displacement_m": 8.760669194262016e-27,
+    "max_strain": 3.8491807994410914e-26,
+    "nonrigid_v_rms": 1.6570375841475016e-23,
+    "nonrigid_v_max": 3.372317085994449e-23,
+    "heat_specific": 1.411014026458654e-44
+  },
+  {
+    "t": -3.1,
+    "max_displacement_m": 2.0690384140287444e-26,
+    "max_strain": 5.84474781973231e-26,
+    "nonrigid_v_rms": 1.8719916871515568e-23,
+    "nonrigid_v_max": 3.7585258868623e-23,
+    "heat_specific": 1.4506830843802984e-44
+  },
+  {
+    "t": -3.0,
+    "max_displacement_m": 2.0817361547008322e-26,
+    "max_strain": 5.815942282095721e-26,
+    "nonrigid_v_rms": 1.5768186673233198e-23,
+    "nonrigid_v_max": 4.549177941111364e-23,
+    "heat_specific": 1.4866114423473913e-44
+  },
+  {
+    "t": -2.9,
+    "max_displacement_m": 1.7825548313033354e-26,
+    "max_strain": 4.8653022935718663e-26,
+    "nonrigid_v_rms": 1.6692762498167213e-23,
+    "nonrigid_v_max": 7.466529984148552e-23,
+    "heat_specific": 1.5245457846405104e-44
+  },
+  {
+    "t": -2.8,
+    "max_displacement_m": 1.241067609430985e-26,
+    "max_strain": 4.534620750806337e-26,
+    "nonrigid_v_rms": 2.030625875515092e-23,
+    "nonrigid_v_max": 4.527086709134504e-23,
+    "heat_specific": 1.5513537449394872e-44
+  },
+  {
+    "t": -2.7,
+    "max_displacement_m": 1.0699029570587701e-26,
+    "max_strain": 3.9841392014529544e-26,
+    "nonrigid_v_rms": 1.612519669870557e-23,
+    "nonrigid_v_max": 3.6497840342025684e-23,
+    "heat_specific": 1.5917488657058182e-44
+  },
+  {
+    "t": -2.6,
+    "max_displacement_m": 7.780410369194683e-27,
+    "max_strain": 3.1529060633051006e-26,
+    "nonrigid_v_rms": 1.6784388495592128e-23,
+    "nonrigid_v_max": 4.854789093018256e-23,
+    "heat_specific": 1.624659188467775e-44
+  },
+  {
+    "t": -2.5,
+    "max_displacement_m": 1.9276656444116066e-26,
+    "max_strain": 4.9267179782141915e-26,
+    "nonrigid_v_rms": 2.1363568383262608e-23,
+    "nonrigid_v_max": 5.769915996309831e-23,
+    "heat_specific": 1.6561384195399458e-44
+  },
+  {
+    "t": -2.4,
+    "max_displacement_m": 1.1689419249472618e-26,
+    "max_strain": 3.412596600164922e-26,
+    "nonrigid_v_rms": 1.9556998815783303e-23,
+    "nonrigid_v_max": 4.472753900306612e-23,
+    "heat_specific": 1.6995781467975542e-44
+  },
+  {
+    "t": -2.3000000000000003,
+    "max_displacement_m": 2.0040236743585865e-26,
+    "max_strain": 6.302416894190153e-26,
+    "nonrigid_v_rms": 2.134265229421763e-23,
+    "nonrigid_v_max": 3.7700741700937535e-23,
+    "heat_specific": 1.7408719637052182e-44
+  },
+  {
+    "t": -2.2,
+    "max_displacement_m": 1.1822867372295114e-26,
+    "max_strain": 4.572116711731777e-26,
+    "nonrigid_v_rms": 2.4268258768620455e-23,
+    "nonrigid_v_max": 5.105687745102603e-23,
+    "heat_specific": 1.773006451634226e-44
+  },
+  {
+    "t": -2.1,
+    "max_displacement_m": 1.0208746502635867e-14,
+    "max_strain": 8.48539842369853e-14,
+    "nonrigid_v_rms": 1.0039802658676361e-13,
+    "nonrigid_v_max": 7.256029665055327e-13,
+    "heat_specific": 3.0617747022813192e-24
+  },
+  {
+    "t": -2.0,
+    "max_displacement_m": 8.457129382945944e-13,
+    "max_strain": 5.079800360133492e-12,
+    "nonrigid_v_rms": 3.255525285171275e-12,
+    "nonrigid_v_max": 2.0062107264843772e-11,
+    "heat_specific": 6.587610776958334e-20
+  },
+  {
+    "t": -1.9000000000000004,
+    "max_displacement_m": 5.129157567755361e-12,
+    "max_strain": 2.1522680727044127e-11,
+    "nonrigid_v_rms": 1.3208830026220301e-11,
+    "nonrigid_v_max": 6.772580738224108e-11,
+    "heat_specific": 4.580617495867278e-18
+  },
+  {
+    "t": -1.7999999999999998,
+    "max_displacement_m": 1.4684584539812227e-11,
+    "max_strain": 4.4946237243892384e-11,
+    "nonrigid_v_rms": 2.8979446503682544e-11,
+    "nonrigid_v_max": 1.2386853031523302e-10,
+    "heat_specific": 6.149638695742696e-17
+  },
+  {
+    "t": -1.7000000000000002,
+    "max_displacement_m": 2.959320467442356e-11,
+    "max_strain": 7.392894857155582e-11,
+    "nonrigid_v_rms": 4.698973106526637e-11,
+    "nonrigid_v_max": 1.8578423449497847e-10,
+    "heat_specific": 3.6731182586513953e-16
+  },
+  {
+    "t": -1.5999999999999996,
+    "max_displacement_m": 5.08859114803534e-11,
+    "max_strain": 1.2334696874802574e-10,
+    "nonrigid_v_rms": 7.020126800546068e-11,
+    "nonrigid_v_max": 2.9289924307804413e-10,
+    "heat_specific": 1.3698457384866665e-15
+  },
+  {
+    "t": -1.5,
+    "max_displacement_m": 8.363846680219631e-11,
+    "max_strain": 2.1856547344025061e-10,
+    "nonrigid_v_rms": 1.0920625857046823e-10,
+    "nonrigid_v_max": 4.623665560161516e-10,
+    "heat_specific": 3.8938058896641054e-15
+  },
+  {
+    "t": -1.4000000000000004,
+    "max_displacement_m": 1.3319835930820187e-10,
+    "max_strain": 3.55716207456996e-10,
+    "nonrigid_v_rms": 1.598784858361386e-10,
+    "nonrigid_v_max": 6.44608898340001e-10,
+    "heat_specific": 9.571702782015928e-15
+  },
+  {
+    "t": -1.2999999999999998,
+    "max_displacement_m": 1.9936255981641411e-10,
+    "max_strain": 5.305557804887921e-10,
+    "nonrigid_v_rms": 2.138634785906143e-10,
+    "nonrigid_v_max": 7.865829539373405e-10,
+    "heat_specific": 2.138405047826346e-14
+  },
+  {
+    "t": -1.2000000000000002,
+    "max_displacement_m": 2.7664794976760825e-10,
+    "max_strain": 7.327294827271366e-10,
+    "nonrigid_v_rms": 2.6413360106737784e-10,
+    "nonrigid_v_max": 8.540791796036206e-10,
+    "heat_specific": 4.3607720573497e-14
+  },
+  {
+    "t": -1.0999999999999996,
+    "max_displacement_m": 3.564482818989425e-10,
+    "max_strain": 9.461739726792756e-10,
+    "nonrigid_v_rms": 3.037082548745371e-10,
+    "nonrigid_v_max": 9.686623769902015e-10,
+    "heat_specific": 8.087443424787346e-14
+  },
+  {
+    "t": -1.0,
+    "max_displacement_m": 4.2880508339022693e-10,
+    "max_strain": 1.1510896205113076e-09,
+    "nonrigid_v_rms": 3.2544785813710905e-10,
+    "nonrigid_v_max": 1.081387536990552e-09,
+    "heat_specific": 1.3653440822665523e-13
+  },
+  {
+    "t": -0.9000000000000004,
+    "max_displacement_m": 4.838941273051274e-10,
+    "max_strain": 1.326801878884411e-09,
+    "nonrigid_v_rms": 3.236475388507979e-10,
+    "nonrigid_v_max": 1.0615092761743636e-09,
+    "heat_specific": 2.1078155961391613e-13
+  },
+  {
+    "t": -0.7999999999999998,
+    "max_displacement_m": 5.133953342035838e-10,
+    "max_strain": 1.454827632799142e-09,
+    "nonrigid_v_rms": 2.9727143774971377e-10,
+    "nonrigid_v_max": 8.967109648045845e-10,
+    "heat_specific": 2.9929099304012293e-13
+  },
+  {
+    "t": -0.7000000000000002,
+    "max_displacement_m": 5.504215273842175e-10,
+    "max_strain": 1.5981050126221122e-09,
+    "nonrigid_v_rms": 2.5555639597254723e-10,
+    "nonrigid_v_max": 6.317299861974334e-10,
+    "heat_specific": 3.9338307865186977e-13
+  },
+  {
+    "t": -0.5999999999999996,
+    "max_displacement_m": 5.679405676490137e-10,
+    "max_strain": 1.6577045484250237e-09,
+    "nonrigid_v_rms": 2.2618969407292557e-10,
+    "nonrigid_v_max": 5.815082153359163e-10,
+    "heat_specific": 4.82527859998767e-13
+  },
+  {
+    "t": -0.5,
+    "max_displacement_m": 5.382728881299551e-10,
+    "max_strain": 1.620827195324975e-09,
+    "nonrigid_v_rms": 2.4446241389384534e-10,
+    "nonrigid_v_max": 8.218241968822841e-10,
+    "heat_specific": 5.589413856676253e-13
+  },
+  {
+    "t": -0.40000000000000036,
+    "max_displacement_m": 4.6403889715812887e-10,
+    "max_strain": 1.5190416276464989e-09,
+    "nonrigid_v_rms": 2.9972334623386426e-10,
+    "nonrigid_v_max": 1.0562172768629365e-09,
+    "heat_specific": 6.222179341127064e-13
+  },
+  {
+    "t": -0.2999999999999998,
+    "max_displacement_m": 4.3823730072624844e-10,
+    "max_strain": 1.3993656881907018e-09,
+    "nonrigid_v_rms": 3.499021547601894e-10,
+    "nonrigid_v_max": 1.21554347682291e-09,
+    "heat_specific": 6.804162092628716e-13
+  },
+  {
+    "t": -0.20000000000000018,
+    "max_displacement_m": 3.9709993811468514e-10,
+    "max_strain": 1.2776142463307025e-09,
+    "nonrigid_v_rms": 3.8710294735039843e-10,
+    "nonrigid_v_max": 1.2027683080141866e-09,
+    "heat_specific": 7.455766043316355e-13
+  },
+  {
+    "t": -0.09999999999999964,
+    "max_displacement_m": 3.4114073440253183e-10,
+    "max_strain": 1.1399114225052265e-09,
+    "nonrigid_v_rms": 4.170731614156015e-10,
+    "nonrigid_v_max": 1.162745416997949e-09,
+    "heat_specific": 8.280660512730693e-13
+  },
+  {
+    "t": 0.0,
+    "max_displacement_m": 2.7198500205100463e-10,
+    "max_strain": 9.744433695988996e-10,
+    "nonrigid_v_rms": 4.3730805960556307e-10,
+    "nonrigid_v_max": 1.0962362362855605e-09,
+    "heat_specific": 9.349682570665123e-13
+  },
+  {
+    "t": 0.09999999999999964,
+    "max_displacement_m": 1.9507042518594383e-10,
+    "max_strain": 7.835325025974156e-10,
+    "nonrigid_v_rms": 4.4643187591062536e-10,
+    "nonrigid_v_max": 1.0172105439737233e-09,
+    "heat_specific": 1.0698443310759967e-12
+  },
+  {
+    "t": 0.20000000000000018,
+    "max_displacement_m": 2.4909935496014403e-10,
+    "max_strain": 8.769505014159678e-10,
+    "nonrigid_v_rms": 4.439775265767514e-10,
+    "nonrigid_v_max": 1.1411203551614376e-09,
+    "heat_specific": 1.2326682733904098e-12
+  },
+  {
+    "t": 0.2999999999999998,
+    "max_displacement_m": 3.139598371098029e-10,
+    "max_strain": 1.0284807445416103e-09,
+    "nonrigid_v_rms": 4.303449441932465e-10,
+    "nonrigid_v_max": 1.2524796488670658e-09,
+    "heat_specific": 1.4200944283229412e-12
+  },
+  {
+    "t": 0.40000000000000036,
+    "max_displacement_m": 3.692739319319519e-10,
+    "max_strain": 1.1680105708813504e-09,
+    "nonrigid_v_rms": 4.0245497146187e-10,
+    "nonrigid_v_max": 1.3269872572788078e-09,
+    "heat_specific": 1.6260753519496017e-12
+  },
+  {
+    "t": 0.5,
+    "max_displacement_m": 4.0948064242837855e-10,
+    "max_strain": 1.2985753526442144e-09,
+    "nonrigid_v_rms": 3.348876419665422e-10,
+    "nonrigid_v_max": 1.1890131655621114e-09,
+    "heat_specific": 1.8402281103809368e-12
+  },
+  {
+    "t": 0.5999999999999996,
+    "max_displacement_m": 4.293575125201192e-10,
+    "max_strain": 1.412180516862378e-09,
+    "nonrigid_v_rms": 2.585048200111878e-10,
+    "nonrigid_v_max": 8.950504395477636e-10,
+    "heat_specific": 2.044138411903331e-12
+  },
+  {
+    "t": 0.7000000000000002,
+    "max_displacement_m": 4.822607559294989e-10,
+    "max_strain": 1.4826245085586618e-09,
+    "nonrigid_v_rms": 2.1114934233185818e-10,
+    "nonrigid_v_max": 5.585863867343651e-10,
+    "heat_specific": 2.2183369862497834e-12
+  },
+  {
+    "t": 0.7999999999999998,
+    "max_displacement_m": 5.029181374677333e-10,
+    "max_strain": 1.4823784540992804e-09,
+    "nonrigid_v_rms": 2.1273320565062166e-10,
+    "nonrigid_v_max": 4.351585589529689e-10,
+    "heat_specific": 2.3511814548585056e-12
+  },
+  {
+    "t": 0.8999999999999995,
+    "max_displacement_m": 4.872786617680595e-10,
+    "max_strain": 1.4032624480707335e-09,
+    "nonrigid_v_rms": 2.39764202543361e-10,
+    "nonrigid_v_max": 5.469747197390799e-10,
+    "heat_specific": 2.442433498308882e-12
+  },
+  {
+    "t": 1.0,
+    "max_displacement_m": 4.4241423641288717e-10,
+    "max_strain": 1.2538174735786383e-09,
+    "nonrigid_v_rms": 2.6156249620732245e-10,
+    "nonrigid_v_max": 6.499751383314864e-10,
+    "heat_specific": 2.5010965894669834e-12
+  },
+  {
+    "t": 1.0999999999999996,
+    "max_displacement_m": 3.782370016794935e-10,
+    "max_strain": 1.057565396963553e-09,
+    "nonrigid_v_rms": 2.651308818950765e-10,
+    "nonrigid_v_max": 7.614755285610377e-10,
+    "heat_specific": 2.5400580781566473e-12
+  },
+  {
+    "t": 1.2000000000000002,
+    "max_displacement_m": 3.0552729773804235e-10,
+    "max_strain": 8.418219264497334e-10,
+    "nonrigid_v_rms": 2.494403482763225e-10,
+    "nonrigid_v_max": 7.735211911738406e-10,
+    "heat_specific": 2.570799616640366e-12
+  },
+  {
+    "t": 1.2999999999999998,
+    "max_displacement_m": 2.3413820817514953e-10,
+    "max_strain": 6.346070758055544e-10,
+    "nonrigid_v_rms": 2.1893845276554292e-10,
+    "nonrigid_v_max": 6.971872269419644e-10,
+    "heat_specific": 2.6003605371578852e-12
+  },
+  {
+    "t": 1.3999999999999995,
+    "max_displacement_m": 1.716332597208684e-10,
+    "max_strain": 4.581456455559881e-10,
+    "nonrigid_v_rms": 1.7958498808585799e-10,
+    "nonrigid_v_max": 5.607470922679457e-10,
+    "heat_specific": 2.631006643046298e-12
+  },
+  {
+    "t": 1.5,
+    "max_displacement_m": 1.2269258697439893e-10,
+    "max_strain": 3.263817719267717e-10,
+    "nonrigid_v_rms": 1.3638829739554187e-10,
+    "nonrigid_v_max": 4.0459108993396285e-10,
+    "heat_specific": 2.661713067112661e-12
+  },
+  {
+    "t": 1.5999999999999996,
+    "max_displacement_m": 8.916062718112753e-11,
+    "max_strain": 2.4187249808129934e-10,
+    "nonrigid_v_rms": 9.29964278446911e-11,
+    "nonrigid_v_max": 2.6034559293317096e-10,
+    "heat_specific": 2.690138351681891e-12
+  },
+  {
+    "t": 1.7000000000000002,
+    "max_displacement_m": 6.949391630742962e-11,
+    "max_strain": 1.9360023660903084e-10,
+    "nonrigid_v_rms": 5.459303867164815e-11,
+    "nonrigid_v_max": 1.4922223215903573e-10,
+    "heat_specific": 2.714172353302659e-12
+  },
+  {
+    "t": 1.7999999999999998,
+    "max_displacement_m": 5.81276086471564e-11,
+    "max_strain": 1.6363750483630754e-10,
+    "nonrigid_v_rms": 3.2934302441924284e-11,
+    "nonrigid_v_max": 9.232754869460914e-11,
+    "heat_specific": 2.7328311287544557e-12
+  },
+  {
+    "t": 1.8999999999999995,
+    "max_displacement_m": 4.949106311998103e-11,
+    "max_strain": 1.3937899852377742e-10,
+    "nonrigid_v_rms": 2.710095548215868e-11,
+    "nonrigid_v_max": 7.70683148332405e-11,
+    "heat_specific": 2.7465318328774343e-12
+  },
+  {
+    "t": 2.0,
+    "max_displacement_m": 4.2143374555124624e-11,
+    "max_strain": 1.186861015576731e-10,
+    "nonrigid_v_rms": 2.3047140334244306e-11,
+    "nonrigid_v_max": 6.570789333261448e-11,
+    "heat_specific": 2.756467793269277e-12
+  },
+  {
+    "t": 2.0999999999999996,
+    "max_displacement_m": 3.588655856339692e-11,
+    "max_strain": 1.0106537523688092e-10,
+    "nonrigid_v_rms": 1.9601960758245066e-11,
+    "nonrigid_v_max": 5.606253089494756e-11,
+    "heat_specific": 2.7636724815480977e-12
+  },
+  {
+    "t": 2.1999999999999993,
+    "max_displacement_m": 3.055866026033131e-11,
+    "max_strain": 8.606065739248712e-11,
+    "nonrigid_v_rms": 1.667901691620172e-11,
+    "nonrigid_v_max": 4.790888129976964e-11,
+    "heat_specific": 2.7688966904968816e-12
+  },
+  {
+    "t": 2.3000000000000007,
+    "max_displacement_m": 2.6021764546632554e-11,
+    "max_strain": 7.328366513990574e-11,
+    "nonrigid_v_rms": 1.4186648454553924e-11,
+    "nonrigid_v_max": 3.9966887251130714e-11,
+    "heat_specific": 2.7726848292874744e-12
+  },
+  {
+    "t": 2.4000000000000004,
+    "max_displacement_m": 2.21584300582067e-11,
+    "max_strain": 6.240359914612893e-11,
+    "nonrigid_v_rms": 1.2070840025919446e-11,
+    "nonrigid_v_max": 3.4164450208327335e-11,
+    "heat_specific": 2.7754316557709392e-12
+  },
+  {
+    "t": 2.5,
+    "max_displacement_m": 1.8868671257383723e-11,
+    "max_strain": 5.313882869382697e-11,
+    "nonrigid_v_rms": 1.0272186101824528e-11,
+    "nonrigid_v_max": 2.9129793506177844e-11,
+    "heat_specific": 2.777423413768066e-12
+  },
+  {
+    "t": 2.5999999999999996,
+    "max_displacement_m": 1.6067332861361858e-11,
+    "max_strain": 4.524956925820826e-11,
+    "nonrigid_v_rms": 8.753110215472132e-12,
+    "nonrigid_v_max": 2.5139444945053897e-11,
+    "heat_specific": 2.7788676622281057e-12
+  },
+  {
+    "t": 2.6999999999999993,
+    "max_displacement_m": 1.3681888418721224e-11,
+    "max_strain": 3.853154878393104e-11,
+    "nonrigid_v_rms": 7.456337656089666e-12,
+    "nonrigid_v_max": 2.0843070957999718e-11,
+    "heat_specific": 2.7799149047233055e-12
+  },
+  {
+    "t": 2.8000000000000007,
+    "max_displacement_m": 1.1650589070640033e-11,
+    "max_strain": 3.281095361067104e-11,
+    "nonrigid_v_rms": 6.353331528756377e-12,
+    "nonrigid_v_max": 1.795720924084775e-11,
+    "heat_specific": 2.7806742732627613e-12
+  },
+  {
+    "t": 2.9000000000000004,
+    "max_displacement_m": 9.920886029523528e-12,
+    "max_strain": 2.7939678868046457e-11,
+    "nonrigid_v_rms": 5.417192591077858e-12,
+    "nonrigid_v_max": 1.523421116045632e-11,
+    "heat_specific": 2.781224900821625e-12
+  },
+  {
+    "t": 3.0,
+    "max_displacement_m": 8.447966977737241e-12,
+    "max_strain": 2.3791594989810003e-11,
+    "nonrigid_v_rms": 4.6329137413639885e-12,
+    "nonrigid_v_max": 1.2948451438153469e-11,
+    "heat_specific": 2.781624167702959e-12
+  },
+  {
+    "t": 3.0999999999999996,
+    "max_displacement_m": 7.193731611665834e-12,
+    "max_strain": 2.0259334660647855e-11,
+    "nonrigid_v_rms": 3.959890841031429e-12,
+    "nonrigid_v_max": 1.121006832088279e-11,
+    "heat_specific": 2.7819136810773488e-12
+  },
+  {
+    "t": 3.1999999999999993,
+    "max_displacement_m": 6.125710183871557e-12,
+    "max_strain": 1.725153486605404e-11,
+    "nonrigid_v_rms": 3.38473616438889e-12,
+    "nonrigid_v_max": 9.923250273169077e-12,
+    "heat_specific": 2.7821236108207595e-12
+  },
+  {
+    "t": 3.3000000000000007,
+    "max_displacement_m": 5.2162460289723655e-12,
+    "max_strain": 1.469027635041924e-11,
+    "nonrigid_v_rms": 2.9004672707639864e-12,
+    "nonrigid_v_max": 8.316216688302826e-12,
+    "heat_specific": 2.7822758334848933e-12
+  },
+  {
+    "t": 3.4000000000000004,
+    "max_displacement_m": 4.441804726834453e-12,
+    "max_strain": 1.2509263336546121e-11,
+    "nonrigid_v_rms": 2.4986941918843005e-12,
+    "nonrigid_v_max": 6.9892016137606175e-12,
+    "heat_specific": 2.782386212029152e-12
+  },
+  {
+    "t": 3.5,
+    "max_displacement_m": 3.782347331920441e-12,
+    "max_strain": 1.0652067258768069e-11,
+    "nonrigid_v_rms": 2.14764902680587e-12,
+    "nonrigid_v_max": 6.069599938941553e-12,
+    "heat_specific": 2.7824662488824865e-12
+  },
+  {
+    "t": 3.5999999999999996,
+    "max_displacement_m": 3.2207961219997403e-12,
+    "max_strain": 9.070583261595776e-12,
+    "nonrigid_v_rms": 1.848385499658105e-12,
+    "nonrigid_v_max": 5.535175836335911e-12,
+    "heat_specific": 2.7825242845988766e-12
+  },
+  {
+    "t": 3.6999999999999993,
+    "max_displacement_m": 2.742611598687374e-12,
+    "max_strain": 7.723924008171892e-12,
+    "nonrigid_v_rms": 1.5998443118353154e-12,
+    "nonrigid_v_max": 4.8068008234439914e-12,
+    "heat_specific": 2.782566367017588e-12
+  },
+  {
+    "t": 3.8000000000000007,
+    "max_displacement_m": 2.3354242047482338e-12,
+    "max_strain": 6.5771837514708356e-12,
+    "nonrigid_v_rms": 1.3937408679685294e-12,
+    "nonrigid_v_max": 3.9538750348574904e-12,
+    "heat_specific": 2.78259688150204e-12
+  },
+  {
+    "t": 3.9000000000000004,
+    "max_displacement_m": 1.988685870023162e-12,
+    "max_strain": 5.600691309441713e-12,
+    "nonrigid_v_rms": 1.2095051889093003e-12,
+    "nonrigid_v_max": 3.4437414353445843e-12,
+    "heat_specific": 2.7826190079337186e-12
+  },
+  {
+    "t": 4.0,
+    "max_displacement_m": 1.6934354591336783e-12,
+    "max_strain": 4.769173751037394e-12,
+    "nonrigid_v_rms": 1.0553878975219686e-12,
+    "nonrigid_v_max": 3.0580315783903227e-12,
+    "heat_specific": 2.782635052084135e-12
+  },
+  {
+    "t": 4.1,
+    "max_displacement_m": 1.442016063195029e-12,
+    "max_strain": 4.061124936601455e-12,
+    "nonrigid_v_rms": 9.271677658416807e-13,
+    "nonrigid_v_max": 3.0214470901476203e-12,
+    "heat_specific": 2.78264668589686e-12
+  },
+  {
+    "t": 4.199999999999999,
+    "max_displacement_m": 1.2279175109513457e-12,
+    "max_strain": 3.4581863341379815e-12,
+    "nonrigid_v_rms": 8.203809007883568e-13,
+    "nonrigid_v_max": 2.395478423113323e-12,
+    "heat_specific": 2.7826551217189596e-12
+  },
+  {
+    "t": 4.300000000000001,
+    "max_displacement_m": 1.0456125763768558e-12,
+    "max_strain": 2.944771237615634e-12,
+    "nonrigid_v_rms": 7.228006071989969e-13,
+    "nonrigid_v_max": 2.1064519829272754e-12,
+    "heat_specific": 2.7826612386383444e-12
+  },
+  {
+    "t": 4.4,
+    "max_displacement_m": 8.903739392303965e-13,
+    "max_strain": 2.507575592207634e-12,
+    "nonrigid_v_rms": 6.429352637806705e-13,
+    "nonrigid_v_max": 1.8656963118967772e-12,
+    "heat_specific": 2.782665674092564e-12
+  },
+  {
+    "t": 4.5,
+    "max_displacement_m": 7.581825468802489e-13,
+    "max_strain": 2.1352800557741534e-12,
+    "nonrigid_v_rms": 5.743343842232169e-13,
+    "nonrigid_v_max": 1.8638740744765717e-12,
+    "heat_specific": 2.782668890295506e-12
+  },
+  {
+    "t": 4.6,
+    "max_displacement_m": 6.456153450702635e-13,
+    "max_strain": 1.8182846720320451e-12,
+    "nonrigid_v_rms": 5.181619256401193e-13,
+    "nonrigid_v_max": 1.6076874210969528e-12,
+    "heat_specific": 2.7826712224042085e-12
+  },
+  {
+    "t": 4.699999999999999,
+    "max_displacement_m": 5.497620589633237e-13,
+    "max_strain": 1.548337726380971e-12,
+    "nonrigid_v_rms": 4.65150518121451e-13,
+    "nonrigid_v_max": 1.345951946302981e-12,
+    "heat_specific": 2.7826729134451976e-12
+  },
+  {
+    "t": 4.800000000000001,
+    "max_displacement_m": 4.681374654180375e-13,
+    "max_strain": 1.3184623151020836e-12,
+    "nonrigid_v_rms": 4.2329814358955676e-13,
+    "nonrigid_v_max": 1.2347418564986432e-12,
+    "heat_specific": 2.782674139640022e-12
+  },
+  {
+    "t": 4.9,
+    "max_displacement_m": 3.986400591587127e-13,
+    "max_strain": 1.1227236172687079e-12,
+    "nonrigid_v_rms": 3.8458129159946107e-13,
+    "nonrigid_v_max": 1.1264489731366005e-12,
+    "heat_specific": 2.7826750287691207e-12
+  },
+  {
+    "t": 5.0,
+    "max_displacement_m": 3.394534837579246e-13,
+    "max_strain": 9.560502401596279e-13,
+    "nonrigid_v_rms": 3.544930234617568e-13,
+    "nonrigid_v_max": 1.2108712847661968e-12,
+    "heat_specific": 2.782675673487675e-12
+  },
+  {
+    "t": 5.1,
+    "max_displacement_m": 2.890524916193733e-13,
+    "max_strain": 8.141178945758316e-13,
+    "nonrigid_v_rms": 3.241232737292489e-13,
+    "nonrigid_v_max": 9.15608200581788e-13,
+    "heat_specific": 2.782676140981107e-12
+  },
+  {
+    "t": 5.199999999999999,
+    "max_displacement_m": 2.461405363645937e-13,
+    "max_strain": 6.932608494758666e-13,
+    "nonrigid_v_rms": 3.003564297842218e-13,
+    "nonrigid_v_max": 8.636720274029815e-13,
+    "heat_specific": 2.7826764799664045e-12
+  },
+  {
+    "t": 5.300000000000001,
+    "max_displacement_m": 2.0959938076338155e-13,
+    "max_strain": 5.903463569729713e-13,
+    "nonrigid_v_rms": 2.763071831375759e-13,
+    "nonrigid_v_max": 7.904575664047705e-13,
+    "heat_specific": 2.782676725768854e-12
+  },
+  {
+    "t": 5.4,
+    "max_displacement_m": 1.7848132777484188e-13,
+    "max_strain": 5.027068112316078e-13,
+    "nonrigid_v_rms": 2.5903209408399705e-13,
+    "nonrigid_v_max": 8.297421362127926e-13,
+    "heat_specific": 2.7826769040032644e-12
+  },
+  {
+    "t": 5.5,
+    "max_displacement_m": 1.5198252144288496e-13,
+    "max_strain": 4.280931426492327e-13,
+    "nonrigid_v_rms": 2.3973190635741036e-13,
+    "nonrigid_v_max": 7.363734090578791e-13,
+    "heat_specific": 2.7826770332432497e-12
+  },
+  {
+    "t": 5.6,
+    "max_displacement_m": 1.2942035389398665e-13,
+    "max_strain": 3.6454580144646585e-13,
+    "nonrigid_v_rms": 2.2505525616938194e-13,
+    "nonrigid_v_max": 6.454812462118875e-13,
+    "heat_specific": 2.7826771269567692e-12
+  },
+  {
+    "t": 5.699999999999999,
+    "max_displacement_m": 1.1020847219627416e-13,
+    "max_strain": 3.104390270763249e-13,
+    "nonrigid_v_rms": 2.093801628030004e-13,
+    "nonrigid_v_max": 6.012026591975513e-13,
+    "heat_specific": 2.7826771949096085e-12
+  },
+  {
+    "t": 5.800000000000001,
+    "max_displacement_m": 9.384959284597326e-14,
+    "max_strain": 2.6436349347807053e-13,
+    "nonrigid_v_rms": 1.986074711985129e-13,
+    "nonrigid_v_max": 5.46995693281146e-13,
+    "heat_specific": 2.7826772441830535e-12
+  },
+  {
+    "t": 5.9,
+    "max_displacement_m": 7.991589722286442e-14,
+    "max_strain": 2.2513024476010252e-13,
+    "nonrigid_v_rms": 1.8507860441433396e-13,
+    "nonrigid_v_max": 6.281221490479575e-13,
+    "heat_specific": 2.782677279911843e-12
+  },
+  {
+    "t": 6.0,
+    "max_displacement_m": 6.805374455317135e-14,
+    "max_strain": 1.9172400119469695e-13,
+    "nonrigid_v_rms": 1.7508502807877048e-13,
+    "nonrigid_v_max": 5.275180244342587e-13,
+    "heat_specific": 2.7826773058192322e-12
+  },
+  {
+    "t": 6.1,
+    "max_displacement_m": 5.795509690930873e-14,
+    "max_strain": 1.6327748149798515e-13,
+    "nonrigid_v_rms": 1.6346119948514245e-13,
+    "nonrigid_v_max": 4.678453124122144e-13,
+    "heat_specific": 2.7826773246050024e-12
+  },
+  {
+    "t": 6.199999999999999,
+    "max_displacement_m": 4.935190963267671e-14,
+    "max_strain": 1.3904871978394675e-13,
+    "nonrigid_v_rms": 1.555143737485869e-13,
+    "nonrigid_v_max": 4.3932029005349494e-13,
+    "heat_specific": 2.782677338226798e-12
+  },
+  {
+    "t": 6.300000000000001,
+    "max_displacement_m": 4.202827012858575e-14,
+    "max_strain": 1.1842186300826374e-13,
+    "nonrigid_v_rms": 1.448252726139707e-13,
+    "nonrigid_v_max": 4.5054761463101655e-13,
+    "heat_specific": 2.7826773481041304e-12
+  },
+  {
+    "t": 6.4,
+    "max_displacement_m": 3.5791592874679274e-14,
+    "max_strain": 1.0086380929375297e-13,
+    "nonrigid_v_rms": 1.3746375657100282e-13,
+    "nonrigid_v_max": 3.8681402965636617e-13,
+    "heat_specific": 2.782677355266309e-12
+  },
+  {
+    "t": 6.5,
+    "max_displacement_m": 3.0481148207707564e-14,
+    "max_strain": 8.590087894666078e-14,
+    "nonrigid_v_rms": 1.2825959944591036e-13,
+    "nonrigid_v_max": 3.9122597587909174e-13,
+    "heat_specific": 2.7826773604596937e-12
+  },
+  {
+    "t": 6.6,
+    "max_displacement_m": 2.5959234266650097e-14,
+    "max_strain": 7.316545806222921e-14,
+    "nonrigid_v_rms": 1.2222551141219783e-13,
+    "nonrigid_v_max": 3.6327224822755865e-13,
+    "heat_specific": 2.78267736422548e-12
+  },
+  {
+    "t": 6.699999999999999,
+    "max_displacement_m": 2.210966476939924e-14,
+    "max_strain": 6.232126563601335e-14,
+    "nonrigid_v_rms": 1.1355729667143976e-13,
+    "nonrigid_v_max": 3.2026833141834726e-13,
+    "heat_specific": 2.7826773669561004e-12
+  },
+  {
+    "t": 6.800000000000001,
+    "max_displacement_m": 1.8829147746878488e-14,
+    "max_strain": 5.30867621750744e-14,
+    "nonrigid_v_rms": 1.0799823821274053e-13,
+    "nonrigid_v_max": 3.311276951442926e-13,
+    "heat_specific": 2.7826773689361083e-12
+  },
+  {
+    "t": 6.9,
+    "max_displacement_m": 1.6038172646704265e-14,
+    "max_strain": 4.5224834679590615e-14,
+    "nonrigid_v_rms": 1.0018709707412333e-13,
+    "nonrigid_v_max": 3.3235798385012377e-13,
+    "heat_specific": 2.7826773703718353e-12
+  },
+  {
+    "t": 7.0,
+    "max_displacement_m": 1.366164818383132e-14,
+    "max_strain": 3.852795656026732e-14,
+    "nonrigid_v_rms": 9.518754727578737e-14,
+    "nonrigid_v_max": 3.1899827563784225e-13,
+    "heat_specific": 2.7826773714128995e-12
+  },
+  {
+    "t": 7.1,
+    "max_displacement_m": 1.163642565124049e-14,
+    "max_strain": 3.282480205111094e-14,
+    "nonrigid_v_rms": 8.767866242501237e-14,
+    "nonrigid_v_max": 2.785546243593057e-13,
+    "heat_specific": 2.7826773721677874e-12
+  },
+  {
+    "t": 7.199999999999999,
+    "max_displacement_m": 9.913294505157815e-15,
+    "max_strain": 2.7970748338923092e-14,
+    "nonrigid_v_rms": 8.315438153217326e-14,
+    "nonrigid_v_max": 2.2837656040094803e-13,
+    "heat_specific": 2.782677372715165e-12
+  },
+  {
+    "t": 7.299999999999999,
+    "max_displacement_m": 8.445326717940287e-15,
+    "max_strain": 2.383952429107777e-14,
+    "nonrigid_v_rms": 7.63093251916413e-14,
+    "nonrigid_v_max": 2.26380082529226e-13,
+    "heat_specific": 2.7826773731120775e-12
+  },
+  {
+    "t": 7.4,
+    "max_displacement_m": 7.195768327638938e-15,
+    "max_strain": 2.0316123792086346e-14,
+    "nonrigid_v_rms": 7.230820177106892e-14,
+    "nonrigid_v_max": 2.676449448095685e-13,
+    "heat_specific": 2.7826773733998826e-12
+  },
+  {
+    "t": 7.5,
+    "max_displacement_m": 6.131702732877158e-15,
+    "max_strain": 1.7319706065975446e-14,
+    "nonrigid_v_rms": 6.605902192353707e-14,
+    "nonrigid_v_max": 2.2202946936523687e-13,
+    "heat_specific": 2.782677373608574e-12
+  },
+  {
+    "t": 7.6,
+    "max_displacement_m": 5.225599757049818e-15,
+    "max_strain": 1.4765686281722162e-14,
+    "nonrigid_v_rms": 6.254523117111022e-14,
+    "nonrigid_v_max": 1.8769306726526657e-13,
+    "heat_specific": 2.782677373759899e-12
+  },
+  {
+    "t": 7.699999999999999,
+    "max_displacement_m": 4.453642293076455e-15,
+    "max_strain": 1.259322265173731e-14,
+    "nonrigid_v_rms": 5.6821368691538944e-14,
+    "nonrigid_v_max": 1.6395281059501951e-13,
+    "heat_specific": 2.7826773738696267e-12
+  },
+  {
+    "t": 7.799999999999999,
+    "max_displacement_m": 3.797013365105087e-15,
+    "max_strain": 1.0743285219944693e-14,
+    "nonrigid_v_rms": 5.3669063629792283e-14,
+    "nonrigid_v_max": 2.0603930697586558e-13,
+    "heat_specific": 2.7826773739491915e-12
+  },
+  {
+    "t": 7.9,
+    "max_displacement_m": 3.237301348115033e-15,
+    "max_strain": 9.164293805218513e-15,
+    "nonrigid_v_rms": 4.839089320541976e-14,
+    "nonrigid_v_max": 1.767278598058448e-13,
+    "heat_specific": 2.7826773740068846e-12
+  },
+  {
+    "t": 8.0,
+    "max_displacement_m": 2.760729132576662e-15,
+    "max_strain": 7.821616683699654e-15,
+    "nonrigid_v_rms": 4.547396651919737e-14,
+    "nonrigid_v_max": 1.6375284879507127e-13,
+    "heat_specific": 2.7826773740487194e-12
+  },
+  {
+    "t": 8.1,
+    "max_displacement_m": 2.356000846206611e-15,
+    "max_strain": 6.6802675898615474e-15,
+    "nonrigid_v_rms": 4.060486772608111e-14,
+    "nonrigid_v_max": 1.2143618310374546e-13,
+    "heat_specific": 2.782677374079054e-12
+  },
+  {
+    "t": 8.2,
+    "max_displacement_m": 2.0093139189248177e-15,
+    "max_strain": 5.706420357316083e-15,
+    "nonrigid_v_rms": 3.817203666748188e-14,
+    "nonrigid_v_max": 1.3573094960005622e-13,
+    "heat_specific": 2.78267737410105e-12
+  },
+  {
+    "t": 8.299999999999999,
+    "max_displacement_m": 1.7154151974752357e-15,
+    "max_strain": 4.8748393551831746e-15,
+    "nonrigid_v_rms": 3.380618131109503e-14,
+    "nonrigid_v_max": 1.428098061614547e-13,
+    "heat_specific": 2.782677374117e-12
+  },
+  {
+    "t": 8.4,
+    "max_displacement_m": 1.4655858635715502e-15,
+    "max_strain": 4.170595908977584e-15,
+    "nonrigid_v_rms": 3.1867573609177604e-14,
+    "nonrigid_v_max": 1.2230248619652677e-13,
+    "heat_specific": 2.7826773741285657e-12
+  },
+  {
+    "t": 8.5,
+    "max_displacement_m": 1.2521486946305436e-15,
+    "max_strain": 3.568338086893103e-15,
+    "nonrigid_v_rms": 2.8031279842106402e-14,
+    "nonrigid_v_max": 9.40387247304678e-14,
+    "heat_specific": 2.782677374136951e-12
+  },
+  {
+    "t": 8.6,
+    "max_displacement_m": 1.0697526979131028e-15,
+    "max_strain": 3.0566487622579123e-15,
+    "nonrigid_v_rms": 2.6648619955626364e-14,
+    "nonrigid_v_max": 8.110186485546141e-14,
+    "heat_specific": 2.782677374143032e-12
+  },
+  {
+    "t": 8.7,
+    "max_displacement_m": 9.155196741187733e-16,
+    "max_strain": 2.620743418813822e-15,
+    "nonrigid_v_rms": 2.311050927528787e-14,
+    "nonrigid_v_max": 1.0569998874677078e-13,
+    "heat_specific": 2.7826773741474415e-12
+  },
+  {
+    "t": 8.799999999999999,
+    "max_displacement_m": 7.840205721341187e-16,
+    "max_strain": 2.2475611075522194e-15,
+    "nonrigid_v_rms": 2.2104907389665044e-14,
+    "nonrigid_v_max": 8.534971017240026e-14,
+    "heat_specific": 2.7826773741506395e-12
+  },
+  {
+    "t": 8.9,
+    "max_displacement_m": 6.718806474925021e-16,
+    "max_strain": 1.931750207985765e-15,
+    "nonrigid_v_rms": 1.8886870811575414e-14,
+    "nonrigid_v_max": 6.728091600978447e-14,
+    "heat_specific": 2.7826773741529583e-12
+  },
+  {
+    "t": 9.0,
+    "max_displacement_m": 5.762621293467623e-16,
+    "max_strain": 1.6624795513308042e-15,
+    "nonrigid_v_rms": 1.8309194192185774e-14,
+    "nonrigid_v_max": 5.128733362649846e-14,
+    "heat_specific": 2.7826773741546385e-12
+  },
+  {
+    "t": 9.1,
+    "max_displacement_m": 4.944126012854895e-16,
+    "max_strain": 1.4327933671286705e-15,
+    "nonrigid_v_rms": 1.5488756282497734e-14,
+    "nonrigid_v_max": 5.852840207134607e-14,
+    "heat_specific": 2.7826773741558566e-12
+  },
+  {
+    "t": 9.2,
+    "max_displacement_m": 4.258799031652989e-16,
+    "max_strain": 1.2359199822097175e-15,
+    "nonrigid_v_rms": 1.5522456621704917e-14,
+    "nonrigid_v_max": 6.436725610994684e-14,
+    "heat_specific": 2.7826773741567416e-12
+  },
+  {
+    "t": 9.299999999999999,
+    "max_displacement_m": 3.6699948420334213e-16,
+    "max_strain": 1.0694306261011865e-15,
+    "nonrigid_v_rms": 1.3287970844539207e-14,
+    "nonrigid_v_max": 3.975011394336466e-14,
+    "heat_specific": 2.782677374157383e-12
+  },
+  {
+    "t": 9.4,
+    "max_displacement_m": 3.1647779239024945e-16,
+    "max_strain": 9.264896337243763e-16,
+    "nonrigid_v_rms": 1.3801696520560062e-14,
+    "nonrigid_v_max": 3.6948382928341905e-14,
+    "heat_specific": 2.782677374157847e-12
+  },
+  {
+    "t": 9.5,
+    "max_displacement_m": 2.7370172167116285e-16,
+    "max_strain": 8.065886061263295e-16,
+    "nonrigid_v_rms": 1.2096618460188945e-14,
+    "nonrigid_v_max": 3.26052320755827e-14,
+    "heat_specific": 2.7826773741581843e-12
+  },
+  {
+    "t": 9.6,
+    "max_displacement_m": 2.3761108562348537e-16,
+    "max_strain": 7.028868192831393e-16,
+    "nonrigid_v_rms": 1.2807392699546363e-14,
+    "nonrigid_v_max": 5.5815919558710924e-14,
+    "heat_specific": 2.7826773741584283e-12
+  },
+  {
+    "t": 9.7,
+    "max_displacement_m": 2.0689146335719574e-16,
+    "max_strain": 6.137848713938045e-16,
+    "nonrigid_v_rms": 1.1420534733103216e-14,
+    "nonrigid_v_max": 3.3695912370301566e-14,
+    "heat_specific": 2.782677374158605e-12
+  },
+  {
+    "t": 9.799999999999999,
+    "max_displacement_m": 1.8069411671920225e-16,
+    "max_strain": 5.397196189059597e-16,
+    "nonrigid_v_rms": 1.219273129311009e-14,
+    "nonrigid_v_max": 3.744669635405447e-14,
+    "heat_specific": 2.782677374158733e-12
+  },
+  {
+    "t": 9.9,
+    "max_displacement_m": 1.583409566704567e-16,
+    "max_strain": 4.756772753621094e-16,
+    "nonrigid_v_rms": 1.1148814734050271e-14,
+    "nonrigid_v_max": 3.542538518169789e-14,
+    "heat_specific": 2.7826773741588265e-12
+  },
+  {
+    "t": 10.0,
+    "max_displacement_m": 1.3921393996498188e-16,
+    "max_strain": 4.2074839672288087e-16,
+    "nonrigid_v_rms": 1.1937824975410192e-14,
+    "nonrigid_v_max": 5.128781801898257e-14,
+    "heat_specific": 2.7826773741588935e-12
+  },
+  {
+    "t": 10.100000000000001,
+    "max_displacement_m": 1.239458098956085e-16,
+    "max_strain": 3.7412779695587035e-16,
+    "nonrigid_v_rms": 1.1247189201164326e-14,
+    "nonrigid_v_max": 4.807093688059518e-14,
+    "heat_specific": 2.7826773741589424e-12
+  },
+  {
+    "t": 10.2,
+    "max_displacement_m": 1.102835958990312e-16,
+    "max_strain": 3.345554969294531e-16,
+    "nonrigid_v_rms": 1.2026724070816848e-14,
+    "nonrigid_v_max": 3.629531437826437e-14,
+    "heat_specific": 2.7826773741589776e-12
+  },
+  {
+    "t": 10.3,
+    "max_displacement_m": 9.874739272177618e-17,
+    "max_strain": 3.003649189142871e-16,
+    "nonrigid_v_rms": 1.1539700512653399e-14,
+    "nonrigid_v_max": 3.9256111335873126e-14,
+    "heat_specific": 2.7826773741590034e-12
+  },
+  {
+    "t": 10.399999999999999,
+    "max_displacement_m": 8.932360792563255e-17,
+    "max_strain": 2.7228385639489004e-16,
+    "nonrigid_v_rms": 1.2158932551564273e-14,
+    "nonrigid_v_max": 4.3642150540484195e-14,
+    "heat_specific": 2.782677374159022e-12
+  },
+  {
+    "t": 10.5,
+    "max_displacement_m": 8.159542264380951e-17,
+    "max_strain": 2.472129597174167e-16,
+    "nonrigid_v_rms": 1.1742824503583167e-14,
+    "nonrigid_v_max": 5.430727012502906e-14,
+    "heat_specific": 2.782677374159036e-12
+  },
+  {
+    "t": 10.600000000000001,
+    "max_displacement_m": 7.495674810989352e-17,
+    "max_strain": 2.2561685968006856e-16,
+    "nonrigid_v_rms": 1.2169592011334981e-14,
+    "nonrigid_v_max": 3.8489599082365445e-14,
+    "heat_specific": 2.7826773741590466e-12
+  },
+  {
+    "t": 10.7,
+    "max_displacement_m": 6.938330256525867e-17,
+    "max_strain": 2.0829220223010046e-16,
+    "nonrigid_v_rms": 1.1742324931973183e-14,
+    "nonrigid_v_max": 3.7908235877553075e-14,
+    "heat_specific": 2.7826773741590523e-12
+  },
+  {
+    "t": 10.8,
+    "max_displacement_m": 6.47610349877969e-17,
+    "max_strain": 1.9275771640568152e-16,
+    "nonrigid_v_rms": 1.2052970933029442e-14,
+    "nonrigid_v_max": 4.055835154125561e-14,
+    "heat_specific": 2.7826773741590583e-12
+  },
+  {
+    "t": 10.899999999999999,
+    "max_displacement_m": 6.103093218605972e-17,
+    "max_strain": 1.796418186576733e-16,
+    "nonrigid_v_rms": 1.1640730884854496e-14,
+    "nonrigid_v_max": 4.6391889234283345e-14,
+    "heat_specific": 2.782677374159064e-12
+  },
+  {
+    "t": 11.0,
+    "max_displacement_m": 5.792926765211914e-17,
+    "max_strain": 1.6820354123299456e-16,
+    "nonrigid_v_rms": 1.1867976468474793e-14,
+    "nonrigid_v_max": 4.413576376609827e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.100000000000001,
+    "max_displacement_m": 5.516134128929125e-17,
+    "max_strain": 1.5847752230882031e-16,
+    "nonrigid_v_rms": 1.1466941111109892e-14,
+    "nonrigid_v_max": 3.298637795130759e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.2,
+    "max_displacement_m": 5.3044954904046044e-17,
+    "max_strain": 1.504807892554991e-16,
+    "nonrigid_v_rms": 1.1618672431954372e-14,
+    "nonrigid_v_max": 3.4922969971687946e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.3,
+    "max_displacement_m": 5.1300726128743175e-17,
+    "max_strain": 1.4370235905394334e-16,
+    "nonrigid_v_rms": 1.1183095006649275e-14,
+    "nonrigid_v_max": 3.5459787383246634e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.399999999999999,
+    "max_displacement_m": 4.9716660689629976e-17,
+    "max_strain": 1.370998661460007e-16,
+    "nonrigid_v_rms": 1.123588055079426e-14,
+    "nonrigid_v_max": 4.354177163968357e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.5,
+    "max_displacement_m": 4.84598988699016e-17,
+    "max_strain": 1.319630753403998e-16,
+    "nonrigid_v_rms": 1.0767850543076972e-14,
+    "nonrigid_v_max": 2.9585241421130405e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.600000000000001,
+    "max_displacement_m": 4.7454068656129787e-17,
+    "max_strain": 1.2780428520729514e-16,
+    "nonrigid_v_rms": 1.0725919142695566e-14,
+    "nonrigid_v_max": 3.06218913240616e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.7,
+    "max_displacement_m": 4.6579510296127696e-17,
+    "max_strain": 1.237317381510977e-16,
+    "nonrigid_v_rms": 1.0240313850465255e-14,
+    "nonrigid_v_max": 3.0186792230791985e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.8,
+    "max_displacement_m": 4.580612955874801e-17,
+    "max_strain": 1.2063877507618318e-16,
+    "nonrigid_v_rms": 1.0143227194912819e-14,
+    "nonrigid_v_max": 3.585443505972006e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 11.899999999999999,
+    "max_displacement_m": 4.5289488497653964e-17,
+    "max_strain": 1.1778958465803054e-16,
+    "nonrigid_v_rms": 9.664842969385172e-15,
+    "nonrigid_v_max": 2.955057788900863e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.0,
+    "max_displacement_m": 4.475339269454597e-17,
+    "max_strain": 1.1507165202098143e-16,
+    "nonrigid_v_rms": 9.52230470621083e-15,
+    "nonrigid_v_max": 3.002490697247674e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.100000000000001,
+    "max_displacement_m": 4.4333831538815275e-17,
+    "max_strain": 1.1316110918348626e-16,
+    "nonrigid_v_rms": 9.0567628543119e-15,
+    "nonrigid_v_max": 2.5706715670113787e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.2,
+    "max_displacement_m": 4.39562825774093e-17,
+    "max_strain": 1.1144597490988305e-16,
+    "nonrigid_v_rms": 8.87544639444649e-15,
+    "nonrigid_v_max": 2.5114027679040645e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.3,
+    "max_displacement_m": 4.369448639357188e-17,
+    "max_strain": 1.0960415216065093e-16,
+    "nonrigid_v_rms": 8.403059130030973e-15,
+    "nonrigid_v_max": 2.7117987151606023e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.399999999999999,
+    "max_displacement_m": 4.3465606714702123e-17,
+    "max_strain": 1.0833556846296279e-16,
+    "nonrigid_v_rms": 8.185261934995314e-15,
+    "nonrigid_v_max": 2.679489485870827e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.5,
+    "max_displacement_m": 4.3212641119646124e-17,
+    "max_strain": 1.0713878307952338e-16,
+    "nonrigid_v_rms": 7.712453609313847e-15,
+    "nonrigid_v_max": 2.2985625970915734e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.600000000000001,
+    "max_displacement_m": 4.304451288988407e-17,
+    "max_strain": 1.060081167952024e-16,
+    "nonrigid_v_rms": 7.467724167917984e-15,
+    "nonrigid_v_max": 2.1105612603197252e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.7,
+    "max_displacement_m": 4.291459007149662e-17,
+    "max_strain": 1.0532462136301723e-16,
+    "nonrigid_v_rms": 7.006423934374619e-15,
+    "nonrigid_v_max": 2.0944866737471825e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.8,
+    "max_displacement_m": 4.2827621479060426e-17,
+    "max_strain": 1.0448949675811289e-16,
+    "nonrigid_v_rms": 6.761662091324489e-15,
+    "nonrigid_v_max": 1.8690096011903516e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 12.899999999999999,
+    "max_displacement_m": 4.266268329257833e-17,
+    "max_strain": 1.0396204828616929e-16,
+    "nonrigid_v_rms": 6.321543807765473e-15,
+    "nonrigid_v_max": 2.168964362315705e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.0,
+    "max_displacement_m": 4.2610689536043196e-17,
+    "max_strain": 1.036631211265158e-16,
+    "nonrigid_v_rms": 6.0811939183908506e-15,
+    "nonrigid_v_max": 1.8418506199946272e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.100000000000001,
+    "max_displacement_m": 4.254257290461696e-17,
+    "max_strain": 1.036377083951585e-16,
+    "nonrigid_v_rms": 5.663570584099045e-15,
+    "nonrigid_v_max": 1.6135862492083422e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.2,
+    "max_displacement_m": 4.249886394938895e-17,
+    "max_strain": 1.0360656612622311e-16,
+    "nonrigid_v_rms": 5.424986574181569e-15,
+    "nonrigid_v_max": 1.4771418260100312e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.3,
+    "max_displacement_m": 4.248804507078701e-17,
+    "max_strain": 1.0339977547299247e-16,
+    "nonrigid_v_rms": 5.0156190487064616e-15,
+    "nonrigid_v_max": 1.8550375386673715e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.399999999999999,
+    "max_displacement_m": 4.2523531692072466e-17,
+    "max_strain": 1.0337934030020968e-16,
+    "nonrigid_v_rms": 4.782615280371581e-15,
+    "nonrigid_v_max": 1.6816793054356354e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.5,
+    "max_displacement_m": 4.2516436821221274e-17,
+    "max_strain": 1.0326777066563477e-16,
+    "nonrigid_v_rms": 4.386861646585528e-15,
+    "nonrigid_v_max": 1.3813862769424075e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.600000000000001,
+    "max_displacement_m": 4.252092104176751e-17,
+    "max_strain": 1.0310327176846316e-16,
+    "nonrigid_v_rms": 4.168654382599675e-15,
+    "nonrigid_v_max": 1.1184781754270453e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.7,
+    "max_displacement_m": 4.247950945727167e-17,
+    "max_strain": 1.0318064836060369e-16,
+    "nonrigid_v_rms": 3.798755727539496e-15,
+    "nonrigid_v_max": 1.329936844053218e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.8,
+    "max_displacement_m": 4.252884573954747e-17,
+    "max_strain": 1.0338557319116055e-16,
+    "nonrigid_v_rms": 3.611079738611103e-15,
+    "nonrigid_v_max": 1.4476129427263678e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 13.899999999999999,
+    "max_displacement_m": 4.2528147568134205e-17,
+    "max_strain": 1.0357880600120155e-16,
+    "nonrigid_v_rms": 3.2691852178388965e-15,
+    "nonrigid_v_max": 1.0218339328828378e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.0,
+    "max_displacement_m": 4.2511791552741264e-17,
+    "max_strain": 1.0355227268281293e-16,
+    "nonrigid_v_rms": 3.1049288341142602e-15,
+    "nonrigid_v_max": 9.771618567033012e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.100000000000001,
+    "max_displacement_m": 4.2485391141310663e-17,
+    "max_strain": 1.0365651468426346e-16,
+    "nonrigid_v_rms": 2.7891851290040173e-15,
+    "nonrigid_v_max": 8.587172179816748e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.2,
+    "max_displacement_m": 4.250930071452536e-17,
+    "max_strain": 1.0375325112813099e-16,
+    "nonrigid_v_rms": 2.6363675873888187e-15,
+    "nonrigid_v_max": 1.178103062658038e-14,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.3,
+    "max_displacement_m": 4.252401226844223e-17,
+    "max_strain": 1.0370950569345267e-16,
+    "nonrigid_v_rms": 2.3402642315426383e-15,
+    "nonrigid_v_max": 8.44630235464193e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.399999999999999,
+    "max_displacement_m": 4.249126369662144e-17,
+    "max_strain": 1.0380180026292268e-16,
+    "nonrigid_v_rms": 2.205087416489403e-15,
+    "nonrigid_v_max": 7.711417212961835e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.5,
+    "max_displacement_m": 4.2491381549364405e-17,
+    "max_strain": 1.0382410297824218e-16,
+    "nonrigid_v_rms": 1.9390476014802626e-15,
+    "nonrigid_v_max": 6.045622757213495e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.600000000000001,
+    "max_displacement_m": 4.248217185188552e-17,
+    "max_strain": 1.0372337707637046e-16,
+    "nonrigid_v_rms": 1.830255660255844e-15,
+    "nonrigid_v_max": 7.045696720448815e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.7,
+    "max_displacement_m": 4.2496732213017854e-17,
+    "max_strain": 1.0377709538697024e-16,
+    "nonrigid_v_rms": 1.6048665590281242e-15,
+    "nonrigid_v_max": 7.682026447078569e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.8,
+    "max_displacement_m": 4.248462033147482e-17,
+    "max_strain": 1.0377677569003512e-16,
+    "nonrigid_v_rms": 1.5291767548674762e-15,
+    "nonrigid_v_max": 5.267740383326125e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 14.899999999999999,
+    "max_displacement_m": 4.247681815887589e-17,
+    "max_strain": 1.0368768539013222e-16,
+    "nonrigid_v_rms": 1.334211764361828e-15,
+    "nonrigid_v_max": 4.518312258786543e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.0,
+    "max_displacement_m": 4.246325460089276e-17,
+    "max_strain": 1.0370317110720119e-16,
+    "nonrigid_v_rms": 1.2833997205197423e-15,
+    "nonrigid_v_max": 3.712584852231634e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.100000000000001,
+    "max_displacement_m": 4.2458471075073344e-17,
+    "max_strain": 1.0365174373989708e-16,
+    "nonrigid_v_rms": 1.1120610850617116e-15,
+    "nonrigid_v_max": 5.498538124980176e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.2,
+    "max_displacement_m": 4.2474791043925394e-17,
+    "max_strain": 1.0357199322651808e-16,
+    "nonrigid_v_rms": 1.0811383324757107e-15,
+    "nonrigid_v_max": 3.8595005430047795e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.3,
+    "max_displacement_m": 4.245553970627679e-17,
+    "max_strain": 1.0357321182255947e-16,
+    "nonrigid_v_rms": 9.342119904389379e-16,
+    "nonrigid_v_max": 2.7097054471468e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.399999999999999,
+    "max_displacement_m": 4.244558208069216e-17,
+    "max_strain": 1.0349246675086828e-16,
+    "nonrigid_v_rms": 9.357178437987533e-16,
+    "nonrigid_v_max": 2.209850547787935e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.5,
+    "max_displacement_m": 4.2450276057790846e-17,
+    "max_strain": 1.0342114554862597e-16,
+    "nonrigid_v_rms": 8.242977089658984e-16,
+    "nonrigid_v_max": 2.8321106570503935e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.600000000000001,
+    "max_displacement_m": 4.245353790085422e-17,
+    "max_strain": 1.0341478769246622e-16,
+    "nonrigid_v_rms": 8.5407655456218525e-16,
+    "nonrigid_v_max": 2.8145932002255985e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.7,
+    "max_displacement_m": 4.243690703272116e-17,
+    "max_strain": 1.0332302426158576e-16,
+    "nonrigid_v_rms": 7.791843880801706e-16,
+    "nonrigid_v_max": 2.115588046803153e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.8,
+    "max_displacement_m": 4.2432624947212136e-17,
+    "max_strain": 1.0325614158614426e-16,
+    "nonrigid_v_rms": 8.215955719449814e-16,
+    "nonrigid_v_max": 2.8030207867791296e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 15.899999999999999,
+    "max_displacement_m": 4.24445197149212e-17,
+    "max_strain": 1.0323214044268323e-16,
+    "nonrigid_v_rms": 7.648827780504916e-16,
+    "nonrigid_v_max": 2.4164179500046534e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.0,
+    "max_displacement_m": 4.2432185074982574e-17,
+    "max_strain": 1.0313446122754739e-16,
+    "nonrigid_v_rms": 8.075415363762891e-16,
+    "nonrigid_v_max": 3.779398241768533e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.1,
+    "max_displacement_m": 4.241869203655312e-17,
+    "max_strain": 1.0308602100474498e-16,
+    "nonrigid_v_rms": 7.633891488631253e-16,
+    "nonrigid_v_max": 2.433164494464835e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.2,
+    "max_displacement_m": 4.242488625871835e-17,
+    "max_strain": 1.0306257128199844e-16,
+    "nonrigid_v_rms": 8.015975543932991e-16,
+    "nonrigid_v_max": 2.5391893880485055e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.3,
+    "max_displacement_m": 4.243110899427705e-17,
+    "max_strain": 1.0295778312683858e-16,
+    "nonrigid_v_rms": 7.693499997127222e-16,
+    "nonrigid_v_max": 2.8348889090544784e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.4,
+    "max_displacement_m": 4.242402514581012e-17,
+    "max_strain": 1.0290300972716743e-16,
+    "nonrigid_v_rms": 8.056110357937853e-16,
+    "nonrigid_v_max": 3.3130947755958186e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.5,
+    "max_displacement_m": 4.240878289197162e-17,
+    "max_strain": 1.0287817594676076e-16,
+    "nonrigid_v_rms": 7.818353139252678e-16,
+    "nonrigid_v_max": 2.974378129607046e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.6,
+    "max_displacement_m": 4.241195371492785e-17,
+    "max_strain": 1.0279890726902405e-16,
+    "nonrigid_v_rms": 8.111542853135266e-16,
+    "nonrigid_v_max": 2.4172286521604166e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.7,
+    "max_displacement_m": 4.2416064482556785e-17,
+    "max_strain": 1.0275698162662945e-16,
+    "nonrigid_v_rms": 7.916881723540375e-16,
+    "nonrigid_v_max": 2.7650081966126284e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.8,
+    "max_displacement_m": 4.241039943555567e-17,
+    "max_strain": 1.0271224628703099e-16,
+    "nonrigid_v_rms": 8.102334812700415e-16,
+    "nonrigid_v_max": 2.9326328551082853e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 16.9,
+    "max_displacement_m": 4.2404530634461025e-17,
+    "max_strain": 1.0263215247456975e-16,
+    "nonrigid_v_rms": 7.894625464258132e-16,
+    "nonrigid_v_max": 3.180644668334863e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.0,
+    "max_displacement_m": 4.239723339228021e-17,
+    "max_strain": 1.0260419802333125e-16,
+    "nonrigid_v_rms": 7.985741736082303e-16,
+    "nonrigid_v_max": 2.3279387550710684e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.1,
+    "max_displacement_m": 4.240286470217506e-17,
+    "max_strain": 1.0256751204846377e-16,
+    "nonrigid_v_rms": 7.767521671687466e-16,
+    "nonrigid_v_max": 2.4421835044690737e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.2,
+    "max_displacement_m": 4.239618737197642e-17,
+    "max_strain": 1.025030938796519e-16,
+    "nonrigid_v_rms": 7.7849848110825245e-16,
+    "nonrigid_v_max": 2.5460338905655176e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.3,
+    "max_displacement_m": 4.239873873522286e-17,
+    "max_strain": 1.0247473282801267e-16,
+    "nonrigid_v_rms": 7.567486016013421e-16,
+    "nonrigid_v_max": 2.7910067041756744e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.4,
+    "max_displacement_m": 4.2385983490638754e-17,
+    "max_strain": 1.024272886754659e-16,
+    "nonrigid_v_rms": 7.545793450940156e-16,
+    "nonrigid_v_max": 2.450540924324307e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.5,
+    "max_displacement_m": 4.238800205783936e-17,
+    "max_strain": 1.0237794032129703e-16,
+    "nonrigid_v_rms": 7.315042183369384e-16,
+    "nonrigid_v_max": 1.9673433386342233e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.6,
+    "max_displacement_m": 4.2387330797754643e-17,
+    "max_strain": 1.0236640640088399e-16,
+    "nonrigid_v_rms": 7.254978748498613e-16,
+    "nonrigid_v_max": 2.2229732477379162e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.7,
+    "max_displacement_m": 4.2388809180759367e-17,
+    "max_strain": 1.0232122095394864e-16,
+    "nonrigid_v_rms": 7.004393289773066e-16,
+    "nonrigid_v_max": 2.163057953384799e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.8,
+    "max_displacement_m": 4.2378187419667377e-17,
+    "max_strain": 1.0230810137244014e-16,
+    "nonrigid_v_rms": 6.897799912907063e-16,
+    "nonrigid_v_max": 2.4282850055550954e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 17.9,
+    "max_displacement_m": 4.237514838767347e-17,
+    "max_strain": 1.0228503322852625e-16,
+    "nonrigid_v_rms": 6.620360838253384e-16,
+    "nonrigid_v_max": 1.881753657682645e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.0,
+    "max_displacement_m": 4.2379867092635455e-17,
+    "max_strain": 1.022890131797563e-16,
+    "nonrigid_v_rms": 6.482115143098088e-16,
+    "nonrigid_v_max": 1.802759026230628e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.1,
+    "max_displacement_m": 4.2378223135024034e-17,
+    "max_strain": 1.0228794670570222e-16,
+    "nonrigid_v_rms": 6.193220545475319e-16,
+    "nonrigid_v_max": 1.8596259166967193e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.2,
+    "max_displacement_m": 4.237240888263868e-17,
+    "max_strain": 1.0226936901526746e-16,
+    "nonrigid_v_rms": 6.035604389836581e-16,
+    "nonrigid_v_max": 1.9149456975202233e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.3,
+    "max_displacement_m": 4.236781332961945e-17,
+    "max_strain": 1.0227459108320087e-16,
+    "nonrigid_v_rms": 5.753942588746131e-16,
+    "nonrigid_v_max": 1.5634418011280264e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.4,
+    "max_displacement_m": 4.237013605785922e-17,
+    "max_strain": 1.0226468400007133e-16,
+    "nonrigid_v_rms": 5.587734178062267e-16,
+    "nonrigid_v_max": 1.8688006220759524e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.5,
+    "max_displacement_m": 4.237028915083428e-17,
+    "max_strain": 1.0224591975910968e-16,
+    "nonrigid_v_rms": 5.308446163571629e-16,
+    "nonrigid_v_max": 1.527498037801674e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.6,
+    "max_displacement_m": 4.2369409425786354e-17,
+    "max_strain": 1.0225400307639933e-16,
+    "nonrigid_v_rms": 5.129712836485954e-16,
+    "nonrigid_v_max": 1.3915249732544578e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.7,
+    "max_displacement_m": 4.236492302781588e-17,
+    "max_strain": 1.0224439777350072e-16,
+    "nonrigid_v_rms": 4.850475195412449e-16,
+    "nonrigid_v_max": 1.396432006792495e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.8,
+    "max_displacement_m": 4.2367344483804684e-17,
+    "max_strain": 1.0222772647222107e-16,
+    "nonrigid_v_rms": 4.654826860209851e-16,
+    "nonrigid_v_max": 1.5740271423653475e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 18.9,
+    "max_displacement_m": 4.237154869438662e-17,
+    "max_strain": 1.0223283169942034e-16,
+    "nonrigid_v_rms": 4.3783475176794397e-16,
+    "nonrigid_v_max": 1.3374111757376912e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.0,
+    "max_displacement_m": 4.2369720431374466e-17,
+    "max_strain": 1.0222165092830017e-16,
+    "nonrigid_v_rms": 4.181397806994889e-16,
+    "nonrigid_v_max": 1.1502928367414967e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.1,
+    "max_displacement_m": 4.236823200024307e-17,
+    "max_strain": 1.022082551280627e-16,
+    "nonrigid_v_rms": 3.9185755273772453e-16,
+    "nonrigid_v_max": 1.0589339458590042e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.2,
+    "max_displacement_m": 4.23687937281808e-17,
+    "max_strain": 1.022114140892202e-16,
+    "nonrigid_v_rms": 3.7289777551302476e-16,
+    "nonrigid_v_max": 1.1469713306428352e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.3,
+    "max_displacement_m": 4.2371212276528114e-17,
+    "max_strain": 1.0221090931170563e-16,
+    "nonrigid_v_rms": 3.4878858505932353e-16,
+    "nonrigid_v_max": 1.2632559985415304e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.4,
+    "max_displacement_m": 4.237056502077305e-17,
+    "max_strain": 1.0222051593244675e-16,
+    "nonrigid_v_rms": 3.305171121051898e-16,
+    "nonrigid_v_max": 9.933712238700163e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.5,
+    "max_displacement_m": 4.2368944332871645e-17,
+    "max_strain": 1.0221716668744142e-16,
+    "nonrigid_v_rms": 3.0758395061531776e-16,
+    "nonrigid_v_max": 9.107361090269263e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.6,
+    "max_displacement_m": 4.237019672701657e-17,
+    "max_strain": 1.0222805482255024e-16,
+    "nonrigid_v_rms": 2.8974550034858106e-16,
+    "nonrigid_v_max": 8.586827291200368e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.7,
+    "max_displacement_m": 4.2369037896511516e-17,
+    "max_strain": 1.0223380402044599e-16,
+    "nonrigid_v_rms": 2.6771964218298683e-16,
+    "nonrigid_v_max": 1.0831019630340583e-15,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.8,
+    "max_displacement_m": 4.2371080048929333e-17,
+    "max_strain": 1.0223133103055437e-16,
+    "nonrigid_v_rms": 2.5051991006170533e-16,
+    "nonrigid_v_max": 8.531108537920889e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 19.9,
+    "max_displacement_m": 4.2369069465658915e-17,
+    "max_strain": 1.0223889728141112e-16,
+    "nonrigid_v_rms": 2.299897413303803e-16,
+    "nonrigid_v_max": 7.051851660131078e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.0,
+    "max_displacement_m": 4.2369837554236976e-17,
+    "max_strain": 1.0223800323215039e-16,
+    "nonrigid_v_rms": 2.1477108056253106e-16,
+    "nonrigid_v_max": 6.381719089189493e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.099999999999998,
+    "max_displacement_m": 4.236723536440279e-17,
+    "max_strain": 1.022352509402463e-16,
+    "nonrigid_v_rms": 1.9614002422395945e-16,
+    "nonrigid_v_max": 7.548717106877639e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.2,
+    "max_displacement_m": 4.237027098660116e-17,
+    "max_strain": 1.022421820897976e-16,
+    "nonrigid_v_rms": 1.8306905888499358e-16,
+    "nonrigid_v_max": 7.689152687352447e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.3,
+    "max_displacement_m": 4.236925691252219e-17,
+    "max_strain": 1.0223812614576739e-16,
+    "nonrigid_v_rms": 1.6637194298455722e-16,
+    "nonrigid_v_max": 5.100571393327426e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.4,
+    "max_displacement_m": 4.2367876563910464e-17,
+    "max_strain": 1.0223428085988031e-16,
+    "nonrigid_v_rms": 1.5470928581988292e-16,
+    "nonrigid_v_max": 5.110047253164593e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.5,
+    "max_displacement_m": 4.236655660735885e-17,
+    "max_strain": 1.0223950121723304e-16,
+    "nonrigid_v_rms": 1.3921837963887108e-16,
+    "nonrigid_v_max": 4.811697134046071e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.599999999999998,
+    "max_displacement_m": 4.2368243878390305e-17,
+    "max_strain": 1.0223385941214194e-16,
+    "nonrigid_v_rms": 1.2887287605410314e-16,
+    "nonrigid_v_max": 6.114383320411507e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.7,
+    "max_displacement_m": 4.2368345014128765e-17,
+    "max_strain": 1.0222905029857433e-16,
+    "nonrigid_v_rms": 1.1493743948616563e-16,
+    "nonrigid_v_max": 4.218190182406584e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.8,
+    "max_displacement_m": 4.236633043309582e-17,
+    "max_strain": 1.0223128294705325e-16,
+    "nonrigid_v_rms": 1.0611659539507849e-16,
+    "nonrigid_v_max": 3.505112073686363e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 20.9,
+    "max_displacement_m": 4.236604188372574e-17,
+    "max_strain": 1.022249444557117e-16,
+    "nonrigid_v_rms": 9.471500914690727e-17,
+    "nonrigid_v_max": 3.2159391881368706e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.0,
+    "max_displacement_m": 4.2366162209614205e-17,
+    "max_strain": 1.0222153830027653e-16,
+    "nonrigid_v_rms": 8.80877026422915e-17,
+    "nonrigid_v_max": 3.5074640444843337e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.099999999999998,
+    "max_displacement_m": 4.236629226889203e-17,
+    "max_strain": 1.0222211279433438e-16,
+    "nonrigid_v_rms": 7.917471400196277e-17,
+    "nonrigid_v_max": 3.689070399030328e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.2,
+    "max_displacement_m": 4.236564249610438e-17,
+    "max_strain": 1.0221433811051702e-16,
+    "nonrigid_v_rms": 7.447971506260254e-17,
+    "nonrigid_v_max": 2.1475980423345052e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.3,
+    "max_displacement_m": 4.2365298576886965e-17,
+    "max_strain": 1.0221035447326192e-16,
+    "nonrigid_v_rms": 6.776889087605601e-17,
+    "nonrigid_v_max": 2.207376715337213e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.4,
+    "max_displacement_m": 4.236495795870912e-17,
+    "max_strain": 1.0220931737951561e-16,
+    "nonrigid_v_rms": 6.426340212140934e-17,
+    "nonrigid_v_max": 1.916153933250567e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.5,
+    "max_displacement_m": 4.2364527301990136e-17,
+    "max_strain": 1.0220292881761983e-16,
+    "nonrigid_v_rms": 5.928568631872678e-17,
+    "nonrigid_v_max": 2.5917843285353456e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.599999999999998,
+    "max_displacement_m": 4.236493850115946e-17,
+    "max_strain": 1.0220020712327206e-16,
+    "nonrigid_v_rms": 5.721176492267977e-17,
+    "nonrigid_v_max": 1.4398524137862135e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.7,
+    "max_displacement_m": 4.236480763896658e-17,
+    "max_strain": 1.0219627921785612e-16,
+    "nonrigid_v_rms": 5.410550892348994e-17,
+    "nonrigid_v_max": 1.52174351570452e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.8,
+    "max_displacement_m": 4.236384893359036e-17,
+    "max_strain": 1.0218874906693312e-16,
+    "nonrigid_v_rms": 5.340068629539796e-17,
+    "nonrigid_v_max": 1.788810164863433e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 21.9,
+    "max_displacement_m": 4.23643785990488e-17,
+    "max_strain": 1.0218741723968416e-16,
+    "nonrigid_v_rms": 5.224022899810201e-17,
+    "nonrigid_v_max": 1.8735670812901314e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.0,
+    "max_displacement_m": 4.2363622861775334e-17,
+    "max_strain": 1.0218419840063895e-16,
+    "nonrigid_v_rms": 5.2572591632065765e-17,
+    "nonrigid_v_max": 1.9820823543320296e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.099999999999998,
+    "max_displacement_m": 4.2363471097463646e-17,
+    "max_strain": 1.0217724831072673e-16,
+    "nonrigid_v_rms": 5.226955149762239e-17,
+    "nonrigid_v_max": 1.5276177525372192e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.2,
+    "max_displacement_m": 4.236311826111681e-17,
+    "max_strain": 1.0217502621476305e-16,
+    "nonrigid_v_rms": 5.2971568028110935e-17,
+    "nonrigid_v_max": 2.0069704167815623e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.3,
+    "max_displacement_m": 4.2363609987635853e-17,
+    "max_strain": 1.0217054151041612e-16,
+    "nonrigid_v_rms": 5.2835440958850817e-17,
+    "nonrigid_v_max": 1.9508093319870304e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.4,
+    "max_displacement_m": 4.236281577208251e-17,
+    "max_strain": 1.021646667393789e-16,
+    "nonrigid_v_rms": 5.3327565639600136e-17,
+    "nonrigid_v_max": 2.306676078458507e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.5,
+    "max_displacement_m": 4.236214376314787e-17,
+    "max_strain": 1.021635548972069e-16,
+    "nonrigid_v_rms": 5.3096849789358555e-17,
+    "nonrigid_v_max": 1.6023255557323998e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.599999999999998,
+    "max_displacement_m": 4.2362528660157014e-17,
+    "max_strain": 1.0215922437664538e-16,
+    "nonrigid_v_rms": 5.352490995204658e-17,
+    "nonrigid_v_max": 1.6992505198719654e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.7,
+    "max_displacement_m": 4.236260065572999e-17,
+    "max_strain": 1.0215343702963778e-16,
+    "nonrigid_v_rms": 5.3214095404471384e-17,
+    "nonrigid_v_max": 1.9262505751971214e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.8,
+    "max_displacement_m": 4.236211698144083e-17,
+    "max_strain": 1.0215175759051087e-16,
+    "nonrigid_v_rms": 5.354233621103852e-17,
+    "nonrigid_v_max": 2.0262550028794088e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 22.9,
+    "max_displacement_m": 4.236138186270004e-17,
+    "max_strain": 1.0214793647180633e-16,
+    "nonrigid_v_rms": 5.3261058203752695e-17,
+    "nonrigid_v_max": 1.7825025343977046e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.0,
+    "max_displacement_m": 4.236162594829112e-17,
+    "max_strain": 1.0214378254218313e-16,
+    "nonrigid_v_rms": 5.329053872433115e-17,
+    "nonrigid_v_max": 1.4591212312679964e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.099999999999998,
+    "max_displacement_m": 4.2361791660697964e-17,
+    "max_strain": 1.021419671049621e-16,
+    "nonrigid_v_rms": 5.279605738382627e-17,
+    "nonrigid_v_max": 1.8278600374676208e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.2,
+    "max_displacement_m": 4.236120040210377e-17,
+    "max_strain": 1.0213777518375375e-16,
+    "nonrigid_v_rms": 5.2387423303505024e-17,
+    "nonrigid_v_max": 1.7929459688001063e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.3,
+    "max_displacement_m": 4.2360951428988824e-17,
+    "max_strain": 1.0213458017016756e-16,
+    "nonrigid_v_rms": 5.161858077382943e-17,
+    "nonrigid_v_max": 1.8911106077967877e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.4,
+    "max_displacement_m": 4.2360670067943513e-17,
+    "max_strain": 1.0213304772446846e-16,
+    "nonrigid_v_rms": 5.073858614820732e-17,
+    "nonrigid_v_max": 1.3644366880191975e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.5,
+    "max_displacement_m": 4.236101032234352e-17,
+    "max_strain": 1.0212907964363583e-16,
+    "nonrigid_v_rms": 4.980914595108397e-17,
+    "nonrigid_v_max": 1.5062464518880353e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.599999999999998,
+    "max_displacement_m": 4.2360432075930393e-17,
+    "max_strain": 1.021267234099347e-16,
+    "nonrigid_v_rms": 4.8714351395482054e-17,
+    "nonrigid_v_max": 1.562380695362377e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.7,
+    "max_displacement_m": 4.236053881083841e-17,
+    "max_strain": 1.0212536606430522e-16,
+    "nonrigid_v_rms": 4.7682099224833723e-17,
+    "nonrigid_v_max": 1.547900948286149e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.8,
+    "max_displacement_m": 4.2359883722832643e-17,
+    "max_strain": 1.0212264158519838e-16,
+    "nonrigid_v_rms": 4.647673131521596e-17,
+    "nonrigid_v_max": 1.3383882815147929e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 23.9,
+    "max_displacement_m": 4.2360097547263264e-17,
+    "max_strain": 1.0212196428257855e-16,
+    "nonrigid_v_rms": 4.535871306795867e-17,
+    "nonrigid_v_max": 1.3849443549009877e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.0,
+    "max_displacement_m": 4.236002476097539e-17,
+    "max_strain": 1.0212092767859442e-16,
+    "nonrigid_v_rms": 4.3972538882371404e-17,
+    "nonrigid_v_max": 1.3987137878654466e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.099999999999998,
+    "max_displacement_m": 4.235994178377577e-17,
+    "max_strain": 1.021214795561358e-16,
+    "nonrigid_v_rms": 4.266242394453777e-17,
+    "nonrigid_v_max": 1.2439499594412922e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.2,
+    "max_displacement_m": 4.235939452542987e-17,
+    "max_strain": 1.0212057821828807e-16,
+    "nonrigid_v_rms": 4.11133032295711e-17,
+    "nonrigid_v_max": 1.2818534533826027e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.3,
+    "max_displacement_m": 4.2359329718977094e-17,
+    "max_strain": 1.0211998167131519e-16,
+    "nonrigid_v_rms": 3.9647703122979266e-17,
+    "nonrigid_v_max": 1.1977305026098483e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.4,
+    "max_displacement_m": 4.235961745123049e-17,
+    "max_strain": 1.0212031392168334e-16,
+    "nonrigid_v_rms": 3.8002669309380906e-17,
+    "nonrigid_v_max": 1.0822628689189563e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.5,
+    "max_displacement_m": 4.2359393512280505e-17,
+    "max_strain": 1.021189529755616e-16,
+    "nonrigid_v_rms": 3.6531708426080233e-17,
+    "nonrigid_v_max": 1.126176392424646e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.599999999999998,
+    "max_displacement_m": 4.2359236575270106e-17,
+    "max_strain": 1.0211852133806152e-16,
+    "nonrigid_v_rms": 3.4910598542081836e-17,
+    "nonrigid_v_max": 9.583226752367065e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.7,
+    "max_displacement_m": 4.235897266970028e-17,
+    "max_strain": 1.0211892117086812e-16,
+    "nonrigid_v_rms": 3.3456134687791064e-17,
+    "nonrigid_v_max": 9.250221983006244e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.8,
+    "max_displacement_m": 4.2359263955249056e-17,
+    "max_strain": 1.0211765864778902e-16,
+    "nonrigid_v_rms": 3.186703145201512e-17,
+    "nonrigid_v_max": 1.1130751331740927e-16,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 24.9,
+    "max_displacement_m": 4.235933624759748e-17,
+    "max_strain": 1.021173078957944e-16,
+    "nonrigid_v_rms": 3.040753505438823e-17,
+    "nonrigid_v_max": 8.668137663522948e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.0,
+    "max_displacement_m": 4.2359303178406014e-17,
+    "max_strain": 1.0211736635761406e-16,
+    "nonrigid_v_rms": 2.878844451021019e-17,
+    "nonrigid_v_max": 7.764962697260858e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.099999999999998,
+    "max_displacement_m": 4.235914468751121e-17,
+    "max_strain": 1.0211610322210928e-16,
+    "nonrigid_v_rms": 2.7301929255792707e-17,
+    "nonrigid_v_max": 7.51931734352914e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.2,
+    "max_displacement_m": 4.235926824339197e-17,
+    "max_strain": 1.0211597926417318e-16,
+    "nonrigid_v_rms": 2.5705419243017082e-17,
+    "nonrigid_v_max": 8.996265418145795e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.3,
+    "max_displacement_m": 4.2359489003038487e-17,
+    "max_strain": 1.0211604812853966e-16,
+    "nonrigid_v_rms": 2.425451860938257e-17,
+    "nonrigid_v_max": 7.476629627340747e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.4,
+    "max_displacement_m": 4.235928878367069e-17,
+    "max_strain": 1.0211649239649244e-16,
+    "nonrigid_v_rms": 2.2730593263736246e-17,
+    "nonrigid_v_max": 6.3434161211282e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.5,
+    "max_displacement_m": 4.235924913530517e-17,
+    "max_strain": 1.0211669440932146e-16,
+    "nonrigid_v_rms": 2.141362396640533e-17,
+    "nonrigid_v_max": 6.216845449390783e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.599999999999998,
+    "max_displacement_m": 4.235929267071134e-17,
+    "max_strain": 1.0211672950150809e-16,
+    "nonrigid_v_rms": 1.9976069135155114e-17,
+    "nonrigid_v_max": 6.796685639582463e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.7,
+    "max_displacement_m": 4.2359425806052703e-17,
+    "max_strain": 1.0211748595683617e-16,
+    "nonrigid_v_rms": 1.8772604854738522e-17,
+    "nonrigid_v_max": 7.118157703466818e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.8,
+    "max_displacement_m": 4.2359327491560905e-17,
+    "max_strain": 1.0211745185846756e-16,
+    "nonrigid_v_rms": 1.73964064283504e-17,
+    "nonrigid_v_max": 5.259229284892129e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 25.9,
+    "max_displacement_m": 4.235922397908417e-17,
+    "max_strain": 1.0211766083986323e-16,
+    "nonrigid_v_rms": 1.6282453397326853e-17,
+    "nonrigid_v_max": 5.2821054433715117e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.0,
+    "max_displacement_m": 4.235931927551065e-17,
+    "max_strain": 1.0211813688625282e-16,
+    "nonrigid_v_rms": 1.4937235296441446e-17,
+    "nonrigid_v_max": 4.766799336946591e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.1,
+    "max_displacement_m": 4.235924870040648e-17,
+    "max_strain": 1.0211772812354374e-16,
+    "nonrigid_v_rms": 1.392235951646148e-17,
+    "nonrigid_v_max": 5.981366025079991e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.200000000000003,
+    "max_displacement_m": 4.23593443119041e-17,
+    "max_strain": 1.0211782949337409e-16,
+    "nonrigid_v_rms": 1.2673221820818778e-17,
+    "nonrigid_v_max": 4.3257076351489854e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.299999999999997,
+    "max_displacement_m": 4.23592092382222e-17,
+    "max_strain": 1.0211814637943986e-16,
+    "nonrigid_v_rms": 1.1777078246793719e-17,
+    "nonrigid_v_max": 3.5302378953787416e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.4,
+    "max_displacement_m": 4.235923702308857e-17,
+    "max_strain": 1.0211775695762825e-16,
+    "nonrigid_v_rms": 1.0668782135822061e-17,
+    "nonrigid_v_max": 3.6155383455757185e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.5,
+    "max_displacement_m": 4.2359119106024e-17,
+    "max_strain": 1.0211786492407887e-16,
+    "nonrigid_v_rms": 9.917313670055094e-18,
+    "nonrigid_v_max": 3.923441166866899e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.6,
+    "max_displacement_m": 4.235926718922259e-17,
+    "max_strain": 1.0211785923516436e-16,
+    "nonrigid_v_rms": 8.941966138536349e-18,
+    "nonrigid_v_max": 3.874021680407125e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.700000000000003,
+    "max_displacement_m": 4.2359196169812624e-17,
+    "max_strain": 1.0211728243812421e-16,
+    "nonrigid_v_rms": 8.293323229158286e-18,
+    "nonrigid_v_max": 2.5070636132954608e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.799999999999997,
+    "max_displacement_m": 4.2359091061745294e-17,
+    "max_strain": 1.0211741172632837e-16,
+    "nonrigid_v_rms": 7.435358374648185e-18,
+    "nonrigid_v_max": 2.7583883596827735e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 26.9,
+    "max_displacement_m": 4.2359065948193837e-17,
+    "max_strain": 1.0211742683142963e-16,
+    "nonrigid_v_rms": 6.879441371485656e-18,
+    "nonrigid_v_max": 2.602697798321897e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.0,
+    "max_displacement_m": 4.2359125282441863e-17,
+    "max_strain": 1.0211685268283701e-16,
+    "nonrigid_v_rms": 6.11145034128529e-18,
+    "nonrigid_v_max": 2.807662821139091e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.1,
+    "max_displacement_m": 4.235912860739888e-17,
+    "max_strain": 1.0211676489313593e-16,
+    "nonrigid_v_rms": 5.692119079551552e-18,
+    "nonrigid_v_max": 2.0056953394206087e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.200000000000003,
+    "max_displacement_m": 4.235898962879233e-17,
+    "max_strain": 1.0211657310607929e-16,
+    "nonrigid_v_rms": 5.0559795054858665e-18,
+    "nonrigid_v_max": 1.6009663953338863e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.299999999999997,
+    "max_displacement_m": 4.235901643788222e-17,
+    "max_strain": 1.0211612607883189e-16,
+    "nonrigid_v_rms": 4.792972978974173e-18,
+    "nonrigid_v_max": 1.6222297791427763e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.4,
+    "max_displacement_m": 4.235902607648298e-17,
+    "max_strain": 1.0211610825739315e-16,
+    "nonrigid_v_rms": 4.315920090304559e-18,
+    "nonrigid_v_max": 1.6282419733003887e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.5,
+    "max_displacement_m": 4.235900460891138e-17,
+    "max_strain": 1.0211581066434069e-16,
+    "nonrigid_v_rms": 4.213413356158259e-18,
+    "nonrigid_v_max": 1.509646175736638e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.6,
+    "max_displacement_m": 4.235892952180497e-17,
+    "max_strain": 1.0211533835684511e-16,
+    "nonrigid_v_rms": 3.856259539286944e-18,
+    "nonrigid_v_max": 8.837785581683927e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.700000000000003,
+    "max_displacement_m": 4.23589971331378e-17,
+    "max_strain": 1.0211523906866324e-16,
+    "nonrigid_v_rms": 3.850477252968661e-18,
+    "nonrigid_v_max": 1.1315725217759108e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.799999999999997,
+    "max_displacement_m": 4.235897280996115e-17,
+    "max_strain": 1.0211489260627246e-16,
+    "nonrigid_v_rms": 3.586547318840831e-18,
+    "nonrigid_v_max": 1.1186072098252298e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 27.9,
+    "max_displacement_m": 4.235891615485255e-17,
+    "max_strain": 1.0211454807558637e-16,
+    "nonrigid_v_rms": 3.636479448866832e-18,
+    "nonrigid_v_max": 1.3520777571174417e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.0,
+    "max_displacement_m": 4.2358893742892463e-17,
+    "max_strain": 1.0211443723642874e-16,
+    "nonrigid_v_rms": 3.4395725067378086e-18,
+    "nonrigid_v_max": 9.611887026704814e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.1,
+    "max_displacement_m": 4.235894111110233e-17,
+    "max_strain": 1.0211399320786679e-16,
+    "nonrigid_v_rms": 3.55523577880249e-18,
+    "nonrigid_v_max": 1.0698088662948224e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.200000000000003,
+    "max_displacement_m": 4.2358900776029017e-17,
+    "max_strain": 1.021136888612882e-16,
+    "nonrigid_v_rms": 3.4268459384542243e-18,
+    "nonrigid_v_max": 1.4002363448229635e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.299999999999997,
+    "max_displacement_m": 4.235889921316939e-17,
+    "max_strain": 1.021136005536048e-16,
+    "nonrigid_v_rms": 3.574657158225529e-18,
+    "nonrigid_v_max": 1.326152431880541e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.4,
+    "max_displacement_m": 4.235884641212541e-17,
+    "max_strain": 1.0211316583173312e-16,
+    "nonrigid_v_rms": 3.490109082308244e-18,
+    "nonrigid_v_max": 1.2969507435476874e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.5,
+    "max_displacement_m": 4.235884986299074e-17,
+    "max_strain": 1.0211289202693162e-16,
+    "nonrigid_v_rms": 3.630624554042978e-18,
+    "nonrigid_v_max": 1.06084339032441e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.6,
+    "max_displacement_m": 4.235885388143905e-17,
+    "max_strain": 1.0211278480463754e-16,
+    "nonrigid_v_rms": 3.5423504421062316e-18,
+    "nonrigid_v_max": 1.2973740882419887e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.700000000000003,
+    "max_displacement_m": 4.2358845598196834e-17,
+    "max_strain": 1.0211238963303986e-16,
+    "nonrigid_v_rms": 3.644447557622746e-18,
+    "nonrigid_v_max": 1.3393334611067736e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.799999999999997,
+    "max_displacement_m": 4.235881724409831e-17,
+    "max_strain": 1.0211215328624379e-16,
+    "nonrigid_v_rms": 3.5521710941207724e-18,
+    "nonrigid_v_max": 1.3457094543977319e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 28.9,
+    "max_displacement_m": 4.2358771590030314e-17,
+    "max_strain": 1.0211200698469067e-16,
+    "nonrigid_v_rms": 3.614177952052718e-18,
+    "nonrigid_v_max": 1.0414207220734759e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.0,
+    "max_displacement_m": 4.23588085812331e-17,
+    "max_strain": 1.0211165472258727e-16,
+    "nonrigid_v_rms": 3.527039455990086e-18,
+    "nonrigid_v_max": 1.0384463082991112e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.1,
+    "max_displacement_m": 4.235878895127483e-17,
+    "max_strain": 1.0211148706414165e-16,
+    "nonrigid_v_rms": 3.569229012943425e-18,
+    "nonrigid_v_max": 1.2599993857868551e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.200000000000003,
+    "max_displacement_m": 4.2358768149035075e-17,
+    "max_strain": 1.0211134845469135e-16,
+    "nonrigid_v_rms": 3.486932151951995e-18,
+    "nonrigid_v_max": 1.2187132157230909e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.299999999999997,
+    "max_displacement_m": 4.2358724037430846e-17,
+    "max_strain": 1.0211103611688228e-16,
+    "nonrigid_v_rms": 3.504627671534736e-18,
+    "nonrigid_v_max": 1.0997806833282321e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.4,
+    "max_displacement_m": 4.235874806415997e-17,
+    "max_strain": 1.021108747813592e-16,
+    "nonrigid_v_rms": 3.415488696225022e-18,
+    "nonrigid_v_max": 9.512417820998237e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.5,
+    "max_displacement_m": 4.235874862857984e-17,
+    "max_strain": 1.02110707750856e-16,
+    "nonrigid_v_rms": 3.4040486225001272e-18,
+    "nonrigid_v_max": 1.1829818127526375e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.6,
+    "max_displacement_m": 4.235871257606599e-17,
+    "max_strain": 1.0211047784070968e-16,
+    "nonrigid_v_rms": 3.2942381957005102e-18,
+    "nonrigid_v_max": 1.0516350148573569e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.700000000000003,
+    "max_displacement_m": 4.235869568039353e-17,
+    "max_strain": 1.021103978730495e-16,
+    "nonrigid_v_rms": 3.2605034605589e-18,
+    "nonrigid_v_max": 1.0641254078424826e-17,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.799999999999997,
+    "max_displacement_m": 4.235868962780801e-17,
+    "max_strain": 1.0211020938429334e-16,
+    "nonrigid_v_rms": 3.13935895306233e-18,
+    "nonrigid_v_max": 9.199451486173157e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 29.9,
+    "max_displacement_m": 4.235870067710363e-17,
+    "max_strain": 1.0211012058377723e-16,
+    "nonrigid_v_rms": 3.092899772506687e-18,
+    "nonrigid_v_max": 8.757146879635654e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.0,
+    "max_displacement_m": 4.235867369416289e-17,
+    "max_strain": 1.021100274798436e-16,
+    "nonrigid_v_rms": 2.9694457790131445e-18,
+    "nonrigid_v_max": 9.47116532861974e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.1,
+    "max_displacement_m": 4.2358667896517013e-17,
+    "max_strain": 1.0211003248680727e-16,
+    "nonrigid_v_rms": 2.918257150513272e-18,
+    "nonrigid_v_max": 8.125151973996488e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.200000000000003,
+    "max_displacement_m": 4.235864498989217e-17,
+    "max_strain": 1.0211005285795762e-16,
+    "nonrigid_v_rms": 2.7907878817224852e-18,
+    "nonrigid_v_max": 7.392950414106989e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.299999999999997,
+    "max_displacement_m": 4.235864897557387e-17,
+    "max_strain": 1.0210995692534245e-16,
+    "nonrigid_v_rms": 2.7294897587794895e-18,
+    "nonrigid_v_max": 8.817339567871312e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.4,
+    "max_displacement_m": 4.235865171602257e-17,
+    "max_strain": 1.021099479724118e-16,
+    "nonrigid_v_rms": 2.5968600278221572e-18,
+    "nonrigid_v_max": 8.192521936676873e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.5,
+    "max_displacement_m": 4.235863252565096e-17,
+    "max_strain": 1.0210993232308587e-16,
+    "nonrigid_v_rms": 2.524086593791128e-18,
+    "nonrigid_v_max": 7.123024799657752e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.6,
+    "max_displacement_m": 4.2358618958455645e-17,
+    "max_strain": 1.0210985982631154e-16,
+    "nonrigid_v_rms": 2.386532652477447e-18,
+    "nonrigid_v_max": 6.364640564803543e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.700000000000003,
+    "max_displacement_m": 4.2358618960756315e-17,
+    "max_strain": 1.0210988445572926e-16,
+    "nonrigid_v_rms": 2.310217834841338e-18,
+    "nonrigid_v_max": 7.391008399515628e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.799999999999997,
+    "max_displacement_m": 4.235863004940796e-17,
+    "max_strain": 1.0210984771460045e-16,
+    "nonrigid_v_rms": 2.17490583798632e-18,
+    "nonrigid_v_max": 6.485451277159275e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 30.9,
+    "max_displacement_m": 4.235861851944205e-17,
+    "max_strain": 1.021097569807623e-16,
+    "nonrigid_v_rms": 2.0990194913499005e-18,
+    "nonrigid_v_max": 6.254359727187507e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.0,
+    "max_displacement_m": 4.2358626660918256e-17,
+    "max_strain": 1.0210977729543729e-16,
+    "nonrigid_v_rms": 1.969708396110308e-18,
+    "nonrigid_v_max": 5.282240085498377e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.1,
+    "max_displacement_m": 4.235862167297207e-17,
+    "max_strain": 1.0210974496157539e-16,
+    "nonrigid_v_rms": 1.895414732592324e-18,
+    "nonrigid_v_max": 5.9443388164568505e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.200000000000003,
+    "max_displacement_m": 4.23586311132196e-17,
+    "max_strain": 1.0210967751273222e-16,
+    "nonrigid_v_rms": 1.769348777809204e-18,
+    "nonrigid_v_max": 6.266895797286922e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.299999999999997,
+    "max_displacement_m": 4.235863613552485e-17,
+    "max_strain": 1.0210969449258638e-16,
+    "nonrigid_v_rms": 1.6940158459843704e-18,
+    "nonrigid_v_max": 4.7594033425890434e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.4,
+    "max_displacement_m": 4.2358625194455046e-17,
+    "max_strain": 1.0210967762219075e-16,
+    "nonrigid_v_rms": 1.5721943869620195e-18,
+    "nonrigid_v_max": 4.4017948193984325e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.5,
+    "max_displacement_m": 4.2358626075932246e-17,
+    "max_strain": 1.0210973070233556e-16,
+    "nonrigid_v_rms": 1.4962935722795418e-18,
+    "nonrigid_v_max": 4.4963153845969726e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.6,
+    "max_displacement_m": 4.235862837701729e-17,
+    "max_strain": 1.0210971457720391e-16,
+    "nonrigid_v_rms": 1.3801990864055355e-18,
+    "nonrigid_v_max": 5.1088158454510684e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.700000000000003,
+    "max_displacement_m": 4.235864276578862e-17,
+    "max_strain": 1.0210975884009538e-16,
+    "nonrigid_v_rms": 1.3095222959807096e-18,
+    "nonrigid_v_max": 4.059228757672733e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.799999999999997,
+    "max_displacement_m": 4.235862405728907e-17,
+    "max_strain": 1.0210980243116309e-16,
+    "nonrigid_v_rms": 1.2015459142338993e-18,
+    "nonrigid_v_max": 3.4012193135972797e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 31.9,
+    "max_displacement_m": 4.235862538004574e-17,
+    "max_strain": 1.021097826108236e-16,
+    "nonrigid_v_rms": 1.1377290958422462e-18,
+    "nonrigid_v_max": 3.707449115379429e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.0,
+    "max_displacement_m": 4.2358626987241817e-17,
+    "max_strain": 1.0210980364629697e-16,
+    "nonrigid_v_rms": 1.0381842447175485e-18,
+    "nonrigid_v_max": 3.7674930828125276e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.1,
+    "max_displacement_m": 4.2358636439454676e-17,
+    "max_strain": 1.0210981347060828e-16,
+    "nonrigid_v_rms": 9.815789153157775e-19,
+    "nonrigid_v_max": 3.981953121241857e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.2,
+    "max_displacement_m": 4.235862525058101e-17,
+    "max_strain": 1.0210980128627136e-16,
+    "nonrigid_v_rms": 8.865298026352478e-19,
+    "nonrigid_v_max": 2.6158773856970684e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.3,
+    "max_displacement_m": 4.2358621845261295e-17,
+    "max_strain": 1.02109831455223e-16,
+    "nonrigid_v_rms": 8.366877542800236e-19,
+    "nonrigid_v_max": 2.7968609484065985e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.4,
+    "max_displacement_m": 4.2358625313586915e-17,
+    "max_strain": 1.02109819484299e-16,
+    "nonrigid_v_rms": 7.464358723724646e-19,
+    "nonrigid_v_max": 2.6312606171592682e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.5,
+    "max_displacement_m": 4.235862354794185e-17,
+    "max_strain": 1.021097916202898e-16,
+    "nonrigid_v_rms": 7.034624104474309e-19,
+    "nonrigid_v_max": 3.06603176971643e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.6,
+    "max_displacement_m": 4.235862484015099e-17,
+    "max_strain": 1.0210981188527692e-16,
+    "nonrigid_v_rms": 6.201403956574856e-19,
+    "nonrigid_v_max": 2.1421032827641897e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.7,
+    "max_displacement_m": 4.235861976194291e-17,
+    "max_strain": 1.0210979496977182e-16,
+    "nonrigid_v_rms": 5.876511003659988e-19,
+    "nonrigid_v_max": 1.8195433376994486e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.8,
+    "max_displacement_m": 4.2358617565197636e-17,
+    "max_strain": 1.0210977299109599e-16,
+    "nonrigid_v_rms": 5.133290754310574e-19,
+    "nonrigid_v_max": 1.9858495797448203e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 32.9,
+    "max_displacement_m": 4.2358615655599276e-17,
+    "max_strain": 1.0210978531161858e-16,
+    "nonrigid_v_rms": 4.908369898700312e-19,
+    "nonrigid_v_max": 1.957403284313312e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.0,
+    "max_displacement_m": 4.2358618762815053e-17,
+    "max_strain": 1.0210975651908741e-16,
+    "nonrigid_v_rms": 4.2614652884633995e-19,
+    "nonrigid_v_max": 1.84347935252855e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.1,
+    "max_displacement_m": 4.2358617216985706e-17,
+    "max_strain": 1.0210973272098391e-16,
+    "nonrigid_v_rms": 4.1139586447419136e-19,
+    "nonrigid_v_max": 1.213492592225972e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.2,
+    "max_displacement_m": 4.235861268301719e-17,
+    "max_strain": 1.0210973945314327e-16,
+    "nonrigid_v_rms": 3.52886758205175e-19,
+    "nonrigid_v_max": 1.2773469653344475e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.3,
+    "max_displacement_m": 4.235861150023812e-17,
+    "max_strain": 1.0210970976590333e-16,
+    "nonrigid_v_rms": 3.45461359612058e-19,
+    "nonrigid_v_max": 1.2650221148731302e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.4,
+    "max_displacement_m": 4.23586106520714e-17,
+    "max_strain": 1.0210968667554816e-16,
+    "nonrigid_v_rms": 2.945691357652464e-19,
+    "nonrigid_v_max": 1.2558518578712278e-18,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.5,
+    "max_displacement_m": 4.235861205244211e-17,
+    "max_strain": 1.0210968423849382e-16,
+    "nonrigid_v_rms": 2.949460919105035e-19,
+    "nonrigid_v_max": 8.418645196793878e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.6,
+    "max_displacement_m": 4.2358609494507254e-17,
+    "max_strain": 1.0210965493531334e-16,
+    "nonrigid_v_rms": 2.5562589096209466e-19,
+    "nonrigid_v_max": 6.777501095566695e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.7,
+    "max_displacement_m": 4.235860769238032e-17,
+    "max_strain": 1.0210963620508641e-16,
+    "nonrigid_v_rms": 2.653547442276432e-19,
+    "nonrigid_v_max": 8.673754417329381e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.8,
+    "max_displacement_m": 4.235860818149469e-17,
+    "max_strain": 1.0210962524160194e-16,
+    "nonrigid_v_rms": 2.3721342660415367e-19,
+    "nonrigid_v_max": 7.349717381496843e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 33.9,
+    "max_displacement_m": 4.235860395775191e-17,
+    "max_strain": 1.0210959467240615e-16,
+    "nonrigid_v_rms": 2.513029897423331e-19,
+    "nonrigid_v_max": 7.960275491471244e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.0,
+    "max_displacement_m": 4.235860368017941e-17,
+    "max_strain": 1.0210958294586135e-16,
+    "nonrigid_v_rms": 2.3117677415323256e-19,
+    "nonrigid_v_max": 6.887751707495866e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.1,
+    "max_displacement_m": 4.2358606675601186e-17,
+    "max_strain": 1.0210956974475851e-16,
+    "nonrigid_v_rms": 2.4452727849144384e-19,
+    "nonrigid_v_max": 8.931284214729741e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.2,
+    "max_displacement_m": 4.2358604207024394e-17,
+    "max_strain": 1.0210953683149806e-16,
+    "nonrigid_v_rms": 2.284028410302132e-19,
+    "nonrigid_v_max": 8.841559076832388e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.3,
+    "max_displacement_m": 4.23585999238969e-17,
+    "max_strain": 1.021095247169876e-16,
+    "nonrigid_v_rms": 2.414977296319561e-19,
+    "nonrigid_v_max": 8.496427607037973e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.4,
+    "max_displacement_m": 4.2358599585182453e-17,
+    "max_strain": 1.0210950938292513e-16,
+    "nonrigid_v_rms": 2.2914674866470857e-19,
+    "nonrigid_v_max": 6.931857770074571e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.5,
+    "max_displacement_m": 4.2358602556394075e-17,
+    "max_strain": 1.0210948225660703e-16,
+    "nonrigid_v_rms": 2.421419930176064e-19,
+    "nonrigid_v_max": 7.59301154894225e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.6,
+    "max_displacement_m": 4.235860034835761e-17,
+    "max_strain": 1.0210947523277289e-16,
+    "nonrigid_v_rms": 2.3306230473590713e-19,
+    "nonrigid_v_max": 9.781893783437342e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.7,
+    "max_displacement_m": 4.235859795256273e-17,
+    "max_strain": 1.0210945670373627e-16,
+    "nonrigid_v_rms": 2.4512520599821823e-19,
+    "nonrigid_v_max": 8.792280293210407e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.8,
+    "max_displacement_m": 4.2358596859876445e-17,
+    "max_strain": 1.0210942808511522e-16,
+    "nonrigid_v_rms": 2.364412572016987e-19,
+    "nonrigid_v_max": 7.769870204492196e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 34.9,
+    "max_displacement_m": 4.235859662291507e-17,
+    "max_strain": 1.0210942160134605e-16,
+    "nonrigid_v_rms": 2.4568414511380473e-19,
+    "nonrigid_v_max": 7.025931614623611e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.0,
+    "max_displacement_m": 4.235859770707511e-17,
+    "max_strain": 1.021094074563713e-16,
+    "nonrigid_v_rms": 2.3655991424728175e-19,
+    "nonrigid_v_max": 8.986592833011252e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.1,
+    "max_displacement_m": 4.2358594766119036e-17,
+    "max_strain": 1.0210938566081284e-16,
+    "nonrigid_v_rms": 2.4241965892757504e-19,
+    "nonrigid_v_max": 8.3859669869064665e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.2,
+    "max_displacement_m": 4.2358594448106846e-17,
+    "max_strain": 1.0210937655955761e-16,
+    "nonrigid_v_rms": 2.331751572697286e-19,
+    "nonrigid_v_max": 7.813992955089675e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.3,
+    "max_displacement_m": 4.2358591423901694e-17,
+    "max_strain": 1.021093590771541e-16,
+    "nonrigid_v_rms": 2.370518175322877e-19,
+    "nonrigid_v_max": 6.617866396294058e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.4,
+    "max_displacement_m": 4.235859452491049e-17,
+    "max_strain": 1.0210934268847315e-16,
+    "nonrigid_v_rms": 2.2825470221482213e-19,
+    "nonrigid_v_max": 6.657629108421773e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.5,
+    "max_displacement_m": 4.2358592235861395e-17,
+    "max_strain": 1.0210933744985521e-16,
+    "nonrigid_v_rms": 2.30409437428792e-19,
+    "nonrigid_v_max": 8.214480006389933e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.6,
+    "max_displacement_m": 4.2358591186297794e-17,
+    "max_strain": 1.0210932200656378e-16,
+    "nonrigid_v_rms": 2.2194888258777434e-19,
+    "nonrigid_v_max": 6.822363272081928e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.7,
+    "max_displacement_m": 4.2358588381103577e-17,
+    "max_strain": 1.0210930798081656e-16,
+    "nonrigid_v_rms": 2.222122520673361e-19,
+    "nonrigid_v_max": 6.569353706400649e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.8,
+    "max_displacement_m": 4.2358590576045524e-17,
+    "max_strain": 1.0210930089254357e-16,
+    "nonrigid_v_rms": 2.1314144331239512e-19,
+    "nonrigid_v_max": 5.982174816108996e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 35.9,
+    "max_displacement_m": 4.235859014084674e-17,
+    "max_strain": 1.0210928694222557e-16,
+    "nonrigid_v_rms": 2.1165755744220537e-19,
+    "nonrigid_v_max": 7.315274523351803e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.0,
+    "max_displacement_m": 4.2358587888884626e-17,
+    "max_strain": 1.0210928706186663e-16,
+    "nonrigid_v_rms": 2.0209463503650607e-19,
+    "nonrigid_v_max": 6.114409982244322e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.1,
+    "max_displacement_m": 4.235858681956806e-17,
+    "max_strain": 1.021092816731383e-16,
+    "nonrigid_v_rms": 1.9928694736354406e-19,
+    "nonrigid_v_max": 5.410765173322623e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.2,
+    "max_displacement_m": 4.235858693531233e-17,
+    "max_strain": 1.0210928348159393e-16,
+    "nonrigid_v_rms": 1.8970766858481247e-19,
+    "nonrigid_v_max": 5.545071568899934e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.3,
+    "max_displacement_m": 4.235858722470031e-17,
+    "max_strain": 1.0210927987058456e-16,
+    "nonrigid_v_rms": 1.8634137701407578e-19,
+    "nonrigid_v_max": 5.028035281871949e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.4,
+    "max_displacement_m": 4.235858588976036e-17,
+    "max_strain": 1.0210927541912485e-16,
+    "nonrigid_v_rms": 1.7689445537674923e-19,
+    "nonrigid_v_max": 5.589278945156351e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.5,
+    "max_displacement_m": 4.235858510100595e-17,
+    "max_strain": 1.0210927762221075e-16,
+    "nonrigid_v_rms": 1.7301084336361302e-19,
+    "nonrigid_v_max": 4.4504508953642575e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.6,
+    "max_displacement_m": 4.235858450793798e-17,
+    "max_strain": 1.0210927367941502e-16,
+    "nonrigid_v_rms": 1.6370331750290238e-19,
+    "nonrigid_v_max": 4.570525109071307e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.7,
+    "max_displacement_m": 4.2358585092883295e-17,
+    "max_strain": 1.0210927037621012e-16,
+    "nonrigid_v_rms": 1.5922299997074421e-19,
+    "nonrigid_v_max": 4.991570863391195e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.8,
+    "max_displacement_m": 4.235858466630759e-17,
+    "max_strain": 1.0210927147484326e-16,
+    "nonrigid_v_rms": 1.4976945188617265e-19,
+    "nonrigid_v_max": 4.4087163975273805e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 36.9,
+    "max_displacement_m": 4.235858351482737e-17,
+    "max_strain": 1.0210926646424593e-16,
+    "nonrigid_v_rms": 1.449981334626843e-19,
+    "nonrigid_v_max": 3.778231693449914e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.0,
+    "max_displacement_m": 4.235858441478151e-17,
+    "max_strain": 1.0210926430711563e-16,
+    "nonrigid_v_rms": 1.3556352224178678e-19,
+    "nonrigid_v_max": 3.8437667343708413e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.1,
+    "max_displacement_m": 4.235858497105955e-17,
+    "max_strain": 1.0210926532667253e-16,
+    "nonrigid_v_rms": 1.307650811113386e-19,
+    "nonrigid_v_max": 4.435258341025382e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.2,
+    "max_displacement_m": 4.235858500492838e-17,
+    "max_strain": 1.0210926006009126e-16,
+    "nonrigid_v_rms": 1.2167867774503717e-19,
+    "nonrigid_v_max": 3.485143707805106e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.3,
+    "max_displacement_m": 4.235858441510989e-17,
+    "max_strain": 1.0210925847801921e-16,
+    "nonrigid_v_rms": 1.1716803095511085e-19,
+    "nonrigid_v_max": 3.2164005163830177e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.4,
+    "max_displacement_m": 4.235858464418249e-17,
+    "max_strain": 1.0210925915827541e-16,
+    "nonrigid_v_rms": 1.0846576128839806e-19,
+    "nonrigid_v_max": 3.236556752175282e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.5,
+    "max_displacement_m": 4.235858494285641e-17,
+    "max_strain": 1.021092602280963e-16,
+    "nonrigid_v_rms": 1.0416637917419648e-19,
+    "nonrigid_v_max": 3.556371114389673e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.6,
+    "max_displacement_m": 4.235858494251095e-17,
+    "max_strain": 1.0210926232795064e-16,
+    "nonrigid_v_rms": 9.5897464800899e-20,
+    "nonrigid_v_max": 3.4184500847907435e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.7,
+    "max_displacement_m": 4.235858530908259e-17,
+    "max_strain": 1.0210926220542623e-16,
+    "nonrigid_v_rms": 9.159904055573474e-20,
+    "nonrigid_v_max": 2.522631223175183e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.8,
+    "max_displacement_m": 4.235858426207348e-17,
+    "max_strain": 1.0210926570621475e-16,
+    "nonrigid_v_rms": 8.370610128775901e-20,
+    "nonrigid_v_max": 2.538201571831236e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 37.9,
+    "max_displacement_m": 4.235858483386578e-17,
+    "max_strain": 1.0210926572016077e-16,
+    "nonrigid_v_rms": 7.956612197390884e-20,
+    "nonrigid_v_max": 2.6782718693549062e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.0,
+    "max_displacement_m": 4.235858466681298e-17,
+    "max_strain": 1.0210926546307341e-16,
+    "nonrigid_v_rms": 7.220811691460988e-20,
+    "nonrigid_v_max": 2.764511988300115e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.1,
+    "max_displacement_m": 4.2358585527954684e-17,
+    "max_strain": 1.0210926810517879e-16,
+    "nonrigid_v_rms": 6.840696934146511e-20,
+    "nonrigid_v_max": 2.1179865767669506e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.2,
+    "max_displacement_m": 4.235858414884196e-17,
+    "max_strain": 1.0210926733682701e-16,
+    "nonrigid_v_rms": 6.17966099936863e-20,
+    "nonrigid_v_max": 1.8500282970813104e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.3,
+    "max_displacement_m": 4.235858441615303e-17,
+    "max_strain": 1.021092671224918e-16,
+    "nonrigid_v_rms": 5.852969194814711e-20,
+    "nonrigid_v_max": 2.1677985286910933e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.4,
+    "max_displacement_m": 4.235858454029296e-17,
+    "max_strain": 1.021092685709338e-16,
+    "nonrigid_v_rms": 5.246771368005584e-20,
+    "nonrigid_v_max": 1.9794424644119278e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.5,
+    "max_displacement_m": 4.235858492484466e-17,
+    "max_strain": 1.0210926694868523e-16,
+    "nonrigid_v_rms": 4.969211375374154e-20,
+    "nonrigid_v_max": 2.05207465776044e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.6,
+    "max_displacement_m": 4.235858417396251e-17,
+    "max_strain": 1.0210926690925583e-16,
+    "nonrigid_v_rms": 4.4019975732764135e-20,
+    "nonrigid_v_max": 1.3458131195084627e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.7,
+    "max_displacement_m": 4.2358584021564573e-17,
+    "max_strain": 1.0210926744355425e-16,
+    "nonrigid_v_rms": 4.15929202808398e-20,
+    "nonrigid_v_max": 1.3795434750322688e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.8,
+    "max_displacement_m": 4.235858428030396e-17,
+    "max_strain": 1.0210926506911907e-16,
+    "nonrigid_v_rms": 3.629973305667346e-20,
+    "nonrigid_v_max": 1.4610375070770052e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 38.9,
+    "max_displacement_m": 4.235858411320779e-17,
+    "max_strain": 1.0210926519923802e-16,
+    "nonrigid_v_rms": 3.4466416802207777e-20,
+    "nonrigid_v_max": 1.469342425893703e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.0,
+    "max_displacement_m": 4.2358584072177304e-17,
+    "max_strain": 1.0210926541490352e-16,
+    "nonrigid_v_rms": 2.9746216735988924e-20,
+    "nonrigid_v_max": 9.772544760973632e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.1,
+    "max_displacement_m": 4.235858373836935e-17,
+    "max_strain": 1.0210926264028229e-16,
+    "nonrigid_v_rms": 2.86536861257608e-20,
+    "nonrigid_v_max": 8.531193206808379e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.2,
+    "max_displacement_m": 4.2358583681960724e-17,
+    "max_strain": 1.021092622145353e-16,
+    "nonrigid_v_rms": 2.470534443772362e-20,
+    "nonrigid_v_max": 1.0595412408030564e-19,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.3,
+    "max_displacement_m": 4.235858366211618e-17,
+    "max_strain": 1.0210926193098476e-16,
+    "nonrigid_v_rms": 2.4260108461731605e-20,
+    "nonrigid_v_max": 9.60599953316484e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.4,
+    "max_displacement_m": 4.2358583645868175e-17,
+    "max_strain": 1.0210925973145817e-16,
+    "nonrigid_v_rms": 2.0830682565963097e-20,
+    "nonrigid_v_max": 7.692032564605393e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.5,
+    "max_displacement_m": 4.23585835342379e-17,
+    "max_strain": 1.0210925935675575e-16,
+    "nonrigid_v_rms": 2.0864777524724243e-20,
+    "nonrigid_v_max": 5.314388818906517e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.6,
+    "max_displacement_m": 4.2358583603981337e-17,
+    "max_strain": 1.0210925821590693e-16,
+    "nonrigid_v_rms": 1.7878421353512985e-20,
+    "nonrigid_v_max": 5.726073521858108e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.7,
+    "max_displacement_m": 4.235858332933653e-17,
+    "max_strain": 1.0210925581899434e-16,
+    "nonrigid_v_rms": 1.8295149401594927e-20,
+    "nonrigid_v_max": 5.648013466687514e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.8,
+    "max_displacement_m": 4.235858327939023e-17,
+    "max_strain": 1.0210925539684791e-16,
+    "nonrigid_v_rms": 1.594735610455037e-20,
+    "nonrigid_v_max": 5.128346262472447e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 39.9,
+    "max_displacement_m": 4.235858321422993e-17,
+    "max_strain": 1.0210925435044974e-16,
+    "nonrigid_v_rms": 1.6868749959303488e-20,
+    "nonrigid_v_max": 4.5473494723643834e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.0,
+    "max_displacement_m": 4.2358583353925865e-17,
+    "max_strain": 1.0210925252012316e-16,
+    "nonrigid_v_rms": 1.522850617007648e-20,
+    "nonrigid_v_max": 4.548826690078232e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.1,
+    "max_displacement_m": 4.235858314800271e-17,
+    "max_strain": 1.0210925176072854e-16,
+    "nonrigid_v_rms": 1.6381401247801783e-20,
+    "nonrigid_v_max": 7.064665032829704e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.2,
+    "max_displacement_m": 4.235858311839905e-17,
+    "max_strain": 1.0210925000196385e-16,
+    "nonrigid_v_rms": 1.5308617422181782e-20,
+    "nonrigid_v_max": 5.1660103231203755e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.3,
+    "max_displacement_m": 4.235858279396609e-17,
+    "max_strain": 1.0210924851472393e-16,
+    "nonrigid_v_rms": 1.6298417350590316e-20,
+    "nonrigid_v_max": 5.280199732763524e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.4,
+    "max_displacement_m": 4.2358582997726324e-17,
+    "max_strain": 1.0210924821170428e-16,
+    "nonrigid_v_rms": 1.5481267990562377e-20,
+    "nonrigid_v_max": 4.613227890785899e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.5,
+    "max_displacement_m": 4.2358583086497045e-17,
+    "max_strain": 1.0210924643785842e-16,
+    "nonrigid_v_rms": 1.626428781306534e-20,
+    "nonrigid_v_max": 6.423395737422671e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.6,
+    "max_displacement_m": 4.2358582817296886e-17,
+    "max_strain": 1.0210924487147066e-16,
+    "nonrigid_v_rms": 1.561789149330199e-20,
+    "nonrigid_v_max": 5.962869432996766e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.7,
+    "max_displacement_m": 4.235858264404893e-17,
+    "max_strain": 1.0210924436045434e-16,
+    "nonrigid_v_rms": 1.624780689922744e-20,
+    "nonrigid_v_max": 5.3290121166224816e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.8,
+    "max_displacement_m": 4.235858269734663e-17,
+    "max_strain": 1.0210924271382157e-16,
+    "nonrigid_v_rms": 1.576599589827841e-20,
+    "nonrigid_v_max": 4.843404605613448e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 40.9,
+    "max_displacement_m": 4.235858283390025e-17,
+    "max_strain": 1.0210924160723814e-16,
+    "nonrigid_v_rms": 1.63094718766905e-20,
+    "nonrigid_v_max": 5.409828465788675e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.0,
+    "max_displacement_m": 4.235858262215668e-17,
+    "max_strain": 1.0210924114859142e-16,
+    "nonrigid_v_rms": 1.5861830013441676e-20,
+    "nonrigid_v_max": 6.513321777235078e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.1,
+    "max_displacement_m": 4.2358582450376904e-17,
+    "max_strain": 1.0210923947869266e-16,
+    "nonrigid_v_rms": 1.6274400647235884e-20,
+    "nonrigid_v_max": 5.142883280844291e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.2,
+    "max_displacement_m": 4.2358582455853084e-17,
+    "max_strain": 1.0210923845388162e-16,
+    "nonrigid_v_rms": 1.5788957782329552e-20,
+    "nonrigid_v_max": 4.8711422399619556e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.3,
+    "max_displacement_m": 4.235858247627455e-17,
+    "max_strain": 1.0210923797962791e-16,
+    "nonrigid_v_rms": 1.601758710213651e-20,
+    "nonrigid_v_max": 4.453982132832899e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.4,
+    "max_displacement_m": 4.2358582479303756e-17,
+    "max_strain": 1.0210923661604175e-16,
+    "nonrigid_v_rms": 1.5469896893656195e-20,
+    "nonrigid_v_max": 5.712995456039073e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.5,
+    "max_displacement_m": 4.235858226726735e-17,
+    "max_strain": 1.0210923581474474e-16,
+    "nonrigid_v_rms": 1.556881937824769e-20,
+    "nonrigid_v_max": 4.8767982996716174e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.6,
+    "max_displacement_m": 4.235858225870954e-17,
+    "max_strain": 1.0210923520119507e-16,
+    "nonrigid_v_rms": 1.499411633793875e-20,
+    "nonrigid_v_max": 4.276346445021995e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.7,
+    "max_displacement_m": 4.2358582145272044e-17,
+    "max_strain": 1.021092340645108e-16,
+    "nonrigid_v_rms": 1.4992577272367226e-20,
+    "nonrigid_v_max": 3.953330453384953e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.8,
+    "max_displacement_m": 4.2358582290353e-17,
+    "max_strain": 1.0210923354921277e-16,
+    "nonrigid_v_rms": 1.4432760481711814e-20,
+    "nonrigid_v_max": 4.1101081150819864e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 41.9,
+    "max_displacement_m": 4.235858214551303e-17,
+    "max_strain": 1.021092328711914e-16,
+    "nonrigid_v_rms": 1.4344899726374578e-20,
+    "nonrigid_v_max": 5.0723983238624297e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.0,
+    "max_displacement_m": 4.235858204539012e-17,
+    "max_strain": 1.0210923239502998e-16,
+    "nonrigid_v_rms": 1.3769960789559404e-20,
+    "nonrigid_v_max": 3.632686235462749e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.1,
+    "max_displacement_m": 4.235858195237619e-17,
+    "max_strain": 1.0210923199872979e-16,
+    "nonrigid_v_rms": 1.3597933191162883e-20,
+    "nonrigid_v_max": 3.6294301952909785e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.2,
+    "max_displacement_m": 4.235858206146908e-17,
+    "max_strain": 1.0210923182685334e-16,
+    "nonrigid_v_rms": 1.2997149937179547e-20,
+    "nonrigid_v_max": 3.549880244832655e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.3,
+    "max_displacement_m": 4.235858202475568e-17,
+    "max_strain": 1.021092319897841e-16,
+    "nonrigid_v_rms": 1.2738316454529081e-20,
+    "nonrigid_v_max": 4.273839801707458e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.4,
+    "max_displacement_m": 4.2358581862539057e-17,
+    "max_strain": 1.0210923159712118e-16,
+    "nonrigid_v_rms": 1.2122948335698337e-20,
+    "nonrigid_v_max": 3.315242019169165e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.5,
+    "max_displacement_m": 4.235858184026829e-17,
+    "max_strain": 1.0210923150399661e-16,
+    "nonrigid_v_rms": 1.1818139185715806e-20,
+    "nonrigid_v_max": 3.215432954525006e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.6,
+    "max_displacement_m": 4.235858185692104e-17,
+    "max_strain": 1.0210923154021546e-16,
+    "nonrigid_v_rms": 1.1209499135520015e-20,
+    "nonrigid_v_max": 3.269828390673221e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.7,
+    "max_displacement_m": 4.235858186827011e-17,
+    "max_strain": 1.0210923118854255e-16,
+    "nonrigid_v_rms": 1.088132954675859e-20,
+    "nonrigid_v_max": 2.8412488836833794e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.8,
+    "max_displacement_m": 4.235858176570114e-17,
+    "max_strain": 1.0210923118410232e-16,
+    "nonrigid_v_rms": 1.0302469294086237e-20,
+    "nonrigid_v_max": 3.056170356107468e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 42.9,
+    "max_displacement_m": 4.235858176729879e-17,
+    "max_strain": 1.0210923108432644e-16,
+    "nonrigid_v_rms": 9.953720465266586e-21,
+    "nonrigid_v_max": 2.873147334740117e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.0,
+    "max_displacement_m": 4.235858180227136e-17,
+    "max_strain": 1.0210923070140495e-16,
+    "nonrigid_v_rms": 9.386143130442965e-21,
+    "nonrigid_v_max": 2.71703092276763e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.1,
+    "max_displacement_m": 4.235858187432721e-17,
+    "max_strain": 1.0210923076518358e-16,
+    "nonrigid_v_rms": 9.020928482926767e-21,
+    "nonrigid_v_max": 2.7233543957316156e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.2,
+    "max_displacement_m": 4.2358581824273707e-17,
+    "max_strain": 1.0210923068120534e-16,
+    "nonrigid_v_rms": 8.456457762673814e-21,
+    "nonrigid_v_max": 2.4706876378759962e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.3,
+    "max_displacement_m": 4.235858176943836e-17,
+    "max_strain": 1.0210923034871943e-16,
+    "nonrigid_v_rms": 8.07992494886541e-21,
+    "nonrigid_v_max": 2.247536203941505e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.4,
+    "max_displacement_m": 4.235858185029132e-17,
+    "max_strain": 1.0210923037538236e-16,
+    "nonrigid_v_rms": 7.53295479330498e-21,
+    "nonrigid_v_max": 2.3913659669434233e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.5,
+    "max_displacement_m": 4.235858185963969e-17,
+    "max_strain": 1.0210923023661304e-16,
+    "nonrigid_v_rms": 7.176641034432025e-21,
+    "nonrigid_v_max": 2.469449126973038e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.6,
+    "max_displacement_m": 4.235858185405696e-17,
+    "max_strain": 1.0210923055943862e-16,
+    "nonrigid_v_rms": 6.657093880862028e-21,
+    "nonrigid_v_max": 1.85837975008388e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.7,
+    "max_displacement_m": 4.23585818035644e-17,
+    "max_strain": 1.0210923050273656e-16,
+    "nonrigid_v_rms": 6.334220251147112e-21,
+    "nonrigid_v_max": 1.6641451967313596e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.8,
+    "max_displacement_m": 4.235858183499399e-17,
+    "max_strain": 1.0210923064688076e-16,
+    "nonrigid_v_rms": 5.848296584917073e-21,
+    "nonrigid_v_max": 2.0985592721072586e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 43.9,
+    "max_displacement_m": 4.235858184492638e-17,
+    "max_strain": 1.0210923087283591e-16,
+    "nonrigid_v_rms": 5.5438972356373754e-21,
+    "nonrigid_v_max": 1.9206867307015047e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.0,
+    "max_displacement_m": 4.23585818381636e-17,
+    "max_strain": 1.0210923077379089e-16,
+    "nonrigid_v_rms": 5.079090032854606e-21,
+    "nonrigid_v_max": 1.698547844388857e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.1,
+    "max_displacement_m": 4.2358581841247035e-17,
+    "max_strain": 1.0210923084965024e-16,
+    "nonrigid_v_rms": 4.789059927050443e-21,
+    "nonrigid_v_max": 1.3733489247237055e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.2,
+    "max_displacement_m": 4.2358581798577666e-17,
+    "max_strain": 1.0210923096314284e-16,
+    "nonrigid_v_rms": 4.348756207040264e-21,
+    "nonrigid_v_max": 1.4472229742515997e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.3,
+    "max_displacement_m": 4.235858182107154e-17,
+    "max_strain": 1.0210923089367597e-16,
+    "nonrigid_v_rms": 4.078370456172143e-21,
+    "nonrigid_v_max": 1.5430230034224658e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.4,
+    "max_displacement_m": 4.235858181923721e-17,
+    "max_strain": 1.0210923097520534e-16,
+    "nonrigid_v_rms": 3.684932734139962e-21,
+    "nonrigid_v_max": 1.334799709796747e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.5,
+    "max_displacement_m": 4.2358581840825876e-17,
+    "max_strain": 1.0210923096038026e-16,
+    "nonrigid_v_rms": 3.451696022827525e-21,
+    "nonrigid_v_max": 1.1019012921473537e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.6,
+    "max_displacement_m": 4.2358581776209885e-17,
+    "max_strain": 1.0210923083241484e-16,
+    "nonrigid_v_rms": 3.1055523246015663e-21,
+    "nonrigid_v_max": 9.418073529072868e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.7,
+    "max_displacement_m": 4.235858178427534e-17,
+    "max_strain": 1.0210923091667468e-16,
+    "nonrigid_v_rms": 2.9097745468521315e-21,
+    "nonrigid_v_max": 1.2108608932033849e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.8,
+    "max_displacement_m": 4.235858180942424e-17,
+    "max_strain": 1.0210923088943453e-16,
+    "nonrigid_v_rms": 2.602383586612748e-21,
+    "nonrigid_v_max": 1.0574905895842035e-20,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 44.9,
+    "max_displacement_m": 4.235858179781387e-17,
+    "max_strain": 1.0210923076667625e-16,
+    "nonrigid_v_rms": 2.4267468855465554e-21,
+    "nonrigid_v_max": 9.152637360903802e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.0,
+    "max_displacement_m": 4.235858176554991e-17,
+    "max_strain": 1.0210923079645415e-16,
+    "nonrigid_v_rms": 2.148818895870531e-21,
+    "nonrigid_v_max": 6.493330549032122e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.1,
+    "max_displacement_m": 4.23585817588336e-17,
+    "max_strain": 1.0210923068421531e-16,
+    "nonrigid_v_rms": 2.00174565186266e-21,
+    "nonrigid_v_max": 7.138889062508903e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.2,
+    "max_displacement_m": 4.235858178198448e-17,
+    "max_strain": 1.0210923056653341e-16,
+    "nonrigid_v_rms": 1.7605616320297367e-21,
+    "nonrigid_v_max": 7.655594907565872e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.3,
+    "max_displacement_m": 4.2358581756030274e-17,
+    "max_strain": 1.0210923062109303e-16,
+    "nonrigid_v_rms": 1.65564935890852e-21,
+    "nonrigid_v_max": 6.276254969101227e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.4,
+    "max_displacement_m": 4.235858175130876e-17,
+    "max_strain": 1.0210923050396539e-16,
+    "nonrigid_v_rms": 1.4706659303685535e-21,
+    "nonrigid_v_max": 4.4929375481379265e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.5,
+    "max_displacement_m": 4.235858175320695e-17,
+    "max_strain": 1.0210923036114899e-16,
+    "nonrigid_v_rms": 1.4115900114821076e-21,
+    "nonrigid_v_max": 3.802672279668116e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.6,
+    "max_displacement_m": 4.2358581738868e-17,
+    "max_strain": 1.0210923035720973e-16,
+    "nonrigid_v_rms": 1.2715757402779986e-21,
+    "nonrigid_v_max": 5.4373175357999785e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.699999999999996,
+    "max_displacement_m": 4.235858173017494e-17,
+    "max_strain": 1.021092302424594e-16,
+    "nonrigid_v_rms": 1.248474121369758e-21,
+    "nonrigid_v_max": 4.108030075733816e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.8,
+    "max_displacement_m": 4.2358581725986057e-17,
+    "max_strain": 1.0210923014708971e-16,
+    "nonrigid_v_rms": 1.1394130826052351e-21,
+    "nonrigid_v_max": 3.0871403906919685e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 45.9,
+    "max_displacement_m": 4.235858173190866e-17,
+    "max_strain": 1.0210923011757788e-16,
+    "nonrigid_v_rms": 1.1367170743789202e-21,
+    "nonrigid_v_max": 3.0905840784157002e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.0,
+    "max_displacement_m": 4.235858173231584e-17,
+    "max_strain": 1.0210922997608371e-16,
+    "nonrigid_v_rms": 1.0564234359240873e-21,
+    "nonrigid_v_max": 4.027987869413554e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.1,
+    "max_displacement_m": 4.2358581710023746e-17,
+    "max_strain": 1.0210922988951113e-16,
+    "nonrigid_v_rms": 1.0784879441663188e-21,
+    "nonrigid_v_max": 4.062296046580717e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.199999999999996,
+    "max_displacement_m": 4.235858171416207e-17,
+    "max_strain": 1.0210922984733273e-16,
+    "nonrigid_v_rms": 1.0262588269919286e-21,
+    "nonrigid_v_max": 3.067038791591341e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.3,
+    "max_displacement_m": 4.235858170865985e-17,
+    "max_strain": 1.0210922971901335e-16,
+    "nonrigid_v_rms": 1.0652296400106526e-21,
+    "nonrigid_v_max": 3.4525950704634635e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.4,
+    "max_displacement_m": 4.235858171512298e-17,
+    "max_strain": 1.0210922965344293e-16,
+    "nonrigid_v_rms": 1.0384537456152945e-21,
+    "nonrigid_v_max": 3.7119704096822175e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.5,
+    "max_displacement_m": 4.235858170522471e-17,
+    "max_strain": 1.0210922959075452e-16,
+    "nonrigid_v_rms": 1.075414596480046e-21,
+    "nonrigid_v_max": 4.6891129576183075e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.6,
+    "max_displacement_m": 4.235858169630142e-17,
+    "max_strain": 1.0210922946266972e-16,
+    "nonrigid_v_rms": 1.0580394144423044e-21,
+    "nonrigid_v_max": 3.3958807211371036e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.699999999999996,
+    "max_displacement_m": 4.235858169088043e-17,
+    "max_strain": 1.0210922941648186e-16,
+    "nonrigid_v_rms": 1.085005638689822e-21,
+    "nonrigid_v_max": 3.5810301050531934e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.8,
+    "max_displacement_m": 4.23585816945077e-17,
+    "max_strain": 1.0210922934891825e-16,
+    "nonrigid_v_rms": 1.069143187245275e-21,
+    "nonrigid_v_max": 3.150401291780687e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 46.9,
+    "max_displacement_m": 4.2358581699960476e-17,
+    "max_strain": 1.0210922922197813e-16,
+    "nonrigid_v_rms": 1.083678812909808e-21,
+    "nonrigid_v_max": 4.330445819944464e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.0,
+    "max_displacement_m": 4.235858167650793e-17,
+    "max_strain": 1.0210922918652604e-16,
+    "nonrigid_v_rms": 1.0701058363963467e-21,
+    "nonrigid_v_max": 3.766512490880042e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.1,
+    "max_displacement_m": 4.235858167587638e-17,
+    "max_strain": 1.0210922912956831e-16,
+    "nonrigid_v_rms": 1.0776520310643945e-21,
+    "nonrigid_v_max": 3.3075359171610748e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.199999999999996,
+    "max_displacement_m": 4.2358581675679294e-17,
+    "max_strain": 1.0210922901934371e-16,
+    "nonrigid_v_rms": 1.0639550086084258e-21,
+    "nonrigid_v_max": 3.067573948370889e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.3,
+    "max_displacement_m": 4.235858168445258e-17,
+    "max_strain": 1.0210922897861167e-16,
+    "nonrigid_v_rms": 1.0664217443554589e-21,
+    "nonrigid_v_max": 3.522817510912016e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.4,
+    "max_displacement_m": 4.235858166566953e-17,
+    "max_strain": 1.0210922891514626e-16,
+    "nonrigid_v_rms": 1.0509001971817333e-21,
+    "nonrigid_v_max": 4.13286416663852e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.5,
+    "max_displacement_m": 4.2358581659302486e-17,
+    "max_strain": 1.0210922883179282e-16,
+    "nonrigid_v_rms": 1.0454114434416006e-21,
+    "nonrigid_v_max": 2.8061270296193535e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.6,
+    "max_displacement_m": 4.2358581661406544e-17,
+    "max_strain": 1.0210922880667262e-16,
+    "nonrigid_v_rms": 1.024607822287244e-21,
+    "nonrigid_v_max": 2.997201974051871e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.699999999999996,
+    "max_displacement_m": 4.235858166301525e-17,
+    "max_strain": 1.0210922874164388e-16,
+    "nonrigid_v_rms": 1.0118677460110802e-21,
+    "nonrigid_v_max": 2.7566910515679e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.8,
+    "max_displacement_m": 4.2358581657556706e-17,
+    "max_strain": 1.0210922866537235e-16,
+    "nonrigid_v_rms": 9.856305159094366e-22,
+    "nonrigid_v_max": 3.396592153830807e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 47.9,
+    "max_displacement_m": 4.23585816477429e-17,
+    "max_strain": 1.0210922863802278e-16,
+    "nonrigid_v_rms": 9.670428249195619e-22,
+    "nonrigid_v_max": 2.778325095180682e-21,
+    "heat_specific": 2.7826773741590648e-12
+  },
+  {
+    "t": 48.0,
+    "max_displacement_m": 4.2358581647822526e-17,
+    "max_strain": 1.0210922858425409e-16,
+    "nonrigid_v_rms": 9.390647797046886e-22,
+    "nonrigid_v_max": 2.4352935043880643e-21,
+    "heat_specific": 2.7826773741590648e-12
+  }
+]

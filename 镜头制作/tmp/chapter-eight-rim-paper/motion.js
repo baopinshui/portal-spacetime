@@ -1,0 +1,34 @@
+const smooth=(k,a,b)=>{let x=Math.max(0,Math.min(1,(k-a)/(b-a)));return x*x*x*(10+x*(-15+6*x));};
+const {add,sub,mul,unit,dot}=PortalStudioCore;
+const mix=(a,b,x)=>a+(b-a)*x,blend=(a,b,x)=>add(mul(a,1-x),mul(b,x));
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const pi=Math.PI,rad=pi/180,params={R:2,a:.30,h:.6/pi};
+const g=PortalPaperFilm.geometry({R:2,a:1,h:2/pi}),h=g.h,R=g.R;
+const mount=[0,(g.Y+pi*h/2)*.5,-h-.032+.058+.90*h];
+const world=p=>add(mount,mul(p,.90));
+const opts={params:{R:2,a:1,h},local:0,shot:{duration:54}};
+window.showPaper=true;window.paperState={fold:1,cut:1,arc:1,sweep:1,lift:0,downward:true,softPaper:.62,relief:.85,ink:0,guide:0};
+const screen=document.createElement('canvas'),ctx=screen.getContext('2d',{alpha:false});
+const center=s=>s<0?[-R-1+s,0,h]:[-R-1+h*Math.sin(s/h),0,h*Math.cos(s/h)];
+window.renderFrame=function(k,W){
+ const H=W*9/16;
+ const s=mix(-.55,1,smooth(k,120,429));
+ const tile=center(s),move=smooth(k,51,304),inset=smooth(k,167,387),close=smooth(k,350,517);
+ const theta=rad*(-96+90*smooth(k,127,337)+6*smooth(k,313,485)),elev=rad*(34+23*smooth(k,40,182)-57*smooth(k,173,427));
+ const toward=[Math.cos(theta)*Math.cos(elev),Math.sin(theta)*Math.cos(elev),Math.sin(elev)];
+ const up=[-Math.cos(theta)*Math.sin(elev),-Math.sin(theta)*Math.sin(elev),Math.cos(elev)];
+ const focus=blend([-.18,0,.24],tile,smooth(k,45,264));
+ focus[1]+=.135*close;
+ focus[2]-=.037*close;
+ const d=13.3*Math.exp(-1.44*move-.56*inset-.655*close);
+ const eye=world(add(focus,mul(toward,d))),target=world(focus),fov=37;
+ window.filmCamera={eye,target,up,fov};
+ window.tilePose=[s,.36,smooth(k,75,112),.020-.0165*inset];
+ window.tileFx=[smooth(k,110,137)*(1-smooth(k,191,229)),smooth(k,172,250)*(1-.78*smooth(k,376,491)),smooth(k,508,575),close];
+ if(screen.width!==W){screen.width=W;screen.height=H;}
+ ctx.drawImage(PortalPaperRender.frame(W,H,opts),0,0);
+ const fw=unit(sub(target,eye)),right=unit(cross(fw,up)),f=540/Math.tan(rad*fov/2);
+ const project=p=>{let v=sub(world(p),eye);return [960+f*dot(v,right)/dot(v,fw),540-f*dot(v,up)/dot(v,fw)]};
+ const tip=[tile[0]+(1-Math.cos(.18/(1-h)))*(1-h), (1-h)*Math.sin(.18/(1-h)),tile[2]];
+ return {image:screen.toDataURL('image/jpeg',.986).split(',')[1],center:project(tile),tip:project(tip),s,eye,d};
+};

@@ -1,0 +1,66 @@
+{
+  "estimate": {
+    "first": 0,
+    "last": 1024,
+    "delta_tau": 0.0056,
+    "tau": 5.7344,
+    "physical_time_s": 1.095947910870457e-09,
+    "epochs": 8,
+    "last_base": {
+      "shape": [
+        213,
+        217,
+        128
+      ],
+      "sites": 5916288,
+      "checkpoint": 998522880,
+      "frame": 946606080,
+      "device": 2991469160,
+      "host": 4179517440
+    },
+    "last_max_refinement": {
+      "shape": [
+        289,
+        297,
+        128
+      ],
+      "sites": 10986624,
+      "checkpoint": 1809776640,
+      "frame": 1757859840,
+      "device": 5121010280,
+      "host": 6937780224
+    },
+    "available": {
+      "device": 7443841024,
+      "host": 22798671872,
+      "disk": 2573624733696,
+      "budget": 2200000000000,
+      "reserve": 50000000000
+    },
+    "fp64_comparison_bytes": 1119648890880,
+    "estimated_fit": {
+      "device": true,
+      "host": true,
+      "fp64": true
+    }
+  },
+  "first_four_steps": {
+    "first": 0,
+    "last": 4,
+    "tau": 0.0224,
+    "elapsed_s": 194.92262930000015,
+    "seconds": {
+      "grid": 2.804041100000177,
+      "evolution": 4.347870499999772,
+      "copy": 0.23911490000045887,
+      "diagnostics": 2.53298519999953,
+      "archive": 184.85935340000105
+    },
+    "site_steps": 10467840,
+    "archive_bytes": 3034868728,
+    "max_guard": 1.9895196601282803e-16,
+    "stop": "step limit",
+    "ray_null": 3.9662825974950966e-16,
+    "write_MB_s": 16.417177016913566
+  }
+}

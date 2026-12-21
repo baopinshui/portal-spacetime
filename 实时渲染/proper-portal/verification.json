@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-13",
+  "v3": "portal_realtime_v3_3.html",
+  "v4": "portal_realtime_dynamic_v4.html",
+  "inertialShaderSHA256": "82f9ddbf07310a8c827c778e86aa10afe4b55be0e36a820a3c156ee6f003b14b",
+  "hardware": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "dynamicFirstCompileMS": 249757,
+    "tests": [
+      {
+        "chart": 1,
+        "rayMix": 0,
+        "tangentError": 0.0000013419900887783672
+      },
+      {
+        "chart": 1,
+        "rayMix": 1,
+        "tangentError": 4.46573608187526e-7
+      },
+      {
+        "chart": 2,
+        "rayMix": 0,
+        "tangentError": 1.2580830357910417e-7
+      },
+      {
+        "chart": 2,
+        "rayMix": 1,
+        "tangentError": 3.3168325867699026e-7
+      },
+      {
+        "chart": 3,
+        "rayMix": 0,
+        "tangentError": 7.389705123952303e-7
+      },
+      {
+        "chart": 3,
+        "rayMix": 1,
+        "tangentError": 4.502547107667455e-7
+      }
+    ],
+    "webGLErrors": 0
+  },
+  "camera": {
+    "directions": [
+      "B to A",
+      "A to B"
+    ],
+    "positionErrorMax": 7.063413214831698e-10,
+    "velocityErrorMax": 2.6916200040906785e-10,
+    "frameErrorMax": 3.133084721686118e-10,
+    "orthonormalityErrorMax": 6.661338147750939e-16
+  },
+  "performanceReport": "performance-v3.json",
+  "v4PerformanceTested": false
+}

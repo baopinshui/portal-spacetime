@@ -1,0 +1,1 @@
+(function(){var p=app.project, path=p.path, s=p.activeSequence;if(path!=='D:\\传送门\\剪辑\\传送门.prproj'||s.name!=='传送门')throw Error('not the preview project');var r=p.save();if(r!==0&&r!==true)throw Error('保存失败');p.closeDocument(0,0);return 'released';})()

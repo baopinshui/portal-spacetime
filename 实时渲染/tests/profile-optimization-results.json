@@ -1,0 +1,197 @@
+{
+  "scenePath": "C:/Users/bcy00/Downloads/portal_scene (1).json",
+  "resolution": [
+    1912,
+    994
+  ],
+  "versions": [
+    {
+      "version": "beforegpu",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "rows": [
+        {
+          "name": "common",
+          "segments": 16,
+          "mouths": 2,
+          "rendering": {
+            "gpuMS": {
+              "median": 10.374144,
+              "mean": 10.474769066666665,
+              "min": 10.179584,
+              "max": 10.842112
+            },
+            "syncWallMS": {
+              "median": 16.900000005960464,
+              "mean": 15.680000001192093,
+              "min": 10.900000005960464,
+              "max": 23.599999994039536
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.02666666656732559,
+              "min": 0,
+              "max": 0.19999998807907104
+            },
+            "100": {
+              "median": 1,
+              "mean": 1.1016666665673256,
+              "min": 0.7999999821186066,
+              "max": 2
+            }
+          },
+          "overlay": {
+            "median": 1.5,
+            "mean": 1.56,
+            "min": 1,
+            "max": 2.4000000059604645
+          }
+        },
+        {
+          "name": "full",
+          "segments": 27,
+          "mouths": 4,
+          "rendering": {
+            "gpuMS": {
+              "median": 16.328704,
+              "mean": 16.279893333333334,
+              "min": 15.86176,
+              "max": 16.657408
+            },
+            "syncWallMS": {
+              "median": 23.30000001192093,
+              "mean": 21.55333333214124,
+              "min": 17.099999994039536,
+              "max": 27.299999982118607
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.046666666865348816,
+              "min": 0,
+              "max": 0.10000002384185791
+            },
+            "100": {
+              "median": 1.4000000059604645,
+              "mean": 1.491666667163372,
+              "min": 1.199999988079071,
+              "max": 2.399999976158142
+            }
+          },
+          "overlay": {
+            "median": 1.199999988079071,
+            "mean": 1.2480000007152556,
+            "min": 1,
+            "max": 1.699999988079071
+          }
+        }
+      ]
+    },
+    {
+      "version": "current",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "rows": [
+        {
+          "name": "common",
+          "segments": 16,
+          "mouths": 2,
+          "rendering": {
+            "gpuMS": {
+              "median": 6.60992,
+              "mean": 6.6566144,
+              "min": 6.495232,
+              "max": 6.94784
+            },
+            "syncWallMS": {
+              "median": 12.899999976158142,
+              "mean": 11.693333329757055,
+              "min": 7.0999999940395355,
+              "max": 17.69999998807907
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.008333333333333333,
+              "min": 0,
+              "max": 0.10000002384185791
+            },
+            "100": {
+              "median": 0,
+              "mean": 0.008333333333333333,
+              "min": 0,
+              "max": 0.10000002384185791
+            }
+          },
+          "overlay": {
+            "median": 1.0999999940395355,
+            "mean": 1.2519999992847444,
+            "min": 0.9000000059604645,
+            "max": 2.0999999940395355
+          },
+          "imageDifference": {
+            "changedChannels": 0,
+            "channelsAbove3": 0,
+            "max": 0
+          }
+        },
+        {
+          "name": "full",
+          "segments": 27,
+          "mouths": 4,
+          "rendering": {
+            "gpuMS": {
+              "median": 11.415552,
+              "mean": 11.319159466666667,
+              "min": 11.012096,
+              "max": 11.568128
+            },
+            "syncWallMS": {
+              "median": 18.19999998807907,
+              "mean": 17.17333333690961,
+              "min": 11.900000005960464,
+              "max": 23
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.016666666666666666,
+              "min": 0,
+              "max": 0.10000002384185791
+            },
+            "100": {
+              "median": 0,
+              "mean": 0.020000000298023225,
+              "min": 0,
+              "max": 0.20000001788139343
+            }
+          },
+          "overlay": {
+            "median": 1.7999999821186066,
+            "mean": 1.7,
+            "min": 1,
+            "max": 2.5
+          },
+          "imageDifference": {
+            "changedChannels": 0,
+            "channelsAbove3": 0,
+            "max": 0
+          }
+        }
+      ]
+    }
+  ],
+  "method": "RTX 4060 / ANGLE D3D11, 1912×994, identical saved camera and event time; 7 warmup draws + 15 GPU timer query samples; compilation excluded. Pixel comparisons use full RGBA buffers.",
+  "validation": [
+    "Common and full saved scene: byte-identical pixels before/after.",
+    "Idle advance: static/free rest/throat match substeps; moving camera, thrust, roll and moving-mouth sweep retain substeps.",
+    "Browser tests passed: pair twist/parity, periodic clock at positive/negative epochs, moving-emitter D³ and RGB shift, moving-mouth lighting continuity."
+  ]
+}

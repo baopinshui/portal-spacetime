@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单门 · 门心纵剖面与等距条带</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0b1119;color:#e9eff4;font:14px/1.55 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--muted:#94a8b8;--edge:#273642;--mint:#79e3cf}
+main{max-width:1720px;margin:auto;padding:22px 3vw 16px}header,nav,.row,.between,.tabs,.stats,.bottom,footer{display:flex;align-items:center;gap:12px}header,.between,footer{justify-content:space-between}
+h1{margin:0;font-size:clamp(20px,2.1vw,32px);letter-spacing:1px;font-weight:600}h2{font-weight:600;font-size:16px;margin:0}
+small,.dim,footer,p{color:var(--muted)}small{font-size:12px}b{font-weight:600}strong{color:var(--mint)}
+button{border:1px solid var(--edge);border-radius:5px;cursor:pointer;padding:7px 12px;color:#b7c8d5;background:#141e29;font:inherit;white-space:nowrap}button:hover{border-color:#8ecfc6;color:white}button[aria-pressed=true]{background:#183c41;border-color:#51867f;color:#b6f5e7}
+nav{margin:17px 0 15px;gap:8px}nav button{display:flex;align-items:center;gap:12px;justify-content:center;flex:1;min-width:0}nav b{font-size:17px}nav small{font-family:Consolas,monospace}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 292px;border:1px solid var(--edge);border-radius:9px;overflow:hidden}
+#box{position:relative;background:radial-gradient(ellipse at 52% 42%,#1b2a38 0%,#101b27 60%,#0e1721 100%);overflow:hidden;min-height:406px}
+#gl{display:block;width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+.tools{position:absolute;top:15px;right:16px;display:flex;gap:5px}.tools button{padding:5px 10px;font-size:13px}
+#caption{font-size:13px;position:absolute;top:19px;left:20px;color:#adc2d3;pointer-events:none}
+#legend{position:absolute;bottom:12px;left:20px;font-size:12px;pointer-events:none;color:#bfd1df}.bar{display:inline-block;height:7px;width:182px;background:linear-gradient(90deg,#596895 0%,#427996 9.09%,#4ac5c3 30%,#f1df9d 56%,#f89150 78%,#f23537 100%);border-radius:2px}.ticks{display:flex;width:182px;justify-content:space-between;font:12px Consolas;margin-top:2px}
+#hint{position:absolute;bottom:14px;right:17px;pointer-events:none;font-size:12px;color:#92a6b6}
+aside{padding:19px 21px;background:#101a25;border-left:1px solid var(--edge)}.val{font:600 31px/1.4 Consolas,monospace;letter-spacing:-1px}em{font-style:normal;font-size:14px;color:#aac0d0}.metric{margin:11px 0}aside p{font-size:12px;margin:6px 0 0}hr{border:0;border-top:1px solid var(--edge);margin:15px 0}
+dl{margin:6px 0 1px;display:grid;grid-template-columns:1fr auto;line-height:1.95;font-size:13px}dt{color:#9fb4c4}dd{margin:0;text-align:right;font-family:Consolas,monospace;font-size:14px}
+#graph{width:100%;height:145px;display:block;cursor:crosshair;touch-action:none}#chart{padding-top:16px}.bottom{margin:5px 0 2px}#angle{min-width:175px;color:var(--mint);font:16px Consolas}footer{border-top:1px solid var(--edge);padding-top:10px;gap:15px;font-size:12px}
+#busy{position:absolute;top:48%;width:100%;text-align:center;pointer-events:none;background:#0d1622b0}#busy:empty{display:none}
+.tabs{gap:5px}.tabs button{font-size:12px;padding:4px 10px}.mark{display:inline-block;vertical-align:middle;width:20px;border-top:2px solid #79e3cf;margin:0 6px}
+@media(min-height:920px){#box{min-height:52vh}#graph{height:17vh}}
+@media(max-width:1080px){nav small{display:none}.stage{grid-template-columns:minmax(0,1fr) 252px}aside{padding:16px}.tools{top:42px;left:14px;right:auto}#caption{top:12px}.tools button{font-size:12px}#hint{display:none}}
+@media(max-width:740px){main{padding:12px 10px}header,footer{align-items:start;flex-direction:column;gap:5px}.stage{display:block}#box{min-height:340px}aside{border-left:none;border-top:1px solid var(--edge)}nav{margin:10px 0;gap:4px}nav b{font-size:15px}nav button{padding:6px 0}.between,.bottom{flex-wrap:wrap;gap:4px}.tools{gap:3px}.tools button{padding:4px 6px}.val{font-size:25px}#chart small{display:none}#graph{height:135px}}
+</style>
+<style>
+#status{position:absolute;top:50px;left:19px;color:#8db0c6;font-size:12px;pointer-events:none}
+#caption{font-weight:bold;color:#dfeef5}#box{min-height:430px}.tools{flex-wrap:wrap;justify-content:end}
+#graph{height:155px}
+@media(min-height:920px){#box{min-height:52vh}}
+@media(max-width:1080px){.tools{top:69px;justify-content:start}#status{top:37px}#caption{top:10px}#box{min-height:410px}}
+@media(max-width:740px){.tools{top:70px;left:9px;right:9px}#box{min-height:370px}#status{left:10px}#caption{left:10px}nav b{font-size:13px}#graph{height:155px}}
+</style>
+<main>
+<header><h1>单门 · 过门心的带孔切片</h1><span class="dim">左端 56.25°　↔　右端 236.25°　 /　 直径与门轴所在平面</span></header>
+<nav id="steps"></nav>
+<div class="stage">
+<section id="box">
+<canvas id="gl"></canvas><div id="caption"></div><div id="status"></div>
+<div class="tools"><button id="whole" aria-pressed="true">初态定位</button><button id="pieces">等距分条</button><button id="one">选中条带</button><button id="guide">闭合短面</button><button id="grid" aria-pressed="true">网格</button><button id="reset">复位</button></div>
+<div id="legend">相对初态的横向缩短　1 − √γₓₓ<br><span class="bar"></span><div class="ticks"><span>−10%</span><span>+45%</span><span>+100%</span></div></div>
+<span id="hint">拖动旋转　·　滚轮缩放　·　右键平移</span><div id="busy"></div>
+</section>
+<aside>
+<div class="between"><h2 id="name"></h2><small id="branch"></small></div>
+<div class="metric"><div class="dim" id="where"></div><span class="val" id="width"></span> <em>m</em>　<strong id="short"></strong></div>
+<dl><dt>左端 56.25°</dt><dd id="left"></dd><dt>右端 236.25°</dt><dd id="right"></dd><dt>中面整圈周长</dt><dd id="circ"></dd></dl>
+<p>穿越长度为固定孔周位置，从 x = −π/2 到 π/2 的固有长度。周长沿 x = 0 计算。</p>
+<hr><h2>分条等距检验</h2>
+<dl><dt>单条最大相对边长误差</dt><dd id="edge"></dd><dt>条带间最大错位</dt><dd id="gap"></dd></dl>
+<p>每条按三角形的三边折起，共 1,280 条。条内保长，条间可能分开或重叠。初态定位和闭合短面只用来对照。</p>
+<p>孔壁的弯折方式可以改变。所有读数均来自空间度规。</p>
+</aside>
+</div>
+<section id="chart"><div class="between"><h2>沿狭长孔一周的穿越长度 <em> / m</em></h2>
+<div class="row"><small>点击下图选条带</small><span id="angle"></span><div class="tabs"><button id="toLeft">左端</button><button id="toRight">右端</button><button id="toCenter">直段中央</button></div></div></div>
+<canvas id="graph"></canvas></section>
+<footer><span>横向依次经过右圆头、上直段、左圆头、下直段。横轴按网格编号排列。虚线为初态 0.600 m。</span><span>第 1014、1036 步属于另一条续算链。</span></footer>
+</main>
+<script>
+const frames=/*DATA*/;
+const $=id=>document.getElementById(id),C=$('gl'),box=$('box'),graph=$('graph');
+const gl=C.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false});
+if(!gl){$('busy').textContent='此浏览器没有提供 WebGL 2，请查看同目录中的总览图。';throw Error('WebGL 2');}
+function shader(type,src){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+ return s;
+}
+const prog=gl.createProgram();
+gl.attachShader(prog,shader(gl.VERTEX_SHADER,`#version 300 es
+precision highp float;
+layout(location=0) in vec3 refP;
+layout(location=1) in vec3 stripP;
+layout(location=2) in vec3 attr;
+uniform vec3 rightDir,upDir,viewDir,origin;
+uniform vec2 scale,shift;
+uniform int mode;
+out vec3 abc,P;
+void main(){
+ P=(mode==3?refP:stripP)-origin;
+ if(mode==0){
+   float p=mod(attr.y,640.),sg=mod(attr.y,1280.)<640.?1.:-1.,x=abs(attr.x);
+   float h=.6/3.14159265359,r=(x<1.57079633?.30-h*cos(x):h*x);
+   float phi=(p/128.-.5)*3.14159265359;
+   vec2 xy=p<128.?vec2(2.+r*cos(phi),r*sin(phi)):vec2(2.-(p-128.)/128.,r);
+   P=vec3(xy*sg,sign(attr.x)*h*sin(min(x,1.57079633)));
+   if(x>4.)P=refP;
+ }
+ abc=attr;
+ gl_Position=vec4(vec2(dot(P,rightDir),dot(P,upDir))*scale+shift,-dot(P,viewDir)*.22,1.);
+}`));
+gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+precision highp int;
+in vec3 abc,P;
+uniform int mode;
+uniform bool grid;
+uniform float sel;
+out vec4 color;
+float line(float q,float width){
+ float d=fwidth(q);
+ return (1.-smoothstep(.0,width*d+.00001,abs(fract(q+.5)-.5)))*(1.-smoothstep(.3,.65,d));
+}
+vec3 ramp(float v){
+ vec3 a=vec3(.259,.475,.588);
+ if(v<.0)return mix(a,vec3(.349,.408,.584),-v*10.);
+ if(v<.23)return mix(a,vec3(.29,.773,.765),v/.23);
+ if(v<.516)return mix(vec3(.29,.773,.765),vec3(.945,.875,.616),(v-.23)/.286);
+ if(v<.758)return mix(vec3(.945,.875,.616),vec3(.973,.569,.314),(v-.516)/.242);
+ return mix(vec3(.973,.569,.314),vec3(.949,.208,.216),(v-.758)/.242);
+}
+void main(){
+ float x=abc.x,p=abc.y;
+ vec3 N=normalize(cross(dFdx(P),dFdy(P)));
+ float light=.69+.24*abs(dot(N,normalize(vec3(-.31,.43,.83))))+.12*abs(N.z);
+ if(x< -1.570796&&mode!=2)light*=.67;
+ if(mode==2)light=1.21;
+ vec3 col=ramp(abc.z)*light;
+ if(mode==0&&abs(x)>3.57)col=mix(col,vec3(.19,.29,.38)*light,smoothstep(3.57,4.2,abs(x)));
+ if(grid){
+   float d=mod(p,640.);
+   float g=d<128.?d/8.:(d-128.)/16.;
+   float m=max(line(g,.9),line(x*2.546479,.90));
+   if(mode==0&&abs(x)>1.571)m=max(line(P.x*8.,.90),line(P.y*8.,.90));
+   col=mix(col,vec3(.82,.95,1.),.46*m);
+ }
+ float dx=fwidth(x)+1e-6;
+ float boundary=1.-smoothstep(.0,1.4*dx,abs(abs(x)-1.57079633));
+ float center=1.-smoothstep(.0,1.0*dx,abs(x));
+ col=mix(col,vec3(.87,.973,1.),.85*boundary);
+ col=mix(col,vec3(1.,.97,.91),.45*center);
+ float dist=min(abs(p-sel),1280.-abs(p-sel));
+ float w=max(fwidth(p),.00001);
+ if(mode!=2&&abs(x)<3.6){
+   col=mix(col,vec3(.04,.09,.15),.78*(1.-smoothstep(1.2,2.5,dist/w)));
+   col=mix(col,vec3(1.),1.-smoothstep(.6,1.4,dist/w));
+ }
+ color=vec4(col,1.);
+}`));
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+gl.useProgram(prog);
+const un=name=>gl.getUniformLocation(prog,name),buf=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,12*i)}
+gl.enable(gl.DEPTH_TEST);
+let F,az,el,zoom,tx,ty,seq=0,ready=-1,paint=0,mode=0,selected=64,vertices,baseAz;
+const rad=Math.PI/180,pressed=id=>$(id).getAttribute('aria-pressed')==='true';
+function home(){az=-78*rad;el=44*rad;zoom=1;tx=ty=0;}
+home();
+const size=c=>{
+ const r=Math.min(devicePixelRatio,2),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+};
+function draw(){
+ paint=0;if(!F)return;size(C);
+ gl.viewport(0,0,C.width,C.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ let origin=[0,0,0],camera=az,pitch=el;
+ if(mode===2){
+   const j=(selected*F.nx*2+F.nx-1)*9+3;
+   origin=vertices.slice(j,j+3);
+   const h=selected*2*F.nx*9+3;
+   for(let t=0;t<3;t++)origin[t]=.50*origin[t]+.25*(vertices[h+t]+vertices[h+(2*F.nx-1)*9+t]);
+   const tangent=Math.atan2(vertices[j+10]-vertices[j+1],vertices[j+9]-vertices[j]);
+   camera=az+78*rad+tangent+.45;pitch=el-24*rad;
+ }
+ const a=Math.cos(camera),b=Math.sin(camera),s=Math.sin(pitch),c=Math.cos(pitch),aspect=C.width/C.height;
+ const z=(mode===2?Math.min(2.20/aspect,1.56):mode===0?Math.min(.475/aspect,.294):Math.min(.566/aspect,.337))*zoom;
+ gl.uniform3fv(un('origin'),origin);gl.uniform3f(un('rightDir'),-b,a,0);gl.uniform3f(un('upDir'),-s*a,-s*b,c);gl.uniform3f(un('viewDir'),c*a,c*b,s);
+ gl.uniform2f(un('scale'),z,z*aspect);gl.uniform2f(un('shift'),tx,ty-.01);
+ gl.uniform1i(un('mode'),mode);gl.uniform1i(un('grid'),+pressed('grid'));gl.uniform1f(un('sel'),selected+.5);
+ if(mode===2){
+    gl.drawArrays(gl.TRIANGLE_STRIP,selected*2*F.nx,2*F.nx);
+    gl.depthFunc(gl.LEQUAL);
+    for(let offset of [-.7,.0,.7]){
+      gl.uniform2f(un('shift'),tx,ty-.01+offset*2/C.height);
+      gl.drawArrays(gl.LINE_STRIP,selected*2*F.nx,2*F.nx);
+    }
+    gl.depthFunc(gl.LESS);
+ }else for(let j=0;j<F.N;j++){
+    gl.drawArrays(gl.TRIANGLE_STRIP,j*2*F.nx,2*F.nx);
+    if(mode===0)gl.drawArrays(gl.TRIANGLES,F.N*2*F.nx+j*12,12);
+ }
+}
+function request(){if(!paint)paint=requestAnimationFrame(draw)}
+function plot(){
+ if(!F)return;
+ let c=graph.getContext('2d');size(graph);let W=graph.clientWidth,H=graph.clientHeight;
+ c.setTransform(graph.width/W,0,0,graph.height/H,0,0);c.clearRect(0,0,W,H);
+ let X=p=>40+p/1280*(W-51),Y=y=>15+(H-44)*(.6-y)/.5;
+ c.font='12px Consolas';c.lineWidth=1;c.fillStyle='#8fa5b9';c.textAlign='left';
+ for(let i=1;i<=6;i++){
+   let y=Y(i/10);c.setLineDash(i===6?[6,4]:[]);c.strokeStyle=i===6?'#8e9fad':'#22323e';
+   c.beginPath();c.moveTo(40,y);c.lineTo(W-11,y);c.stroke();c.fillText((i/10).toFixed(1),5,y+4);
+ }
+ c.setLineDash([]);c.textAlign='center';c.font='12px Microsoft YaHei';
+ for(const [i,label] of [[64,'右端'],[384,'上直段'],[704,'左端'],[1024,'下直段']])c.fillText(label,X(i),H-7);
+ c.fillStyle='#8eb9d015';for(let i of [0,640])c.fillRect(X(i),12,X(128)-X(0),H-40);
+ c.beginPath();for(let j=0;j<=F.N;j++)c.lineTo(X(j),Y(F.dist[j%F.N]));
+ c.lineWidth=2;c.strokeStyle='#79e3cf';c.stroke();c.lineTo(W-11,Y(.1));c.lineTo(40,Y(.1));c.closePath();
+ let grad=c.createLinearGradient(0,12,0,H-28);grad.addColorStop(0,'#59e2c233');grad.addColorStop(1,'#59e2c203');c.fillStyle=grad;c.fill();
+ const v=F.dist[selected];
+ c.beginPath();c.moveTo(X(selected),10);c.lineTo(X(selected),H-27);c.strokeStyle='#f3f7f9';c.lineWidth=1;c.stroke();
+ c.beginPath();c.arc(X(selected),Y(v),4,0,7);c.fillStyle='#fff';c.fill();
+ $('angle').textContent='No. '+(selected+1)+'  ·  '+v.toFixed(4)+' m';
+}
+function info(){
+ const f=F,v=f.dist[selected];
+ $('caption').textContent=['初态定位图','独立等距条带','单条等距折面','闭合短面'][mode]+'　 ·　 t = '+f.t.toFixed(6)+' m';
+ $('status').textContent=mode===0?(f.n?'初态纸面 · 颜色为该步数据，灰色为外延':'初始解析等距面'):mode===1?'独立放置 · 条带间的缝隙不代表断裂':mode===2?'沿条带边观察 · 弯折角不唯一':f.n?'各方向均缩短的参考面 · 不是等距解':'初始解析等距面';
+ $('name').textContent='第 '+f.n+' 步';$('branch').textContent=f.run.split('/').pop();
+ $('where').textContent=(selected<128?'右圆头':selected<640?'上直段':selected<768?'左圆头':'下直段')+' · 所选位置的穿越长度';
+ $('width').textContent=v.toFixed(4);$('short').textContent=(Math.abs(v-.6)<.0001?'0':(100*(v/.6-1)).toFixed(1))+'%';
+ $('left').textContent=f.width[2].toFixed(4)+' m';$('right').textContent=f.width[0].toFixed(4)+' m';
+ $('circ').textContent=f.circ.toFixed(4)+' m';$('edge').textContent=f.fold_err.toExponential(2).replace('e-','e−');
+ $('gap').textContent=(f.max_gap*1000).toFixed(2)+' mm';
+}
+async function choose(i){
+ let ticket=++seq,f=frames[i];$('busy').textContent='正在读取第 '+f.n+' 步…';
+ const bytes=Uint8Array.from(atob(f.data),z=>z.charCodeAt(0));
+ const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ if(ticket!==seq)return;
+ const a=new Float32Array(data),n=f.N,r=n*f.nx;vertices=new Float32Array(18*r+108*n);
+ let k=0;
+ for(let j=0;j<n;j++)for(let ix=0;ix<f.nx;ix++)for(let side=0;side<2;side++){
+   let index=ix*n+(j+side)%n,h=3*r+6*(ix*n+j)+3*side;
+   for(let t=0;t<3;t++)vertices[k++]=a[3*index+t];
+   for(let t=0;t<3;t++)vertices[k++]=a[h+t];
+   vertices[k++]=f.x[ix];vertices[k++]=j+side;vertices[k++]=a[9*r+index];
+ }
+ // Extend the two initial flat sheets to a rectangular crop.
+ for(let j=0;j<n;j++)for(let sg of [-1,1])for(let code of [0,2,1,1,2,3]){
+    let h=j+(code&1),p=h%640,sign=h%1280<640?1:-1,alpha=(p/128-.5)*Math.PI;
+    let d=code<2?Math.abs(f.x[0])*.6/Math.PI:1.06;
+    let u=p<128?2+Math.cos(alpha)*d:2-(p-128)/128;
+    let v=p<128?Math.sin(alpha)*d:d;
+    if(code>=2&&p<128){let l=Math.max(Math.cos(alpha),Math.abs(Math.sin(alpha)));u=2+(u-2)/l;v/=l;}
+    vertices.set([sign*u,sign*v,sg*.6/Math.PI,0,0,0,sg*(code<2?Math.abs(f.x[0]):5.55),h,0],k);k+=9;
+ }
+ gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+ F=f;[...$('steps').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+ $('busy').textContent='';info();plot();draw();ready=i;
+}
+frames.forEach((f,i)=>{
+ let b=document.createElement('button');b.innerHTML='<b>'+(f.n?f.n+' 步':'初态')+'</b><small>'+f.run.split('/').pop()+'</small>';b.onclick=()=>choose(i);$('steps').append(b);
+});
+const modes=['whole','pieces','one','guide'];
+function show(i){mode=i;modes.forEach((m,k)=>$(m).setAttribute('aria-pressed',i===k));home();info();request()}
+modes.forEach((m,i)=>$(m).onclick=()=>show(i));
+$('grid').onclick=()=>{$('grid').setAttribute('aria-pressed',!pressed('grid'));request()};
+$('reset').onclick=()=>{home();locate(64)};
+function locate(p){selected=p;info();plot();request()}
+$('toLeft').onclick=()=>locate(704);$('toRight').onclick=()=>locate(64);$('toCenter').onclick=()=>locate(384);
+graph.onpointerdown=e=>{graph.setPointerCapture(e.pointerId);track(e)};
+function track(e){let v=(e.clientX-graph.getBoundingClientRect().left-40)/(graph.clientWidth-51);locate(Math.min(1279,Math.round(Math.min(1,Math.max(0,v))*1280)))}
+graph.onpointermove=e=>{if(graph.hasPointerCapture(e.pointerId))track(e)};
+let drag;
+C.oncontextmenu=e=>e.preventDefault();
+C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,az,el,tx,ty,e.button===2||e.shiftKey]};
+C.onpointermove=e=>{
+ if(!drag||!C.hasPointerCapture(e.pointerId))return;
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1];
+ if(drag[6]){tx=drag[4]+2*dx/C.clientWidth;ty=drag[5]-2*dy/C.clientHeight}
+ else{az=drag[2]-dx*.009;el=Math.max(-1.57,Math.min(1.57,drag[3]+dy*.008))}
+ request();
+};
+C.onwheel=e=>{
+ e.preventDefault();let r=C.getBoundingClientRect(),u=(e.clientX-r.left)*2/r.width-1,v=1-(e.clientY-r.top)*2/r.height+.014;
+ let z=Math.min(120,Math.max(.4,zoom*Math.exp(-e.deltaY*.0014)));tx=u+(tx-u)*z/zoom;ty=v+(ty-v)*z/zoom;zoom=z;request()
+};
+C.ondblclick=()=>{home();request()};
+new ResizeObserver(()=>{request();plot()}).observe(box);
+choose(5);
+</script></html>

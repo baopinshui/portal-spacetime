@@ -1,0 +1,4151 @@
+[
+  {
+    "screen": 1,
+    "text": "早在2012年，游戏《传送门》的玩家群体就抛出了这样的问题：",
+    "width": 26.0,
+    "start_frame": 0,
+    "end_frame": 369,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 2,
+    "text": "一个运动的传送门扫过一个静止的物体，物体在另一端的行为是怎样的？",
+    "width": 30.0,
+    "start_frame": 369,
+    "end_frame": 790,
+    "ideal_seconds": 7.021739130434782,
+    "duration_seconds": 7.016666666666667
+  },
+  {
+    "screen": 3,
+    "text": "问题出现的这些年间，",
+    "width": 9.0,
+    "start_frame": 790,
+    "end_frame": 938,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.466666666666667
+  },
+  {
+    "screen": 4,
+    "text": "有以传送门仙人optozorax为首的不同爱好者解答过这个问题，",
+    "width": 26.5,
+    "start_frame": 938,
+    "end_frame": 1313,
+    "ideal_seconds": 6.260869565217392,
+    "duration_seconds": 6.25
+  },
+  {
+    "screen": 5,
+    "text": "不过他们的回答也许有些“不够底层，不够物理”，",
+    "width": 19.0,
+    "start_frame": 1313,
+    "end_frame": 1591,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 6,
+    "text": "也有人给出了自己的广相构造，但又“不够像门”。",
+    "width": 19.0,
+    "start_frame": 1591,
+    "end_frame": 1869,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 7,
+    "text": "今天我们就用描绘弯曲时空最底层的工具——广义相对论，",
+    "width": 23.0,
+    "start_frame": 1869,
+    "end_frame": 2199,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 8,
+    "text": "构造一个盘状传送门，来解答这个问题。",
+    "width": 16.0,
+    "start_frame": 2199,
+    "end_frame": 2438,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 9,
+    "text": "首先，我们来构建我们的传送门。",
+    "width": 13.0,
+    "start_frame": 2438,
+    "end_frame": 2637,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 10,
+    "text": "我们希望我们的门有以下性质：",
+    "width": 13.0,
+    "start_frame": 2637,
+    "end_frame": 2837,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 11,
+    "text": "一，严格定域，即曲率只集中在有限大小的区域，",
+    "width": 19.0,
+    "start_frame": 2837,
+    "end_frame": 3115,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 12,
+    "text": "门外的时空不因门而改变。",
+    "width": 11.0,
+    "start_frame": 3115,
+    "end_frame": 3288,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 13,
+    "text": "二，门内平直，从正面穿过门时，",
+    "width": 12.0,
+    "start_frame": 3288,
+    "end_frame": 3475,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 14,
+    "text": "应该感到门和外界一样，都是平直时空，",
+    "width": 16.0,
+    "start_frame": 3475,
+    "end_frame": 3713,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 15,
+    "text": "穿过门时感受不到引力，潮汐力。",
+    "width": 13.0,
+    "start_frame": 3713,
+    "end_frame": 3913,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 16,
+    "text": "三，门是盘状的，",
+    "width": 6.0,
+    "start_frame": 3913,
+    "end_frame": 4021,
+    "ideal_seconds": 1.8043478260869565,
+    "duration_seconds": 1.8
+  },
+  {
+    "screen": 17,
+    "text": "这样，它才有一个常见的传送门的样子，",
+    "width": 16.0,
+    "start_frame": 4021,
+    "end_frame": 4260,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 18,
+    "text": "而不是常见的球形虫洞。",
+    "width": 10.0,
+    "start_frame": 4260,
+    "end_frame": 4420,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.6666666666666665
+  },
+  {
+    "screen": 19,
+    "text": "四，尊重时空对称性。",
+    "width": 8.0,
+    "start_frame": 4420,
+    "end_frame": 4555,
+    "ideal_seconds": 2.239130434782609,
+    "duration_seconds": 2.25
+  },
+  {
+    "screen": 20,
+    "text": "连接平直时空的传送门应当尊重平直时空的庞加莱对称性：",
+    "width": 25.0,
+    "start_frame": 4555,
+    "end_frame": 4911,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 21,
+    "text": "四个平移对称，三个旋转对称，和三个boost对称，",
+    "width": 19.5,
+    "start_frame": 4911,
+    "end_frame": 5195,
+    "ideal_seconds": 4.739130434782608,
+    "duration_seconds": 4.733333333333333
+  },
+  {
+    "screen": 22,
+    "text": "不仅一对门的整体构型，两门之间也应该符合这种对称性。",
+    "width": 24.0,
+    "start_frame": 5195,
+    "end_frame": 5538,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 23,
+    "text": "现在，有了我们希望的性质，我们就可以开始尝试构建它。",
+    "width": 23.0,
+    "start_frame": 5538,
+    "end_frame": 5868,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 24,
+    "text": "对于三维的我们，直接想象四维比较困难，",
+    "width": 17.0,
+    "start_frame": 5868,
+    "end_frame": 6120,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 25,
+    "text": "所以我们从三维空间中的二维曲面开始。",
+    "width": 17.0,
+    "start_frame": 6120,
+    "end_frame": 6372,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 26,
+    "text": "我们在两个二维平直空间——两层平面上，",
+    "width": 16.0,
+    "start_frame": 6372,
+    "end_frame": 6610,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 27,
+    "text": "各挖一个操场跑道形状的孔，并用半圆连接上下孔的边缘。",
+    "width": 24.0,
+    "start_frame": 6610,
+    "end_frame": 6953,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 28,
+    "text": "连接后，跑道的曲边连出圆环面，直边连出圆柱面，",
+    "width": 20.0,
+    "start_frame": 6953,
+    "end_frame": 7244,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 29,
+    "text": "这样，我们就构造了一个二维版的传送门。",
+    "width": 17.0,
+    "start_frame": 7244,
+    "end_frame": 7496,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 30,
+    "text": "想必大家都知道，我们可以用手边的纸轻松地折出柱面，",
+    "width": 23.0,
+    "start_frame": 7496,
+    "end_frame": 7826,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 31,
+    "text": "所以柱面的内禀曲率是零，",
+    "width": 11.0,
+    "start_frame": 7826,
+    "end_frame": 8000,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.9
+  },
+  {
+    "screen": 32,
+    "text": "在柱面上通过这个二维版传送门的人感受不到曲率，",
+    "width": 22.0,
+    "start_frame": 8000,
+    "end_frame": 8317,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 33,
+    "text": "而这个结构显然也符合我们的定域要求。",
+    "width": 17.0,
+    "start_frame": 8317,
+    "end_frame": 8568,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 34,
+    "text": "至于盘状，二维类比中我们暂时还没有多余的维度去旋转出圆形入口，",
+    "width": 29.0,
+    "start_frame": 8568,
+    "end_frame": 8977,
+    "ideal_seconds": 6.804347826086956,
+    "duration_seconds": 6.816666666666666
+  },
+  {
+    "screen": 35,
+    "text": "但是大家应该也已经发现了，这个门的入口是平的。",
+    "width": 21.0,
+    "start_frame": 8977,
+    "end_frame": 9280,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.05
+  },
+  {
+    "screen": 36,
+    "text": "有趣的是，通过内禀曲率是主曲率乘积的结论，",
+    "width": 19.0,
+    "start_frame": 9280,
+    "end_frame": 9558,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 37,
+    "text": "我们可以证明，性质二严格给出了性质三。",
+    "width": 17.0,
+    "start_frame": 9558,
+    "end_frame": 9810,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 38,
+    "text": "换言之，与optozorax的传送门公理：",
+    "width": 14.5,
+    "start_frame": 9810,
+    "end_frame": 10029,
+    "ideal_seconds": 3.652173913043478,
+    "duration_seconds": 3.65
+  },
+  {
+    "screen": 39,
+    "text": "“传送门表面形状无关性”不同，",
+    "width": 12.0,
+    "start_frame": 10029,
+    "end_frame": 10216,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 40,
+    "text": "我们的平直时空条件自然地给出了门的形状。",
+    "width": 19.0,
+    "start_frame": 10216,
+    "end_frame": 10493,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 41,
+    "text": "当然，对于门时空内的观察者，它们无法判断门面的位置。",
+    "width": 23.0,
+    "start_frame": 10493,
+    "end_frame": 10823,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 42,
+    "text": "对于这个嵌入三维平直空间的二维曲面，",
+    "width": 17.0,
+    "start_frame": 10823,
+    "end_frame": 11075,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 43,
+    "text": "我们可以在数学上严格地求出其上的诱导度规。",
+    "width": 20.0,
+    "start_frame": 11075,
+    "end_frame": 11366,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 44,
+    "text": "显然，我们的世界还有时间，所以我们直接为刚才求出的空间诱导度规",
+    "width": 29.0,
+    "start_frame": 11366,
+    "end_frame": 11774,
+    "ideal_seconds": 6.804347826086956,
+    "duration_seconds": 6.8
+  },
+  {
+    "screen": 45,
+    "text": "简单自然地加上一个均匀流逝的时间。",
+    "width": 16.0,
+    "start_frame": 11774,
+    "end_frame": 12013,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 46,
+    "text": "这样我们就得到了一个完整的2+1d度规。",
+    "width": 18.5,
+    "start_frame": 12013,
+    "end_frame": 12284,
+    "ideal_seconds": 4.521739130434782,
+    "duration_seconds": 4.516666666666667
+  },
+  {
+    "screen": 47,
+    "text": "这样加入时间得到的度规被称为超静态度规，它有很多有趣的性质，",
+    "width": 28.0,
+    "start_frame": 12284,
+    "end_frame": 12680,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.6
+  },
+  {
+    "screen": 48,
+    "text": "比如没有引力，每处静态观者都是落体观者，",
+    "width": 18.0,
+    "start_frame": 12680,
+    "end_frame": 12944,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 49,
+    "text": "类时类光类空测地线轨迹一致。",
+    "width": 13.0,
+    "start_frame": 12944,
+    "end_frame": 13144,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 50,
+    "text": "现在，如果我们需要，",
+    "width": 8.0,
+    "start_frame": 13144,
+    "end_frame": 13278,
+    "ideal_seconds": 2.239130434782609,
+    "duration_seconds": 2.2333333333333334
+  },
+  {
+    "screen": 51,
+    "text": "则可以通过爱因斯坦场方程，计算这个低维时空的能动张量。",
+    "width": 25.0,
+    "start_frame": 13278,
+    "end_frame": 13634,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 52,
+    "text": "不过，在我们熟悉的平直的3+1d时空中，",
+    "width": 17.5,
+    "start_frame": 13634,
+    "end_frame": 13893,
+    "ideal_seconds": 4.304347826086956,
+    "duration_seconds": 4.316666666666666
+  },
+  {
+    "screen": 53,
+    "text": "假想一个大内禀曲率的曲面，并不会让你眼前凭空产生大量能动量，",
+    "width": 28.0,
+    "start_frame": 13893,
+    "end_frame": 14288,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 54,
+    "text": "感兴趣的观众可以自行思考为什么。",
+    "width": 15.0,
+    "start_frame": 14288,
+    "end_frame": 14513,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 55,
+    "text": "回到我们的正题，既然有了2+1d版本，那么我们就可以如法炮制，",
+    "width": 27.5,
+    "start_frame": 14513,
+    "end_frame": 14902,
+    "ideal_seconds": 6.478260869565218,
+    "duration_seconds": 6.483333333333333
+  },
+  {
+    "screen": 56,
+    "text": "通过嵌入4+1d平直时空的3+1d超曲面，",
+    "width": 19.0,
+    "start_frame": 14902,
+    "end_frame": 15180,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 57,
+    "text": "得到一个3+1d版本的传送门时空。",
+    "width": 15.5,
+    "start_frame": 15180,
+    "end_frame": 15412,
+    "ideal_seconds": 3.869565217391304,
+    "duration_seconds": 3.8666666666666667
+  },
+  {
+    "screen": 58,
+    "text": "我们把“跑道”在入口的法向旋转，",
+    "width": 13.0,
+    "start_frame": 15412,
+    "end_frame": 15612,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 59,
+    "text": "得到一个由一些高维圆面组成的时空。",
+    "width": 16.0,
+    "start_frame": 15612,
+    "end_frame": 15850,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 60,
+    "text": "我们记门入口的半径为R，这是二维类比中跑道直边长度的一半；",
+    "width": 26.5,
+    "start_frame": 15850,
+    "end_frame": 16226,
+    "ideal_seconds": 6.260869565217392,
+    "duration_seconds": 6.266666666666667
+  },
+  {
+    "screen": 61,
+    "text": "记三维空间中门的厚度的一半为a，这是二维类比中跑道曲边半径；",
+    "width": 27.5,
+    "start_frame": 16226,
+    "end_frame": 16615,
+    "ideal_seconds": 6.478260869565218,
+    "duration_seconds": 6.483333333333333
+  },
+  {
+    "screen": 62,
+    "text": "记两个“平行”三维空间在四维的间隔的一半为h，",
+    "width": 19.5,
+    "start_frame": 16615,
+    "end_frame": 16899,
+    "ideal_seconds": 4.739130434782608,
+    "duration_seconds": 4.733333333333333
+  },
+  {
+    "screen": 63,
+    "text": "这是二维类比中两平面距离的一半，即连接圆的半径，",
+    "width": 22.0,
+    "start_frame": 16899,
+    "end_frame": 17216,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 64,
+    "text": "也是三维内穿过门内的固有长度的pi分之一倍。",
+    "width": 20.0,
+    "start_frame": 17216,
+    "end_frame": 17507,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 65,
+    "text": "这样，我们就得到了一个由R，a，h和门的方向等内容，",
+    "width": 20.5,
+    "start_frame": 17507,
+    "end_frame": 17804,
+    "ideal_seconds": 4.956521739130435,
+    "duration_seconds": 4.95
+  },
+  {
+    "screen": 66,
+    "text": "给定的静态3+1d传送门时空。",
+    "width": 13.5,
+    "start_frame": 17804,
+    "end_frame": 18010,
+    "ideal_seconds": 3.4347826086956523,
+    "duration_seconds": 3.433333333333333
+  },
+  {
+    "screen": 67,
+    "text": "我做科普的一个动机，就是希望给大家看到物理的第一视角。",
+    "width": 25.0,
+    "start_frame": 18010,
+    "end_frame": 18367,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.95
+  },
+  {
+    "screen": 68,
+    "text": "所以我们先来看看，它看起来是怎样的。",
+    "width": 16.0,
+    "start_frame": 18367,
+    "end_frame": 18605,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 69,
+    "text": "这是一对门A和门B，作为圆盘，它们各自有两个面。",
+    "width": 20.0,
+    "start_frame": 18605,
+    "end_frame": 18896,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 70,
+    "text": "穿过门A的黄面可以来到门B的黄面，蓝面同理。",
+    "width": 19.0,
+    "start_frame": 18896,
+    "end_frame": 19174,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 71,
+    "text": "现在，我们先来演示一下这对传送门的正确使用方法。",
+    "width": 22.0,
+    "start_frame": 19174,
+    "end_frame": 19491,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 72,
+    "text": "此处，为了让我们在首次试图理解画面时，",
+    "width": 17.0,
+    "start_frame": 19491,
+    "end_frame": 19743,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 73,
+    "text": "可以专心于时空结构本身，",
+    "width": 11.0,
+    "start_frame": 19743,
+    "end_frame": 19916,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 74,
+    "text": "我暂时关闭了相机本身的相对论效应。",
+    "width": 16.0,
+    "start_frame": 19916,
+    "end_frame": 20155,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 75,
+    "text": "这样一来，我们看到的始终是静态观者所见的画面。",
+    "width": 21.0,
+    "start_frame": 20155,
+    "end_frame": 20459,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 76,
+    "text": "不过要直观理解我们看到了什么，",
+    "width": 14.0,
+    "start_frame": 20459,
+    "end_frame": 20671,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 77,
+    "text": "以及更多的性质，我们还是需要我们的二维类比。",
+    "width": 20.0,
+    "start_frame": 20671,
+    "end_frame": 20962,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 78,
+    "text": "在刚才的过程中，我们的路径是这样的。",
+    "width": 16.0,
+    "start_frame": 20962,
+    "end_frame": 21201,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 79,
+    "text": "显然，两层二维平面可以由同一个平面以任意的角度折回来，",
+    "width": 25.0,
+    "start_frame": 21201,
+    "end_frame": 21557,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 80,
+    "text": "因此，两个门的相对位置和角度可以是任意的；",
+    "width": 19.0,
+    "start_frame": 21557,
+    "end_frame": 21835,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 81,
+    "text": "此外，我们还可以从跑道的直边前进到柱面的中点，",
+    "width": 21.0,
+    "start_frame": 21835,
+    "end_frame": 22139,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 82,
+    "text": "此时侧向转头九十度，",
+    "width": 9.0,
+    "start_frame": 22139,
+    "end_frame": 22286,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.45
+  },
+  {
+    "screen": 83,
+    "text": "我们和我们看到的光可以在二维孔道的颈部绕圈。",
+    "width": 21.0,
+    "start_frame": 22286,
+    "end_frame": 22590,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 84,
+    "text": "因此在三维情况下，我们可以前进到门中间，",
+    "width": 18.0,
+    "start_frame": 22590,
+    "end_frame": 22855,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 85,
+    "text": "然后从内侧转过传送门边框来到同一扇门的另一侧，",
+    "width": 22.0,
+    "start_frame": 22855,
+    "end_frame": 23172,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 86,
+    "text": "且我们可以看到与球形虫洞较为相似的多级像；",
+    "width": 20.0,
+    "start_frame": 23172,
+    "end_frame": 23463,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 87,
+    "text": "我们可以在二维情况下通过环面，",
+    "width": 14.0,
+    "start_frame": 23463,
+    "end_frame": 23675,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 88,
+    "text": "因此可以从门的外侧面内，",
+    "width": 11.0,
+    "start_frame": 23675,
+    "end_frame": 23849,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.9
+  },
+  {
+    "screen": 89,
+    "text": "从门A的门框来到门B的门框；",
+    "width": 12.0,
+    "start_frame": 23849,
+    "end_frame": 24035,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1
+  },
+  {
+    "screen": 90,
+    "text": "比如我们可以得到一个h极小但是a较大的门，",
+    "width": 19.0,
+    "start_frame": 24035,
+    "end_frame": 24313,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 91,
+    "text": "在外部看很厚，但是通过它是瞬间的；",
+    "width": 15.0,
+    "start_frame": 24313,
+    "end_frame": 24539,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 92,
+    "text": "我们还可以得到一个a极小但是h极大的门，",
+    "width": 18.0,
+    "start_frame": 24539,
+    "end_frame": 24803,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 93,
+    "text": "在外部看很薄，但是通过它却需要不少的距离。",
+    "width": 19.0,
+    "start_frame": 24803,
+    "end_frame": 25081,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 94,
+    "text": "这时环面的自交还会产生锥形曲率奇点，",
+    "width": 17.0,
+    "start_frame": 25081,
+    "end_frame": 25333,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 95,
+    "text": "束缚态测地线等结构，如画面所示。",
+    "width": 14.0,
+    "start_frame": 25333,
+    "end_frame": 25546,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 96,
+    "text": "甚至，部分临界测地线会形成复杂的分形图像。",
+    "width": 19.0,
+    "start_frame": 25546,
+    "end_frame": 25823,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 97,
+    "text": "不过除此之外，时空上，这个传送门并没有黑洞那样丰富的性质，",
+    "width": 26.0,
+    "start_frame": 25823,
+    "end_frame": 26193,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.166666666666667
+  },
+  {
+    "screen": 98,
+    "text": "这些光学现象本质也没有更深的内涵，",
+    "width": 16.0,
+    "start_frame": 26193,
+    "end_frame": 26431,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 99,
+    "text": "所以我们将目光放回更物理的部分：传送门的“质量”，和它的运动。",
+    "width": 26.0,
+    "start_frame": 26431,
+    "end_frame": 26800,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 100,
+    "text": "有弯曲的时空就有能量，既然知道了度规，",
+    "width": 17.0,
+    "start_frame": 26800,
+    "end_frame": 27052,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 101,
+    "text": "我们可以通过爱因斯坦场方程直接计算它的能动张量。",
+    "width": 23.0,
+    "start_frame": 27052,
+    "end_frame": 27382,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 102,
+    "text": "经过计算，当空间的嵌入没有“通过在环上自交形成尖锐折痕”，",
+    "width": 25.0,
+    "start_frame": 27382,
+    "end_frame": 27738,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 103,
+    "text": "或更内禀地说，没有锥形奇点时，我们可以得到：",
+    "width": 19.0,
+    "start_frame": 27738,
+    "end_frame": 28016,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 104,
+    "text": "门框内的能量和三个主压强，而能动张量的其他分量均为零。",
+    "width": 25.0,
+    "start_frame": 28016,
+    "end_frame": 28372,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 105,
+    "text": "通过在门所在的区域内积分，我们可以得到门框携带的总能量。",
+    "width": 26.0,
+    "start_frame": 28372,
+    "end_frame": 28741,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 106,
+    "text": "显然其在无奇异自交条件下为负，",
+    "width": 14.0,
+    "start_frame": 28741,
+    "end_frame": 28954,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 107,
+    "text": "这也符合我们对虫洞类结构的认知。",
+    "width": 15.0,
+    "start_frame": 28954,
+    "end_frame": 29180,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 108,
+    "text": "在使得门的“半厚度”a与“半深度”h均趋于0时，",
+    "width": 18.0,
+    "start_frame": 29180,
+    "end_frame": 29444,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 109,
+    "text": "我们可以发现，门的总能量仅与门的半径有关。",
+    "width": 19.0,
+    "start_frame": 29444,
+    "end_frame": 29722,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 110,
+    "text": "感兴趣的观众，可以思考这样一个问题：",
+    "width": 16.0,
+    "start_frame": 29722,
+    "end_frame": 29961,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 111,
+    "text": "这个能量与我们构造门的方式是否无关？",
+    "width": 17.0,
+    "start_frame": 29961,
+    "end_frame": 30213,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 112,
+    "text": "在国际单位制下，",
+    "width": 7.0,
+    "start_frame": 30213,
+    "end_frame": 30334,
+    "ideal_seconds": 2.0217391304347827,
+    "duration_seconds": 2.0166666666666666
+  },
+  {
+    "screen": 113,
+    "text": "打开一个半径一米的薄传送门只需要大概-2*10^44J的能量，",
+    "width": 27.5,
+    "start_frame": 30334,
+    "end_frame": 30723,
+    "ideal_seconds": 6.478260869565218,
+    "duration_seconds": 6.483333333333333
+  },
+  {
+    "screen": 114,
+    "text": "也就是说，只需要收集太阳维持主序星状态时一百五十亿年释放的能量……",
+    "width": 30.0,
+    "start_frame": 30723,
+    "end_frame": 31144,
+    "ideal_seconds": 7.021739130434782,
+    "duration_seconds": 7.016666666666667
+  },
+  {
+    "screen": 115,
+    "text": "的负数即可，是不是很节能？",
+    "width": 11.0,
+    "start_frame": 31144,
+    "end_frame": 31317,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 116,
+    "text": "刚才，我们通过嵌入的方式构造了一个静态的传送门时空。",
+    "width": 24.0,
+    "start_frame": 31317,
+    "end_frame": 31660,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 117,
+    "text": "而现在，我们要让它动起来。",
+    "width": 11.0,
+    "start_frame": 31660,
+    "end_frame": 31834,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.9
+  },
+  {
+    "screen": 118,
+    "text": "可能有的观众已经想到了：我们可以让曲面在高维时空成为动态的。",
+    "width": 28.0,
+    "start_frame": 31834,
+    "end_frame": 32229,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 119,
+    "text": "这个点子很好，不过，现在还不到这个思路的用武之时。",
+    "width": 22.0,
+    "start_frame": 32229,
+    "end_frame": 32546,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 120,
+    "text": "显然，我们可以同时对两个门做boost让它们一起惯性移动。",
+    "width": 24.5,
+    "start_frame": 32546,
+    "end_frame": 32896,
+    "ideal_seconds": 5.826086956521739,
+    "duration_seconds": 5.833333333333333
+  },
+  {
+    "screen": 121,
+    "text": "类似的，我们貌似也可以只让一个门运动起来。",
+    "width": 19.0,
+    "start_frame": 32896,
+    "end_frame": 33173,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 122,
+    "text": "而由门内没有引力的性质，我们被运动门框扫过的物体，",
+    "width": 23.0,
+    "start_frame": 33173,
+    "end_frame": 33503,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 123,
+    "text": "因为全程不受任何惯性力，所以会保持相对门匀速运动，",
+    "width": 23.0,
+    "start_frame": 33503,
+    "end_frame": 33833,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 124,
+    "text": "从静止门框保持相对速度飞出来。",
+    "width": 14.0,
+    "start_frame": 33833,
+    "end_frame": 34046,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 125,
+    "text": "貌似，我们已经可以下结论了：",
+    "width": 12.0,
+    "start_frame": 34046,
+    "end_frame": 34233,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 126,
+    "text": "一个运动的传送门以速度v扫过一个静止的物体后，",
+    "width": 21.5,
+    "start_frame": 34233,
+    "end_frame": 34543,
+    "ideal_seconds": 5.173913043478261,
+    "duration_seconds": 5.166666666666667
+  },
+  {
+    "screen": 127,
+    "text": "物体会在静止的另一端以速度v飞出。",
+    "width": 15.5,
+    "start_frame": 34543,
+    "end_frame": 34775,
+    "ideal_seconds": 3.869565217391304,
+    "duration_seconds": 3.8666666666666667
+  },
+  {
+    "screen": 128,
+    "text": "而这个过程中传送门携带的巨大负动量和动能，",
+    "width": 20.0,
+    "start_frame": 34775,
+    "end_frame": 35066,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 129,
+    "text": "提供了物体的动能和动量，而门因为巨大质量几乎没有任何变化……",
+    "width": 27.0,
+    "start_frame": 35066,
+    "end_frame": 35448,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 130,
+    "text": "好吧，用了那么多“貌似”，显然这还不是我们的最终答案。",
+    "width": 22.0,
+    "start_frame": 35448,
+    "end_frame": 35765,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 131,
+    "text": "我可以提前告诉大家，刚才给出的这两个结论中，",
+    "width": 20.0,
+    "start_frame": 35765,
+    "end_frame": 36056,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 132,
+    "text": "物体飞出的结论基本是完全正确的，",
+    "width": 15.0,
+    "start_frame": 36056,
+    "end_frame": 36282,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 133,
+    "text": "动量和能量守恒也是满足的，但是门的行为不只减速这么简单。",
+    "width": 26.0,
+    "start_frame": 36282,
+    "end_frame": 36651,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 134,
+    "text": "不过在谈及门的内部变化之前，",
+    "width": 13.0,
+    "start_frame": 36651,
+    "end_frame": 36850,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 135,
+    "text": "我们要先来更仔细地审视一下门的相对运动。",
+    "width": 19.0,
+    "start_frame": 36850,
+    "end_frame": 37128,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 136,
+    "text": "让我们先考虑一个简单的情况：",
+    "width": 13.0,
+    "start_frame": 37128,
+    "end_frame": 37328,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 137,
+    "text": "两个传送门开在两个除了传送门以外，",
+    "width": 16.0,
+    "start_frame": 37328,
+    "end_frame": 37567,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 138,
+    "text": "不在其他地方相连的独立闵氏时空中。",
+    "width": 16.0,
+    "start_frame": 37567,
+    "end_frame": 37805,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 139,
+    "text": "传送门A相对闵氏时空A的空间坐标静止，",
+    "width": 17.0,
+    "start_frame": 37805,
+    "end_frame": 38057,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 140,
+    "text": "而传送门B相对闵氏时空B的空间坐标以速度v运动。",
+    "width": 21.5,
+    "start_frame": 38057,
+    "end_frame": 38367,
+    "ideal_seconds": 5.173913043478261,
+    "duration_seconds": 5.166666666666667
+  },
+  {
+    "screen": 141,
+    "text": "显然，我们可以得到：闵氏时空A的坐标时，",
+    "width": 16.5,
+    "start_frame": 38367,
+    "end_frame": 38613,
+    "ideal_seconds": 4.086956521739131,
+    "duration_seconds": 4.1
+  },
+  {
+    "screen": 142,
+    "text": "等于传送门A口固有时，等于传送门B口固有时，",
+    "width": 19.0,
+    "start_frame": 38613,
+    "end_frame": 38890,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 143,
+    "text": "而与闵氏时空B的坐标时相差一个洛伦兹因子倍率。",
+    "width": 21.5,
+    "start_frame": 38890,
+    "end_frame": 39201,
+    "ideal_seconds": 5.173913043478261,
+    "duration_seconds": 5.183333333333334
+  },
+  {
+    "screen": 144,
+    "text": "但是，如果接下来，我告诉各位，",
+    "width": 12.0,
+    "start_frame": 39201,
+    "end_frame": 39387,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1
+  },
+  {
+    "screen": 145,
+    "text": "A和B实际上是同一个坐标系描述的同一个时空呢？",
+    "width": 21.0,
+    "start_frame": 39387,
+    "end_frame": 39691,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 146,
+    "text": "也许有观众会认为：一个时空的坐标时肯定是同步流逝的，",
+    "width": 24.0,
+    "start_frame": 39691,
+    "end_frame": 40034,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 147,
+    "text": "所以这禁止了传送门的相对运动。",
+    "width": 14.0,
+    "start_frame": 40034,
+    "end_frame": 40247,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 148,
+    "text": "也有可能有观众会觉得，也许我们需要修改传送门的物质和度规。",
+    "width": 27.0,
+    "start_frame": 40247,
+    "end_frame": 40629,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 149,
+    "text": "然而，并不必如此；但是，这个矛盾确实摆在我们眼前：",
+    "width": 21.0,
+    "start_frame": 40629,
+    "end_frame": 40933,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 150,
+    "text": "通过传送门外的路径从门A到门B，门A和门B附近的时间流速一样，",
+    "width": 27.0,
+    "start_frame": 40933,
+    "end_frame": 41315,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 151,
+    "text": "而通过传送门内的路径从门A到门B，",
+    "width": 15.0,
+    "start_frame": 41315,
+    "end_frame": 41541,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 152,
+    "text": "门A和门B附近的时间流速又不一样，",
+    "width": 15.0,
+    "start_frame": 41541,
+    "end_frame": 41767,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 153,
+    "text": "即使我们连接的是相同时空中相同的两个时空点。",
+    "width": 21.0,
+    "start_frame": 41767,
+    "end_frame": 42070,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.05
+  },
+  {
+    "screen": 154,
+    "text": "那么问题到底出在哪里呢？",
+    "width": 11.0,
+    "start_frame": 42070,
+    "end_frame": 42244,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.9
+  },
+  {
+    "screen": 155,
+    "text": "答案是：这根本不是一个矛盾，",
+    "width": 12.0,
+    "start_frame": 42244,
+    "end_frame": 42430,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1
+  },
+  {
+    "screen": 156,
+    "text": "这个时空确实存在时间行为与路径有关的性质！",
+    "width": 20.0,
+    "start_frame": 42430,
+    "end_frame": 42721,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 157,
+    "text": "又来到了我们喜闻乐见的殴打直觉环节：",
+    "width": 17.0,
+    "start_frame": 42721,
+    "end_frame": 42973,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 158,
+    "text": "存在相对运动的传送门时空，具有非平凡的洛伦兹和乐，",
+    "width": 23.0,
+    "start_frame": 42973,
+    "end_frame": 43303,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 159,
+    "text": "即使我们在全程平直的时空中输运，",
+    "width": 15.0,
+    "start_frame": 43303,
+    "end_frame": 43529,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 160,
+    "text": "经过的时间也可以是路径拓扑依赖的。",
+    "width": 16.0,
+    "start_frame": 43529,
+    "end_frame": 43767,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 161,
+    "text": "其中，“和乐”是我们对一类局域不可分辨的非局域现象的称呼，",
+    "width": 25.0,
+    "start_frame": 43767,
+    "end_frame": 44123,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 162,
+    "text": "它是holonomy的音译。",
+    "width": 9.0,
+    "start_frame": 44123,
+    "end_frame": 44271,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.466666666666667
+  },
+  {
+    "screen": 163,
+    "text": "作为一个直觉上的类比，我们可以回忆一下至今没拿诺奖的AB效应，",
+    "width": 28.0,
+    "start_frame": 44271,
+    "end_frame": 44666,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 164,
+    "text": "在没有场的区域绕行磁场可以留下非平凡的相位。",
+    "width": 21.0,
+    "start_frame": 44666,
+    "end_frame": 44970,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 165,
+    "text": "虽然这两者只是定性的相似，但应该也足够大家接受这个新直觉。",
+    "width": 27.0,
+    "start_frame": 44970,
+    "end_frame": 45352,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 166,
+    "text": "所以，我们得到了：",
+    "width": 7.0,
+    "start_frame": 45352,
+    "end_frame": 45473,
+    "ideal_seconds": 2.0217391304347827,
+    "duration_seconds": 2.0166666666666666
+  },
+  {
+    "screen": 167,
+    "text": "“一个运动的传送门扫过一个静止的物体，物体到底会怎样运动？” ",
+    "width": 26.0,
+    "start_frame": 45473,
+    "end_frame": 45843,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.166666666666667
+  },
+  {
+    "screen": 168,
+    "text": "这个问题对于惯性运动的传送门的答案：",
+    "width": 17.0,
+    "start_frame": 45843,
+    "end_frame": 46094,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 169,
+    "text": "物体会以扫过速度飞出，但是会产生非平凡的时间差。",
+    "width": 22.0,
+    "start_frame": 46094,
+    "end_frame": 46411,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 170,
+    "text": "对于更一般的情况，则是：",
+    "width": 10.0,
+    "start_frame": 46411,
+    "end_frame": 46572,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.683333333333333
+  },
+  {
+    "screen": 171,
+    "text": "物体出门B时相对门B的动量，等于物体进门A时相对门A的动量。",
+    "width": 26.0,
+    "start_frame": 46572,
+    "end_frame": 46941,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 172,
+    "text": "如果有观众追问：如果场景中存在多对门，根据和乐性质，",
+    "width": 23.0,
+    "start_frame": 46941,
+    "end_frame": 47271,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 173,
+    "text": "一对门两端的相对速度存在路径依赖的不同定义，",
+    "width": 21.0,
+    "start_frame": 47271,
+    "end_frame": 47575,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 174,
+    "text": "这会导致什么冲突吗？",
+    "width": 9.0,
+    "start_frame": 47575,
+    "end_frame": 47722,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.45
+  },
+  {
+    "screen": 175,
+    "text": "答案是，不会。因为显然不同路径下，",
+    "width": 14.0,
+    "start_frame": 47722,
+    "end_frame": 47935,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 176,
+    "text": "出射动量与门的相对速度，是同步变化的。",
+    "width": 17.0,
+    "start_frame": 47935,
+    "end_frame": 48187,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 177,
+    "text": "这类和乐条件，也是我们刚才不通过嵌入构造平动的原因，",
+    "width": 24.0,
+    "start_frame": 48187,
+    "end_frame": 48530,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 178,
+    "text": "因为通过嵌入构造的时空，必然满足超静态条件，",
+    "width": 20.0,
+    "start_frame": 48530,
+    "end_frame": 48820,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.833333333333333
+  },
+  {
+    "screen": 179,
+    "text": "这导致平动的传送门两侧固有时走时不同。",
+    "width": 18.0,
+    "start_frame": 48820,
+    "end_frame": 49085,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 180,
+    "text": "因此，相互平动门的“两侧一致性”和全局时间唯一性是互斥的，",
+    "width": 25.0,
+    "start_frame": 49085,
+    "end_frame": 49441,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 181,
+    "text": "就我个人对一个“传送门”的审美来说，",
+    "width": 15.0,
+    "start_frame": 49441,
+    "end_frame": 49667,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 182,
+    "text": "保持其连接的两侧的一致性，比时间的全局唯一性更符合直觉，",
+    "width": 26.0,
+    "start_frame": 49667,
+    "end_frame": 50036,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 183,
+    "text": "也更有趣，更有我们胡闹广相的风范。",
+    "width": 15.0,
+    "start_frame": 50036,
+    "end_frame": 50262,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 184,
+    "text": "感兴趣的观众可以自行考察通过后者构造的门的性质。",
+    "width": 23.0,
+    "start_frame": 50262,
+    "end_frame": 50592,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 185,
+    "text": "当然，只给出结论还是太无趣了，让我们亲眼看看这些物体的运动吧。",
+    "width": 28.0,
+    "start_frame": 50592,
+    "end_frame": 50987,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 186,
+    "text": "这是一个相对论速度下的方块，它呈现出了我们熟悉的特勒尔旋转，",
+    "width": 28.0,
+    "start_frame": 50987,
+    "end_frame": 51382,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 187,
+    "text": "其上携带的时钟也因光行时而随我们之间的距离变化。",
+    "width": 23.0,
+    "start_frame": 51382,
+    "end_frame": 51712,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 188,
+    "text": "然而对于本期视频中的实验，",
+    "width": 12.0,
+    "start_frame": 51712,
+    "end_frame": 51899,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 189,
+    "text": "光行时会让我们难以分辨光路时延和非平凡的时间和乐，",
+    "width": 24.0,
+    "start_frame": 51899,
+    "end_frame": 52242,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 190,
+    "text": "而光行差也会使得我们的视角畸变不便观察。",
+    "width": 19.0,
+    "start_frame": 52242,
+    "end_frame": 52520,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 191,
+    "text": "因此我们希望可以“无延迟”的看到远处物体的显示时间，",
+    "width": 23.0,
+    "start_frame": 52520,
+    "end_frame": 52850,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 192,
+    "text": "这时我们可以利用超静态时空测地线一致的性质，",
+    "width": 21.0,
+    "start_frame": 52850,
+    "end_frame": 53153,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.05
+  },
+  {
+    "screen": 193,
+    "text": "让相机发出纯类空测地线，来给自己开一个无延迟的全图视野，",
+    "width": 26.0,
+    "start_frame": 53153,
+    "end_frame": 53523,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.166666666666667
+  },
+  {
+    "screen": 194,
+    "text": "这样我们看到的，就是“观测”而不是“观察”结果了，",
+    "width": 19.0,
+    "start_frame": 53523,
+    "end_frame": 53800,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 195,
+    "text": "这个方块也恢复了笔直的外观，并清晰地展现出其尺缩。",
+    "width": 23.0,
+    "start_frame": 53800,
+    "end_frame": 54130,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 196,
+    "text": "现在，我们可以用这对传送门来做点有趣的事情，",
+    "width": 20.0,
+    "start_frame": 54130,
+    "end_frame": 54421,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 197,
+    "text": "比如制造一个可以让自己回到过去的时间机器。",
+    "width": 20.0,
+    "start_frame": 54421,
+    "end_frame": 54712,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 198,
+    "text": "初始状态，传送门B初始化在远处，",
+    "width": 13.5,
+    "start_frame": 54712,
+    "end_frame": 54918,
+    "ideal_seconds": 3.4347826086956523,
+    "duration_seconds": 3.433333333333333
+  },
+  {
+    "screen": 199,
+    "text": "此时我们定义所有路径下的时间一致，t=0。",
+    "width": 18.5,
+    "start_frame": 54918,
+    "end_frame": 55190,
+    "ideal_seconds": 4.521739130434782,
+    "duration_seconds": 4.533333333333333
+  },
+  {
+    "screen": 200,
+    "text": "接下来，B以相对论速度向A移动，这时，",
+    "width": 15.0,
+    "start_frame": 55190,
+    "end_frame": 55415,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 201,
+    "text": "穿过B到达A的时间和直接在A处测得的时间开始积累差距，",
+    "width": 24.5,
+    "start_frame": 55415,
+    "end_frame": 55765,
+    "ideal_seconds": 5.826086956521739,
+    "duration_seconds": 5.833333333333333
+  },
+  {
+    "screen": 202,
+    "text": "比如在t_aa=10s时，t_ba因时间膨胀只有8s。",
+    "width": 19.0,
+    "start_frame": 55765,
+    "end_frame": 56043,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 203,
+    "text": "t_aa=90s时，方块从门A出发前往门B，在t_aa=100s进入门B，",
+    "width": 26.5,
+    "start_frame": 56043,
+    "end_frame": 56418,
+    "ideal_seconds": 6.260869565217392,
+    "duration_seconds": 6.25
+  },
+  {
+    "screen": 204,
+    "text": "随后立刻穿过门B回到门A，在t_ba=80s时回到出发点。",
+    "width": 23.0,
+    "start_frame": 56418,
+    "end_frame": 56748,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 205,
+    "text": "我们还可以跟随一个方块走完被运动门扫过并从静止门飞出的过程。",
+    "width": 29.0,
+    "start_frame": 56748,
+    "end_frame": 57157,
+    "ideal_seconds": 6.804347826086956,
+    "duration_seconds": 6.816666666666666
+  },
+  {
+    "screen": 206,
+    "text": "现在我们使用类光测地线并开启了多普勒效应，",
+    "width": 20.0,
+    "start_frame": 57157,
+    "end_frame": 57447,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.833333333333333
+  },
+  {
+    "screen": 207,
+    "text": "可见门内的场景比门外更亮，",
+    "width": 12.0,
+    "start_frame": 57447,
+    "end_frame": 57634,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 208,
+    "text": "因为某种意义上，门正带着门内路径可达的空间一起向我们冲来。",
+    "width": 27.0,
+    "start_frame": 57634,
+    "end_frame": 58016,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 209,
+    "text": "现在，我们和方块一起穿过了门，并以被扫过的速度维持惯性飞行。",
+    "width": 27.0,
+    "start_frame": 58016,
+    "end_frame": 58398,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 210,
+    "text": "甚至，我们还可以利用传送门演示一个经典狭相问题，",
+    "width": 22.0,
+    "start_frame": 58398,
+    "end_frame": 58715,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 211,
+    "text": "比如汽车入库问题。",
+    "width": 8.0,
+    "start_frame": 58715,
+    "end_frame": 58850,
+    "ideal_seconds": 2.239130434782609,
+    "duration_seconds": 2.25
+  },
+  {
+    "screen": 212,
+    "text": "此外，除了时间和boost，门在时空中的拼接方式还可以产生其它和乐，",
+    "width": 28.5,
+    "start_frame": 58850,
+    "end_frame": 59251,
+    "ideal_seconds": 6.695652173913044,
+    "duration_seconds": 6.683333333333334
+  },
+  {
+    "screen": 213,
+    "text": "比如角度和手性。",
+    "width": 7.0,
+    "start_frame": 59251,
+    "end_frame": 59373,
+    "ideal_seconds": 2.0217391304347827,
+    "duration_seconds": 2.033333333333333
+  },
+  {
+    "screen": 214,
+    "text": "在现在这个时空中，我们每穿过一次门，我们的手性就会翻转。",
+    "width": 25.0,
+    "start_frame": 59373,
+    "end_frame": 59729,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 215,
+    "text": "可见地上右旋的箭头变成了左旋的，",
+    "width": 15.0,
+    "start_frame": 59729,
+    "end_frame": 59954,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 216,
+    "text": "我们再穿过一次门，它才会复原。",
+    "width": 13.0,
+    "start_frame": 59954,
+    "end_frame": 60154,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 217,
+    "text": "而当我们赋予门非0的拼接滚转角度，面前的场景就变为了螺旋形。",
+    "width": 28.0,
+    "start_frame": 60154,
+    "end_frame": 60549,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 218,
+    "text": "然而，问题还没有结束。optozorax曾经追问过这样一个问题：",
+    "width": 24.5,
+    "start_frame": 60549,
+    "end_frame": 60899,
+    "ideal_seconds": 5.826086956521739,
+    "duration_seconds": 5.833333333333333
+  },
+  {
+    "screen": 219,
+    "text": "如果门旋转着扫过静止的物体，物体会怎样运动？",
+    "width": 20.0,
+    "start_frame": 60899,
+    "end_frame": 61190,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 220,
+    "text": "刚才我们使用的方法，不足以处理非惯性的运动，",
+    "width": 20.0,
+    "start_frame": 61190,
+    "end_frame": 61480,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.833333333333333
+  },
+  {
+    "screen": 221,
+    "text": "所以我们要回到最开始的嵌入，并尝试借此给出非惯性运动门的时空。",
+    "width": 29.0,
+    "start_frame": 61480,
+    "end_frame": 61889,
+    "ideal_seconds": 6.804347826086956,
+    "duration_seconds": 6.816666666666666
+  },
+  {
+    "screen": 222,
+    "text": "我们显然可以构造出许多这样的时空，但是我们同样希望它尽可能自然。",
+    "width": 30.0,
+    "start_frame": 61889,
+    "end_frame": 62310,
+    "ideal_seconds": 7.021739130434782,
+    "duration_seconds": 7.016666666666667
+  },
+  {
+    "screen": 223,
+    "text": "因此，我们再为时空提出几点需求。",
+    "width": 14.0,
+    "start_frame": 62310,
+    "end_frame": 62523,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 224,
+    "text": "一，一个非惯性运动的门在惯性极限下，",
+    "width": 16.0,
+    "start_frame": 62523,
+    "end_frame": 62761,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 225,
+    "text": "应该完美地回到刚才我们得到的惯性传送门时空。",
+    "width": 21.0,
+    "start_frame": 62761,
+    "end_frame": 63065,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 226,
+    "text": "这很自然，不再赘述。",
+    "width": 8.0,
+    "start_frame": 63065,
+    "end_frame": 63200,
+    "ideal_seconds": 2.239130434782609,
+    "duration_seconds": 2.25
+  },
+  {
+    "screen": 227,
+    "text": "二，即使在非惯性运动时，我们也希望门是定域的。",
+    "width": 20.0,
+    "start_frame": 63200,
+    "end_frame": 63490,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.833333333333333
+  },
+  {
+    "screen": 228,
+    "text": "早在我们之前，andrewglez就曾给出过一个加速平动的传送门度规。",
+    "width": 28.0,
+    "start_frame": 63490,
+    "end_frame": 63886,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.6
+  },
+  {
+    "screen": 229,
+    "text": "然而他的构造方式是直接将空间通过门认同后，",
+    "width": 20.0,
+    "start_frame": 63886,
+    "end_frame": 64177,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 230,
+    "text": "通过在门的外部，将门的拼接随动坐标系与外部坐标系过渡，",
+    "width": 25.0,
+    "start_frame": 64177,
+    "end_frame": 64533,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 231,
+    "text": "来构造时空，这导致其传送门会在加速时“吸入”还未进门的物体。",
+    "width": 26.0,
+    "start_frame": 64533,
+    "end_frame": 64902,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 232,
+    "text": "而我们希望，即使穿过门时有非零的惯性力，",
+    "width": 18.0,
+    "start_frame": 64902,
+    "end_frame": 65167,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 233,
+    "text": "这个力也应该由门负责，而不是门外的时空：",
+    "width": 18.0,
+    "start_frame": 65167,
+    "end_frame": 65431,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 234,
+    "text": "非惯性情况下，门仍然是定域的。",
+    "width": 13.0,
+    "start_frame": 65431,
+    "end_frame": 65631,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 235,
+    "text": "三，门不应记住它的转角和位移，",
+    "width": 13.0,
+    "start_frame": 65631,
+    "end_frame": 65830,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 236,
+    "text": "在惯性运动传送门时空的基础上，",
+    "width": 14.0,
+    "start_frame": 65830,
+    "end_frame": 66043,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 237,
+    "text": "门内时空应当只被两门各自的非惯性运动决定，",
+    "width": 20.0,
+    "start_frame": 66043,
+    "end_frame": 66334,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 238,
+    "text": "这也相当符合我们对对称发自直觉的美感。",
+    "width": 18.0,
+    "start_frame": 66334,
+    "end_frame": 66599,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 239,
+    "text": "现在，我们可以尝试构建一个非惯性的门。",
+    "width": 17.0,
+    "start_frame": 66599,
+    "end_frame": 66850,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 240,
+    "text": "直接写出度规可能需要超强的注意力，",
+    "width": 16.0,
+    "start_frame": 66850,
+    "end_frame": 67089,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 241,
+    "text": "所以是时候请出前文中提到的“动态”嵌入了。",
+    "width": 18.0,
+    "start_frame": 67089,
+    "end_frame": 67354,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 242,
+    "text": "一个很自然的想法是，我们让门孔道在高维时空中转起来。",
+    "width": 24.0,
+    "start_frame": 67354,
+    "end_frame": 67697,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 243,
+    "text": "看起来，这很自然地提供了一个翻转门的时空，",
+    "width": 19.0,
+    "start_frame": 67697,
+    "end_frame": 67975,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 244,
+    "text": "而我们确实可以计算测地线，将其渲染出来。",
+    "width": 18.0,
+    "start_frame": 67975,
+    "end_frame": 68240,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 245,
+    "text": "然而当两个门不同速翻转时，通道会缠绕，记住门转过的角度，",
+    "width": 25.0,
+    "start_frame": 68240,
+    "end_frame": 68596,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 246,
+    "text": "这会导致严重的光路扭曲。",
+    "width": 11.0,
+    "start_frame": 68596,
+    "end_frame": 68769,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 247,
+    "text": "显然，这个门并不自然。",
+    "width": 9.0,
+    "start_frame": 68769,
+    "end_frame": 68917,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.466666666666667
+  },
+  {
+    "screen": 248,
+    "text": "这时，我们可以搬出一个相当精彩的想法：",
+    "width": 17.0,
+    "start_frame": 68917,
+    "end_frame": 69168,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 249,
+    "text": "大家可能见过这个科普视频中的常客，它叫狄拉克纽带。",
+    "width": 23.0,
+    "start_frame": 69168,
+    "end_frame": 69498,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 250,
+    "text": "它有一个非常有趣的性质：每当它的末端转过两圈，它就会复原。",
+    "width": 26.0,
+    "start_frame": 69498,
+    "end_frame": 69867,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 251,
+    "text": "那么，如果我们用它连接门的两端呢？",
+    "width": 15.0,
+    "start_frame": 69867,
+    "end_frame": 70093,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 252,
+    "text": "我们也可以给出这个时空。然而，这仍然“看上去就很怪异”。",
+    "width": 23.0,
+    "start_frame": 70093,
+    "end_frame": 70423,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 253,
+    "text": "因为虽然狄拉克带消除了多圈翻转的积累，",
+    "width": 18.0,
+    "start_frame": 70423,
+    "end_frame": 70688,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 254,
+    "text": "但是门仍然会记住两圈内的角度。",
+    "width": 14.0,
+    "start_frame": 70688,
+    "end_frame": 70900,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 255,
+    "text": "看起来，嵌入的路又走到了胡同。",
+    "width": 13.0,
+    "start_frame": 70900,
+    "end_frame": 71100,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 256,
+    "text": "“主播主播，嵌入的方式还是太局限了，有没有别的办法呢？”",
+    "width": 23.0,
+    "start_frame": 71100,
+    "end_frame": 71430,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 257,
+    "text": "有的有的。既然我们已经熟悉了传送门时空，建立了对它的直观理解，",
+    "width": 28.0,
+    "start_frame": 71430,
+    "end_frame": 71825,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 258,
+    "text": "那我们就可以抛开嵌入的桎梏，直接手搓出一个非惯性的传送门时空。",
+    "width": 29.0,
+    "start_frame": 71825,
+    "end_frame": 72233,
+    "ideal_seconds": 6.804347826086956,
+    "duration_seconds": 6.8
+  },
+  {
+    "screen": 259,
+    "text": "首先在要安放门的两侧取到其瞬时共动系，",
+    "width": 18.0,
+    "start_frame": 72233,
+    "end_frame": 72498,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 260,
+    "text": "然后按我们希望的门的翻转速度取对应的瞬时共动共转系，",
+    "width": 25.0,
+    "start_frame": 72498,
+    "end_frame": 72854,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 261,
+    "text": "并将坐标系转动到使得两门在坐标中的位置对齐，",
+    "width": 21.0,
+    "start_frame": 72854,
+    "end_frame": 73158,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 262,
+    "text": "接下来，直接用之前的门结构连接这两个坐标系。",
+    "width": 20.0,
+    "start_frame": 73158,
+    "end_frame": 73449,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 263,
+    "text": "这样，我们就得到了一个：",
+    "width": 10.0,
+    "start_frame": 73449,
+    "end_frame": 73610,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.683333333333333
+  },
+  {
+    "screen": 264,
+    "text": "“任意类时非惯性运动的，无空间记忆的传送门时空”，",
+    "width": 21.0,
+    "start_frame": 73610,
+    "end_frame": 73913,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.05
+  },
+  {
+    "screen": 265,
+    "text": "角加速度和平动加速度，",
+    "width": 10.0,
+    "start_frame": 73913,
+    "end_frame": 74074,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.683333333333333
+  },
+  {
+    "screen": 266,
+    "text": "则通过瞬时共动共转系的速度和角速度，",
+    "width": 17.0,
+    "start_frame": 74074,
+    "end_frame": 74326,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 267,
+    "text": "自然地进入度规的时间导数。",
+    "width": 12.0,
+    "start_frame": 74326,
+    "end_frame": 74512,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1
+  },
+  {
+    "screen": 268,
+    "text": "实际的构造过程远比上面描述的复杂，",
+    "width": 16.0,
+    "start_frame": 74512,
+    "end_frame": 74751,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 269,
+    "text": "比如，我们需要合适的坐标变形才能将跑道孔接入旋转坐标，",
+    "width": 25.0,
+    "start_frame": 74751,
+    "end_frame": 75107,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 270,
+    "text": "再比如，门可以因为转动导致门上固有时走时不自然一致，",
+    "width": 24.0,
+    "start_frame": 75107,
+    "end_frame": 75450,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 271,
+    "text": "这导致我们需要人工指定一个参考时钟，",
+    "width": 17.0,
+    "start_frame": 75450,
+    "end_frame": 75702,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 272,
+    "text": "出于对称性，我选择了门各自的几何中心的固有时。",
+    "width": 21.0,
+    "start_frame": 75702,
+    "end_frame": 76006,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 273,
+    "text": "但是，物理图像的描述是准确的。",
+    "width": 13.0,
+    "start_frame": 76006,
+    "end_frame": 76205,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 274,
+    "text": "作为一个意外之喜，这样的传送门构造，",
+    "width": 16.0,
+    "start_frame": 76205,
+    "end_frame": 76444,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 275,
+    "text": "若我们固定2a=pi h，即让门的“固有深度”和“厚度”一致，",
+    "width": 22.0,
+    "start_frame": 76444,
+    "end_frame": 76761,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 276,
+    "text": "那惯性门的“平直连接”将严格升格到非惯性坐标：",
+    "width": 20.0,
+    "start_frame": 76761,
+    "end_frame": 77052,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 277,
+    "text": "如果两个门做相同的非惯性运动，",
+    "width": 14.0,
+    "start_frame": 77052,
+    "end_frame": 77264,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 278,
+    "text": "那么门面将完美地接续这两个非惯性坐标系，",
+    "width": 19.0,
+    "start_frame": 77264,
+    "end_frame": 77542,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 279,
+    "text": "以至于即使其在做非惯性运动，观察者还是无法判断门面的位置 ！",
+    "width": 27.0,
+    "start_frame": 77542,
+    "end_frame": 77924,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 280,
+    "text": "这也非常符合经典传送门的行为：",
+    "width": 14.0,
+    "start_frame": 77924,
+    "end_frame": 78137,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 281,
+    "text": "当传送门对贴在一起运动时，它们像一个普通门框。",
+    "width": 21.0,
+    "start_frame": 78137,
+    "end_frame": 78441,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 282,
+    "text": "不过，如果门两侧的运动不一致，那么还是可以分辨的。",
+    "width": 22.0,
+    "start_frame": 78441,
+    "end_frame": 78758,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 283,
+    "text": "当然，最振奋人心的是，它“看上去”很符合我们的直觉！",
+    "width": 21.0,
+    "start_frame": 78758,
+    "end_frame": 79062,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 284,
+    "text": "既然如此，就让我们先来仔细欣赏一下一对非惯性运动的传送门。",
+    "width": 27.0,
+    "start_frame": 79062,
+    "end_frame": 79444,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 285,
+    "text": "简单起见，我们让门A匀速绕直径翻转，门B静止。",
+    "width": 19.0,
+    "start_frame": 79444,
+    "end_frame": 79722,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 286,
+    "text": "非常符合直觉的，",
+    "width": 7.0,
+    "start_frame": 79722,
+    "end_frame": 79843,
+    "ideal_seconds": 2.0217391304347827,
+    "duration_seconds": 2.0166666666666666
+  },
+  {
+    "screen": 287,
+    "text": "门A迎着我们而来的那一侧的影像，发生了蓝移，",
+    "width": 19.5,
+    "start_frame": 79843,
+    "end_frame": 80127,
+    "ideal_seconds": 4.739130434782608,
+    "duration_seconds": 4.733333333333333
+  },
+  {
+    "screen": 288,
+    "text": "远离我们的一侧，发生了红移。",
+    "width": 12.0,
+    "start_frame": 80127,
+    "end_frame": 80314,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 289,
+    "text": "而门B侧，则是右侧蓝移左侧红移，",
+    "width": 13.5,
+    "start_frame": 80314,
+    "end_frame": 80520,
+    "ideal_seconds": 3.4347826086956523,
+    "duration_seconds": 3.433333333333333
+  },
+  {
+    "screen": 290,
+    "text": "看起来和平直时空的情况非常相似。",
+    "width": 15.0,
+    "start_frame": 80520,
+    "end_frame": 80746,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 291,
+    "text": "然而洛伦兹对称性告诉我们：运动是相对的，惯性系是平权的，",
+    "width": 25.0,
+    "start_frame": 80746,
+    "end_frame": 81102,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 292,
+    "text": "而非惯性系则完全没有相应的对称性。",
+    "width": 16.0,
+    "start_frame": 81102,
+    "end_frame": 81340,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 293,
+    "text": "所以，与惯性运动的门不同，",
+    "width": 11.0,
+    "start_frame": 81340,
+    "end_frame": 81514,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.9
+  },
+  {
+    "screen": 294,
+    "text": "非惯性门的效应绝不能被简单理解为：",
+    "width": 16.0,
+    "start_frame": 81514,
+    "end_frame": 81753,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 295,
+    "text": "“带着门后的空间一同运动”。",
+    "width": 11.0,
+    "start_frame": 81753,
+    "end_frame": 81926,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 296,
+    "text": "在相互惯性平动的非平凡boost和乐之外，",
+    "width": 17.5,
+    "start_frame": 81926,
+    "end_frame": 82184,
+    "ideal_seconds": 4.304347826086956,
+    "duration_seconds": 4.3
+  },
+  {
+    "screen": 297,
+    "text": "非惯性还要附带一个惯性力。",
+    "width": 12.0,
+    "start_frame": 82184,
+    "end_frame": 82371,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 298,
+    "text": "说来抽象，我们来看看具象的图像。",
+    "width": 14.0,
+    "start_frame": 82371,
+    "end_frame": 82583,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 299,
+    "text": "我们来到门前，等待被门扫过。",
+    "width": 12.0,
+    "start_frame": 82583,
+    "end_frame": 82770,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 300,
+    "text": "如果是惯性门，我们预期我们在另一端以被扫过的速度飞出。",
+    "width": 25.0,
+    "start_frame": 82770,
+    "end_frame": 83126,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 301,
+    "text": "然而，实际情况是，在被扫过进入门内后，",
+    "width": 16.0,
+    "start_frame": 83126,
+    "end_frame": 83365,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 302,
+    "text": "我们在通过门期间速度越发缓慢，最后几乎停止。",
+    "width": 20.0,
+    "start_frame": 83365,
+    "end_frame": 83656,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 303,
+    "text": "事实是，我们在离开门内到达门B外时，我们将恰好静止。",
+    "width": 22.5,
+    "start_frame": 83656,
+    "end_frame": 83979,
+    "ideal_seconds": 5.391304347826087,
+    "duration_seconds": 5.383333333333334
+  },
+  {
+    "screen": 304,
+    "text": "如果我们以一个小速度冲进门A，则我们将保留这个速度出射。",
+    "width": 25.5,
+    "start_frame": 83979,
+    "end_frame": 84342,
+    "ideal_seconds": 6.043478260869565,
+    "duration_seconds": 6.05
+  },
+  {
+    "screen": 305,
+    "text": "看起来，我们貌似获得了这样一个规律：",
+    "width": 16.0,
+    "start_frame": 84342,
+    "end_frame": 84580,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 306,
+    "text": "被一个沿直径翻转的门扫过时，我们保持相对门转轴的速度，",
+    "width": 25.0,
+    "start_frame": 84580,
+    "end_frame": 84937,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.95
+  },
+  {
+    "screen": 307,
+    "text": "而不是我们相对我们经过的门局部的速度。",
+    "width": 18.0,
+    "start_frame": 84937,
+    "end_frame": 85201,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 308,
+    "text": "那我们不禁要问，如果我们稍微后退时被门追上，",
+    "width": 20.0,
+    "start_frame": 85201,
+    "end_frame": 85492,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 309,
+    "text": "难不成我们会以负的速度从另一端飞出吗？",
+    "width": 18.0,
+    "start_frame": 85492,
+    "end_frame": 85757,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 310,
+    "text": "显然，答案是不会的。",
+    "width": 8.0,
+    "start_frame": 85757,
+    "end_frame": 85891,
+    "ideal_seconds": 2.239130434782609,
+    "duration_seconds": 2.2333333333333334
+  },
+  {
+    "screen": 311,
+    "text": "这种情况下，我们会在通过门内的途中速度归零，",
+    "width": 20.0,
+    "start_frame": 85891,
+    "end_frame": 86182,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 312,
+    "text": "然后开始反向加速，最后重新从门A飞出。",
+    "width": 16.5,
+    "start_frame": 86182,
+    "end_frame": 86427,
+    "ideal_seconds": 4.086956521739131,
+    "duration_seconds": 4.083333333333333
+  },
+  {
+    "screen": 313,
+    "text": "当然，这样的规则对光也是成立的。",
+    "width": 14.0,
+    "start_frame": 86427,
+    "end_frame": 86640,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 314,
+    "text": "在门以相对论速度翻转，光从转轴右侧擦边入射的严苛情况下，",
+    "width": 26.0,
+    "start_frame": 86640,
+    "end_frame": 87009,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 315,
+    "text": "光也可以达成反射条件，在传送门上形成镜状图样。",
+    "width": 21.0,
+    "start_frame": 87009,
+    "end_frame": 87313,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 316,
+    "text": "甚至更极端的情况下，被反弹的光路可以再次遇到门，",
+    "width": 22.0,
+    "start_frame": 87313,
+    "end_frame": 87630,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 317,
+    "text": "形成更复杂的图像。当然，非相对论情形下，",
+    "width": 17.0,
+    "start_frame": 87630,
+    "end_frame": 87882,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 318,
+    "text": "我们近乎不可能看到这种现象的。",
+    "width": 14.0,
+    "start_frame": 87882,
+    "end_frame": 88094,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 319,
+    "text": "这时候，熟悉对称性的观众可能已经憋出了这样一个思想实验：",
+    "width": 26.0,
+    "start_frame": 88094,
+    "end_frame": 88463,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 320,
+    "text": "“主播主播，你说‘被一个沿直径翻转的门扫过时，",
+    "width": 19.0,
+    "start_frame": 88463,
+    "end_frame": 88741,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 321,
+    "text": "我们保持相对门转轴的速度。’，那如果我把一个惯性平动门，",
+    "width": 24.0,
+    "start_frame": 88741,
+    "end_frame": 89084,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 322,
+    "text": "看作一个绕无穷远转轴，以无穷小角速度转动的门，",
+    "width": 21.0,
+    "start_frame": 89084,
+    "end_frame": 89388,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 323,
+    "text": "那按你的规律，被扫过的物体应该不动啊，那你这时空不炸了吗？”",
+    "width": 26.0,
+    "start_frame": 89388,
+    "end_frame": 89757,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 324,
+    "text": "确实，刚才的结论不是正确的。如果顺着刚才的思想实验想下去，",
+    "width": 26.0,
+    "start_frame": 89757,
+    "end_frame": 90127,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.166666666666667
+  },
+  {
+    "screen": 325,
+    "text": "我们会发现，一个门面上充分平权的传送门，在做一个翻转运动后，",
+    "width": 27.0,
+    "start_frame": 90127,
+    "end_frame": 90509,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.366666666666666
+  },
+  {
+    "screen": 326,
+    "text": "其表面会产生门面之间的走时不一致，",
+    "width": 16.0,
+    "start_frame": 90509,
+    "end_frame": 90747,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 327,
+    "text": "这违背了我们对无记忆性的要求。",
+    "width": 14.0,
+    "start_frame": 90747,
+    "end_frame": 90960,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 328,
+    "text": "因此，构造这个非惯性传送门时空时，",
+    "width": 15.0,
+    "start_frame": 90960,
+    "end_frame": 91186,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 329,
+    "text": "必须为门两端各选择一个“参考时钟”，",
+    "width": 15.0,
+    "start_frame": 91186,
+    "end_frame": 91411,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 330,
+    "text": "我选择了门两端各自的几何中心。",
+    "width": 14.0,
+    "start_frame": 91411,
+    "end_frame": 91624,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 331,
+    "text": "因此，真正的结论貌似又是：",
+    "width": 11.0,
+    "start_frame": 91624,
+    "end_frame": 91797,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 332,
+    "text": "被一个非惯性运动的门扫过时，我们保持相对门圆心的动量。",
+    "width": 25.0,
+    "start_frame": 91797,
+    "end_frame": 92153,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 333,
+    "text": "……吗？显然，非惯性运动的动态传送门时空并没有这样简单。",
+    "width": 23.0,
+    "start_frame": 92153,
+    "end_frame": 92483,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 334,
+    "text": "在刚才，我们演示的都是从翻转侧进入静止侧。",
+    "width": 19.0,
+    "start_frame": 92483,
+    "end_frame": 92761,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 335,
+    "text": "现在，我们来到静止的门B附近，并以一个小速度进入门B。",
+    "width": 23.0,
+    "start_frame": 92761,
+    "end_frame": 93091,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 336,
+    "text": "如果刚才的结论无误，那我们应该恰好静止着飞出。",
+    "width": 21.0,
+    "start_frame": 93091,
+    "end_frame": 93395,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 337,
+    "text": "虽然从左侧进入时，我们从门A离开时，恰好相对门中心静止，",
+    "width": 24.5,
+    "start_frame": 93395,
+    "end_frame": 93745,
+    "ideal_seconds": 5.826086956521739,
+    "duration_seconds": 5.833333333333333
+  },
+  {
+    "screen": 338,
+    "text": "然而如果是在右侧进入，则我们以几乎两倍的速度弹出，",
+    "width": 23.0,
+    "start_frame": 93745,
+    "end_frame": 94075,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 339,
+    "text": "这与我们之前的结论又都不符。",
+    "width": 13.0,
+    "start_frame": 94075,
+    "end_frame": 94274,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 340,
+    "text": "经过这么多次碰壁，我想大家应该看出了非惯性门的复杂性，",
+    "width": 25.0,
+    "start_frame": 94274,
+    "end_frame": 94630,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 341,
+    "text": "我们不能将惯性门“相对门口动量守恒”的结论简单地推广。",
+    "width": 24.0,
+    "start_frame": 94630,
+    "end_frame": 94973,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 342,
+    "text": "事实上，对于一般的非惯性运动的传送门时空，",
+    "width": 19.0,
+    "start_frame": 94973,
+    "end_frame": 95251,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 343,
+    "text": "并没有惯性情况那样能被自然语言简单概括的规则。",
+    "width": 22.0,
+    "start_frame": 95251,
+    "end_frame": 95568,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 344,
+    "text": "不过对于较薄的，且物体通过期间，",
+    "width": 14.0,
+    "start_frame": 95568,
+    "end_frame": 95781,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 345,
+    "text": "加速度和角速度近似不变的非惯性门，",
+    "width": 16.0,
+    "start_frame": 95781,
+    "end_frame": 96020,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 346,
+    "text": "我们还可以解析地得到一些解析的守恒律：",
+    "width": 18.0,
+    "start_frame": 96020,
+    "end_frame": 96284,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 347,
+    "text": "在两门各自的瞬时共动共转系下，",
+    "width": 14.0,
+    "start_frame": 96284,
+    "end_frame": 96497,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 348,
+    "text": "测地线的切向动量守恒，与有效势守恒。",
+    "width": 16.0,
+    "start_frame": 96497,
+    "end_frame": 96736,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 349,
+    "text": "这两个守恒律中，切向动量守恒在门趋于无限薄时趋于精确，",
+    "width": 25.0,
+    "start_frame": 96736,
+    "end_frame": 97092,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 350,
+    "text": "而有效势守恒，对固有角速度与固有加速度不变的门，",
+    "width": 22.0,
+    "start_frame": 97092,
+    "end_frame": 97409,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 351,
+    "text": "呈严格精确，不论门的厚度。",
+    "width": 11.0,
+    "start_frame": 97409,
+    "end_frame": 97582,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 352,
+    "text": "比如，我们可以观察一个匀速滚转的门。",
+    "width": 16.0,
+    "start_frame": 97582,
+    "end_frame": 97821,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 353,
+    "text": "通过观察守恒律，我们可以较为简单地看出，",
+    "width": 18.0,
+    "start_frame": 97821,
+    "end_frame": 98086,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 354,
+    "text": "物体会在实验室系保持法向出射。",
+    "width": 14.0,
+    "start_frame": 98086,
+    "end_frame": 98298,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 355,
+    "text": "而实际上，我们确实完美地保持了绕轴角动量守恒，沿直线飞出。",
+    "width": 26.0,
+    "start_frame": 98298,
+    "end_frame": 98667,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 356,
+    "text": "此外，我们还可以演示之前提到的一致运动的平直连接性质。",
+    "width": 25.0,
+    "start_frame": 98667,
+    "end_frame": 99023,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 357,
+    "text": "可见，当门两侧在固有时意义上同步运动时，",
+    "width": 18.0,
+    "start_frame": 99023,
+    "end_frame": 99288,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 358,
+    "text": "门内的景象完美地保持了无频移和畸变的平直特征，",
+    "width": 22.0,
+    "start_frame": 99288,
+    "end_frame": 99605,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 359,
+    "text": "这也可以通过方程轻易地得出。",
+    "width": 13.0,
+    "start_frame": 99605,
+    "end_frame": 99805,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 360,
+    "text": "再比如，观察有效势守恒的数学形式，",
+    "width": 15.0,
+    "start_frame": 99805,
+    "end_frame": 100030,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 361,
+    "text": "我们可以发现，纯法向平动加速的门的行为和惯性平动一致，",
+    "width": 25.0,
+    "start_frame": 100030,
+    "end_frame": 100387,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.95
+  },
+  {
+    "screen": 362,
+    "text": "我们同样可以亲自轻易地验证它们。",
+    "width": 15.0,
+    "start_frame": 100387,
+    "end_frame": 100612,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 363,
+    "text": "而对更一般的情况，我们就只能数值求解测地线了。",
+    "width": 21.0,
+    "start_frame": 100612,
+    "end_frame": 100916,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 364,
+    "text": "不过，哪怕没有简单的解析规律，现象依然是丰富且有趣的。 ",
+    "width": 24.0,
+    "start_frame": 100916,
+    "end_frame": 101259,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 365,
+    "text": "在进入下一节前，可能还有观众想问，之前惯性门的非平凡和乐效应，",
+    "width": 28.0,
+    "start_frame": 101259,
+    "end_frame": 101654,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 366,
+    "text": "不也是“记忆”的吗？为什么你允许它，",
+    "width": 14.0,
+    "start_frame": 101654,
+    "end_frame": 101867,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 367,
+    "text": "而禁止翻转门上的时间不一致呢？",
+    "width": 14.0,
+    "start_frame": 101867,
+    "end_frame": 102080,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 368,
+    "text": "好吧，这就是我的审美决定的了，",
+    "width": 13.0,
+    "start_frame": 102080,
+    "end_frame": 102279,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 369,
+    "text": "感兴趣的观众可以自行构造符合审美的时空。",
+    "width": 19.0,
+    "start_frame": 102279,
+    "end_frame": 102557,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 370,
+    "text": "现在，我们终于可以直面传送门悖论的非惯性版本了！",
+    "width": 22.0,
+    "start_frame": 102557,
+    "end_frame": 102874,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 371,
+    "text": "在考虑一个真正的方块之前，我们先来考虑一个简单的情况。",
+    "width": 25.0,
+    "start_frame": 102874,
+    "end_frame": 103230,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 372,
+    "text": "许多彼此互不干扰的质点拼成一个立方体形状，",
+    "width": 20.0,
+    "start_frame": 103230,
+    "end_frame": 103521,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 373,
+    "text": "我们称其为一个立方体尘埃。",
+    "width": 12.0,
+    "start_frame": 103521,
+    "end_frame": 103707,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1
+  },
+  {
+    "screen": 374,
+    "text": "显然，根据我们之前的守恒律，",
+    "width": 12.0,
+    "start_frame": 103707,
+    "end_frame": 103894,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 375,
+    "text": "我们可以预测它们会从门的另一端共速射出，",
+    "width": 19.0,
+    "start_frame": 103894,
+    "end_frame": 104172,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 376,
+    "text": "这个速度就是尘埃入射前相对门A中心的线速度， ",
+    "width": 20.5,
+    "start_frame": 104172,
+    "end_frame": 104469,
+    "ideal_seconds": 4.956521739130435,
+    "duration_seconds": 4.95
+  },
+  {
+    "screen": 377,
+    "text": "而不会有离转轴更远的获得更快的线速度的情况。",
+    "width": 21.0,
+    "start_frame": 104469,
+    "end_frame": 104773,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 378,
+    "text": "这次没什么貌似，这个结论是精确的。",
+    "width": 15.0,
+    "start_frame": 104773,
+    "end_frame": 104999,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 379,
+    "text": "我们可以做个简单的模拟，发现出射尘埃确实共速，",
+    "width": 21.0,
+    "start_frame": 104999,
+    "end_frame": 105303,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 380,
+    "text": "只是因越过势垒的时间不同产生了变形。",
+    "width": 17.0,
+    "start_frame": 105303,
+    "end_frame": 105554,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 381,
+    "text": "此处，颜色标识相对位移大小。",
+    "width": 12.0,
+    "start_frame": 105554,
+    "end_frame": 105741,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 382,
+    "text": "同理，滚转门中，尘埃呈现螺旋状出射。",
+    "width": 15.0,
+    "start_frame": 105741,
+    "end_frame": 105967,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 383,
+    "text": "显然不同于尘埃，真正的物体有内力。",
+    "width": 15.0,
+    "start_frame": 105967,
+    "end_frame": 106192,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 384,
+    "text": "虽然，看起来我们能够隐约看出，物体不会因差动获得转速，",
+    "width": 24.0,
+    "start_frame": 106192,
+    "end_frame": 106535,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 385,
+    "text": "但这一次，我们不能再用瞪眼法直接得出结论了。",
+    "width": 20.0,
+    "start_frame": 106535,
+    "end_frame": 106826,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 386,
+    "text": "为此，我进行了真实的完整广义相对论时空下的，",
+    "width": 20.0,
+    "start_frame": 106826,
+    "end_frame": 107117,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 387,
+    "text": "相对论性有限元介质数值计算。",
+    "width": 13.0,
+    "start_frame": 107117,
+    "end_frame": 107317,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 388,
+    "text": "这是我们得到的结果，其中颜色为应力大小。",
+    "width": 18.0,
+    "start_frame": 107317,
+    "end_frame": 107581,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 389,
+    "text": "可见，物体几乎保持零角速度飞出！",
+    "width": 14.0,
+    "start_frame": 107581,
+    "end_frame": 107794,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 390,
+    "text": "除了刚才的相对论情况，",
+    "width": 10.0,
+    "start_frame": 107794,
+    "end_frame": 107954,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.6666666666666665
+  },
+  {
+    "screen": 391,
+    "text": "我也对非相对论情况的软硬介质进行了计算，结果几乎一致。",
+    "width": 25.0,
+    "start_frame": 107954,
+    "end_frame": 108310,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 392,
+    "text": "当然，这个零角速度是近似的。比如接下来这个情形中，",
+    "width": 22.0,
+    "start_frame": 108310,
+    "end_frame": 108627,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 393,
+    "text": "方块的角在离开门前因动能不够多停留了一些时间，",
+    "width": 22.0,
+    "start_frame": 108627,
+    "end_frame": 108944,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 394,
+    "text": "直到方块上的其它部分将它拽出来，",
+    "width": 15.0,
+    "start_frame": 108944,
+    "end_frame": 109170,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 395,
+    "text": "而这个过程的反作用力也让方块转了起来。",
+    "width": 18.0,
+    "start_frame": 109170,
+    "end_frame": 109435,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 396,
+    "text": "但是对常见的，满足刚体近似的，",
+    "width": 13.0,
+    "start_frame": 109435,
+    "end_frame": 109634,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 397,
+    "text": "且不会在通过门时花费太多时间的物体，",
+    "width": 17.0,
+    "start_frame": 109634,
+    "end_frame": 109886,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 398,
+    "text": "我们可以说，其出射角速度就是零！",
+    "width": 14.0,
+    "start_frame": 109886,
+    "end_frame": 110099,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.55
+  },
+  {
+    "screen": 399,
+    "text": "各位可以思考，为什么此处要求“快速过门”。",
+    "width": 17.0,
+    "start_frame": 110099,
+    "end_frame": 110350,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 400,
+    "text": "同理的，这是滚转门的数值模拟结果。",
+    "width": 15.0,
+    "start_frame": 110350,
+    "end_frame": 110576,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 401,
+    "text": "而且令人振奋的是，在这个有限深度门参数下，",
+    "width": 19.0,
+    "start_frame": 110576,
+    "end_frame": 110854,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 402,
+    "text": "以非相对论条件通过非惯性门的过程中，",
+    "width": 17.0,
+    "start_frame": 110854,
+    "end_frame": 111106,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 403,
+    "text": "潮汐加速度产生的应力只停留在数帕的量级。",
+    "width": 19.0,
+    "start_frame": 111106,
+    "end_frame": 111383,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 404,
+    "text": "这意味着，人和常见物体不会被潮汐力撕碎！",
+    "width": 18.0,
+    "start_frame": 111383,
+    "end_frame": 111648,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 405,
+    "text": "至此，我们已得到了非惯性版传送门悖论的答案。",
+    "width": 20.0,
+    "start_frame": 111648,
+    "end_frame": 111939,
+    "ideal_seconds": 4.8478260869565215,
+    "duration_seconds": 4.85
+  },
+  {
+    "screen": 406,
+    "text": "到这里，我们已经借过了许多传送门领域过去已有的困难。",
+    "width": 24.0,
+    "start_frame": 111939,
+    "end_frame": 112282,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 407,
+    "text": "既然我们的新时空足以从底层出发解释各种新问题，",
+    "width": 22.0,
+    "start_frame": 112282,
+    "end_frame": 112599,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 408,
+    "text": "那为什么不去解决更多有趣的内容呢？ ",
+    "width": 16.0,
+    "start_frame": 112599,
+    "end_frame": 112838,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 409,
+    "text": "显然，如果门是零厚的，那门框会切断所有试图经过它的物体。",
+    "width": 25.0,
+    "start_frame": 112838,
+    "end_frame": 113194,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 410,
+    "text": "而如果门框是有限大的呢？显然，我们从嵌入曲面也能看出，",
+    "width": 24.0,
+    "start_frame": 113194,
+    "end_frame": 113537,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 411,
+    "text": "如果物体试图从外侧或内侧穿过门框，",
+    "width": 16.0,
+    "start_frame": 113537,
+    "end_frame": 113776,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 412,
+    "text": "那它会受到一个正比于速度的，拉伸或挤压方向的潮汐力。",
+    "width": 24.0,
+    "start_frame": 113776,
+    "end_frame": 114119,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 413,
+    "text": "那么，物体会有什么行为呢？",
+    "width": 11.0,
+    "start_frame": 114119,
+    "end_frame": 114292,
+    "ideal_seconds": 2.891304347826087,
+    "duration_seconds": 2.8833333333333333
+  },
+  {
+    "screen": 414,
+    "text": "在门框厚20cm，光速取到国际单位制结果的情景下，",
+    "width": 22.0,
+    "start_frame": 114292,
+    "end_frame": 114609,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 415,
+    "text": "我们可以通过带有破坏过程模拟的计算，",
+    "width": 17.0,
+    "start_frame": 114609,
+    "end_frame": 114861,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 416,
+    "text": "得出一块弹道凝胶——也就是我们的身体，",
+    "width": 16.0,
+    "start_frame": 114861,
+    "end_frame": 115100,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 417,
+    "text": "在3m/s以不同角度撞向门框的结果。",
+    "width": 15.0,
+    "start_frame": 115100,
+    "end_frame": 115325,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.75
+  },
+  {
+    "screen": 418,
+    "text": "可见，即使门框有数厘米的宽度，",
+    "width": 13.0,
+    "start_frame": 115325,
+    "end_frame": 115525,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 419,
+    "text": "凝胶仍然干净利落地被潮汐力撕裂为了两半。",
+    "width": 19.0,
+    "start_frame": 115525,
+    "end_frame": 115803,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.633333333333334
+  },
+  {
+    "screen": 420,
+    "text": "显然，如果我们快走撞上一个同样粗细的柱子，",
+    "width": 19.0,
+    "start_frame": 115803,
+    "end_frame": 116080,
+    "ideal_seconds": 4.630434782608695,
+    "duration_seconds": 4.616666666666666
+  },
+  {
+    "screen": 421,
+    "text": "大概不会有如此下场。",
+    "width": 9.0,
+    "start_frame": 116080,
+    "end_frame": 116228,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.466666666666667
+  },
+  {
+    "screen": 422,
+    "text": "即使在10cm/s的低速情况，凝胶仍然产生了撕裂损伤。",
+    "width": 22.5,
+    "start_frame": 116228,
+    "end_frame": 116551,
+    "ideal_seconds": 5.391304347826087,
+    "duration_seconds": 5.383333333333334
+  },
+  {
+    "screen": 423,
+    "text": "而对于金属，情况则相对较好。",
+    "width": 12.0,
+    "start_frame": 116551,
+    "end_frame": 116738,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1166666666666667
+  },
+  {
+    "screen": 424,
+    "text": "在同样以3m/s撞击门框的情况下，",
+    "width": 14.0,
+    "start_frame": 116738,
+    "end_frame": 116950,
+    "ideal_seconds": 3.5434782608695654,
+    "duration_seconds": 3.533333333333333
+  },
+  {
+    "screen": 425,
+    "text": "钢铁只留下了一个塑性形变痕迹，并反弹。",
+    "width": 17.0,
+    "start_frame": 116950,
+    "end_frame": 117202,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 426,
+    "text": "此外，如果有观众曾看过optozorax的",
+    "width": 15.5,
+    "start_frame": 117202,
+    "end_frame": 117434,
+    "ideal_seconds": 3.869565217391304,
+    "duration_seconds": 3.8666666666666667
+  },
+  {
+    "screen": 427,
+    "text": "“当你把小传送门放进大传送门时，为何会生成口袋维度？”",
+    "width": 23.0,
+    "start_frame": 117434,
+    "end_frame": 117764,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 428,
+    "text": "可能会想，会不会有相似的“大小和乐”。",
+    "width": 15.0,
+    "start_frame": 117764,
+    "end_frame": 117990,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  },
+  {
+    "screen": 429,
+    "text": "然而，那个视频中的结论在广义相对论框架上是不可能的。",
+    "width": 24.0,
+    "start_frame": 117990,
+    "end_frame": 118333,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 430,
+    "text": "我们最多能构造出特定的传送门时空，",
+    "width": 16.0,
+    "start_frame": 118333,
+    "end_frame": 118572,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 431,
+    "text": "通过特定的潮汐力使得尘埃缩放形状改变其固有大小，",
+    "width": 23.0,
+    "start_frame": 118572,
+    "end_frame": 118902,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 432,
+    "text": "但是我们不可能构造出这样一种情况：",
+    "width": 16.0,
+    "start_frame": 118902,
+    "end_frame": 119140,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.966666666666667
+  },
+  {
+    "screen": 433,
+    "text": "两个初始认为对方等大的物体，",
+    "width": 13.0,
+    "start_frame": 119140,
+    "end_frame": 119340,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.3333333333333335
+  },
+  {
+    "screen": 434,
+    "text": "一个物体绕一个闭合路径行进，认为自己固有大小不变，",
+    "width": 23.0,
+    "start_frame": 119340,
+    "end_frame": 119670,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 435,
+    "text": "另一个一直在原地的也认为自己大小不变，",
+    "width": 18.0,
+    "start_frame": 119670,
+    "end_frame": 119935,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.416666666666667
+  },
+  {
+    "screen": 436,
+    "text": "但是两个物体再次相遇后都不认为自己和对方等大。",
+    "width": 22.0,
+    "start_frame": 119935,
+    "end_frame": 120252,
+    "ideal_seconds": 5.282608695652174,
+    "duration_seconds": 5.283333333333333
+  },
+  {
+    "screen": 437,
+    "text": "让寻常的固体穿过刚才提到的那种存在“内缩”潮汐力的门，",
+    "width": 24.0,
+    "start_frame": 120252,
+    "end_frame": 120595,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 438,
+    "text": "其只会在受力时略微收缩，并在脱离惯性力区后回到原始固有大小。",
+    "width": 28.0,
+    "start_frame": 120595,
+    "end_frame": 120990,
+    "ideal_seconds": 6.586956521739131,
+    "duration_seconds": 6.583333333333333
+  },
+  {
+    "screen": 439,
+    "text": "如果要实现“缩放传送门”，我们需要求助于weyl几何，",
+    "width": 21.0,
+    "start_frame": 120990,
+    "end_frame": 121294,
+    "ideal_seconds": 5.065217391304348,
+    "duration_seconds": 5.066666666666666
+  },
+  {
+    "screen": 440,
+    "text": "而这就不是这期视频的内容了。",
+    "width": 13.0,
+    "start_frame": 121294,
+    "end_frame": 121493,
+    "ideal_seconds": 3.3260869565217392,
+    "duration_seconds": 3.316666666666667
+  },
+  {
+    "screen": 441,
+    "text": "最后，我们考虑一下门相互穿插的问题。",
+    "width": 16.0,
+    "start_frame": 121493,
+    "end_frame": 121732,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 442,
+    "text": "这个模型允许门进入对方的平直部分，",
+    "width": 16.0,
+    "start_frame": 121732,
+    "end_frame": 121971,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 443,
+    "text": "因为门的两端等大，所以同一对门只能略微探入另一侧的内部，",
+    "width": 26.0,
+    "start_frame": 121971,
+    "end_frame": 122340,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 444,
+    "text": "可以预料的是，视觉效果会与optozorax的结论一致。",
+    "width": 21.5,
+    "start_frame": 122340,
+    "end_frame": 122650,
+    "ideal_seconds": 5.173913043478261,
+    "duration_seconds": 5.166666666666667
+  },
+  {
+    "screen": 445,
+    "text": "而多对不等大门的互相穿透，则无非是在非平凡和乐之上，",
+    "width": 24.0,
+    "start_frame": 122650,
+    "end_frame": 122993,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 446,
+    "text": "定量地让拓扑更复杂。",
+    "width": 9.0,
+    "start_frame": 122993,
+    "end_frame": 123141,
+    "ideal_seconds": 2.4565217391304346,
+    "duration_seconds": 2.466666666666667
+  },
+  {
+    "screen": 447,
+    "text": "至于传送门边框的接触，",
+    "width": 10.0,
+    "start_frame": 123141,
+    "end_frame": 123301,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.6666666666666665
+  },
+  {
+    "screen": 448,
+    "text": "显然，我清楚在个人电脑上计算数值相对论是痴人说梦，",
+    "width": 23.0,
+    "start_frame": 123301,
+    "end_frame": 123631,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 449,
+    "text": "但我还是试图考虑了传送门非平直部分接触时的互相作用。",
+    "width": 25.0,
+    "start_frame": 123631,
+    "end_frame": 123987,
+    "ideal_seconds": 5.934782608695652,
+    "duration_seconds": 5.933333333333334
+  },
+  {
+    "screen": 450,
+    "text": "不过不出意料的，传送门的门框上的高频模态会在任意小微扰后，",
+    "width": 27.0,
+    "start_frame": 123987,
+    "end_frame": 124370,
+    "ideal_seconds": 6.369565217391305,
+    "duration_seconds": 6.383333333333334
+  },
+  {
+    "screen": 451,
+    "text": "以e^t^2的惊人速度增长并摧毁时空，所以很遗憾的，",
+    "width": 23.0,
+    "start_frame": 124370,
+    "end_frame": 124700,
+    "ideal_seconds": 5.5,
+    "duration_seconds": 5.5
+  },
+  {
+    "screen": 452,
+    "text": "我没有在这个问题上取得进一步的答案。",
+    "width": 17.0,
+    "start_frame": 124700,
+    "end_frame": 124951,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.183333333333334
+  },
+  {
+    "screen": 453,
+    "text": "最后，对于一个时空相关的问题，广相永远是我们最有效的工具。",
+    "width": 26.0,
+    "start_frame": 124951,
+    "end_frame": 125320,
+    "ideal_seconds": 6.1521739130434785,
+    "duration_seconds": 6.15
+  },
+  {
+    "screen": 454,
+    "text": "不过，在广相的数学之外，",
+    "width": 10.0,
+    "start_frame": 125320,
+    "end_frame": 125481,
+    "ideal_seconds": 2.6739130434782608,
+    "duration_seconds": 2.683333333333333
+  },
+  {
+    "screen": 455,
+    "text": "对包括对称性在内的自然性的审美和追求也许更加重要，",
+    "width": 24.0,
+    "start_frame": 125481,
+    "end_frame": 125824,
+    "ideal_seconds": 5.717391304347826,
+    "duration_seconds": 5.716666666666667
+  },
+  {
+    "screen": 456,
+    "text": "这使得在无数种有传送门性质的时空中，",
+    "width": 17.0,
+    "start_frame": 125824,
+    "end_frame": 126076,
+    "ideal_seconds": 4.195652173913044,
+    "duration_seconds": 4.2
+  },
+  {
+    "screen": 457,
+    "text": "我们构建出了性质相当良好，优美的这一个。",
+    "width": 18.0,
+    "start_frame": 126076,
+    "end_frame": 126340,
+    "ideal_seconds": 4.413043478260869,
+    "duration_seconds": 4.4
+  },
+  {
+    "screen": 458,
+    "text": "这期视频的正片到此为止了。我已经开源了这个传送门时空实时渲染，",
+    "width": 29.0,
+    "start_frame": 126340,
+    "end_frame": 126749,
+    "ideal_seconds": 6.804347826086956,
+    "duration_seconds": 6.816666666666666
+  },
+  {
+    "screen": 459,
+    "text": "大家可以去评论区查看链接。",
+    "width": 12.0,
+    "start_frame": 126749,
+    "end_frame": 126935,
+    "ideal_seconds": 3.108695652173913,
+    "duration_seconds": 3.1
+  },
+  {
+    "screen": 460,
+    "text": "我会在之后随缘更新更多有趣的视频。",
+    "width": 16.0,
+    "start_frame": 126935,
+    "end_frame": 127174,
+    "ideal_seconds": 3.9782608695652173,
+    "duration_seconds": 3.9833333333333334
+  },
+  {
+    "screen": 461,
+    "text": "时空的流形很宽广，让我们下期再见。",
+    "width": 15.0,
+    "start_frame": 127174,
+    "end_frame": 127400,
+    "ideal_seconds": 3.760869565217391,
+    "duration_seconds": 3.7666666666666666
+  }
+]

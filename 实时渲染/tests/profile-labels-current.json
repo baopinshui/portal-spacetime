@@ -1,0 +1,95 @@
+{
+  "scenePath": "C:/Users/bcy00/Downloads/portal_scene (1).json",
+  "resolution": [
+    1912,
+    994
+  ],
+  "versions": [
+    {
+      "version": "current",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "rows": [
+        {
+          "name": "full",
+          "segments": 27,
+          "mouths": 4,
+          "rendering": {
+            "gpuMS": {
+              "median": 9.723904,
+              "mean": 10.225664000000002,
+              "min": 9.545728,
+              "max": 11.403264
+            },
+            "syncWallMS": {
+              "median": 11,
+              "mean": 11.37333333492279,
+              "min": 10.400000005960464,
+              "max": 12.600000023841858
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.04500000029802322,
+              "min": 0,
+              "max": 0.19999998807907104
+            },
+            "100": {
+              "median": 0,
+              "mean": 0.03166666626930237,
+              "min": 0,
+              "max": 0.10000002384185791
+            }
+          },
+          "overlay": {
+            "median": 3.5999999940395355,
+            "mean": 3.392000000476837,
+            "min": 1.9000000059604645,
+            "max": 6.200000017881393
+          }
+        },
+        {
+          "name": "loop-front",
+          "segments": 27,
+          "mouths": 4,
+          "rendering": {
+            "gpuMS": {
+              "median": 18.367488,
+              "mean": 18.307071999999998,
+              "min": 17.801216,
+              "max": 18.593792
+            },
+            "syncWallMS": {
+              "median": 19.69999998807907,
+              "mean": 19.673333332935968,
+              "min": 19.299999982118607,
+              "max": 20.200000017881393
+            },
+            "timer": true
+          },
+          "physics": {
+            "1": {
+              "median": 0,
+              "mean": 0.03333333333333333,
+              "min": 0,
+              "max": 0.19999998807907104
+            },
+            "100": {
+              "median": 0,
+              "mean": 0.023333333432674408,
+              "min": 0,
+              "max": 0.10000002384185791
+            }
+          },
+          "overlay": {
+            "median": 1.5,
+            "mean": 1.7839999997615814,
+            "min": 1.0999999940395355,
+            "max": 4.4000000059604645
+          }
+        }
+      ]
+    }
+  ]
+}

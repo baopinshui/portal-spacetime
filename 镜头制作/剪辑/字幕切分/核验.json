@@ -1,0 +1,9 @@
+{
+  "screens": 180,
+  "average": 19.708333333333332,
+  "maximum": 30,
+  "source_sha256": "2e385650b68514a07eb151f28ecd22ce2b2fb73f1fc1c9516203815305b76e33",
+  "source_unchanged": true,
+  "content_exact_except_parentheses": true,
+  "approved_nonpunctuation_cuts": 4
+}

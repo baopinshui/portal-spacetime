@@ -1,0 +1,340 @@
+{
+  "settings": {
+    "shiftDisplayLimit": 2,
+    "shiftBWLimit": 64,
+    "shiftTraceLimit": 4096,
+    "shiftCutoff": true,
+    "shiftTraceEnabled": true,
+    "clockShift": true,
+    "transferEnabled": false,
+    "lightSpeed": 1,
+    "fov": 110,
+    "scale": 1,
+    "timeScale": 1,
+    "keySmoothing": 0.18,
+    "mouseSmoothing": 0.12,
+    "rayMode": 0,
+    "rayMix": 0,
+    "rayTransition": 1,
+    "brakeDuration": 1,
+    "diagramPair": "nearest",
+    "step": 0.08,
+    "budget": 768,
+    "tint": false,
+    "doppler": true,
+    "colorShift": true,
+    "brightnessMin": 0.25,
+    "brightnessMax": 4,
+    "fogDistance": 0,
+    "debug": 0,
+    "exposure": 1.5,
+    "dynamicScale": 1,
+    "transferScale": 0.125,
+    "transferTolerance": 0.65
+  },
+  "frame": 814,
+  "render": {
+    "version": "disc-portal-3.3-weyl-unified",
+    "stage": "rendering",
+    "errors": [],
+    "shaderCompileMS": 154.5,
+    "frameCount": 7,
+    "contextLost": false,
+    "precision": {
+      "rangeMin": 127,
+      "rangeMax": 127,
+      "precision": 23
+    },
+    "floatULP": 1.1920928955078125e-7,
+    "versionGL": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "renderer": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "rendererPrograms": [
+      "passageFast",
+      "passage",
+      "passageSolid",
+      "sim",
+      "simFixed",
+      "simSolid",
+      "finite",
+      "thin",
+      "singular",
+      "solid",
+      "exterior",
+      "atlas",
+      "atlasExterior",
+      "mapFinite",
+      "resolve",
+      "mapFiniteSim",
+      "simResolve"
+    ],
+    "properCompileState": {
+      "kind": "simResolve",
+      "phase": "ready",
+      "parallel": false,
+      "ms": 181.40000000596046
+    },
+    "properCompiling": false,
+    "passageFastCompileCount": 1,
+    "passageFastLinkMS": 43.599999994039536,
+    "properCompileMS": 181.40000000596046,
+    "passageFastCompileMS": 43.599999994039536,
+    "passageCompileCount": 1,
+    "passageLinkMS": 222.59999999403954,
+    "passageCompileMS": 222.59999999403954,
+    "passageSolidCompileCount": 1,
+    "passageSolidLinkMS": 169.5,
+    "passageSolidCompileMS": 169.5,
+    "simCompileCount": 1,
+    "simLinkMS": 116.5,
+    "simCompileMS": 116.5,
+    "simFixedCompileCount": 1,
+    "simFixedLinkMS": 130,
+    "simFixedCompileMS": 130,
+    "simSolidCompileCount": 1,
+    "simSolidLinkMS": 197.69999998807907,
+    "simSolidCompileMS": 197.69999998807907,
+    "finiteCompileCount": 1,
+    "finiteLinkMS": 154.5,
+    "finiteCompileMS": 154.5,
+    "thinCompileCount": 1,
+    "thinLinkMS": 134.59999999403954,
+    "thinCompileMS": 134.59999999403954,
+    "singularCompileCount": 1,
+    "singularLinkMS": 202,
+    "singularCompileMS": 202,
+    "solidCompileCount": 1,
+    "solidLinkMS": 290.7000000178814,
+    "solidCompileMS": 290.7000000178814,
+    "exteriorCompileCount": 1,
+    "exteriorLinkMS": 225.7999999821186,
+    "exteriorCompileMS": 225.7999999821186,
+    "atlasCompileCount": 1,
+    "atlasLinkMS": 160.2000000178814,
+    "atlasCompileMS": 160.2000000178814,
+    "atlasExteriorCompileCount": 1,
+    "atlasExteriorLinkMS": 112.09999999403954,
+    "atlasExteriorCompileMS": 112.09999999403954,
+    "mapFiniteCompileCount": 1,
+    "mapFiniteLinkMS": 175,
+    "mapFiniteCompileMS": 175,
+    "resolveCompileCount": 1,
+    "resolveLinkMS": 236.59999999403954,
+    "resolveCompileMS": 236.59999999403954,
+    "mapFiniteSimCompileCount": 1,
+    "mapFiniteSimLinkMS": 209.80000001192093,
+    "mapFiniteSimCompileMS": 209.80000001192093,
+    "simResolveCompileCount": 1,
+    "simResolveLinkMS": 181.40000000596046,
+    "simResolveCompileMS": 181.40000000596046,
+    "rendererPendingStages": [],
+    "properPreparing": false,
+    "properWarmup": {
+      "kind": "simResolve",
+      "phase": "gpu-complete",
+      "start": 52322,
+      "glError": 0,
+      "elapsedMS": 45.29999998211861
+    },
+    "properWarmupHistory": [
+      {
+        "kind": "passageFast",
+        "phase": "gpu-complete",
+        "start": 5400.699999988079,
+        "glError": 0,
+        "elapsedMS": 2579.699999988079
+      },
+      {
+        "kind": "passage",
+        "phase": "gpu-complete",
+        "start": 8213.199999988079,
+        "glError": 0,
+        "elapsedMS": 33221.59999999404
+      },
+      {
+        "kind": "passageSolid",
+        "phase": "gpu-complete",
+        "start": 41437,
+        "glError": 0,
+        "elapsedMS": 10280.899999976158
+      },
+      {
+        "kind": "sim",
+        "phase": "gpu-complete",
+        "start": 51720.39999997616,
+        "glError": 0,
+        "elapsedMS": 44
+      },
+      {
+        "kind": "simFixed",
+        "phase": "gpu-complete",
+        "start": 51766.69999998808,
+        "glError": 0,
+        "elapsedMS": 43.80000001192093
+      },
+      {
+        "kind": "simSolid",
+        "phase": "gpu-complete",
+        "start": 51812.89999997616,
+        "glError": 0,
+        "elapsedMS": 44.30000001192093
+      },
+      {
+        "kind": "finite",
+        "phase": "gpu-complete",
+        "start": 51860.39999997616,
+        "glError": 0,
+        "elapsedMS": 42.80000001192093
+      },
+      {
+        "kind": "thin",
+        "phase": "gpu-complete",
+        "start": 51905.29999998212,
+        "glError": 0,
+        "elapsedMS": 44.400000005960464
+      },
+      {
+        "kind": "singular",
+        "phase": "gpu-complete",
+        "start": 51952.69999998808,
+        "glError": 0,
+        "elapsedMS": 43.69999998807907
+      },
+      {
+        "kind": "solid",
+        "phase": "gpu-complete",
+        "start": 51998.39999997616,
+        "glError": 0,
+        "elapsedMS": 44
+      },
+      {
+        "kind": "exterior",
+        "phase": "gpu-complete",
+        "start": 52044.5,
+        "glError": 0,
+        "elapsedMS": 44.29999998211861
+      },
+      {
+        "kind": "atlas",
+        "phase": "gpu-complete",
+        "start": 52092.09999999404,
+        "glError": 0,
+        "elapsedMS": 43.19999998807907
+      },
+      {
+        "kind": "atlasExterior",
+        "phase": "gpu-complete",
+        "start": 52137.19999998808,
+        "glError": 0,
+        "elapsedMS": 45.099999994039536
+      },
+      {
+        "kind": "mapFinite",
+        "phase": "gpu-complete",
+        "start": 52184.5,
+        "glError": 0,
+        "elapsedMS": 43
+      },
+      {
+        "kind": "resolve",
+        "phase": "gpu-complete",
+        "start": 52229.5,
+        "glError": 0,
+        "elapsedMS": 44
+      },
+      {
+        "kind": "mapFiniteSim",
+        "phase": "gpu-complete",
+        "start": 52275.5,
+        "glError": 0,
+        "elapsedMS": 43.79999998211861
+      },
+      {
+        "kind": "simResolve",
+        "phase": "gpu-complete",
+        "start": 52322,
+        "glError": 0,
+        "elapsedMS": 45.29999998211861
+      }
+    ],
+    "transferBackend": "transform-feedback",
+    "rendererPrepareMS": 52121,
+    "analyticReady": true,
+    "framesInFlight": 3,
+    "gpuFrameMS": 5.4016,
+    "properDrawStage": "unified",
+    "materialCoverage": 0,
+    "transferResolution": null,
+    "transferBypass": null,
+    "properFirstFrame": {
+      "kind": "simFixed",
+      "phase": "gpu-complete",
+      "atFrame": 1,
+      "start": 52368.59999999404,
+      "elapsedMS": 60.400000005960464
+    },
+    "completedFrameCount": 1,
+    "paused": true,
+    "stopped": false,
+    "ready": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 0,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "protocol": "file:"
+  },
+  "camera": {
+    "mode": "free",
+    "state": {
+      "pair": 0,
+      "chart": 2,
+      "q": [
+        1.5164093642500138,
+        0,
+        -0.015668683327497317
+      ]
+    },
+    "U": [
+      31.292442002917245,
+      3.466375126982515,
+      0,
+      -31.08377663645421
+    ],
+    "E": [
+      [
+        22.576891388260634,
+        3.191265968849221,
+        0,
+        -22.37256905841129
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        21.644881652451293,
+        1.6827293415840527,
+        0,
+        -21.602530493245347
+      ]
+    ],
+    "beta": 0.999489257482477,
+    "gamma": 31.292442002917245,
+    "frameError": 3.410605131648481e-13,
+    "speed": 1.5,
+    "acceleration": 0.7,
+    "coordinateTime": 934.4291839066142,
+    "properTime": 9.74911692702305,
+    "transitions": 0,
+    "lastError": "",
+    "frozen": false,
+    "lastAdvance": null
+  },
+  "width": 1920,
+  "height": 1080
+}

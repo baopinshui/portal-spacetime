@@ -1,0 +1,9 @@
+// Exact prescribed lab trajectory z=D sin(Omega T); proper clock is evaluated
+// by a convergent binomial integral, not by accumulating displacement history.
+function properClock(T,c=cfg){const beta=c.amplitude*c.frequency,b2=beta*beta;if(b2===0)return T;const theta=c.frequency*T,cycles=Math.floor(theta/(2*PI)),x=theta-cycles*2*PI,s=Math.sin(x),co=Math.cos(x);let I=x,mean=1,total=x,rate=1,power=co,coefficient=1,bpower=1;for(let n=1;n<=18;n++){I=s*power/(2*n)+(2*n-1)/(2*n)*I;mean*=(2*n-1)/(2*n);coefficient*=(n-1.5)/n;bpower*=b2;total+=coefficient*bpower*I;rate+=coefficient*bpower*mean;power*=co*co;}return (total+cycles*2*PI*rate)/c.frequency;}
+function harmonic(T,c=cfg){const p=c.frequency*T,d=c.amplitude*Math.sin(p),v=c.amplitude*c.frequency*Math.cos(p),acc=-c.frequency*c.frequency*d,j=-c.frequency*c.frequency*v,g=1/Math.sqrt(1-v*v);return {T,tau:properClock(T,c),d,v,g,a:g*g*g*acc,ad:g**4*j+3*g**6*v*acc*acc};}
+function harmonicAtTau(tau,c=cfg){if(c.frequency===0||c.amplitude===0)return harmonic(tau,c);let T=tau/(properClock(2*PI/c.frequency,c)*c.frequency/(2*PI));for(let i=0;i<7;i++){const s=harmonic(T,c),delta=(s.tau-tau)*s.g;T-=delta;if(Math.abs(delta)<1e-12)break;}return harmonic(T,c);}
+function properLocal(T,p,c=cfg){let t=T;for(let i=0;i<12;i++){const s=harmonic(t,c),dz=p[2]+13-s.d,res=t-T+s.v*dz,acc=s.a/(s.g**3),der=1-s.v*s.v+acc*dz,dt=res/der;t-=dt;if(Math.abs(dt)<1e-12)break;}const s=harmonic(t,c);return {time:s.tau,q:[p[0]-12,p[1],s.g*(p[2]+13-s.d-s.v*(T-t))],s};}
+function properWorld(tau,p,c=cfg){const s=harmonicAtTau(tau,c);return {time:s.T+s.g*s.v*p[2],q:[12+p[0],p[1],-13+s.d+s.g*p[2]]};}
+function properLocalK(e,k){const {s,q}=e;return [s.g*(k[0]-s.v*k[3])/(1+s.a*q[2]),k[1],k[2],s.g*(k[3]-s.v*k[0])];}
+function properWorldK(tau,p,k,c=cfg){const s=harmonicAtTau(tau,c),t=(1+s.a*p[2])*k[0];return [s.g*(t+s.v*k[3]),k[1],k[2],s.g*(s.v*t+k[3])];}

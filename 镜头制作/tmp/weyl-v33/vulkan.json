@@ -1,0 +1,70 @@
+[
+  {
+    "t": -16,
+    "v": 0,
+    "c": 1,
+    "render": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "submitted": 160.9320458769663,
+    "completed": 160.47871617027062,
+    "raf": 160.9320458769663,
+    "med": 6.099999999999909,
+    "q95": 6.2999999999999545,
+    "gpuMS": 3.355914321193838,
+    "errors": 0
+  },
+  {
+    "t": 5,
+    "v": 0,
+    "c": 1,
+    "render": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "submitted": 162.29939251065375,
+    "completed": 163.20609302747303,
+    "raf": 162.7527427690634,
+    "med": 6.099999999999454,
+    "q95": 6.199999999999818,
+    "gpuMS": 3.247226720442903,
+    "errors": 0
+  },
+  {
+    "t": 0,
+    "v": 4,
+    "c": 1,
+    "render": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "submitted": 163.65202411714034,
+    "completed": 164.10535382383603,
+    "raf": 164.5586835305317,
+    "med": 6.099999999999454,
+    "q95": 6.199999999998909,
+    "gpuMS": 4.459926359490522,
+    "errors": 0
+  },
+  {
+    "t": -16,
+    "v": 0,
+    "c": 299792458,
+    "render": "ANGLE (NVIDIA, Vulkan 1.4.303 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0)), NVIDIA)",
+    "pixels": [
+      1920,
+      1080
+    ],
+    "submitted": 161.8181818181818,
+    "completed": 161.36363636363635,
+    "raf": 161.8181818181818,
+    "med": 6.100000000000364,
+    "q95": 6.700000000000728,
+    "gpuMS": 2.1599636497486676,
+    "errors": 0
+  }
+]

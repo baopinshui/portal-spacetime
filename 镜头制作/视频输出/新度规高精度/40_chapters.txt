@@ -1,0 +1,22 @@
+;FFMETADATA1
+title=双门同框与三组对照_新度规_40s
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=10000
+title=双门同框 · 相对论组
+[CHAPTER]
+TIMEBASE=1/1000
+START=10000
+END=20000
+title=相对论组 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=20000
+END=30000
+title=SI 软材料组 · 入射 / 出射
+[CHAPTER]
+TIMEBASE=1/1000
+START=30000
+END=40000
+title=SI 硬材料组 · 入射 / 出射

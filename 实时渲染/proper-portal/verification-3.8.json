@@ -1,0 +1,106 @@
+{
+  "version": "3.8.0",
+  "shaderSHA256": {
+    "fragmentShader": "ce3611808321f5b91067fc6aa1853e6f9a0cdaec85994299970a9cb9467c8b2d",
+    "thinFragmentShader": "4810a38437f1ebeadc783cab939bc56d8b66fc93d4e5ee107388f1bd6cec66a4",
+    "mapFiniteFragmentShader": "9b82face03c412c34f224203f25a110f8e33f3c46bc1b79213def6c659506877",
+    "mapThinFragmentShader": "051dfbd725a03dcdbf4b3485ae8c5091c3e05f3fb9dedd2011b9d5b385ce9c38",
+    "resolveFragmentShader": "2222982f06a1fe7e5366baa2a46bf820d69d89115f49007504a222d9ea27c85e",
+    "inertialFragmentShader": "82f9ddbf07310a8c827c778e86aa10afe4b55be0e36a820a3c156ee6f003b14b"
+  },
+  "inertialUnchanged": true,
+  "inertialWorstRegressionPercent": 0.28328611898016387,
+  "sceneRays": {
+    "cases": 135,
+    "worstFourTangentError": 0.00006380300666177996,
+    "passed": true
+  },
+  "causalAndCriticalGPU": {
+    "cases": 35,
+    "worstFourTangentError": 0.0003058107584939791,
+    "passed": true
+  },
+  "densePaths": {
+    "cases": 123,
+    "sameSequence": true,
+    "worstSurfacePointDifference": 1.1495124532555342e-7
+  },
+  "tests": [
+    "proper-core",
+    "proper-thin-limit",
+    "proper-thin-sweep",
+    "proper-camera",
+    "proper-thin-critical",
+    "proper-continuous",
+    "proper-gpu",
+    "proper-scene4-rays",
+    "proper-scene4-paths --fine",
+    "proper-ui --spin-only",
+    "proper-transfer --software --quick",
+    "proper-transfer --software --quick --thin",
+    "proper-compile-loss",
+    "proper-performance",
+    "proper-scene4-pixels"
+  ],
+  "performanceTarget100FPS": false,
+  "dynamicPerformance": {
+    "resolution": [
+      1912,
+      994
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "rows": [
+      {
+        "transferScale": 0,
+        "gpuMedianMS": 119.632272,
+        "gpuEquivalentFPS": 8.358948495101723,
+        "rangeMS": [
+          118.360064,
+          122.785792
+        ],
+        "resolved": 0,
+        "meanMaxChannelDelta": 0,
+        "pixelsWithDeltaAbove20": 0
+      },
+      {
+        "transferScale": 0.125,
+        "gpuMedianMS": 53.80352,
+        "gpuEquivalentFPS": 18.58614454965028,
+        "rangeMS": [
+          51.653632,
+          93.047808
+        ],
+        "resolved": 0.907799832467609,
+        "meanMaxChannelDelta": 0.11665915998080534,
+        "pixelsWithDeltaAbove20": 0.000630351144524048
+      },
+      {
+        "transferScale": 0.25,
+        "gpuMedianMS": 59.979776,
+        "gpuEquivalentFPS": 16.672286338648547,
+        "rangeMS": [
+          59.425792,
+          78.063616
+        ],
+        "resolved": 0.9488915711844288,
+        "meanMaxChannelDelta": 0.057537168618404994,
+        "pixelsWithDeltaAbove20": 0.00033832703332968523
+      }
+    ],
+    "coldPreparation": {
+      "note": "This hardware run submitted programs sequentially. The final application submits the independent links together; its cold total has not been timed.",
+      "finiteMS": 470697,
+      "mapFiniteMS": 309443.8000000119,
+      "resolveMS": 243086.5
+    },
+    "contextLost": false,
+    "measurementScope": "Hardware timing precedes the final discriminant roundoff-tolerance change. No further long hardware benchmark was run, following the user request to stop pursuing the rare residual pixels."
+  },
+  "finalRoundoffFix": {
+    "description": "Thin stationary turning-point discriminant tolerance includes input-scale floating-point error; halving the integration step cannot reduce that component.",
+    "pixelCases": 41,
+    "softwareFailures": 0,
+    "cpuFailures": 0,
+    "hardwareFullFrameRetested": false
+  }
+}

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Vulkan presentation isolation</title>
+<style>html,body{margin:0;overflow:hidden;background:#16232c}canvas{width:100vw;height:100vh}</style><canvas></canvas>
+<script>
+const canvas=document.querySelector('canvas');canvas.width=innerWidth;canvas.height=innerHeight;
+const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:true,powerPreference:'high-performance'});
+let ready=!!gl,stopped=!gl,frameCount=0,start=performance.now(),fps=0,lost=false;
+const ext=gl?.getExtension('WEBGL_debug_renderer_info'),renderer=gl?.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER);
+canvas.addEventListener('webglcontextlost',()=>{ready=false;stopped=true;lost=true;});
+window.portalDebug={gl,setPaused(){},getState:()=>({render:{ready,stopped,frameCount,renderer,fps,contextLost:lost,stage:ready?'rendering':'context-lost',resolution:[canvas.width,canvas.height]}})};
+function tick(t){if(stopped)return;gl.clearColor(.1,.25,.35+.1*Math.sin(t/1000),1);gl.clear(gl.COLOR_BUFFER_BIT);frameCount++;fps=frameCount*1000/(performance.now()-start);requestAnimationFrame(tick);}
+if(gl)tick(0);
+</script>

@@ -1,0 +1,1 @@
+(function(){var s=app.project.activeSequence,r=[],T=4233600000;for(var v=0;v<s.videoTracks.numTracks;v++){var t=s.videoTracks[v].clips;for(var i=0;i<t.numItems;i++){var c=t[i];if(c.end.ticks/T>108500&&c.start.ticks/T<108928)r.push([v,c.name,c.start.ticks/T,c.end.ticks/T,c.inPoint.ticks/T,c.outPoint.ticks/T,c.getSpeed()]);}}return [s.getPlayerPosition().ticks/T,r].toSource()})()

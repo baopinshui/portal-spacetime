@@ -1,0 +1,1 @@
+﻿(function(){var s=app.project.activeSequence,T=4233600000,tr=s.videoTracks[1],r=[];for(var i=0;i<tr.clips.numItems;i++){var c=tr.clips[i];if(c.start.ticks/T!==73048)continue;var p=c.components[0].properties[0],ks=p.getKeys();for(var j=0;j<ks.length;j++){r.push([(Number(ks[j].ticks)-Number(c.inPoint.ticks))/T,p.getValueAtTime(ks[j])]);} }return r.join('|');})();

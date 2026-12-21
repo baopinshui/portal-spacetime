@@ -1,0 +1,29 @@
+<div id="pairEditor" hidden>
+ <div class="row"><h2>门对几何</h2><output id="scaleRatio"></output></div>
+ <div id="dimensions">
+  <span>尺寸 / m</span><b>门 A</b><b>门 B</b>
+ </div>
+ <div class="hint" id="scaleHint" role="status"></div>
+ <label class="loopOption" hidden><input type="checkbox" id="loopEnabled">循环时钟 <small>需要等大静止门</small></label>
+ <div class="buttonRow"><button id="equalize">以 A 端为准等大</button><button id="passageShape">设 h = 2a/π</button><button id="undoPair">撤销</button></div>
+ <div id="passageStatus" class="hint" role="status"></div>
+ <div id="developmentSettings" hidden>
+  <label class="loopOption"><input type="checkbox" id="developed">自穿展开 <small>关闭后编辑原始双门</small></label>
+  <div class="editVector">
+   <label><span>开始放大 / s</span><input type="number" step="any" id="growthStart"></label>
+   <label><span>放大时长 / s</span><input type="number" step="any" id="growthSpan"></label>
+   <label><span>类时周期 / s</span><input type="number" step="any" id="liftPeriod"></label>
+  </div>
+  <div class="hint">周期为 0 时按尺度展开。非零周期须晚于放大结束。沿用视频的低速近似，按当前时刻计算门列。</div>
+ </div>
+ <div id="pairJoint"></div>
+ <div class="row"><h2>位姿与运动</h2><div class="segmented" id="ends" role="group" aria-label="编辑门端"><button>A 端</button><button>B 端</button></div></div>
+ <details id="pulseSettings"><summary>正弦伸缩</summary>
+  <div class="editVector">
+   <label><span>振幅 %</span><input type="number" id="pulseAmp" min="0" step="any"></label>
+   <label><span>周期 s</span><input type="number" id="pulsePeriod" min="0" step="any"></label>
+   <label><span>相位 °</span><input type="number" id="pulsePhase" step="any"></label>
+  </div>
+  <p class="hint">以门心固有时计。R 为平均半径，a 和 h 同步伸缩。振幅为 0 时关闭。</p>
+ </details>
+</div>

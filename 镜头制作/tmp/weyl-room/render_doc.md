@@ -1,0 +1,2 @@
+- [随身尺试镜.json](随身尺试镜.json) 是 1280 × 720、60 fps 的完整操作样例。第 14 帧拿起、第 48 帧抓住、第 161 帧右甩、第 213 帧收回，全程关闭中心柱，后半段逐渐收窄视场。帧号从 0 开始。正式出片可将 width 改为 1920。
+- 设定 motion 后，帧内的 action 在该帧渲染前执行，可以是字符串或按顺序执行的数组。equip 和 stow 控制拿起与收回，grab 和 drop 控制抓放，throw 朝视线甩出，left 和 right 沿切线甩出，follow 切换跟随，reset 复位椅子，light 和 slow 切换光速。在页面里等价地调用 `WeylRoom.begin(0,{c:299792458})`、`WeylRoom.action('grab')`、`WeylRoom.step(1/60)`，把 `WeylRoom.state()` 的返回值交给渲染函数。独立渲染一帧时，chair 传入椅子状态或 false，tool 传入手持道具状态。两者均未传入时显示静止的原场景。

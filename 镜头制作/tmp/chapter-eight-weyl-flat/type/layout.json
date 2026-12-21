@@ -1,0 +1,26 @@
+{
+ "warmup": {
+  "name": "g1.png",
+  "depth": 110,
+  "height": 3,
+  "width": 129
+ },
+ "connection": {
+  "name": "g2.png",
+  "depth": 100,
+  "height": 243,
+  "width": 4029
+ },
+ "curvature": {
+  "name": "g3.png",
+  "depth": 75,
+  "height": 243,
+  "width": 5561
+ },
+ "zero": {
+  "name": "g4.png",
+  "depth": 5,
+  "height": 166,
+  "width": 365
+ }
+}

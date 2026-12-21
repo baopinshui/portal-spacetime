@@ -1,0 +1,352 @@
+{
+  "source": "E:\\portal_nr\\full_02",
+  "first_step": 1048,
+  "last_step": 1064,
+  "shape": [
+    20,
+    24,
+    281,
+    128
+  ],
+  "x_slice": [
+    120,
+    144
+  ],
+  "conditions": "CPU, local scratch disk, warmed JIT. Push includes CRC, metric-only FP64 checkpoints and fsync. Excludes reading inputs, matter and RK evolution.",
+  "runs": [
+    {
+      "window": 8,
+      "workers": 4,
+      "codec": "zstd",
+      "tol": [
+        1e-08,
+        1e-06
+      ],
+      "metric_bytes": 190777069,
+      "raw_metric_bytes": 2486110464,
+      "shards": {
+        "metric_000000001048_4.g4c": 39837459,
+        "metric_000000001052_2.g4c": 36389467,
+        "metric_000000001054_1.g4c": 35133846,
+        "metric_000000001055_1.g4c": 36731203,
+        "metric_000000001056_8.g4c": 42685094
+      },
+      "fp64_metric_checkpoints_bytes": 552499822,
+      "total_bytes": 743301674,
+      "metric_ratio": 13.031495226504397,
+      "ratio_with_identical_metric_checkpoints": 4.088126945413133,
+      "push_seconds": 5.064378400005808,
+      "push_s_per_advance": 0.316523650000363,
+      "stamps": [
+        {
+          "step": 1048,
+          "seconds": 0.48584090000076685,
+          "checkpoint": true,
+          "sealed": []
+        },
+        {
+          "step": 1049,
+          "seconds": 0.10386519999883603,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1050,
+          "seconds": 0.15732869999919785,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1051,
+          "seconds": 0.07796029999735765,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1052,
+          "seconds": 0.20085780000226805,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1053,
+          "seconds": 0.08789160000014817,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1054,
+          "seconds": 0.1342263999977149,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1055,
+          "seconds": 1.3926647000043886,
+          "checkpoint": true,
+          "sealed": [
+            "metric_000000001048_4.g4c",
+            "metric_000000001052_2.g4c",
+            "metric_000000001054_1.g4c"
+          ]
+        },
+        {
+          "step": 1055,
+          "seconds": 0.20655590000387747,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1056,
+          "seconds": 0.6446429999996326,
+          "checkpoint": true,
+          "sealed": []
+        },
+        {
+          "step": 1057,
+          "seconds": 0.0889002999974764,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1058,
+          "seconds": 0.15914100000372855,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1059,
+          "seconds": 0.09000519999972312,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1060,
+          "seconds": 0.20263759999943431,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1061,
+          "seconds": 0.09096960000169929,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1062,
+          "seconds": 0.1278881000034744,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1063,
+          "seconds": 0.08349299999827053,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1064,
+          "seconds": 0.7295090999978129,
+          "checkpoint": true,
+          "sealed": []
+        }
+      ],
+      "tau": [
+        5.8688,
+        5.908,
+        5.9332
+      ],
+      "knots_equal": true,
+      "exact_metric_checkpoints": 4,
+      "max_nodal_errors": [
+        3.614968033249788e-09,
+        5.653720291376452e-07
+      ],
+      "max_abs_source": [
+        2.047683920834493,
+        3.498793387035746
+      ],
+      "off_grid_samples": 48,
+      "max_off_grid_errors": [
+        9.992544569570327e-10,
+        3.893661971903547e-07,
+        4.07577486344346e-08,
+        5.0024810821502896e-08,
+        2.2907714382629403e-09
+      ],
+      "rays": 8,
+      "max_ray_endpoint_xyz_angle_frequency": [
+        1.6627039828777665e-10,
+        3.89798127421972e-09,
+        2.831481049625495e-09
+      ]
+    },
+    {
+      "window": 4,
+      "workers": 4,
+      "codec": "zstd",
+      "tol": [
+        1e-08,
+        1e-06
+      ],
+      "metric_bytes": 224286303,
+      "raw_metric_bytes": 2486110464,
+      "shards": {
+        "metric_000000001048_4.g4c": 39558844,
+        "metric_000000001052_2.g4c": 36135284,
+        "metric_000000001054_1.g4c": 34919483,
+        "metric_000000001055_1.g4c": 36731203,
+        "metric_000000001056_4.g4c": 38419978,
+        "metric_000000001060_4.g4c": 38521511
+      },
+      "fp64_metric_checkpoints_bytes": 552499822,
+      "total_bytes": 776811090,
+      "metric_ratio": 11.084539852618642,
+      "ratio_with_identical_metric_checkpoints": 3.911772092994066,
+      "push_seconds": 4.395113599995966,
+      "push_s_per_advance": 0.2746945999997479,
+      "stamps": [
+        {
+          "step": 1048,
+          "seconds": 0.3706564000021899,
+          "checkpoint": true,
+          "sealed": []
+        },
+        {
+          "step": 1049,
+          "seconds": 0.07947730000159936,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1050,
+          "seconds": 0.1312443999995594,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1051,
+          "seconds": 0.0708498999956646,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1052,
+          "seconds": 0.5108398999946075,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1053,
+          "seconds": 0.0814745000025141,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1054,
+          "seconds": 0.13206089999584947,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1055,
+          "seconds": 0.7353262000033283,
+          "checkpoint": true,
+          "sealed": [
+            "metric_000000001052_2.g4c",
+            "metric_000000001054_1.g4c"
+          ]
+        },
+        {
+          "step": 1055,
+          "seconds": 0.19437720000132686,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1056,
+          "seconds": 0.5224301000052947,
+          "checkpoint": true,
+          "sealed": []
+        },
+        {
+          "step": 1057,
+          "seconds": 0.07900069999595871,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1058,
+          "seconds": 0.11862049999763258,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1059,
+          "seconds": 0.08216189999802737,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1060,
+          "seconds": 0.49621099999785656,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1061,
+          "seconds": 0.08013680000294698,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1062,
+          "seconds": 0.11988369999744464,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1063,
+          "seconds": 0.07203339999978198,
+          "checkpoint": false,
+          "sealed": []
+        },
+        {
+          "step": 1064,
+          "seconds": 0.5183288000043831,
+          "checkpoint": true,
+          "sealed": []
+        }
+      ],
+      "tau": [
+        5.8688,
+        5.908,
+        5.9332
+      ],
+      "knots_equal": true,
+      "exact_metric_checkpoints": 4,
+      "max_nodal_errors": [
+        3.698215400582683e-09,
+        5.808241044791274e-07
+      ],
+      "max_abs_source": [
+        2.047683920834493,
+        3.498793387035746
+      ],
+      "off_grid_samples": 48,
+      "max_off_grid_errors": [
+        1.2243971160235778e-09,
+        3.3954539657710114e-07,
+        4.375749148819016e-08,
+        4.842480875240796e-08,
+        1.4099514555020176e-09
+      ],
+      "rays": 8,
+      "max_ray_endpoint_xyz_angle_frequency": [
+        1.2885267341591638e-10,
+        3.822542430838852e-09,
+        2.4837909506914002e-09
+      ]
+    }
+  ]
+}

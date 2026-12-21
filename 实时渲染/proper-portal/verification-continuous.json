@@ -1,0 +1,492 @@
+{
+  "recordedAt": "2026-11-13T09:06:28.593Z",
+  "scope": "v3.3 only; v4 unchanged and not benchmarked",
+  "artifact": "portal_realtime_v3_3.html",
+  "version": "disc-portal-proper-time-3.6.0",
+  "inertialShader": {
+    "identicalToOriginal": true,
+    "normalizedTrimmedSHA256": "d5b3e8d7d79bb74dec61d5c5efc673d283c7593f7f303a2e054ab182f3265a75"
+  },
+  "checksCompletedDuringThisTask": [
+    {
+      "test": "tests/proper-core.cjs",
+      "passed": true,
+      "coverage": "Metric derivatives, proper clocks, Lorentz frames, event roundtrip, inertial dispatch, no displacement memory, timelike bounds",
+      "worstConnectionDerivativeError": 8.0075e-10
+    },
+    {
+      "test": "tests/proper-camera.cjs",
+      "passed": true,
+      "coverage": "Bidirectional moving-mouth camera crossing and parallel frame transport",
+      "maximumPositionError": 7.06e-10,
+      "maximumVelocityError": 2.69e-10,
+      "maximumFrameError": 3.13e-10
+    },
+    {
+      "test": "tests/proper-continuous.cjs",
+      "passed": true,
+      "coverage": "Past/future 1000 cycles, reference anchoring, offset-axis analytic circle, all-time bounds, later-cycle camera crossing",
+      "maximumEventRoundtripError": 1.04e-13
+    },
+    {
+      "test": "tests/proper-thin-limit.cjs",
+      "passed": true,
+      "coverage": "Null/timelike transmission, reflection, mass shell, reversible scattering and parallel transport, finite-thickness convergence, zero-thickness camera crossing"
+    },
+    {
+      "test": "tests/proper-ui.cjs",
+      "passed": true,
+      "coverage": "Three continuous presets, full original 11-object scenery, optical hint, camera crossing, exact a=h=0 UI and rendering"
+    },
+    {
+      "test": "tests/studio.cjs",
+      "passed": true,
+      "coverage": "Scene timing, validation, camera, acceleration, worldline JSON and coasting"
+    },
+    {
+      "test": "Scene-key endpoint validation",
+      "passed": true,
+      "coverage": "a=h=0 accepted, R=0 rejected"
+    }
+  ],
+  "accuracy": {
+    "hardware": {
+      "cases": 23,
+      "passed": true,
+      "maximumTangentError": 0.000002217885666557216,
+      "rows": [
+        {
+          "case": 1,
+          "rayMix": 0,
+          "error": 0.0000017855138186879227,
+          "passed": true
+        },
+        {
+          "case": 1,
+          "rayMix": 1,
+          "error": 4.779701691382932e-7,
+          "passed": true
+        },
+        {
+          "case": 2,
+          "rayMix": 0,
+          "error": 5.912157261431771e-7,
+          "passed": true
+        },
+        {
+          "case": 2,
+          "rayMix": 1,
+          "error": 3.3235159139506165e-7,
+          "passed": true
+        },
+        {
+          "case": 3,
+          "rayMix": 0,
+          "error": 5.592246582698231e-7,
+          "passed": true
+        },
+        {
+          "case": 3,
+          "rayMix": 1,
+          "error": 7.677428397170484e-7,
+          "passed": true
+        },
+        {
+          "case": "loop-flip",
+          "rayMix": 0,
+          "error": 0.000002065302865147813,
+          "passed": true
+        },
+        {
+          "case": "loop-flip",
+          "rayMix": 1,
+          "error": 0.000001945233586654756,
+          "passed": true
+        },
+        {
+          "case": "loop-translation",
+          "rayMix": 0,
+          "error": 0.000002206650520807186,
+          "passed": true
+        },
+        {
+          "case": "loop-translation",
+          "rayMix": 1,
+          "error": 7.458134201479352e-8,
+          "passed": true
+        },
+        {
+          "case": "offset-axis",
+          "rayMix": 0,
+          "error": 4.903248309989917e-7,
+          "passed": true
+        },
+        {
+          "case": "offset-axis",
+          "rayMix": 1,
+          "error": 0.000002217885666557216,
+          "passed": true
+        },
+        {
+          "case": "general",
+          "rayMix": 0,
+          "error": 0.0000018302021515962144,
+          "passed": true
+        },
+        {
+          "case": "general",
+          "rayMix": 1,
+          "error": 0.0000010366259225712184,
+          "passed": true
+        },
+        {
+          "case": "loop-flip-thin",
+          "rayMix": 0,
+          "error": 0.0000012473547703369533,
+          "passed": true
+        },
+        {
+          "case": "loop-flip-thin",
+          "rayMix": 1,
+          "error": 0.0000017256105403961297,
+          "passed": true
+        },
+        {
+          "case": "loop-translation-thin",
+          "rayMix": 0,
+          "error": 1.1795056655416758e-7,
+          "passed": true
+        },
+        {
+          "case": "loop-translation-thin",
+          "rayMix": 1,
+          "error": 7.458133987933268e-8,
+          "passed": true
+        },
+        {
+          "case": "offset-axis-thin",
+          "rayMix": 0,
+          "error": 4.2094828962710614e-7,
+          "passed": true
+        },
+        {
+          "case": "offset-axis-thin",
+          "rayMix": 1,
+          "error": 1.9680920453646072e-7,
+          "passed": true
+        },
+        {
+          "case": "general-thin",
+          "rayMix": 0,
+          "error": 0.0000011965362759239123,
+          "passed": true
+        },
+        {
+          "case": "general-thin",
+          "rayMix": 1,
+          "error": 2.799430521875646e-7,
+          "passed": true
+        },
+        {
+          "case": "thin-reflection",
+          "rayMix": 0,
+          "error": 2.381230834721495e-7,
+          "passed": true
+        }
+      ]
+    },
+    "software": {
+      "cases": 23,
+      "passed": true,
+      "maximumTangentError": 0.00026723212773662987,
+      "rows": [
+        {
+          "case": 1,
+          "rayMix": 0,
+          "error": 0.0000010934706764852333,
+          "passed": true
+        },
+        {
+          "case": 1,
+          "rayMix": 1,
+          "error": 5.733716642342576e-7,
+          "passed": true
+        },
+        {
+          "case": 2,
+          "rayMix": 0,
+          "error": 8.017273382666427e-7,
+          "passed": true
+        },
+        {
+          "case": 2,
+          "rayMix": 1,
+          "error": 3.4559186799308155e-7,
+          "passed": true
+        },
+        {
+          "case": 3,
+          "rayMix": 0,
+          "error": 0.0001085260235779694,
+          "passed": true
+        },
+        {
+          "case": 3,
+          "rayMix": 1,
+          "error": 0.00026723212773662987,
+          "passed": true
+        },
+        {
+          "case": "loop-flip",
+          "rayMix": 0,
+          "error": 0.00012841272379382523,
+          "passed": true
+        },
+        {
+          "case": "loop-flip",
+          "rayMix": 1,
+          "error": 0.00017873924482717787,
+          "passed": true
+        },
+        {
+          "case": "loop-translation",
+          "rayMix": 0,
+          "error": 0.000001007709814620262,
+          "passed": true
+        },
+        {
+          "case": "loop-translation",
+          "rayMix": 1,
+          "error": 1.3335512696749358e-7,
+          "passed": true
+        },
+        {
+          "case": "offset-axis",
+          "rayMix": 0,
+          "error": 0.0000012541780442803948,
+          "passed": true
+        },
+        {
+          "case": "offset-axis",
+          "rayMix": 1,
+          "error": 0.0000021601448788199633,
+          "passed": true
+        },
+        {
+          "case": "general",
+          "rayMix": 0,
+          "error": 0.0000027292748141994493,
+          "passed": true
+        },
+        {
+          "case": "general",
+          "rayMix": 1,
+          "error": 7.961598081059916e-7,
+          "passed": true
+        },
+        {
+          "case": "loop-flip-thin",
+          "rayMix": 0,
+          "error": 0.00009472490017733672,
+          "passed": true
+        },
+        {
+          "case": "loop-flip-thin",
+          "rayMix": 1,
+          "error": 0.00017755939823294322,
+          "passed": true
+        },
+        {
+          "case": "loop-translation-thin",
+          "rayMix": 0,
+          "error": 1.1795056655416758e-7,
+          "passed": true
+        },
+        {
+          "case": "loop-translation-thin",
+          "rayMix": 1,
+          "error": 1.3335512696749358e-7,
+          "passed": true
+        },
+        {
+          "case": "offset-axis-thin",
+          "rayMix": 0,
+          "error": 3.6187157786840507e-7,
+          "passed": true
+        },
+        {
+          "case": "offset-axis-thin",
+          "rayMix": 1,
+          "error": 1.0292695817930889e-7,
+          "passed": true
+        },
+        {
+          "case": "general-thin",
+          "rayMix": 0,
+          "error": 0.0000011392429852660734,
+          "passed": true
+        },
+        {
+          "case": "general-thin",
+          "rayMix": 1,
+          "error": 4.439292004845545e-8,
+          "passed": true
+        },
+        {
+          "case": "thin-reflection",
+          "rayMix": 0,
+          "error": 5.3359631664972884e-8,
+          "passed": true
+        }
+      ]
+    },
+    "hardwareReport": "gpu-hardware-continuous.json",
+    "softwareReport": "gpu-software-continuous.json"
+  },
+  "dynamicPerformance": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "resolution": [
+      192,
+      108
+    ],
+    "samplesPerCase": 24,
+    "metric": "GPU timer median; paused scenes with attached labels, empty object list; not whole-application FPS",
+    "firstCompileMS": 239100.19999998808,
+    "baseline": "before-continuous.html",
+    "cases": [
+      {
+        "name": "flip-external",
+        "beforeMS": 13.997056,
+        "afterMS": 5.008384,
+        "reductionPercent": 64.21830419196722,
+        "speedup": 2.794725005111429,
+        "beforeStatus": {
+          "0": 20735,
+          "4": 1
+        },
+        "afterStatus": {
+          "0": 20735,
+          "4": 1
+        }
+      },
+      {
+        "name": "flip-interior",
+        "beforeMS": 2.5856,
+        "afterMS": 0.93184,
+        "reductionPercent": 63.96039603960395,
+        "speedup": 2.7747252747252746,
+        "beforeStatus": {
+          "0": 20736
+        },
+        "afterStatus": {
+          "0": 20736
+        }
+      },
+      {
+        "name": "translation-external",
+        "beforeMS": 14.09024,
+        "afterMS": 7.721984,
+        "reductionPercent": 45.196220930232556,
+        "speedup": 1.8246916854528576,
+        "beforeStatus": {
+          "0": 20736
+        },
+        "afterStatus": {
+          "0": 20736
+        }
+      },
+      {
+        "name": "translation-interior",
+        "beforeMS": 3.002368,
+        "afterMS": 1.613824,
+        "reductionPercent": 46.248294679399734,
+        "speedup": 1.8604060913705585,
+        "beforeStatus": {
+          "0": 20736
+        },
+        "afterStatus": {
+          "0": 20736
+        }
+      }
+    ]
+  },
+  "inertialPerformance": {
+    "resolution": [
+      960,
+      540
+    ],
+    "cases": [
+      {
+        "name": "default",
+        "before": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 2.5344,
+          "samples": 96
+        },
+        "after": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 2.556928,
+          "samples": 96
+        },
+        "changePercent": 0.8888888888888946,
+        "pass": true
+      },
+      {
+        "name": "loop",
+        "before": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 7.380992,
+          "samples": 96
+        },
+        "after": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 7.406592,
+          "samples": 96
+        },
+        "changePercent": 0.34683684794671876,
+        "pass": true
+      },
+      {
+        "name": "curved-interior",
+        "before": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 6.985728,
+          "samples": 96
+        },
+        "after": {
+          "wallMedianMS": 0.10000002384185791,
+          "gpuMedianMS": 6.95296,
+          "samples": 96
+        },
+        "changePercent": -0.4690706537672229,
+        "pass": true
+      },
+      {
+        "name": "inertial-translation",
+        "before": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 0.739328,
+          "samples": 96
+        },
+        "after": {
+          "wallMedianMS": 0.19999998807907104,
+          "gpuMedianMS": 0.739328,
+          "samples": 96
+        },
+        "changePercent": 0,
+        "pass": true
+      }
+    ],
+    "allWithinFivePercent": true,
+    "maximumRegressionPercent": 0.8888888888888946,
+    "report": "performance-v3.json",
+    "note": "Measured during this task; final original inertial shader identity rechecked above."
+  },
+  "limitations": [
+    "The zero-thickness analytic disk rule applies away from the exact rim and critical stopping. Those singular cases remain explicitly unresolved.",
+    "Positive thickness always retains full time-dependent integration; no automatic thin approximation.",
+    "Accelerated looping controls require the Lorentz frame to close at the period boundary. Net four-displacement accumulates continuously.",
+    "Dynamic performance is measured on four specific scenes and is not a bound for every admissible motion."
+  ],
+  "mathematicalNotes": "thin-limit-notes.txt"
+}

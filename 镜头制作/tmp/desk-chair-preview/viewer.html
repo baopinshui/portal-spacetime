@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>绿板书桌 · 座椅预览</title>
+<style>
+body{margin:0;background:#0c0e11;color:white;font:14px "Microsoft YaHei",sans-serif}
+canvas{display:block;width:100vw;height:calc(100vh - 76px);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#0d1116dc;border:1px solid #fff2;padding:7px;border-radius:12px;white-space:nowrap}
+button{background:none;border:0;color:inherit;font:inherit;padding:8px 14px;border-radius:7px;cursor:pointer}
+button:hover,button.active{background:#286e64}span{color:#cdcfcf;font-size:12px;padding:0 11px}
+@media(max-width:640px){nav{padding:4px}button{font-size:12px;padding:10px 7px}span{display:none}}</style><body>
+<nav><button data-key="wide">书桌全景</button><button data-key="side">桌边侧视</button><button data-key="close">单独查看</button><button data-key="front">正面</button><span>拖动旋转 · 滚轮缩放 · 双击复位</span></nav>
+<!--source-->
+<script>
+try{
+const settings={params:{R:2,a:1,h:.45},local:0,shot:{duration:54}};
+const g=PortalPaperFilm.geometry(settings.params),scale=Math.max(1,g.X/3.6),t=Math.atan2(-1.13,.08),c=Math.cos(t),s=Math.sin(t);
+const world=([x,y,z])=>[scale*(x*c-y*s),g.Y+Math.PI*g.h/2+scale*(x*s+y*c),-g.h-.032+scale*z];
+const presets={
+ wide:[[11,-36,11],[0,-2.8,-2.6],36],
+ close:[[31.8,36.5,25.1],[0,-8.4,-3.99],13.7],
+ side:[[18,-21,3.8],[0,-8.35,-4.15],36],
+ front:[[0,13,.7],[0,-8.38,-3.95],35],
+ rear:[[-10,-25,4],[0,-8.5,-4.15],39],
+ low:[[14.5,-20,-4.6],[0,-8.5,-3.75],42]
+};
+window.showPaper=false;
+let az,el,radius,target,fov,key,canvas,queued;
+function setView(name){
+ key=name;window.alone=name==='front'||name==='close';
+ const [from,to,f]=presets[name], [x,y,z]=from.map((a,i)=>a-to[i]);target=to;fov=f;
+ radius=Math.hypot(x,y,z);az=Math.atan2(x,-y);el=Math.asin(z/radius);
+ for(const b of document.querySelectorAll('button'))b.classList.toggle('active',name===b.dataset.key);
+}
+function draw(w,h){
+ const tilt=Math.max(el,Math.asin(Math.max(-1,(-8.64-target[2])/radius))), r=radius*Math.cos(tilt);
+ window.filmCamera={eye:world([r*Math.sin(az),-r*Math.cos(az),radius*Math.sin(tilt)].map((v,i)=>v+target[i])),target:world(target),fov:2*Math.atan(Math.tan(fov*Math.PI/360)*Math.max(1,(key==='wide'?1.68:1.12)*h/w))*180/Math.PI};
+ return PortalPaperRender.frame(w,h,settings);
+}
+/*optional test*/
+const size=Number(new URLSearchParams(location.search).get('export'));
+if(size>0){
+ for(const name of Object.keys(presets)){
+  setView(name); const out=document.createElement('output');out.id=name;
+  out.textContent=draw(size,Math.round(size*(name==='close'?.82:9/16))).toDataURL();document.body.append(out);
+ }
+}else{
+ function render(){queued=false;
+  const d=Math.min(devicePixelRatio,2560/innerWidth),w=Math.round(innerWidth*d),h=Math.round(Math.max(1,innerHeight-76)*d);
+  if(!frame||frame.width!==w||frame.height!==h){canvas.width=w;canvas.height=h;frame=display.createImageData(w,h);rgba=new Uint8Array(frame.data.buffer)}
+  const gl=draw(w,h).getContext('webgl2');
+  gl.readPixels(0,0,w,h,gl.RGBA,gl.UNSIGNED_BYTE,rgba);
+  display.putImageData(frame,0,0);
+ }
+ let frame,rgba;
+ canvas=document.createElement('canvas');
+ canvas.style.transform='scaleY(-1)';
+ const display=canvas.getContext('2d',{alpha:false,willReadFrequently:true});
+ function update(){if(!queued){queued=true;requestAnimationFrame(render)}}
+ setView('close');render();document.body.prepend(canvas);
+ for(const b of document.querySelectorAll('button'))b.onclick=()=>{setView(b.dataset.key);update()};
+ canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){az-=e.movementX*.006;el=Math.min(1.53,Math.max(-.65,el+e.movementY*.006));update()}};
+ canvas.onwheel=e=>{e.preventDefault();radius=Math.min(105,Math.max(5,radius*Math.exp(e.deltaY*.001)));update()};
+ canvas.ondblclick=()=>{setView(key);update()};window.onresize=update;
+}
+}catch(e){document.body.append(String(e.stack))}
+</script></body></html>
+
+
+
+
+
+
+
+
+
+

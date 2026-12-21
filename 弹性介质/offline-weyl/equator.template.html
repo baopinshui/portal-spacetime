@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤道截面 · Weyl 缩放门</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1119;--pane:#101922;--line:#273642;--ink:#ecf3f8;--dim:#9cafbd;--a:#56dfc7;--b:#ffc37e;--hover:#1d2c39;--accent:#58e2cb;font:14px/1.45 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);height:100dvh;min-height:550px;display:grid;grid-template-rows:auto 1fr auto}
+header,.row,.seg,.actions,button,.stats,.title,.tools,.tag,.trackbuttons{display:flex;align-items:center}
+.row,.stats,header,.actions,.tools{justify-content:space-between}
+header{gap:28px;background:#111b25;padding:0 24px;border-bottom:1px solid var(--line);height:68px}
+.title{gap:12px;white-space:nowrap}.title strong{display:block;font-size:17px;letter-spacing:.06em}.eyebrow{color:var(--a);font:600 10px/1.55 'Segoe UI',sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.icon{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+button,select{color:inherit;font:inherit;border:none;border-radius:6px;cursor:pointer;outline-offset:3px;background:none;justify-content:center;white-space:nowrap;gap:6px;transition:background .15s}
+button{height:34px;padding:0 11px}button:hover,select:hover{background:var(--hover)}button:focus-visible,select:focus-visible{outline:2px solid var(--a)}
+button:disabled{opacity:.35;cursor:default}
+nav{height:100%;display:flex;margin-right:auto;gap:6px}nav button{padding:0 19px;height:100%;font-weight:600;position:relative;border-radius:0;color:var(--dim);gap:9px}
+nav button[aria-pressed=true]{color:#fff;background:linear-gradient(transparent,#1b2c34)}
+nav button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;height:3px;left:10%;right:10%;background:var(--accent)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}.tiny{font-size:12px;color:var(--dim)}
+.stamp{gap:14px}.stamp span{text-align:right}.stamp button,.square{width:34px;padding:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 260px;min-height:0;min-width:0}
+#stage{position:relative;overflow:hidden;isolation:isolate;min-height:0}
+#plot{width:100%;height:100%;position:absolute;inset:0;cursor:crosshair;touch-action:none}
+.tools{position:absolute;inset:16px 18px auto;pointer-events:none;gap:8px;flex-wrap:wrap}
+.tools>*{pointer-events:auto}.seg{padding:3px;background:#101923ed;border:1px solid #30404f;border-radius:8px;gap:2px;font-size:13px;color:var(--dim)}
+.seg button{height:29px}.seg [aria-pressed=true]{background:#263b46;color:#fcffff}.seg i{height:17px;width:1px;background:#314150;margin:0 3px}
+#tip{position:absolute;pointer-events:none;padding:11px 14px;background:#0a141df5;border-radius:8px;border:1px solid #4c6779;font-size:12px;line-height:1.8;min-width:175px;box-shadow:0 8px 36px #0004}
+#tip b{font:600 12px Consolas,monospace;color:white}
+#tip .row{gap:16px;color:var(--dim)}
+#hint{position:absolute;left:20px;bottom:12px;color:#94a7b6;font-size:11px;pointer-events:none}
+#wait{position:absolute;top:48%;width:100%;text-align:center;pointer-events:none}
+aside{background:var(--pane);border-left:1px solid var(--line);padding:0 20px;overflow:auto;scrollbar-width:thin}
+section{padding:18px 0;border-bottom:1px solid var(--line)}section:last-child{border-bottom:none}
+h2{font-size:13px;font-weight:600;letter-spacing:.04em;color:#d5e0e9;margin:0 0 13px}p{margin:0}
+.num{font-family:Consolas,"Cascadia Mono",monospace;font-weight:500;font-variant-numeric:tabular-nums}
+.stats{margin-top:10px;font-size:13px;color:var(--dim)}.stats b{font:500 14px Consolas,monospace;color:var(--ink)}.tag{gap:8px} .tag i{width:3px;height:14px;border-radius:4px}
+#clock{font:500 30px/1.15 Consolas,monospace;letter-spacing:-.025em}#clock small{color:var(--dim);font-size:17px}
+#clabel{font-size:12px;margin-bottom:6px;color:var(--dim)}
+#badge{font-size:11px;color:var(--a);background:#193133;border:1px solid #295653;padding:3px 8px;border-radius:4px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#fields button{font-size:13px;padding:0 5px;background:#16212d;border:1px solid #2c3b4b;color:#bbcad6}
+#fields button[aria-pressed=true]{color:var(--a);border-color:#43857f;background:#153232}#fields button:hover{border-color:#688199}
+#legend{margin:12px 0;font:12px Consolas,monospace;color:#b9c8d5;min-height:27px}
+#ramp{height:7px;border-radius:3px;margin-bottom:5px;background:linear-gradient(to right,#243875,#287bc0,#36cfc0,#ffdc66,#ff8c3b,#ff3535)}
+.checks{gap:10px;flex-wrap:wrap}.checks label{display:flex;align-items:center;gap:6px;color:#c6d3de;font-size:12px;cursor:pointer}input{accent-color:var(--a);margin:0}
+.phototext{font-size:12px;line-height:1.6;color:#a6b8c6}.asidefoot{margin-top:13px;color:var(--dim);line-height:1.7}
+footer{background:#101922;border-top:1px solid var(--line);padding:12px 24px 14px}
+#strip{position:relative;margin:0 6px 7px;height:52px}
+#spark{position:absolute;inset:0;width:100%;height:100%;display:block}
+#seek{position:absolute;left:-7px;top:0;width:calc(100% + 14px);height:100%;cursor:ew-resize;opacity:0}
+#position{position:absolute;pointer-events:none;bottom:0;height:calc(100% - 3px);width:1px;background:#ecfff9}
+#position::after{content:"";position:absolute;left:-6px;bottom:0;width:13px;height:13px;background:#f5fffc;box-shadow:0 0 0 3px #5fe9c944;border-radius:50%}
+#strip:focus-within{outline:1px solid #81dec988}
+#play{background:var(--a);color:#0d282b;width:40px;height:38px}.actions{gap:12px}
+.trackbuttons,.trackbuttons .row{gap:4px}.trackbuttons .row{gap:12px}
+select{font:14px Consolas,monospace;padding:6px;background:var(--hover);margin:0 9px}
+#frame{color:#bacbd9;font-size:13px}#statsline{padding:0 6px}
+.jump{gap:7px}.jump button{font-size:12px;border:1px solid #364655;background:#172431;height:30px;color:#d7e3ec}.jump button:hover{background:#274254}
+#barTitle{font-size:12px;color:#b5c8d6}
+dialog{color:var(--ink);background:#15222f;border:1px solid #415567;border-radius:13px;max-width:min(92vw,550px);padding:22px 25px;box-shadow:0px 24px 80px #0009}
+dialog::backdrop{background:#030a1199}dialog p{margin:14px 0;color:#c2d1de;line-height:1.8;font-size:13px}dialog strong{color:var(--ink)}dialog h2{font-size:17px;margin:0}dialog button{background:#2b4052}
+[hidden]{display:none!important}
+@media(max-height:780px){section{padding:11px 0}.stats{margin-top:7px}h2{margin-bottom:9px}#fields button{height:30px}header{height:57px}footer{padding:9px 18px}#strip{height:42px}#legend{margin:8px 0}#clock{font-size:26px}}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr) 222px}aside{padding:0 14px}header{gap:14px;padding:0 14px}.stamp span,.secondary{display:none}nav button{padding:0 10px}#hint{font-size:10px}.jump{gap:4px}.tools{inset:12px 10px auto}.tools button{font-size:12px;padding:0 8px}.trackbuttons{gap:1px}}
+@media(max-width:730px){body{height:auto;display:block}header{flex-wrap:wrap;height:auto;padding:10px 12px 0;gap:8px}nav{order:3;width:100%;height:42px}nav button{flex:1;font-size:13px;padding:0 6px}.stamp span{display:block}.stamp{gap:3px}main{display:flex;flex-direction:column}#stage{height:53dvh;min-height:330px}aside{display:flex;gap:18px;overflow-x:auto;padding:0 14px;border-top:1px solid var(--line)}section{border-bottom:0;min-width:200px;padding:12px 0}.tools{gap:3px}.tools button{font-size:11px;padding:0 6px}#hint{display:none}.tools .square{width:25px}#strip{height:40px}.actions{flex-wrap:wrap;gap:5px}.jump{width:100%}.jump button{flex:1}footer{padding:8px 12px;position:sticky;bottom:0;z-index:4}.trackbuttons{flex:1}.trackbuttons button{width:31px}#duration{font-size:11px}.title strong{font-size:15px}}
+</style></head>
+<body>
+<header>
+<div class="title"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><ellipse cx="14" cy="20" rx="9" ry="16" stroke="#56dfc7" stroke-width="2.1" transform="rotate(19 14 20)"/><ellipse cx="26" cy="20" rx="7" ry="12.5" stroke="#ffc37e" stroke-width="2.1" transform="rotate(19 26 20)"/><path d="M2 20H38" stroke="#e6f5fa" stroke-width="1.5" stroke-dasharray="3 3"/></svg><div><div class="eyebrow">Weyl Geometry</div><strong>缩放门 · 赤道截面</strong></div></div>
+<nav id="materials" aria-label="材料"><button data-key="soft"><i class="dot" style="background:#64dcb9"></i>软材料</button><button data-key="gel"><i class="dot" style="background:#98b6ff"></i>凝胶</button><button data-key="steel"><i class="dot" style="background:#fac380"></i>S235 钢</button></nav>
+<div class="stamp row"><span id="stamp" class="tiny"></span><button id="help" title="坐标、数据和快捷键" aria-label="查看说明"><svg class="icon"><circle cx="9.5" cy="9.5" r="8"/><path d="M7 7a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M9.5 14h.01"/></svg></button><button id="full" title="全屏" aria-label="切换全屏"><svg class="icon"><path d="M3 7V3H7M12 3h4v4M3 12v4h4M12 16h4v-4"/></svg></button></div>
+</header>
+<main>
+<div id="stage">
+<canvas id="plot" aria-label="当前空间赤道平面，沿法向从左到右穿越 A、B 门"></canvas>
+<div class="tools">
+<div class="seg"><button id="physical" aria-pressed="true">外部实尺</button><button id="common" aria-pressed="false">展开坐标</button></div>
+<div class="seg"><button id="follow" aria-pressed="true" title="跟随材料">跟随方块</button><button id="center" aria-pressed="false" title="固定在两门中心">全门</button><i></i><button class="square" id="less" title="缩小">−</button><button class="square" id="more" title="放大">＋</button><button id="reset" class="square" aria-label="重置视图" title="重置视图"><svg class="icon"><path d="M4 6A7 7 0 1 1 3 12M3 2v5h5"/></svg></button></div>
+</div>
+<div id="hint">Y = 0　·　沿门法向 →　　滚轮缩放　拖动平移　悬停读数</div>
+<div id="tip" hidden></div><div id="wait">正在载入截面…</div>
+</div>
+<aside>
+<section>
+<div class="row"><div id="clabel">B 门钟 / 公共时间</div><span id="badge"></span></div>
+<div id="clock"></div><div class="stats"><span>A 门钟</span><b id="timeA"></b></div>
+<div class="stats"><span class="tag"><i style="background:var(--a)"></i>A 入口直径</span><b id="da"></b></div>
+<div class="stats"><span class="tag"><i style="background:var(--b)"></i>B 出口直径</span><b id="db"></b></div>
+<div class="stats"><span>直径比 B / A</span><b id="ratio"></b></div>
+</section>
+<section><h2>截面着色</h2>
+<div id="fields"><button data-key="paint">材料纹理</button><button data-key="stress">等效应力</button><button data-key="damage">损伤</button><button data-key="scale">自然倍率</button><button data-key="volume">体积比 J</button><button data-key="plastic">塑性应变</button></div>
+<div id="legend"><div id="ramp"></div><div class="row" id="marks"></div><div id="paintnote" class="phototext">每格初始边长约 7.33 cm。</div></div>
+<div class="row checks"><label><input type="checkbox" id="mesh">网格</label><label><input type="checkbox" id="failed">显示失效区</label></div>
+</section>
+<section><h2>本帧截面</h2><div class="stats"><span>峰值等效应力</span><b id="peak"></b></div><div class="stats"><span>最大损伤</span><b id="damage"></b></div>
+<div class="asidefoot tiny" id="explain"></div></section>
+</aside>
+</main>
+<footer>
+<div class="row" id="statsline"><span id="barTitle">截面峰值应力 <span class="secondary"> · 随 B 门钟变化</span></span><span id="duration" class="tiny"></span></div>
+<div id="strip"><canvas id="spark"></canvas><div id="position"></div><input type="range" min="0" step="1" id="seek" aria-label="按已保存的帧选择时刻"></div>
+<div class="actions">
+<div class="trackbuttons"><button class="square" id="first" title="首帧 · Home"><svg class="icon"><path d="M4 4v11m11-11-8 5.5 8 5.5z"/></svg></button><button class="square" id="prev" title="上一帧 · ←"><svg class="icon"><path d="m12 4-6 5.5 6 5.5"/></svg></button><button id="play" title="播放或暂停 · 空格"></button><button class="square" id="next" title="下一帧 · →"><svg class="icon"><path d="m7 4 6 5.5-6 5.5"/></svg></button>
+<select id="rate" aria-label="速度"><option value=".025">0.025×</option><option value=".1">0.1×</option><option value=".25" selected>0.25×</option><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select>
+<span id="frame" class="num"></span></div>
+<div class="row jump"><button id="front">前端入门</button><button id="rear">后端入门</button><button id="maxstress">应力峰值</button><button id="last">末帧</button></div>
+</div>
+</footer>
+<dialog id="about"><div class="row"><h2>截面与读数</h2><button id="close">关闭</button></div>
+<p><strong>空间切片</strong>　取当前空间的 y = 0 平面，与逐帧变形的四面体求交。若平面与单元面重合，取 y 正侧的场值。S235 钢由计算的八分之一对称域镜像还原。横向沿入射方向，纵向沿门直径。</p>
+<p><strong>外部实尺</strong>　两端外部按同一米尺显示。喉道内纵坐标取 f x，横坐标沿轴累积 f ds，原点在喉道中点。该图在喉内仅用于过渡，不能按平面距离推断任意两点的固有距离。展开坐标直接显示 s 和 x，门界位于 ±0.09 m。</p>
+<p><strong>材料</strong>　初始边长 0.88 m，3 m/s 正入射，真实光速。软材料不可破坏。自然倍率为外部标尺下的随体长度倍率 f b。J 是相对无应力体积的比值。倍率在切片三角形的重心取值。损伤达到 1 时单元退出承载，默认留空，可勾选显示失效区。失效单元的节点仍在运动，连线仅用于标记其原有连接，不代表实体边界。等效应力、损伤与塑性应变为单元场。</p>
+<p><strong>时间轴</strong>　回放使用 B 门钟和 60 Hz 保存帧，断点单独注明。曲线为各帧截面等效应力最大值，跳转按最接近的可用帧定位。材料切换时尽量保持同一时刻。空格播放，方向键逐帧，Home / End 跳到首尾。</p>
+<p class="tiny" id="source"></p></dialog>
+<script id="data" type="application/json">__SUMMARY__</script>
+__FRAMES__
+<script>
+'use strict';
+const el=id=>document.getElementById(id),text=(id,t)=>el(id).textContent=t,
+ data=JSON.parse(el('data').textContent),cases=data.cases,
+ cv=el('plot'),ctx=cv.getContext('2d',{alpha:false}),buf=document.createElement('canvas'),bc=buf.getContext('2d');
+const tc='#55dfcd',oc='#ffc17d',ink='#e1ecf5',muted='#849baa',
+ paints={soft:['#3b908a','#80e4c3'],gel:['#5579bb','#a2c5f9'],steel:['#aa7b54','#f2cd97']};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),round=(x,d=3)=>x.toFixed(d);
+function pressure(x){return x>=1e9?round(x/1e9,3)+' GPa':x>=1e6?round(x/1e6,2)+' MPa':x>=1e3?round(x/1e3,2)+' kPa':round(x,1)+' Pa'}
+let key='gel',mat=cases[key],frame=0,field='paint',at=null,geometry=null,playing=false,sequence=0,mode=0,follow=true,zoom=1,panS=0,panX=0;
+let W,H,D,scene,layer,pix,hits,drag=null,position=null,request=0,firstTime=0,clockStart=0,span=1;
+let lastIdx=0,peakIdx=0,highest=0,maxPlastic=0,maxVol=1;
+const cache=new Map();
+function fail(e){console.error(e);el('wait').hidden=false;text('wait','截面读取失败，请用新版 Edge 或 Chrome 打开。');stop()}
+async function unpack(id,f){
+ const b=atob(el(id).textContent),bytes=new Uint8Array(b.length);
+ for(let i=0;i<b.length;i++)bytes[i]=b.charCodeAt(i);
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const a=await new Response(stream).arrayBuffer();
+ let o=0;
+ function read(T,n){const ar=new T(a,o,n);o+=T.BYTES_PER_ELEMENT*n;return ar}
+ const F=Float32Array,V=f.nv,T=f.nt,I=V<65536?Uint16Array:Uint32Array;
+ const s=read(F,V),x=read(F,V),b0=read(F,V),i=read(I,T),j=read(I,T),k=read(I,T);
+ // The three uint16 index streams need not end at a multiple of four.
+ const fieldData=o%4?new F(a.slice(o,o+16*T)):new F(a,o,4*T);o+=16*T;
+ const paint=read(Uint8Array,T);
+ if(o!==a.byteLength)throw new Error('length '+id);
+ const live=new Uint8Array(V);for(let t=0;t<T;t++)if(fieldData[T+t]<1)live[i[t]]=live[j[t]]=live[k[t]]=1;
+ return {s,x,b:b0,i,j,k,paint,live,stress:fieldData.subarray(0,T),damage:fieldData.subarray(T,2*T),
+    volume:fieldData.subarray(2*T,3*T),plastic:fieldData.subarray(3*T)};
+}
+function get(i){
+ const id=key+'-'+i;
+ if(!cache.has(id)){
+  cache.set(id,unpack(id,mat.frames[i]));
+  if(cache.size>24)cache.delete(cache.keys().next().value);
+ }
+ return cache.get(id)
+}
+function nearest(t){
+ const fs=mat.frames;
+ let i=fs.findIndex(f=>f.t>=t);
+ return i<0?lastIdx:i&&t-fs[i-1].t<fs[i].t-t?i-1:i;
+}
+async function jump(i){
+ i=clamp(i,0,lastIdx);
+ const ticket=++sequence;
+ try{
+  const read=get(i);
+  for(let j=i+1;j<=Math.min(i+3,lastIdx);j++)get(j).catch(()=>{});
+  const result=await read;
+  if(ticket!==sequence)return;
+  frame=i;geometry=result;at=mat.frames[frame];
+  el('wait').hidden=true;
+  updateText();draw()
+ }catch(e){fail(e)}
+}
+function pressed(id,val){el(id).setAttribute('aria-pressed',String(val))}
+function tab(id,val){for(const b of el(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===val))}
+function material(k,t){
+ stop();key=k;mat=cases[k];lastIdx=mat.frames.length-1;
+ const fs=mat.frames,end=fs[lastIdx];peakIdx=0;
+ fs.forEach((f,i)=>{if(f.peak>fs[peakIdx].peak)peakIdx=i});
+ highest=fs[peakIdx].peak;maxPlastic=Math.max(...fs.map(f=>f.plastic));maxVol=1+Math.max(...fs.map(f=>f.jdev));
+ const phase={running:'计算中快照',complete:'计算完成',stopped:'已停止',error:'已中断'}[mat.phase]||'数据快照';
+ text('stamp','快照  '+data.stamp);
+ text('duration',phase+'  ·  已保存至 '+round(end.t,4)+' s');
+ tab('materials',key);
+ el('seek').max=lastIdx;el('seek').style.cursor=lastIdx?'ew-resize':'default';
+ el('rear').disabled=end.exit<0;el('rear').title=end.exit<0?'尚无后端入门数据':'后端入门时刻 '+round(end.exit,6)+' s';
+ el('fields').querySelector('[data-key=plastic]').disabled=k!=='steel';
+ el('fields').querySelector('[data-key=damage]').disabled=k==='soft';
+ el('failed').disabled=k==='soft';
+ if((field==='plastic'&&key!=='steel')||(field==='damage'&&key==='soft'))field='paint';
+ if(key==='soft')el('failed').checked=false;
+ el('explain').textContent=({soft:'不可破坏软材料 · 黏弹性',gel:'凝胶 · 黏弹性与损伤',steel:'S235 钢 · 镜面对称还原'}[key])+'。'+(mat.reason||'');
+ panS=panX=0;zoom=1;
+ at=geometry=null;
+ legend();spark();jump(nearest(t));
+}
+function updateText(){
+ const f=at,amt=frame/Math.max(1,lastIdx);
+ el('clock').innerHTML=round(f.t,5)+'<small> s</small>';
+ text('timeA',round(f.ta,5)+' s');text('da',round(f.ls*mat.radius*2)+' m');text('db',round(mat.radius*2)+' m');
+ text('ratio',round(1/f.ls)+' ×');
+ text('badge',f.t<mat.front-1.e-9?'入门前':f.outside?'已出门':f.exit>=0?'后端已入门':'穿越中');
+ text('peak',pressure(f.peak));text('damage',key==='soft'?'无损伤模型':round(f.damage*100,1)+'%');
+ text('frame',f.i===null?'末次断点':('帧 '+String(f.i).padStart(3,'0')+' / '+String(mat.frames[lastIdx].i??(lastIdx-1)).padStart(3,'0')));
+ el('seek').value=frame;el('position').style.left=(amt*100)+'%';
+ el('prev').disabled=el('first').disabled=frame===0;
+ el('next').disabled=el('last').disabled=frame===lastIdx;
+}
+function legend(){
+ tab('fields',field);
+ el('ramp').hidden=el('marks').hidden=field==='paint';
+ el('paintnote').hidden=field!=='paint';
+ span=({paint:1,stress:highest,damage:1,scale:1,volume:maxVol,plastic:maxPlastic})[field];
+ const ticks=field==='stress'?['0',pressure(span/2),pressure(span)]:field==='damage'?['0%','50%','100%']:field==='scale'?['1.0×','1.5×','2.0×']:
+  field==='plastic'?['0',round(span/2,4),round(span,4)]:['0',round(span/2,2),round(span,2)];
+ el('marks').innerHTML=ticks.map(t=>'<span>'+t+'</span>').join('');
+ el('failed').disabled=key==='soft';
+ el('failed').parentElement.hidden=key==='soft';
+}
+const palette=['243875','287bc0','36cfc0','ffdc66','ff8c3b','ff3535'].map(c=>parseInt(c,16));
+function rgba(r,g,b,a=255){return (a<<24)|(Math.min(255,Math.round(b))<<16)|(Math.min(255,Math.round(g))<<8)|Math.min(255,Math.round(r))}
+function shade(c,f=1){const v=parseInt(c.slice(1),16);return rgba(((v>>16)&255)*f,((v>>8)&255)*f,(v&255)*f)}
+const lut=Uint32Array.from({length:512},(_,i)=>{
+ const x=i/511*5,u=Math.min(4,Math.floor(x)),a=palette[u],b=palette[u+1];
+ const channel=j=>((a>>j)&255)*(1-x+u)+((b>>j)&255)*(x-u);
+ return rgba(channel(16),channel(8),channel(0));
+});
+const paintmaps={};
+for(let m in paints)paintmaps[m]=Uint32Array.from({length:144},(_,k)=>{
+ const x=Math.floor(k/12),z=k%12;
+ return shade(paints[m][(x+z)%2],.91+.09*x/11+.035*z/11)
+});
+const color=v=>lut[clamp(Math.round(511*v/(span||1)),0,511)];
+function projection(){
+ // X(s)=integral_0^s f ds. Keep the exterior ruler exact on both ends.
+ const a=mat.half,l=mode?1:at.ls,N=256,h=2*a/N,w=new Float64Array(N+1),u=new Float64Array(N+1);
+ for(let i=0;i<=N;i++){
+   const x=1-i/N;w[i]=l**(x*x*x*(10+x*(-15+6*x)));
+   if(i)u[i]=u[i-1]+h*(w[i-1]+w[i])/2;
+ }
+ const mid=u[N/2];for(let i=0;i<=N;i++)u[i]-=mid;
+ function interpolate(arr,s){let j=(s+a)/h,i=Math.min(N-1,Math.floor(j));return arr[i]+(j-i)*(arr[i+1]-arr[i])}
+ const S=s=>s<=-a?u[0]+l*(s+a):s>=a?u[N]+s-a:interpolate(u,s);
+ const F=s=>s<=-a?l:s>=a?1:interpolate(w,s);
+ function inv(y){
+    if(y<=u[0])return -a+(y-u[0])/l;
+    if(y>=u[N])return a+y-u[N];
+    let i=0,j=N;
+    while(j-i>1){let k=(i+j)>>1;if(u[k]<y)i=k;else j=k}
+    return -a+h*(i+(y-u[i])/(u[j]-u[i]))
+ }
+ let min=Infinity,max=-Infinity,r=0;
+ const g=geometry;
+ for(let j=0;j<at.nv;j++){if(!g.live[j]&&!el('failed').checked)continue;let s=g.s[j];min=Math.min(min,s);max=Math.max(max,s);r=Math.max(r,F(s)*Math.abs(g.x[j]))}
+ if(!Number.isFinite(min)){min=-1;max=1}
+ const left=S(min),right=S(max),cs=follow?(left+right)/2:0;
+ const hw=follow?Math.max(.86,.58*(right-left)):mat.radius*1.12;
+ const vh=follow?Math.max(.82,1.22*r):mat.radius*1.12;
+ const L=50,R=W-19,T=W<480?83:63,B=H-(W<730?34:53),cx=(R+L)/2,cy=(T+B)/2;
+ const scale=zoom*Math.min((R-L)/(2*hw),(B-T)/(2*vh));
+ const start=cx-(cs+panS)*scale,zero=cy+panX*scale;
+ const X=s=>start+scale*S(s),Y=(x,s)=>zero-x*scale*F(s);
+ return {scale,zero,start,inv,S,F,X,Y,L,R,T,B,cs}
+}
+function unitScale(s){
+ const t=clamp((mat.half-s)/(2*mat.half),0,1);return at.ls**(t*t*t*(10+t*(-15+6*t)))
+}
+function renderTriangles(){
+ const g=geometry,{scale,start,zero,X,inv,F,L,R,T,B}=scene,w=buf.width,h=buf.height,n=at.nt;
+ if(!layer||layer.width!==w||layer.height!==h){
+  layer=bc.createImageData(w,h);pix=new Uint32Array(layer.data.buffer);hits=new Int32Array(w*h)
+ }
+ pix.fill(0);hits.fill(-1);
+ const px=new Float64Array(at.nv),sc=new Float64Array(w),xf=new Float64Array(w);
+ const lo=Math.ceil(L*D),hi=Math.floor(R*D),bt=Math.floor(B*D),tp=Math.ceil(T*D);
+ for(let i=0;i<at.nv;i++)px[i]=X(g.s[i])*D;
+ for(let i=lo;i<hi;i++){let s=inv(((i+.5)/D-start)/scale);sc[i]=s;xf[i]=D*scale*F(s)}
+ const table=paintmaps[key],dam=field==='damage',paint=field==='paint',scl=field==='scale';
+ const show=el('failed').checked;
+ const badColor=rgba(150,156,172,104);
+ for(let k=0;k<n;k++){
+   const broken=g.damage[k]>=1;
+   if(broken&&!show)continue;
+   let a=g.i[k],b=g.j[k],c=g.k[k],tmp;
+   if(g.s[a]>g.s[b]){tmp=b;b=a;a=tmp}
+   if(g.s[b]>g.s[c]){tmp=c;c=b;b=tmp}
+   if(g.s[a]>g.s[b]){tmp=b;b=a;a=tmp}
+   let from=Math.max(lo,Math.ceil(px[a]-.5)),to=Math.min(hi,Math.ceil(px[c]-.5));
+   if(from>=to)continue;
+   const x0=g.x[a],x1=g.x[b],x2=g.x[c],s0=g.s[a],s1=g.s[b],s2=g.s[c];
+   const m=(x2-x0)/(s2-s0),m1=s1===s0?0:(x1-x0)/(s1-s0),m2=s2===s1?0:(x2-x1)/(s2-s1);
+   const v=broken&&!dam?badColor:paint?table[g.paint[k]]:scl?color(unitScale((s0+s1+s2)/3)*(g.b[a]+g.b[b]+g.b[c])/3-1):color(g[field][k]);
+   for(let i=from;i<to;i++){
+     const s=sc[i],x=x0+m*(s-s0),y=s<s1?x0+m1*(s-s0):x1+m2*(s-s1);
+     let top=Math.max(tp,Math.ceil(D*zero-Math.max(x,y)*xf[i]-.5)),bottom=Math.min(bt,Math.ceil(D*zero-Math.min(x,y)*xf[i]-.5));
+     for(let p=top*w+i,end=bottom*w+i;p<end;p+=w){
+       if(broken&&hits[p]>=0)continue;
+       pix[p]=v;hits[p]=k
+     }
+   }
+ }
+ bc.putImageData(layer,0,0);
+ ctx.drawImage(buf,0,0,W,H);
+ if(el('mesh').checked){
+   ctx.strokeStyle='#0b192a85';ctx.lineWidth=.65;ctx.beginPath();
+   for(let k=0;k<n;k++){
+     if(!show&&g.damage[k]>=1)continue;
+     let a=g.i[k],b=g.j[k],c=g.k[k];ctx.moveTo(px[a]/D,scene.Y(g.x[a],g.s[a]));
+     for(const [i,j] of [[a,b],[b,c],[c,a]]){
+       if(Math.min(g.s[i],g.s[j])<mat.half&&Math.max(g.s[i],g.s[j])>-mat.half){
+         for(let z=1;z<4;z++){let t=z/4,s=g.s[i]*(1-t)+g.s[j]*t;ctx.lineTo(X(s),scene.Y(g.x[i]*(1-t)+g.x[j]*t,s))}
+       }
+       ctx.lineTo(px[j]/D,scene.Y(g.x[j],g.s[j]))
+     }
+   }
+   ctx.stroke()
+ }
+}
+function line(x,y,u,v,color,width=1,dash=[]){
+ ctx.strokeStyle=color;ctx.setLineDash(dash);ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.stroke();ctx.setLineDash([])
+}
+function label(t,x,y,color=muted,align='center',font='12px Consolas,monospace'){
+ ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=font;ctx.fillText(t,x,y)
+}
+function nice(x){let unit=10**Math.floor(Math.log10(x)),y=x/unit;return (y<1.5?1:y<3.5?2:y<7.5?5:10)*unit}
+function draw(){
+ if(!at||!W||H<150)return;
+ scene=projection();
+ const {L,R,T,B,scale,zero,start,X,F,Y}=scene;
+ const xa=X(-mat.half),xb=X(mat.half),r=mat.radius,ra=F(-mat.half)*r;
+ ctx.setTransform(D,0,0,D,0,0);
+ ctx.fillStyle='#0b121b';ctx.fillRect(0,0,W,H);
+ const sky=ctx.createRadialGradient((L+R)/2,(T+B)/2,0,(L+R)/2,(T+B)/2,Math.max(W,H)*.68);
+ sky.addColorStop(0,'#142431');sky.addColorStop(1,'#0b121b');
+ ctx.fillStyle=sky;ctx.fillRect(L,T,R-L,B-T);
+ const step=nice(85/scale),unit=step*scale,fmt=n=>Math.abs(n)<1e-8?'0':String(+n.toFixed(5));
+ const ix0=Math.ceil(5*(L-start)/unit),ix1=5*(R-start)/unit;
+ const iy0=Math.ceil(5*(zero-B)/unit),iy1=5*(zero-T)/unit;
+ for(let i=ix0;i<=ix1;i++){
+   let x=start+i*unit/5;line(x,T,x,B,i%5?'#9ad7ff0c':'#9ad7ff21');
+   if(i%5===0&&x<R-36&&x>L+12)label(fmt(i*step/5),x,B+16)
+ }
+ for(let i=iy0;i<=iy1;i++){
+   let y=zero-i*unit/5;line(L,y,R,y,i%5?'#9ad7ff0c':'#9ad7ff21');
+   if(i%5===0&&y>T+27)label(fmt(i*step/5),L-9,y,muted,'right')
+ }
+ label('x / m',L-7,T+9,ink,'right');label(mode?'s / m':'ℓ / m',R,B+16,ink,'right');
+ line(L,T,L,B,'#394b5c');line(L,B,R,B,'#394b5c');
+ ctx.save();ctx.beginPath();ctx.rect(L,T,R-L,B-T);ctx.clip();
+ const tunnel=ctx.createLinearGradient(xa,0,xb,0);
+ tunnel.addColorStop(0,'#47d3c12c');tunnel.addColorStop(.55,'#8cadc211');tunnel.addColorStop(1,'#ffc27726');
+ ctx.fillStyle=tunnel;ctx.beginPath();
+ for(let dir of [1,-1])for(let i=0;i<=80;i++){
+  let s=mat.half*(i/40-1)*dir;
+  let x=X(s),y=Y(r*dir,s);
+  if(i==0&&dir==1)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+ }
+ ctx.closePath();ctx.fill();
+ line(L,zero,R,zero,'#7397ac88',1,[5,6]);line(start,T,start,B,'#acc2d43b',1,[3,4]);
+ renderTriangles();
+ function gate(x,rad,c,name,dir){
+   if(x<L||x>R)return;
+   let t=zero-rad*scale,b=zero+rad*scale;
+   if(b<T||t>B)return;
+   line(x,t,x,b,c+'b0',1.4);
+   for(let y of [t,b]){
+     line(x-6,y,x+6,y,c,2.7);
+     ctx.beginPath();ctx.arc(x,y,3,0,2*Math.PI);ctx.fillStyle=c;ctx.fill()
+   }
+   const h=Math.max(T+17,t-18),p=x+dir*13;
+   line(x,h,x+dir*10,h,c+'bc',1);
+   let boxX=dir===1?p:p-64;
+   ctx.fillStyle='#0c1520ef';ctx.strokeStyle=c+'66';ctx.lineWidth=1;
+   ctx.beginPath();ctx.roundRect(boxX,h-12,64,24,5);ctx.fill();ctx.stroke();
+   label(name,boxX+32,h,c,'center','600 12px "Microsoft YaHei UI",sans-serif');
+ }
+ gate(xa,ra,tc,'A  入口',-1);gate(xb,r,oc,'B  出口',1);
+ const mname={soft:'软材料 · 不可破坏',gel:'凝胶 · 可损伤',steel:'S235 钢 · 可损伤'}[key];
+ const fname=el('fields').querySelector('[data-key='+field+']').textContent;
+ const tag=mname+'   /   '+fname+'   /   '+round(at.t,4)+' s';
+ ctx.font='12px "Microsoft YaHei UI",sans-serif';
+ const tw=ctx.measureText(tag).width+20;
+ ctx.fillStyle='#0a151eed';ctx.strokeStyle='#37505e';ctx.lineWidth=1;
+ ctx.beginPath();ctx.roundRect(L+10,B-36,tw,26,5);ctx.fill();ctx.stroke();
+ label(tag,L+20,B-23,paints[key][1],'left','12px "Microsoft YaHei UI",sans-serif');
+ if(xb<L+5||xa>R-5){
+  const left=xb<L+5;
+  label(left?'←  门心 '+round((L-start)/scale,2)+' m':'门心  '+round((start-R)/scale,2)+' m  →',
+      left?L+12:R-12,T+19,'#abbdcc',left?'left':'right','12px "Microsoft YaHei UI",sans-serif')
+ }
+ ctx.restore();
+ if(position&&!drag&&!playing)hover(...position);
+}
+function spark(){
+ const c=el('spark'),b=c.getBoundingClientRect(),w=b.width,h=b.height;
+ c.width=Math.round(w*D);c.height=Math.round(h*D);
+ const p=c.getContext('2d');p.scale(D,D);p.beginPath();
+ const grad=p.createLinearGradient(0,0,0,h);
+ grad.addColorStop(0,'#49dbc35b');grad.addColorStop(1,'#49dbc308');
+ const n=Math.max(1,lastIdx),yy=v=>h-10-(h-15)*v/(highest||1);
+ for(let i=0;i<=lastIdx;i++)p.lineTo(w*i/n,yy(mat.frames[i].peak));
+ p.strokeStyle='#63ccbcae';p.lineWidth=1.3;p.stroke();
+ p.lineTo(w,h-7);p.lineTo(0,h-7);p.closePath();p.fillStyle=grad;p.fill();
+ p.fillStyle='#43586c';p.fillRect(0,h-8,w,3);
+ for(let [t,col] of [[mat.front,tc],[mat.frames[lastIdx].exit,oc]]){
+   if(t<0)continue;
+   const x=w*nearest(t)/n;p.fillStyle=col;p.fillRect(x-1,6,2,h-10)
+ }
+}
+function resize(){
+ const size=cv.getBoundingClientRect();W=size.width;H=size.height;
+ D=Math.min(2,window.devicePixelRatio||1);
+ cv.width=buf.width=Math.round(W*D);cv.height=buf.height=Math.round(H*D);
+ spark();draw()
+}
+function hover(x,y){
+ const tip=el('tip');tip.hidden=true;
+ if(!at||playing||!hits)return;
+ const {L,R,T,B,scale,start,zero,inv,F}=scene;
+ if(x<L||x>=R||y<T||y>B)return;
+ const k=hits[Math.floor(y*D)*buf.width+Math.floor(x*D)];
+ if(!(k>=0))return;
+ const s=inv((x-start)/scale),u=(zero-y)/(scale*F(s)),g=geometry;
+ const make=(a,b)=>'<div class="row">'+a+'<b>'+b+'</b></div>';
+ const b=unitScale((g.s[g.i[k]]+g.s[g.j[k]]+g.s[g.k[k]])/3)*(g.b[g.i[k]]+g.b[g.j[k]]+g.b[g.k[k]])/3;
+ const inactive=g.damage[k]>=1;
+ tip.innerHTML='<strong>'+(s<-mat.half?'A 端外部':s>mat.half?'B 端外部':'喉道内')+(inactive?' · 完全失效':'')+'</strong>'+
+  make('s / x',round(s)+' / '+round(u))+
+  make('自然倍率',round(b,4)+' ×')+make('等效应力',pressure(g.stress[k]))+
+  make('损伤',round(g.damage[k]*100,2)+'%')+(inactive?'':make('体积比 J',round(g.volume[k],5)))+
+  (key==='steel'?make('塑性应变',round(g.plastic[k],6)):'');
+ tip.hidden=false;
+ tip.style.left=(x+tip.offsetWidth+24>W?Math.max(5,x-tip.offsetWidth-14):x+14)+'px';
+ tip.style.top=Math.min(Math.max(6,y-14),H-tip.offsetHeight-6)+'px'
+}
+function stop(){
+ playing=false;cancelAnimationFrame(request);
+ el('play').innerHTML='<svg class="icon"><path fill="currentColor" d="M5 3l11 6.5L5 16z"/></svg>';el('play').setAttribute('aria-label','播放')
+}
+function tick(ms){
+ if(!playing)return;
+ const t=clockStart+(ms-firstTime)*.001*Number(el('rate').value);
+ let j=frame;
+ while(j<lastIdx&&mat.frames[j+1].t<=t+.000001)j++;
+ if(j!==frame)jump(j);
+ if(t>=mat.frames[lastIdx].t){stop();return}
+ request=requestAnimationFrame(tick)
+}
+async function play(){
+ if(playing){stop();return}
+ if(!at)return;
+ if(frame===lastIdx)await jump(0);
+ playing=true;el('tip').hidden=true;el('play').setAttribute('aria-label','暂停');
+ el('play').innerHTML='<svg class="icon"><path fill="currentColor" d="M5 3h2v13H5zM12 3h2v13h-2z"/></svg>';
+ firstTime=performance.now();clockStart=at.t;request=requestAnimationFrame(tick)
+}
+function go(i){stop();jump(i)}
+function setProjection(m){
+ mode=m;pressed('physical',m===0);pressed('common',m===1);panS=panX=0;draw()
+}
+function setFollow(v){
+ follow=v;pressed('follow',v);pressed('center',!v);panS=panX=0;zoom=1;draw()
+}
+function magnify(k,x,y){
+ if(!scene)return;
+ const old=zoom,newZoom=clamp(zoom*k,.1,25);
+ if(x!==undefined){
+   const {L,R,T,B,scale}=scene;
+   panS+=(x-(L+R)*.5)*(1-old/newZoom)/scale;panX-=(y-(T+B)*.5)*(1-old/newZoom)/scale
+ }
+ zoom=newZoom;draw()
+}
+el('materials').onclick=e=>{const btn=e.target.closest('button');if(btn)material(btn.dataset.key,at?.t??0)};
+el('fields').onclick=e=>{const btn=e.target.closest('button');if(btn&&!btn.disabled){field=btn.dataset.key;legend();draw()}};
+el('mesh').onchange=el('failed').onchange=draw;
+el('physical').onclick=()=>setProjection(0);el('common').onclick=()=>setProjection(1);
+el('follow').onclick=()=>setFollow(true);el('center').onclick=()=>setFollow(false);
+el('less').onclick=()=>magnify(1/1.3);el('more').onclick=()=>magnify(1.3);
+el('reset').onclick=()=>setFollow(true);
+el('help').onclick=()=>{stop();el('about').showModal()};
+el('close').onclick=()=>el('about').close();
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+el('play').onclick=play;el('first').onclick=()=>go(0);el('last').onclick=()=>go(lastIdx);
+el('prev').onclick=()=>go(frame-1);el('next').onclick=()=>go(frame+1);
+el('front').onclick=()=>go(nearest(mat.front));el('rear').onclick=()=>go(mat.frames.findIndex(f=>f.exit>=0));
+el('maxstress').onclick=()=>go(peakIdx);
+el('rate').onchange=()=>{if(playing){firstTime=performance.now();clockStart=at.t}};
+el('seek').oninput=e=>go(Number(e.target.value));
+el('seek').onpointerdown=stop;
+window.addEventListener('keydown',e=>{
+ if(el('about').open||e.target.nodeName==='SELECT'||e.ctrlKey||e.altKey||e.metaKey)return;
+ const act={Space:play,ArrowLeft:()=>go(frame-1),ArrowRight:()=>go(frame+1),Home:()=>go(0),End:()=>go(lastIdx)}[e.code];
+ if(act){e.preventDefault();act()}
+});
+cv.onpointermove=e=>{
+ position=[e.offsetX,e.offsetY];
+ if(drag){
+  panS=drag.s-(e.clientX-drag.x)/scene.scale;panX=drag.u+(e.clientY-drag.y)/scene.scale;
+  draw()
+ }else hover(...position)
+};
+cv.onpointerleave=()=>{position=null;el('tip').hidden=true};
+cv.onpointerdown=e=>{
+ cv.setPointerCapture(e.pointerId);drag={s:panS,u:panX,x:e.clientX,y:e.clientY};
+ cv.style.cursor='grabbing';el('tip').hidden=true
+};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null;cv.style.cursor='crosshair'};
+cv.onwheel=e=>{e.preventDefault();magnify(Math.exp(-.0012*e.deltaY),e.offsetX,e.offsetY)};
+cv.ondblclick=()=>setFollow(true);
+text('source','参考网格 48³ 格，每格分为 6 个四面体。\n批次  '+data.source+'　·　导出  '+data.stamp+'　·　离线快照');
+new ResizeObserver(resize).observe(el('stage'));
+new ResizeObserver(spark).observe(el('strip'));
+resize();material('soft',.30);
+</script></body></html>

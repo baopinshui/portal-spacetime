@@ -1,0 +1,23 @@
+const {chromium}=require('playwright')
+;(async()=>{
+ const b=await chromium.launch({channel:'msedge',headless:true,chromiumSandbox:true})
+ try{
+ const p=await b.newPage({viewport:{width:1600,height:900}});p.setDefaultTimeout(6500)
+ p.on('pageerror',e=>console.log('ERR',e.message))
+ await p.goto(require('url').pathToFileURL(require('path').resolve('剪辑/手绘画面示意图/成片对照/000_手绘与成片.html')).href)
+ console.log('count',await p.locator('article').count())
+ await p.fill('input','083')
+ await p.locator('article button').first().click()
+ await p.waitForFunction(()=>document.querySelector('video').currentTime>1861.1&&!document.querySelector('video').paused)
+ console.log('video',await p.evaluate(()=>[r.title,v.currentTime,v.videoWidth]))
+ await p.screenshot({path:'tmp/comparison_1218/web.jpg'})
+ await p.waitForFunction(()=>v.paused&&v.currentTime>=1864.95)
+ await p.click('#end')
+ await p.fill('input','')
+ await p.selectOption('select',{index:1})
+ await p.locator('article button').first().click()
+ await p.waitForFunction(()=>v.currentTime<41&&v.currentTime>37.4&&v.readyState>=2)
+ await p.click('#next');await p.waitForFunction(()=>v.currentTime>53&&v.readyState>=2);console.log('next',await p.evaluate(()=>[r.title,v.currentTime]))
+ await p.click('#end');await p.click('#p');console.log('pages',await p.locator('article').count())
+ }finally{await b.close()}
+})()
