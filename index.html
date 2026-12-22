@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>传送门 · 图形兼容设置</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--cyan:#56ffff;--line:#ffffff26;--muted:#b9b9b9;--mono:Consolas,"Microsoft YaHei UI",monospace;font:16px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#f4f4f4;background:#070808}
+*{box-sizing:border-box}
+body,figure,h1,h2,p{margin:0}
+body{display:grid;grid-template-rows:auto 1fr;min-height:100svh}
+header{display:flex;align-items:center;gap:22px;min-height:58px;padding:8px 16px;border-left:3px solid var(--cyan);border-bottom:1px solid var(--line);background:#0c0f0f}
+.brand{font:italic bold .8125rem/1.4 var(--mono);letter-spacing:.08em;color:var(--cyan)}
+.brand strong{display:block;font:600 .9375rem/1.4 "Microsoft YaHei UI",sans-serif;letter-spacing:.16em;color:white}
+h1{border-left:1px solid var(--line);padding-left:22px;font-size:1rem;font-weight:500}
+#api{display:flex;align-items:center;gap:9px;margin-left:auto;font: .875rem var(--mono);color:#ddd}
+#api:before{content:"";width:6px;height:6px;background:var(--cyan)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,34vw,490px)}
+figure{position:relative;overflow:hidden;min-height:320px}
+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+figcaption{position:absolute;bottom:0;left:0;display:flex;gap:16px;align-items:center;padding:11px 16px;border-left:2px solid var(--cyan);background:#080808de;font-size:.875rem}
+figcaption span{color:var(--cyan);font:italic bold .875rem var(--mono);border-right:1px solid var(--line);padding-right:16px}
+section{background:#0c0f0f;border-left:1px solid var(--line);padding:clamp(22px,2.5vw,36px)}
+.label,summary{display:flex;align-items:center;gap:8px;color:#eee;font-size:.9375rem;font-weight:600}
+.label:before,summary:before{content:"//";color:var(--cyan);font:italic bold 1rem var(--mono)}
+h2{margin:10px 0 12px;font:600 clamp(1.65rem,2.2vw,2rem)/1.25 var(--mono);color:var(--cyan)}
+p{color:#ddd}
+.actions{display:grid;gap:9px;margin:24px 0 16px}
+a{display:block;border:1px solid #ffffff38;padding:10px 12px;text-align:center;background:#ffffff09;border-radius:2px;color:#eee;text-decoration:none}
+.primary{background:#00ffff12;border-color:#00ffff88;color:var(--cyan);font-weight:600}
+a:hover{background:#00ffff22;color:var(--cyan);border-color:var(--cyan)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[hidden],#instructions:empty{display:none}
+#instructions,details p{font-size:.9375rem;color:var(--muted)}
+details{border-block:1px solid var(--line);margin-top:24px;padding:15px 0}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{margin-left:auto;content:"+";color:var(--cyan);font:1.15rem var(--mono)}
+details[open] summary:after{content:"−"}
+details p{margin-top:14px}
+code{color:#eee;font: .9375rem var(--mono);overflow-wrap:anywhere}
+@media(max-width:740px){
+ main{display:flex;flex-direction:column}
+ section{border:0;border-top:1px solid var(--line);padding:20px;flex:1}
+ figure{height:32svh;min-height:180px;max-height:310px}
+ figcaption{font-size:.8125rem;padding:6px 10px}
+ header{gap:12px;padding-inline:12px}h1{padding-left:12px;font-size:.9375rem}
+}
+@media(max-width:380px){#api{display:none}}
+#language{font:14px system-ui;color:var(--cyan);background:#171a1a;border:1px solid #ffffff30;padding:6px;cursor:pointer}
+header{flex-wrap:wrap}
+@media(max-width:650px){#api{display:none}#language{margin-left:auto}h1{order:3;width:100%;border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="brand">PORTAL / By Baopinsui<strong>传送门</strong></div><h1>图形兼容设置</h1><span id="api">WebGL 2</span><select id="language" aria-label="语言" title="中文 / English"><option value="zh-CN" lang="zh-CN">中文</option><option value="en" lang="en">English</option></select></header>
+<main>
+<figure><img src="./portal-preview.webp" width="960" height="660" alt="模拟器中的传送门与棋盘地面"><figcaption><span>V3.3</span>模拟器实机画面</figcaption></figure>
+<section>
+<div class="label">当前图形后端</div>
+<h2 id="status" role="status">正在检测</h2>
+<p id="message">正在检查此浏览器使用的图形后端。</p>
+<div class="actions"><a class="primary" id="primary" href="./portal_realtime_v3_3.html">打开模拟器</a><a id="secondary" href="./portal-v33-windows.zip" download>下载 Windows 启动包</a></div>
+<p id="instructions">使用启动包时，完整解压后双击 <code>Open-Portal-Web.cmd</code>。网页版保留安全沙箱，不会更改日常浏览器设置。</p>
+<details id="help"><summary>Windows Vulkan 启动说明</summary>
+<p>在线启动器会使用 Edge 或 Chrome 的独立配置打开本站。无需登录即可使用。</p>
+<p>如果提示图形上下文丢失，请刷新一次。若仍无法显示，双击 <code>Start-Portal-Vulkan.cmd</code> 打开离线版。这个入口会关闭该浏览器实例的安全沙箱，请只用它运行包内的 HTML。</p>
+</details><noscript><p>请启用 JavaScript 后刷新以使用模拟器。</p></noscript>
+</section></main>
+<script>
+(() => {
+ const el = id => document.getElementById(id);
+ const showHelp = new URLSearchParams(location.search).has('setup');
+ const windows = /Windows/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent) || /Win32|Win64/i.test(navigator.platform);
+ let gl, renderer = '';
+ try {
+   gl = document.createElement('canvas').getContext('webgl2', {powerPreference:'high-performance'});
+   if (gl) {
+     const info = gl.getExtension('WEBGL_debug_renderer_info');
+     renderer = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '';
+     gl.getExtension('WEBGL_lose_context')?.loseContext();
+   }
+ } catch {}
+ const software = /swiftshader|llvmpipe|software rasterizer|microsoft basic render/i.test(renderer);
+ const backend = /Vulkan/i.test(renderer) ? 'Vulkan' : /Direct3D11|D3D11/i.test(renderer) ? 'Direct3D 11' : /Direct3D|D3D9/i.test(renderer) ? 'Direct3D' : /Metal/i.test(renderer) ? 'Metal' : /OpenGL/i.test(renderer) ? 'OpenGL' : '';
+ const d3d = backend.startsWith('Direct3D');
+ el('status').textContent = !gl ? 'WebGL 2 未启用' : software ? '当前使用软件渲染' : backend || 'WebGL 2 已就绪';
+ if (!gl || software || d3d) {
+   el('message').textContent = !gl ? '请启用浏览器硬件加速并重启，或换用支持 WebGL 2 的浏览器。' : software ? '此模拟器需要硬件加速。启用浏览器硬件加速后，请重启浏览器。' : '部分 Windows 显卡在此后端无法编译测地线着色器。建议使用 Vulkan 启动模拟器。';
+   if (windows) {
+     const a=el('primary'), b=el('secondary');
+     a.href='./portal-v33-windows.zip'; a.download='portal-v33-windows.zip'; a.textContent='下载 Windows Vulkan 启动包';
+     b.href='./portal_realtime_v3_3.html'; b.removeAttribute('download'); b.textContent='尝试用当前浏览器打开';
+   }
+   if (!gl) { const a=el(windows?'secondary':'primary'); a.hidden=true; }
+ } else {
+   el('message').textContent = backend==='Vulkan' ? '可直接在当前浏览器运行传送门模拟器。' : '可以在当前设备上尝试运行。首次启动时，浏览器需要编译着色器。';
+   if (!showHelp) location.replace('./portal_realtime_v3_3.html'+location.hash);
+ }
+ if (!windows) {el('help').open=false;el('instructions').hidden=true;}
+})();
+</script><script>// Translate presentation only. Scene objects, saved JSON and diagnostic data keep their original values.
+(() => {
+  'use strict';
+  const catalog = {"传送门": "Portals", "关闭": "Off", "渲染": "Rendering", "传送门 · 图形兼容设置": "Portals · Graphics compatibility", "图形兼容设置": "Graphics compatibility", "模拟器中的传送门与棋盘地面": "Simulated portals above a checkerboard floor", "模拟器实机画面": "Simulator screenshot", "当前图形后端": "Graphics backend", "正在检测": "Detecting…", "正在检查此浏览器使用的图形后端。": "Checking the graphics backend used by this browser.", "打开模拟器": "Open simulator", "下载 Windows 启动包": "Download Windows launcher", "Windows Vulkan 启动说明": "Windows Vulkan instructions", "在线启动器会使用 Edge 或 Chrome 的独立配置打开本站。无需登录即可使用。": "The launcher opens this site in a separate Edge or Chrome profile. No sign-in is required.", "WebGL 2 未启用": "WebGL 2 disabled", "当前使用软件渲染": "Software rendering", "WebGL 2 已就绪": "WebGL 2 ready", "请启用浏览器硬件加速并重启，或换用支持 WebGL 2 的浏览器。": "Enable hardware acceleration and restart the browser, or switch to a browser with WebGL 2 support.", "此模拟器需要硬件加速。启用浏览器硬件加速后，请重启浏览器。": "This simulator requires hardware acceleration. Enable it and restart your browser.", "部分 Windows 显卡在此后端无法编译测地线着色器。建议使用 Vulkan 启动模拟器。": "Some Windows graphics cards cannot compile the geodesic shaders with this backend. We recommend launching the simulator with Vulkan.", "下载 Windows Vulkan 启动包": "Download Windows Vulkan launcher", "尝试用当前浏览器打开": "Try this browser", "可直接在当前浏览器运行传送门模拟器。": "This browser can run the simulator directly.", "可以在当前设备上尝试运行。首次启动时，浏览器需要编译着色器。": "You can try this device. Your browser will compile shaders on first launch.", "使用启动包时，完整解压后双击 ": "Extract the entire package and double-click ", "。网页版保留安全沙箱，不会更改日常浏览器设置。": ". The web version keeps the browser sandbox enabled and leaves your usual settings unchanged.", "如果提示图形上下文丢失，请刷新一次。若仍无法显示，双击 ": "If the graphics context is lost, refresh once. If the display still fails, double-click ", " 打开离线版。这个入口会关闭该浏览器实例的安全沙箱，请只用它运行包内的 HTML。": " to open the offline version. This disables the sandbox for that browser instance. Use it only for the bundled HTML.", "测地线": "Geodesics", "语言": "Language"};
+  const key = 'portal.v33.language';
+  const picker = document.getElementById('language');
+  const startup = document.getElementById('startup');
+  const selectors = [picker];
+  if (startup) {
+    const copy = picker.cloneNode(true);
+    copy.id = 'startLanguage';
+    startup.append(copy);
+    selectors.push(copy);
+  }
+  const exact = new Map();
+  const formats = [];
+  const han = /[\u3400-\u9fff，]/;
+  const quote = s => s.replace(/[.*+?^$()|[\]\\]/g, '\\$&');
+  for (const [source, en] of Object.entries(catalog)) {
+    const parts = source.split(/〔[^〕]+〕/);
+    if (parts.length === 1) {
+      exact.set(source.trim(), en.trim());
+    } else {
+      const hint = parts.reduce((a,b) => a.length > b.length ? a : b);
+      formats.push({hint, test:new RegExp('^' + parts.map(quote).join('(.+?)') + '$'), en});
+    }
+  }
+  // Match detailed messages before more general prefixes such as "Object …".
+  formats.sort((a,b) => b.hint.length - a.hint.length);
+  function translate(s, depth = 0) {
+    if (!han.test(s) || depth > 6) return s;
+    const literal = exact.get(s);
+    if (literal !== undefined) return literal;
+    if (s.includes('\n')) return s.split('\n').map(line => translate(line, depth+1)).join('\n');
+    if (s.startsWith('Error: ')) return 'Error: ' + translate(s.slice(7), depth+1);
+    if (s.length > 4096) return s;
+    for (const {hint,test,en} of formats) {
+      if (!s.includes(hint)) continue;
+      const match = test.exec(s);
+      if (match) return en.replace(/\{(\d+)\}/g, (_,i) => translate(match[i], depth+1));
+    }
+    if (s.includes('。') && !s.endsWith('。')) return s.split('。').map(x => translate(x,depth+1)).join(' ');
+    return s;
+  }
+
+  // Keep originals on the live nodes only, including text regenerated while English is selected.
+  const originals = new WeakMap();
+  const attrs = ['title','aria-label','alt','placeholder'];
+  let english = false;
+  function localize(node, attr) {
+    const current = attr ? node.getAttribute(attr) : node.data;
+    if (!current) return;
+    const saved = originals.get(node)?.get(attr);
+    const source = saved && saved.output === current ? saved.source : current;
+    if (!han.test(source)) return;
+    const output = english ? source.replace(/\S[\s\S]*\S|\S/, t => translate(t)) : source;
+    if (output === current) return;
+    if (!originals.has(node)) originals.set(node,new Map());
+    originals.get(node).set(attr,{source,output});
+    if (attr) node.setAttribute(attr,output);
+    else node.data = output;
+  }
+  function visit(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (!node.parentElement?.matches('script,style,textarea,option[lang]')) localize(node);
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script,style,noscript,#inset')) return;
+    for (const attr of attrs) if (node.hasAttribute(attr)) localize(node,attr);
+    if (node.matches('textarea,option[lang]')) return;
+    for (let c=node.firstChild; c; c=c.nextSibling) visit(c);
+  }
+  // No observer in Chinese. In English only visit changed nodes, never rescan a whole frame.
+  const changes = new MutationObserver(records => {
+    for (const r of records) {
+      if (r.type === 'attributes') localize(r.target,r.attributeName);
+      else if (r.type === 'characterData') visit(r.target);
+      else for (const c of r.addedNodes) {
+        if (c.nodeType === Node.TEXT_NODE && !han.test(c.data)) continue;
+        if (c.isConnected) visit(c);
+      }
+    }
+    changes.takeRecords();
+  });
+  function setLanguage(lang) {
+    changes.disconnect();
+    english = lang === 'en';
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    for (const el of selectors) el.value = document.documentElement.lang;
+    visit(document.querySelector('title'));
+    visit(document.body);
+    if (english) changes.observe(document.body,{childList:true,subtree:true,characterData:true,attributeFilter:attrs});
+  }
+  for (const el of selectors) el.addEventListener('change', () => {
+    setLanguage(el.value);
+    try { localStorage.setItem(key,el.value); } catch {}
+    el.blur();
+  });
+  let saved;
+  try { saved=localStorage.getItem(key); } catch {}
+  setLanguage(saved);
+})();
+</script></body></html>
